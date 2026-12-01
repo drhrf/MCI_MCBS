@@ -3329,3 +3329,283 @@ input[type="range"]:disabled {
     grid-column: 2;
   }
 }
+
+/* ==========================================================================
+   Aula 5 — fontes, qualidade dos dados e caça aos erros
+   ========================================================================== */
+
+.fontes {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.fontes-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+}
+
+.fontes-topo .rotulo {
+  margin: 0;
+}
+
+.fonte-cartao {
+  padding: 0.9rem 1rem;
+  border-top: 1px solid var(--cor-fio-forte);
+  border-bottom: 1px solid var(--cor-fio);
+  background: var(--cor-lavagem);
+}
+
+.fonte-nome {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.fonte-feedback {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.fonte-detalhe {
+  display: grid;
+  gap: 0.15rem;
+  font-size: 0.9rem;
+}
+
+.fonte-detalhe p {
+  margin: 0;
+}
+
+.fonte-resumo {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--cor-fio-forte);
+}
+
+.caca-erros {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.caca-intro {
+  max-width: 36rem;
+}
+
+.caca-tabela-wrap {
+  margin: 0;
+}
+
+.caca-tabela {
+  min-width: 34rem;
+}
+
+.caca-tabela td {
+  padding: 0;
+}
+
+.celula-dado {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--cor-tinta);
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  cursor: pointer;
+}
+
+.celula-dado:hover {
+  background: var(--cor-lavagem);
+}
+
+.celula-dado:focus-visible {
+  outline: 2px solid var(--cor-acento);
+  outline-offset: -2px;
+}
+
+.celula-dado--marcada {
+  background: var(--cor-lavagem);
+}
+
+.celula-dado--marcada::after {
+  content: ' !';
+  color: var(--cor-acento);
+  font-weight: 700;
+}
+
+.celula-dado:disabled {
+  cursor: default;
+  opacity: 0.85;
+}
+
+.celula-problema {
+  border-bottom: 2px solid var(--fig-vermelho) !important;
+}
+
+.celula-acerto {
+  background: var(--cor-lavagem);
+}
+
+.celula-falso {
+  border-bottom: 2px dashed var(--cor-tinta-3) !important;
+}
+
+.caca-legenda {
+  margin: 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.72rem;
+  color: var(--cor-tinta-3);
+}
+
+.caca-feedback {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.caca-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+}
+
+.caca-lista li {
+  padding-left: 0.8rem;
+  border-left: 1px solid var(--cor-fio);
+}
+
+.caca-lista--achado {
+  border-left-color: var(--fig-verde) !important;
+}
+
+.caca-lista--faltou {
+  border-left-color: var(--cor-acento) !important;
+}
+
+.caca-lista-marca {
+  display: block;
+  font-family: var(--fonte-ui);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-tinta-3);
+}
+
+.caca-falsos-titulo {
+  margin: 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.75rem;
+  color: var(--cor-tinta-2);
+}
+
+.qualidade {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.qualidade-intro {
+  max-width: 36rem;
+}
+
+.qualidade-abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  border-bottom: 1px solid var(--cor-fio-forte);
+  padding-bottom: 0.45rem;
+}
+
+.qualidade-aba {
+  min-height: 2.75rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--cor-fio);
+  border-radius: var(--raio);
+  background: transparent;
+  color: var(--cor-tinta-2);
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.qualidade-aba:hover {
+  border-color: var(--cor-tinta-3);
+  color: var(--cor-tinta);
+}
+
+.qualidade-aba--ativa {
+  border-color: var(--cor-acento);
+  background: var(--cor-lavagem);
+  color: var(--cor-tinta);
+}
+
+.qualidade-aba:focus-visible {
+  outline: 2px solid var(--cor-acento);
+  outline-offset: 2px;
+}
+
+.qualidade-painel {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.8rem 1rem;
+  border-left: 2px solid var(--cor-acento);
+  background: var(--cor-lavagem);
+}
+
+.qualidade-titulo {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.qualidade-definicao {
+  margin: 0;
+  font-weight: 650;
+}
+
+.qualidade-conduta {
+  display: grid;
+  gap: 0.15rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--cor-fio);
+}
+
+.qualidade-conduta p {
+  margin: 0;
+}
+
+.qualidade-tabela td.qualidade-destaque {
+  background: var(--cor-lavagem);
+  border-bottom: 2px solid var(--cor-acento);
+  font-weight: 650;
+}
+
+.qualidade-tabela {
+  min-width: 36rem;
+}
+
+@media (max-width: 40em) {
+  .caca-tabela,
+  .qualidade-tabela {
+    font-size: 0.72rem;
+  }
+
+  .caca-tabela th,
+  .qualidade-tabela th,
+  .caca-tabela td,
+  .qualidade-tabela td {
+    padding: 0.35rem 0.3rem;
+  }
+
+  .celula-dado {
+    font-size: 0.72rem;
+    padding: 0.35rem 0.25rem;
+  }
+}

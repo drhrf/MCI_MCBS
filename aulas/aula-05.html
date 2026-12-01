@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aula 5 · Fontes de dados · Metodologia Científica I</title>
+  <meta name="description" content="Fontes primárias e secundárias, qualidade dos dados, caça aos erros e proteção de dados na coleta.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/widgets.css">
+  <script>
+    (function () {
+      try {
+        var tema = localStorage.getItem('mci.tema');
+        if (tema !== 'claro' && tema !== 'escuro') {
+          tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+        }
+        document.documentElement.dataset.tema = tema;
+      } catch (e) { /* tema claro por padrão */ }
+    })();
+  </script>
+</head>
+<body data-aula="aula-05">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="masthead"></header>
+
+  <main id="conteudo" class="pagina pagina--aula" tabindex="-1">
+
+    <header class="cabecalho-aula">
+      <p class="rotulo">Aula 5</p>
+      <h1>Fontes de dados</h1>
+      <p class="meta-aula">
+        <span data-data-aula>1º de abril de 2026</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-estudo-aula>60–90 min de estudo</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-responsavel-aula>Profa. Dra. Raphaela Pires</span>
+      </p>
+    </header>
+
+    <!-- Nota para a professora: este bloco e os textos da página são editáveis.
+         Os widgets são declarados em <div data-widget="...">; para trocar exemplos,
+         edite os arquivos correspondentes em assets/js/widgets/. -->
+
+    <aside class="nota-tecnica" aria-label="Nota da professora responsável">
+      <p>
+        <strong>Aula ministrada pela Profa. Dra. Raphaela Pires.</strong> Esta página
+        é uma base editável: o texto foi deixado mais enxuto para acomodar o plano de
+        aula e os exemplos da professora. Ajuste livremente o conteúdo e os casos.
+        Os dados dos widgets são fictícios.
+      </p>
+    </aside>
+
+    <section class="objetivos" aria-labelledby="titulo-objetivos">
+      <h2 id="titulo-objetivos">Objetivos de aprendizagem</h2>
+      <ol>
+        <li>Distinguir fontes primárias e secundárias pelo propósito da coleta.</li>
+        <li>Reconhecer vantagens e limitações de prontuários, bases do SUS e registros de ensaios.</li>
+        <li>Avaliar um conjunto de dados por completude, validade, oportunidade e consistência.</li>
+        <li>Identificar erros comuns antes de calcular qualquer indicador.</li>
+        <li>Relacionar a coleta de dados às exigências éticas e à LGPD.</li>
+      </ol>
+    </section>
+
+    <div class="gancho">
+      <p>
+        Uma equipe quer estudar quedas em pessoas idosas. Tem três caminhos: entrevistar
+        os pacientes, consultar prontuários de atendimentos anteriores ou usar uma base
+        administrativa do SUS. Cada fonte responde a uma parte da pergunta — e cada uma
+        cobra um preço em tempo, controle da qualidade e proteção dos dados. Escolher a
+        fonte é uma decisão de pesquisa, não um detalhe operacional.
+      </p>
+    </div>
+
+    <section class="secao" aria-labelledby="sec-5-1">
+      <h2 id="sec-5-1"><span class="num-sec">5.1</span> Primária ou secundária</h2>
+
+      <p>
+        A distinção depende da finalidade da coleta. Um dado é <strong>primário</strong>
+        quando foi produzido para a pesquisa em questão, com instrumento e critérios
+        definidos pelo estudo. É <strong>secundário</strong> quando já existia para outra
+        finalidade — assistência, vigilância, faturamento, registro de ensaio — e é
+        reutilizado. O mesmo prontuário é o registro primário do atendimento e uma fonte
+        secundária para quem o analisa depois.
+      </p>
+
+      <p>
+        Fonte primária dá controle sobre o que e quando medir, mas custa tempo e pode
+        introduzir viés de resposta ou de aplicação. Fonte secundária é rápida e ampla,
+        mas o pesquisador herda as decisões de outra equipe: campos que faltam, códigos
+        que mudaram, registros atrasados. Nenhuma é melhor em abstrato; a pergunta decide.
+      </p>
+
+      <figure class="figura" id="fig-5-1">
+        <div data-widget="classificador-fontes" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 5.1</span>
+          Oito fontes de dados para classificar em primárias ou secundárias. A resposta
+          traz a justificativa, uma vantagem e uma limitação.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        O formato não decide a categoria. Um arquivo digital pode conter dados primários;
+        uma entrevista transcrita pode virar dado secundário se for usada por outra
+        pesquisa. O critério é a relação entre o dado e a pergunta que ele pretende
+        responder.
+      </p>
+
+      <aside class="nota" id="nota-5-1">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 1.</span> Dados secundários não são
+            automaticamente piores. Bases de vigilância podem ter cobertura nacional e
+            séries históricas que um estudo local não conseguiria construir. O cuidado
+            está em conhecer como o dado foi produzido antes de interpretá-lo.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-5-2">
+      <h2 id="sec-5-2"><span class="num-sec">5.2</span> Qualidade tem várias dimensões</h2>
+
+      <p>
+        Dizer que um dado é “de qualidade” não basta. Completude pergunta se os campos
+        necessários estão preenchidos. Validade pergunta se o valor mede o que deveria
+        medir e está em uma faixa plausível. Oportunidade pergunta se o dado chega a
+        tempo de orientar uma decisão. Consistência pergunta se as informações concordam
+        entre si. Um conjunto pode ser completo e inválido, ou válido e atrasado.
+      </p>
+
+      <figure class="figura" id="fig-5-2">
+        <div data-widget="dimensoes-qualidade" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 5.2</span>
+          As quatro dimensões ilustradas com o mesmo conjunto de cinco registros
+          fictícios. Troque a dimensão para ver as células destacadas e o que fazer.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        As dimensões se combinam. Um registro sem data de nascimento é incompleto; uma
+        alta anterior à admissão é inconsistente; uma notificação muito posterior ao
+        evento compromete a oportunidade. Antes de calcular um indicador, vale perguntar
+        qual dimensão pode estar mais frágil na fonte escolhida.
+      </p>
+
+      <aside class="nota" id="nota-5-2">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 2.</span> Validade de dados não é o mesmo que
+            validade de um instrumento. Um questionário pode ter sido validado em outra
+            população e não medir bem no grupo estudado. As duas ideias se relacionam,
+            mas a primeira se refere ao valor registrado e a segunda, ao instrumento.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-5-3">
+      <h2 id="sec-5-3"><span class="num-sec">5.3</span> Caça aos erros antes da análise</h2>
+
+      <p>
+        Planilhas de pesquisa costumam ter valores impossíveis, campos vazios,
+        duplicatas e unidades trocadas. O erro não desaparece quando a análise começa:
+        ele se espalha para a média, para o gráfico e para a conclusão. A inspeção
+        inicial procura esses sinais e registra o que foi feito com cada um.
+      </p>
+
+      <p>
+        Corrigir não é apagar. Uma alteração precisa deixar rastro: qual valor foi
+        encontrado, qual foi a correção e por que. Em bases grandes, regras automáticas
+        ajudam, mas não substituem a leitura de uma amostra de registros. O objetivo não é
+        uma planilha bonita; é um conjunto cujas limitações você consiga descrever.
+      </p>
+
+      <figure class="figura" id="fig-5-3">
+        <div data-widget="caca-erros" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 5.3</span>
+          Planilha fictícia com dados sujos. Clique nas células problemáticas e confira:
+          há valores impossíveis, ausência, duplicata e unidade trocada.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Alguns problemas aparecem olhando uma célula; outros exigem comparar linhas ou
+        colunas. A idade de 210 anos e o peso de 850 kg saltam aos olhos; o registro
+        duplicado só aparece quando o mesmo código surge duas vezes. A data 32/13/2025
+        é impossível, mas uma data plausível pode estar errada por outro motivo.
+      </p>
+
+      <aside class="nota" id="nota-5-3">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 3.</span> Registre o dicionário de dados:
+            nome da variável, unidade, faixa esperada, código para ausente e regra de
+            preenchimento. Sem ele, outra pessoa não consegue distinguir um zero
+            verdadeiro de um campo não coletado.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-5-4">
+      <h2 id="sec-5-4"><span class="num-sec">5.4</span> Ética da coleta</h2>
+
+      <p>
+        A fonte escolhida muda as obrigações. Coletar dados diretamente com pessoas
+        exige consentimento, avaliação ética e cuidado com populações vulneráveis.
+        Reutilizar prontuários ou bases administrativas também envolve dados pessoais e
+        dados de saúde, que a LGPD classifica como sensíveis. O fato de o dado já existir
+        não dispensa finalidade, segurança e base legal.
+      </p>
+
+      <p>
+        A proteção começa no desenho: coletar o mínimo necessário, limitar o acesso,
+        definir por quanto tempo os dados serão guardados e descrever como serão
+        anonimizados ou pseudonimizados. Se a pesquisa envolve seres humanos, a análise
+        ética vem antes da coleta. As regras completas estão na Aula 2 e no capítulo de
+        ética do livro.
+      </p>
+
+      <aside class="nota" id="nota-5-4">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 4.</span> Anonimizar não é apagar o nome. A
+            combinação de idade, bairro, data de atendimento e diagnóstico pode
+            identificar uma pessoa. A avaliação do risco de reidentificação faz parte do
+            plano de proteção de dados.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="erros-comuns" aria-labelledby="titulo-erros">
+      <h2 id="titulo-erros">Erros comuns</h2>
+      <ol>
+        <li>
+          <strong>“Dado secundário é dado de segunda categoria.”</strong> Base de
+          vigilância pode ser a única fonte com cobertura nacional. O que muda é o
+          cuidado necessário para entender como o dado foi produzido.
+        </li>
+        <li>
+          <strong>“Se o campo está vazio, o valor é zero.”</strong> Ausente e zero são
+          coisas diferentes. Tratar ausência como zero distorce médias e proporções.
+        </li>
+        <li>
+          <strong>“Corrigir a planilha é só sobrescrever o valor errado.”</strong>
+          Sem registro da alteração, o dado perde rastreabilidade. Guarde o valor
+          original, a correção e o motivo.
+        </li>
+        <li>
+          <strong>“Anonimizar resolve toda a proteção de dados.”</strong> Dados
+          pseudonimizados continuam pessoais, e a combinação de variáveis pode
+          reidentificar. A proteção é um processo, não um carimbo.
+        </li>
+      </ol>
+    </section>
+
+    <section class="quiz" data-quiz="aula-05" aria-label="Verifique seu entendimento">
+      <noscript><p class="widget-erro">O quiz precisa de JavaScript.</p></noscript>
+    </section>
+
+    <section class="livro" data-livro="aula-05" aria-label="Aprofunde no livro">
+      <noscript><p class="widget-erro">As remissões ao livro precisam de JavaScript.</p></noscript>
+    </section>
+
+    <section class="bibliografia" data-bibliografia-aula aria-label="Bibliografia básica">
+      <noscript><p class="widget-erro">A bibliografia desta aula é montada a partir do cronograma.</p></noscript>
+    </section>
+
+    <div data-nav-aula></div>
+    <div class="conclusao" data-conclusao></div>
+
+  </main>
+
+  <footer class="rodape"></footer>
+
+  <script type="module" src="../assets/js/core/nav.js"></script>
+</body>
+</html>
