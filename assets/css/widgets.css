@@ -1587,3 +1587,523 @@ input[type="range"]:disabled {
 .barra-3d-lado {
   fill-opacity: 0.35;
 }
+
+/* ===================== Aula 11 — probabilidade e distribuições ===================== */
+
+.controles-linha {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.55rem 1.4rem;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+  margin: 0.2rem 0 0;
+}
+
+.legenda-widget {
+  margin: 0.45rem 0 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.72rem;
+  color: var(--cor-tinta-3);
+}
+
+.galton svg,
+.binomial svg,
+.normal svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.galton-pino {
+  fill: var(--cor-tinta-3);
+  opacity: 0.55;
+}
+
+.galton-base {
+  stroke: var(--cor-fio-forte);
+  stroke-width: 1;
+}
+
+.galton-barra {
+  fill: var(--fig-azul);
+  opacity: 0.75;
+}
+
+.galton-contagem {
+  font-family: var(--fonte-ui);
+  font-size: 0.68rem;
+  fill: var(--cor-tinta-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.galton-rotulo {
+  font-family: var(--fonte-ui);
+  font-size: 0.66rem;
+  fill: var(--cor-tinta-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.traco-esperado {
+  fill: none;
+  stroke: var(--cor-acento);
+  stroke-width: 1.3;
+  stroke-dasharray: 4 3;
+}
+
+.galton-bola {
+  fill: var(--cor-acento);
+}
+
+.barra-binomial {
+  fill: var(--fig-azul);
+  opacity: 0.72;
+}
+
+.barra-binomial--destaque {
+  fill: var(--cor-acento);
+  opacity: 1;
+}
+
+.curva-normal {
+  fill: none;
+  stroke: var(--cor-tinta);
+  stroke-width: 1.6;
+}
+
+.area-normal {
+  fill: var(--fig-azul);
+  fill-opacity: 0.2;
+}
+
+.linha-limite-normal {
+  stroke: var(--cor-acento);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.normal-alca-area {
+  fill: transparent;
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.normal-alca {
+  fill: var(--cor-papel);
+  stroke: var(--cor-acento);
+  stroke-width: 2;
+}
+
+.normal-rotulo-limite {
+  font-family: var(--fonte-ui);
+  font-size: 0.72rem;
+  fill: var(--cor-tinta-2);
+}
+
+.normal-regra {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem 1.2rem;
+  margin: 0.4rem 0 0.5rem;
+  font-family: var(--fonte-ui);
+  font-size: 0.76rem;
+}
+
+.normal-regra dt {
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--cor-tinta-3);
+}
+
+.normal-regra dd {
+  margin: 0.08rem 0 0;
+  color: var(--cor-tinta-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.leitura--tres {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem 1.4rem;
+}
+
+.leitura--tres .leitura-item {
+  min-width: 0;
+}
+
+.leitura--formulas .leitura-rotulo {
+  text-transform: none;
+  letter-spacing: 0.04em;
+  font-size: 0.68rem;
+}
+
+.tcl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.2rem;
+}
+
+.tcl-painel h3 {
+  margin: 0 0 0.35rem;
+  font-family: var(--fonte-ui);
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-tinta-2);
+}
+
+.tcl-grafico svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.barra-tcl {
+  fill: var(--fig-azul);
+  opacity: 0.72;
+}
+
+.curva-tcl {
+  fill: none;
+  stroke: var(--cor-acento);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 3;
+}
+
+.grafico-vazio {
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+  fill: var(--cor-tinta-3);
+}
+
+.bayes-icones svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.icone-fn {
+  fill: var(--cor-papel);
+  stroke: var(--fig-azul);
+  stroke-width: 1.1;
+}
+
+.icone-tn {
+  fill: var(--cor-papel);
+  stroke: var(--cor-fio-forte);
+  stroke-width: 1;
+}
+
+.bayes-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  margin: 0.55rem 0 0.4rem;
+  padding: 0;
+  list-style: none;
+  font-family: var(--fonte-ui);
+  font-size: 0.72rem;
+  color: var(--cor-tinta-2);
+}
+
+.bayes-legenda-item {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.bayes-simbolo {
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  flex: 0 0 auto;
+}
+
+.bayes-simbolo--circulo {
+  border-radius: 50%;
+}
+
+.bayes-simbolo.cor-azul {
+  background: var(--fig-azul);
+}
+
+.bayes-simbolo.cor-laranja {
+  background: var(--fig-laranja);
+}
+
+.bayes-simbolo.icone-fn {
+  background: var(--cor-papel);
+  border: 1.5px solid var(--fig-azul);
+}
+
+.bayes-simbolo.icone-tn {
+  background: var(--cor-papel);
+  border: 1.5px solid var(--cor-fio-forte);
+}
+
+.resultado-destaque {
+  margin: 0.2rem 0 0.45rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--cor-fio-forte);
+  border-bottom: 1px solid var(--cor-fio);
+  font-size: 1rem;
+}
+
+.resultado-destaque strong {
+  color: var(--cor-acento);
+  font-variant-numeric: tabular-nums;
+}
+
+.bayes-tabela {
+  max-width: 32rem;
+}
+
+/* ===================== Aula 13 — lógica e console R ===================== */
+
+.logica-painel[hidden] {
+  display: none;
+}
+
+.logica-descricao {
+  font-size: 0.95rem;
+}
+
+.fluxo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  margin: 0.9rem auto;
+}
+
+.fluxo-no,
+.fluxo-decisao {
+  min-width: 13rem;
+  max-width: 100%;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--cor-fio-forte);
+  font-family: var(--fonte-ui);
+  font-size: 0.82rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.fluxo-decisao {
+  border-color: var(--cor-tinta-2);
+  background: var(--cor-lavagem);
+  font-weight: 600;
+}
+
+.fluxo-seta {
+  font-family: var(--fonte-ui);
+  font-size: 0.72rem;
+  color: var(--cor-tinta-3);
+}
+
+.fluxo-ramo {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--fonte-ui);
+  font-size: 0.76rem;
+  color: var(--cor-tinta-2);
+}
+
+.fluxo-ramo-rotulo {
+  color: var(--cor-tinta-3);
+}
+
+.fluxo-terminal-inline {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--cor-fio);
+}
+
+.fluxo--sequencia .fluxo-no {
+  opacity: 0.35;
+}
+
+.fluxo--sequencia .fluxo-no.visivel {
+  opacity: 1;
+}
+
+.fluxo--sequencia .fluxo-no.atual {
+  border-color: var(--cor-acento);
+}
+
+.fluxo--decisao .fluxo-no.ativo,
+.fluxo--decisao .fluxo-terminal-inline.ativo {
+  border-color: var(--cor-acento);
+  background: var(--cor-lavagem);
+  color: var(--cor-tinta);
+}
+
+.fluxo--decisao .fluxo-ramo.ramo-ativo {
+  color: var(--cor-tinta);
+}
+
+.logica-resultado {
+  margin: 0.4rem 0 0.2rem;
+  padding: 0.55rem 0 0.2rem;
+  border-top: 1px solid var(--cor-fio);
+  font-family: var(--fonte-ui);
+  font-size: 0.86rem;
+}
+
+.logica-lista-pacientes {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0.7rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.logica-paciente {
+  padding: 0.4rem 0.55rem;
+  border-bottom: 1px solid var(--cor-fio);
+  font-family: var(--fonte-ui);
+  font-size: 0.8rem;
+}
+
+.logica-paciente.atual {
+  border-left: 2px solid var(--cor-acento);
+  background: var(--cor-lavagem);
+}
+
+.logica-paciente.concluido {
+  color: var(--cor-tinta-2);
+}
+
+.console-aviso {
+  margin: 0.5rem 0 0.8rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--cor-fio-forte);
+  border-bottom: 1px solid var(--cor-fio);
+}
+
+.console-aviso h3 {
+  margin: 0.1rem 0 0.35rem;
+  font-size: 0.95rem;
+}
+
+.console-aviso p {
+  margin-bottom: 0.7rem;
+  font-size: 0.88rem;
+  color: var(--cor-tinta-2);
+}
+
+.console-status {
+  margin: 0.5rem 0 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+  color: var(--cor-tinta-2);
+}
+
+.console-area {
+  margin-top: 0.6rem;
+}
+
+.r-enunciado {
+  font-size: 0.95rem;
+}
+
+.r-editor {
+  width: 100%;
+  min-height: 8.5rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--cor-fio-forte);
+  background: var(--cor-lavagem);
+  color: var(--cor-tinta);
+  font-family: var(--fonte-mono);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.r-editor:focus-visible {
+  outline: 2px solid var(--cor-acento);
+  outline-offset: 2px;
+}
+
+.r-saida {
+  min-height: 3rem;
+  max-height: 20rem;
+  overflow: auto;
+  padding: 0.7rem 0.8rem;
+  border-left: 2px solid var(--cor-fio-forte);
+  background: var(--cor-lavagem);
+  font-size: 0.78rem;
+  white-space: pre-wrap;
+}
+
+.r-graficos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 0.7rem 0;
+}
+
+.r-grafico {
+  margin: 0;
+}
+
+.r-grafico canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--cor-fio);
+}
+
+.r-grafico figcaption {
+  margin-top: 0.3rem;
+  font-family: var(--fonte-ui);
+  font-size: 0.7rem;
+  color: var(--cor-tinta-3);
+}
+
+.r-feedback {
+  margin: 0.5rem 0 0;
+  padding: 0.55rem 0.7rem;
+  border-left: 2px solid var(--cor-fio-forte);
+  background: var(--cor-lavagem);
+  font-family: var(--fonte-ui);
+  font-size: 0.8rem;
+}
+
+.r-feedback--ok {
+  border-left-color: var(--fig-verde);
+}
+
+.r-feedback--erro {
+  border-left-color: var(--cor-acento);
+}
+
+@media (max-width: 40em) {
+  .normal-regra,
+  .leitura--tres {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 40em) {
+  .bayes-tabela .tabela {
+    font-size: 0.74rem;
+  }
+
+  .bayes-tabela .tabela th,
+  .bayes-tabela .tabela td {
+    padding: 0.32rem 0.35rem;
+  }
+
+  .bayes-tabela .tabela--widget th:nth-child(2),
+  .bayes-tabela .tabela--widget td:nth-child(2),
+  .bayes-tabela .tabela--widget th:nth-child(3),
+  .bayes-tabela .tabela--widget td:nth-child(3) {
+    display: table-cell;
+  }
+}

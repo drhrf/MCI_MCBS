@@ -1969,3 +1969,8 @@ figcaption {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* O atributo hidden precisa vencer regras de display dos componentes. */
+[hidden] {
+  display: none !important;
+}
