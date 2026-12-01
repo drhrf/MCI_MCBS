@@ -1,0 +1,698 @@
+/* ==========================================================================
+   widgets.css — instrumentos de figura (sliders, leituras, gráficos)
+   Complementa base.css. Serve a todos os widgets e ao simulador de notas.
+   ========================================================================== */
+
+[data-widget] {
+  margin: 1.1rem 0 0;
+}
+
+.widget {
+  position: relative;
+}
+
+/* Espaço reservado antes da inicialização (evita salto de layout) */
+[data-widget="populacao-virtual"] { min-height: 640px; }
+[data-widget="distribuicao-amostral"] { min-height: 520px; }
+[data-widget="vies-selecao"] { min-height: 540px; }
+[data-widget="tamanho-amostral"] { min-height: 600px; }
+[data-widget="simulador-notas"] { min-height: 320px; }
+
+.widget-carregando {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: inherit;
+  padding: 3rem 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+  color: var(--cor-tinta-3);
+}
+
+.widget-erro {
+  margin: 1rem 0;
+  padding: 0.8rem 1rem;
+  border-left: 2px solid var(--cor-acento);
+  background: var(--cor-lavagem);
+  font-size: 0.9rem;
+}
+
+/* ---------- Controles ---------- */
+
+.controles {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0 0 1rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--cor-fio);
+  border-bottom: 1px solid var(--cor-fio);
+}
+
+.controle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.8rem;
+  min-height: 2rem;
+}
+
+.controle-rotulo {
+  flex: 0 0 auto;
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+  color: var(--cor-tinta-2);
+  letter-spacing: 0.01em;
+}
+
+.controle input[type="range"] {
+  flex: 1 1 9rem;
+  min-width: 5rem;
+}
+
+.valor-controle {
+  flex: 0 0 auto;
+  min-width: 5.5ch;
+  text-align: right;
+  font-family: var(--fonte-ui);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--cor-tinta);
+}
+
+.valor-controle small {
+  color: var(--cor-tinta-3);
+  font-size: 0.9em;
+}
+
+/* Sliders com aparência de instrumento */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2.75rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--cor-fio-forte);
+  border-radius: 0;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -10px;
+  border-radius: 50%;
+  background: var(--cor-papel);
+  border: 2px solid var(--cor-acento);
+  box-shadow: none;
+}
+
+input[type="range"]:active::-webkit-slider-thumb {
+  background: var(--cor-acento);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 2px;
+  background: var(--cor-fio-forte);
+  border-radius: 0;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--cor-acento);
+  border-radius: 50%;
+  background: var(--cor-papel);
+}
+
+input[type="range"]:active::-moz-range-thumb {
+  background: var(--cor-acento);
+}
+
+input[type="range"]:focus-visible {
+  outline: 2px solid var(--cor-acento);
+  outline-offset: 4px;
+}
+
+input[type="range"]:disabled {
+  cursor: not-allowed;
+}
+
+/* Grupos de opções (radios como teclas de instrumento) */
+.controle-grupo {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.opcoes legend {
+  padding: 0;
+}
+
+.opcao {
+  position: relative;
+}
+
+.opcao input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+
+.opcao span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--cor-fio-forte);
+  border-radius: var(--raio);
+  background: transparent;
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+  color: var(--cor-tinta-2);
+  cursor: pointer;
+  line-height: 1.3;
+}
+
+.opcao span:hover {
+  border-color: var(--cor-tinta-3);
+  color: var(--cor-tinta);
+}
+
+.opcao input:checked + span {
+  border-color: var(--cor-acento);
+  background: var(--cor-lavagem);
+  color: var(--cor-tinta);
+}
+
+.opcao input:focus-visible + span {
+  outline: 2px solid var(--cor-acento);
+  outline-offset: 2px;
+}
+
+.opcao input:disabled + span {
+  cursor: not-allowed;
+  color: var(--cor-tinta-3);
+  border-color: var(--cor-fio);
+}
+
+/* Linhas de ação e séries de botões */
+.acao-linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.botoes-serie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.botoes-serie .botao {
+  min-height: 2.5rem;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.77rem;
+}
+
+/* Semente */
+.semente {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.7rem;
+  margin-top: 0.15rem;
+  font-family: var(--fonte-ui);
+  font-size: 0.73rem;
+  color: var(--cor-tinta-2);
+}
+
+.semente label {
+  letter-spacing: 0.02em;
+}
+
+.semente .semente-campo {
+  width: 8.2ch;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.4rem;
+  border: 1px solid var(--cor-fio-forte);
+  border-radius: var(--raio);
+  background: var(--cor-papel);
+  font-family: var(--fonte-ui);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.semente input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--cor-acento);
+}
+
+.semente .rotulo-fixar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+
+.semente .botao {
+  min-height: 2.75rem;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.73rem;
+}
+
+/* Ajuda contextual */
+.ajuda-tecnica {
+  min-height: 2.3em;
+  margin: 0.45rem 0 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--cor-tinta-3);
+  max-width: 34rem;
+}
+
+.nota-controlo {
+  margin: 0.35rem 0 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--cor-tinta-3);
+}
+
+/* ---------- Leituras numéricas ---------- */
+
+.leitura {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 2.2rem;
+  margin: 0.55rem 0 0.65rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--cor-fio-forte);
+  border-bottom: 1px solid var(--cor-fio);
+}
+
+.leitura-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+  min-width: 6rem;
+}
+
+.leitura-rotulo {
+  font-family: var(--fonte-ui);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cor-tinta-3);
+}
+
+.leitura-valor {
+  font-size: 1.3rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.leitura-valor--destaque {
+  color: var(--cor-acento);
+}
+
+.leitura-nota {
+  font-family: var(--fonte-ui);
+  font-size: 0.7rem;
+  color: var(--cor-tinta-3);
+}
+
+.composicao {
+  margin: 0.35rem 0 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--cor-tinta-2);
+}
+
+.composicao .rotulo {
+  display: block;
+  margin-bottom: 0.2em;
+}
+
+/* ---------- População virtual ---------- */
+
+.tabuleiro {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0.25rem 0 0;
+}
+
+.tabuleiro .pessoa {
+  fill: var(--cor-papel);
+  stroke: var(--cor-fio-forte);
+  stroke-width: 1.05;
+  transition: fill 0.28s ease, stroke 0.28s ease;
+}
+
+.tabuleiro .pessoa--sorteada {
+  fill: var(--cor-acento);
+  stroke: var(--cor-papel);
+  stroke-width: 0.6;
+}
+
+.tabuleiro .pessoa-titulo {
+  pointer-events: none;
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.2rem;
+  margin: 0.4rem 0 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.71rem;
+  color: var(--cor-tinta-2);
+}
+
+.legenda-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.amostra-marca {
+  display: inline-block;
+  width: 0.62rem;
+  height: 0.62rem;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid var(--cor-fio-forte);
+}
+
+.amostra-marca--dentro {
+  background: var(--cor-acento);
+  border-color: var(--cor-acento);
+}
+
+.tabela--widget {
+  font-size: 0.78rem;
+  margin-top: 0.35rem;
+}
+
+.tabela--widget th {
+  font-size: 0.65rem;
+  padding: 0.35rem 0.45rem;
+}
+
+.tabela--widget td {
+  padding: 0.32rem 0.45rem;
+}
+
+.tabela--widget .linha-ativa td {
+  background: var(--cor-lavagem);
+}
+
+/* ---------- Gráficos (D3) ---------- */
+
+.grafico {
+  margin: 0.5rem 0 0;
+}
+
+.grafico svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.eixo-linha {
+  stroke: var(--cor-fio-forte);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.eixo-texto {
+  font-family: var(--fonte-ui);
+  font-size: 11px;
+  fill: var(--cor-tinta-2);
+}
+
+.eixo-titulo {
+  font-family: var(--fonte-ui);
+  font-size: 11px;
+  fill: var(--cor-tinta-2);
+}
+
+.rotulo-serie {
+  font-family: var(--fonte-ui);
+  font-size: 11px;
+  fill: var(--cor-tinta-2);
+}
+
+.rotulo-referencia {
+  font-family: var(--fonte-ui);
+  font-size: 10.5px;
+  fill: var(--cor-tinta-2);
+}
+
+.linha-referencia {
+  stroke: var(--cor-tinta-2);
+  stroke-width: 1;
+  stroke-dasharray: 5 3;
+}
+
+.linha-referencia--suave {
+  stroke: var(--cor-fio-forte);
+  stroke-dasharray: 3 3;
+}
+
+.linha-referencia--pontilhada {
+  stroke-dasharray: 1.5 3;
+}
+
+.barra {
+  fill: var(--fig-azul);
+}
+
+.ponto {
+  opacity: 0.45;
+}
+
+.marca-contorno {
+  fill: none;
+  stroke-width: 2.5;
+}
+
+.traco-media {
+  fill: none;
+  stroke-width: 1.8;
+}
+
+.linha-normal {
+  fill: none;
+  stroke: var(--fig-vermelho);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.halo {
+  paint-order: stroke;
+  stroke: var(--cor-papel);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.pista {
+  fill: var(--cor-tinta-3);
+  font-style: italic;
+}
+
+.tabuleiro {
+  max-width: 26rem;
+}
+
+.cor-azul { fill: var(--fig-azul); }
+.cor-vermelho { fill: var(--fig-vermelho); }
+.cor-verde { fill: var(--fig-verde); }
+.cor-laranja { fill: var(--fig-laranja); }
+.cor-celeste { fill: var(--fig-celeste); }
+
+.traco-azul { stroke: var(--fig-azul); }
+.traco-vermelho { stroke: var(--fig-vermelho); }
+.traco-verde { stroke: var(--fig-verde); }
+.traco-tinta { stroke: var(--cor-tinta); }
+
+.acento-cor { fill: var(--cor-acento); }
+.acento-traco { stroke: var(--cor-acento); }
+
+/* ---------- Calculadora de tamanho amostral ---------- */
+
+.painel-modo[hidden] {
+  display: none;
+}
+
+.calculo {
+  margin: 1rem 0 1.1rem;
+  padding: 0.95rem 0;
+  border-top: 1px solid var(--cor-fio-forte);
+  border-bottom: 1px solid var(--cor-fio);
+}
+
+.calculo-rotulo {
+  font-family: var(--fonte-ui);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cor-tinta-3);
+}
+
+.calculo-numero {
+  font-size: 2rem;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.calculo-numero small {
+  font-size: 0.42em;
+  font-family: var(--fonte-ui);
+  color: var(--cor-tinta-2);
+  margin-left: 0.35em;
+}
+
+.calculo-detalhe {
+  margin: 0.4rem 0 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--cor-tinta-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.calculo-formula {
+  margin: 0.5rem 0 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: var(--cor-tinta-3);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Simulador de notas ---------- */
+
+.simulador .controles {
+  border-top: none;
+  padding-top: 0;
+}
+
+.simulador .leitura {
+  border-bottom: none;
+}
+
+.situacao {
+  margin-top: 0.8rem;
+  padding: 0.75rem 0 0;
+  border-top: 1px solid var(--cor-fio-forte);
+  font-size: 0.93rem;
+}
+
+.situacao strong {
+  font-weight: 650;
+}
+
+.situacao .destaque {
+  font-family: var(--fonte-ui);
+  font-size: 0.85rem;
+  color: var(--cor-acento);
+}
+
+/* Técnica com o n usado (tabela compacta no celular) */
+.tecnica-n {
+  display: none;
+}
+
+/* ---------- Responsivo ---------- */
+
+@media (max-width: 40em) {
+  .leitura--quatro {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem 1.2rem;
+  }
+
+  .leitura--quatro .leitura-item {
+    min-width: 0;
+  }
+
+  .leitura--quatro .leitura-rotulo {
+    line-height: 1.35;
+  }
+
+  .tabela--widget {
+    font-size: 0.74rem;
+  }
+
+  .tabela--widget th {
+    padding: 0.35rem 0.3rem;
+    font-size: 0.62rem;
+    white-space: normal;
+    line-height: 1.3;
+  }
+
+  .tabela--widget td {
+    padding: 0.35rem 0.3rem;
+  }
+
+  .tabela--widget th:nth-child(2),
+  .tabela--widget td:nth-child(2),
+  .tabela--widget th:nth-child(3),
+  .tabela--widget td:nth-child(3) {
+    display: none;
+  }
+
+  .tecnica-n {
+    display: block;
+    margin-top: 0.1rem;
+    font-family: var(--fonte-ui);
+    font-size: 0.66rem;
+    color: var(--cor-tinta-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .controle {
+    gap: 0.25rem 0.7rem;
+  }
+
+  .controle input[type="range"] {
+    flex-basis: 100%;
+    order: 3;
+  }
+
+  .valor-controle {
+    margin-left: auto;
+  }
+
+  .leitura {
+    gap: 0.7rem 1.4rem;
+  }
+
+  .leitura-valor {
+    font-size: 1.18rem;
+  }
+}

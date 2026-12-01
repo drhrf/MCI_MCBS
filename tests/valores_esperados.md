@@ -1,0 +1,123 @@
+# Valores esperados das simulações
+
+Este arquivo registra os números usados nas figuras e nos quizzes, calculados
+fora do navegador. Serve para conferir se uma alteração de código não mudou as
+respostas sem querer.
+
+Verificação automática:
+
+```bash
+node tools/conferir_valores.mjs
+python3 tools/check_links.py
+```
+
+As duas devem terminar com sucesso antes de publicar.
+
+---
+
+## 1. População virtual (Aula 4)
+
+Gerada por `assets/js/widgets/_populacao.js` com semente fixa `20260101`.
+População fictícia de 1.024 adultos, 8 bairros × 4 quarteirões × 32 pessoas.
+A idade segue uma normal truncada por bairro (18 a 90 anos); a pressão
+sistólica é `104 + 0,55 × idade + 7 (homens) + efeito do bairro + ruído N(0, 12)`,
+truncada entre 85 e 220 mmHg. O quadro hospitalar ("passou por atendimento
+hospitalar no último ano") segue um modelo logístico com idade e pressão.
+
+| Grandeza | Valor exato |
+|---|---|
+| N | 1.024 |
+| Média populacional μ, PAS | 130,759765625 mmHg |
+| Desvio-padrão populacional σ (divisor N) | 15,290574300694804 mmHg |
+| Faixa 18–39 anos | 444 pessoas (43,36%), média 122,60 mmHg |
+| Faixa 40–59 anos | 465 pessoas (45,41%), média 135,04 mmHg |
+| Faixa 60 anos ou mais | 115 pessoas (11,23%), média 144,97 mmHg |
+| Quadro hospitalar | 309 pessoas (30,18%), média 139,71521035598707 mmHg |
+
+Amostras com semente do sorteio `2026` (o site usa o texto `2026|técnica|n`):
+
+| Técnica | n | Média da PAS | Composição por faixa | Observação |
+|---|---|---|---|---|
+| Aleatória simples | 60 | 136,0667 | 20 / 28 / 12 | — |
+| Sistemática | 60 | 127,9167 | 26 / 27 / 7 | passo 17, início 11, índices 11, 28, …, 1014 |
+| Estratificada | 60 | 128,2667 | 26 / 27 / 7 | cotas proporcionais arredondadas por maior resto |
+| Conglomerados | 64 | 129,9844 | 28 / 27 / 9 | quarteirões 6 e 31 inteiros |
+
+Erros padrão teóricos sem correção: n = 40 → 2,4177 mmHg; n = 160 → 1,2088;
+n = 200 → 1,0812. Como o sorteio é sem reposição em uma população finita
+(N = 1.024), a Figura 4.2 aplica o fator √((N − n)/(N − 1)): n = 40 → 2,3711;
+n = 160 → 1,1109; n = 200 → 0,9704. O teste de 500 médias de n = 40 (semente
+`teste-conferencia`) produz média 130,8016 e desvio 2,3148, próximo do valor
+corrigido 2,3711 (o desvio observado de 500 médias tem erro próprio de
+amostragem).
+
+## 2. Distribuição normal padrão
+
+| Função | Valor |
+|---|---|
+| zInverso(0,975) | 1,959963984540054 |
+| zInverso(0,95) | 1,6448536269514722 |
+| zInverso(0,8) | 0,8416212335729143 |
+| zInverso(0,9) | 1,2815515655446004 |
+| Φ(1,96) | 0,9750021048517795 |
+
+## 3. Tamanho de amostra
+
+Fórmulas de `assets/js/core/amostra-calc.js`. Arredondamento para cima apenas
+depois de repor as perdas. Perdas de 10% significam dividir o n calculado por
+0,9.
+
+### Proporção: n0 = z² · p(1 − p) / E²
+
+| Cenário | n0 | n final |
+|---|---|---|
+| p = 0,5; 95%; E = 5 pp; sem perdas | 384,1459 | 385 |
+| p = 0,5; 95%; E = 5 pp; perdas 10% | 426,8288 | 427 |
+| p = 0,5; 95%; E = 4 pp; sem perdas | 600,2279 | 601 (quiz, Q5) |
+| p = 0,3; 95%; E = 4 pp; perdas 10% | 560,2127 | 561 |
+
+### Duas médias: n0 por grupo = 2(zα/2 + zβ)²σ²/Δ²
+
+| Cenário | n0 por grupo | n por grupo (10% de perdas) | Total |
+|---|---|---|---|
+| σ = 15; Δ = 5; 95%; poder 80% | 141,2798 | 157 | 314 |
+| σ = 15; Δ = 5; 95%; poder 80%; sem perdas | 141,2798 | 142 | 284 |
+| σ = 15; Δ = 5; 95%; poder 90% | 189,1336 | 190 | 380 |
+
+Nota: o site exibe o n final **com** perdas (157 por grupo, 314 no total). O
+valor sem perdas (142) serve de conferência intermediária.
+
+## 4. Simulador de notas (cronograma)
+
+Regras: NT = AV 1 + AV 2 + AV 3; aprovação direta com NT ≥ 7,0. Se NT < 7,0,
+a AV F mínima é `15,0 − 2 × NT`; NF = (AV F + 2 × NT)/3, mínimo 5,0.
+Cálculos feitos em décimos de ponto.
+
+| NT | Mínimo na AV F | NF com AV F = 10,0 |
+|---|---|---|
+| 6,6 | 1,8 | 7,7 |
+| 5,0 | 5,0 | 6,7 |
+| 2,0 | 11,0 (acima do máximo; impossível) | 4,7 |
+| ≥ 7,0 | não se aplica | — (nota final = NT) |
+
+## 5. Quiz da Aula 4
+
+| Questão | Correta | Ideia testada |
+|---|---|---|
+| 1 | B | viés de seleção em amostra de serviço de saúde |
+| 2 | B | identificação de amostragem sistemática |
+| 3 | A | efeito de quadruplicar n sobre o erro padrão |
+| 4 | C | n grande não corrige amostra de conveniência |
+| 5 | B | cálculo de n para proporção (601) |
+| 6 | B | n é inversamente proporcional a E² |
+
+## 6. Pendências para as próximas fases
+
+- Aulas 8 e 9: conferir variância amostral (n − 1), desvio-padrão, CV, RR, RC e
+  RP com exemplos numéricos próprios.
+- Aula 11: conferir probabilidades da binomial, áreas da normal e valor
+  preditivo positivo com exemplos de 1.000 pessoas.
+- Aula 12: conferir conversão de contagens do SINASC e do SIM em taxas.
+- Aulas 2 e 12: verificar a vigência das normas (Res. CNS 466/2012, 510/2016,
+  Lei 14.874/2024, Lei 11.794/2008, LGPD) em fontes oficiais e citar a data da
+  consulta.

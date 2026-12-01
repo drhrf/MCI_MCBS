@@ -1,0 +1,279 @@
+# Metodologia Científica I — site de estudo
+
+Site estático de apoio à disciplina **Metodologia Científica I** do curso de
+Medicina da FCM/UERJ, Campus Cabo Frio. Cada aula vira uma página com
+explicações curtas, figuras manipuláveis e um quiz. O material remete ao livro
+[Metodologia Científica e Bioestatística (MCBS)](https://drhrf.github.io/MCBS/),
+sem copiar seus trechos.
+
+- Linguagem: HTML, CSS e JavaScript (módulos ES nativos), **sem etapa de build**.
+- Bibliotecas por CDN, com versão fixa e `integrity`: D3 v7.9.2 e KaTeX
+  0.16.47. Fontes servidas localmente (Source Serif 4, licença OFL).
+- Publicação prevista: GitHub Pages, branch `main`, pasta raiz, em
+  `https://drhrf.github.io/MCI/`.
+- Todos os caminhos são relativos.
+
+## Estado do projeto
+
+| Fase | Conteúdo | Situação |
+|---|---|---|
+| 0 | Esqueleto, capa, cronograma, dados, ferramentas | concluída |
+| 1 | Aula 4 (população e amostra), página-piloto | concluída, aguardando revisão do professor |
+| 2 | Aulas 6, 7, 8, 9, 10 | pendente |
+| 3 | Aulas 11 e 13 | pendente |
+| 4 | Aulas 1, 2, 3, 5, 12 | pendente |
+| 5 | Aula 14, mapa conceitual, banco de questões, glossário | pendente |
+
+Somente a Aula 4 está publicada. As demais aparecem como “em preparação” no
+sumário. O cronograma completo, as regras de aprovação e o simulador de notas
+já funcionam.
+
+## Como abrir localmente
+
+Na raiz do repositório:
+
+```bash
+python3 -m http.server 8000
+```
+
+Abra <http://localhost:8000/>. Não abra os arquivos com `file://`: os módulos
+ES e o `fetch` dos JSON precisam de um servidor HTTP.
+
+A página da Aula 4 carrega D3 e KaTeX pela CDN; é preciso conexão com a
+internet. Fontes, CSS e JavaScript do site são locais. As demais páginas não
+carregam bibliotecas pesadas.
+
+## Estrutura
+
+```
+/
+├── index.html                  # capa e sumário
+├── cronograma.html             # calendário, regras e simulador
+├── aulas/
+│   └── aula-04.html            # página-piloto (Aula 4)
+├── assets/
+│   ├── css/base.css            # tokens, tipografia, página, capa, cronograma
+│   ├── css/widgets.css         # controles e gráficos
+│   ├── js/core/nav.js          # masthead, tema, notas, widgets, página de aula
+│   ├── js/core/rng.js          # gerador com semente e utilidades estatísticas
+│   ├── js/core/quiz.js         # quizzes a partir de data/quizzes
+│   ├── js/core/livro.js        # “Aprofunde no livro”
+│   ├── js/core/progress.js     # progresso em localStorage
+│   ├── js/core/a11y.js         # movimento reduzido, anúncios, foco
+│   ├── js/core/paginas.js      # renderização da capa e do cronograma
+│   ├── js/core/amostra-calc.js # fórmulas puras de tamanho de amostra
+│   ├── js/widgets/             # um arquivo por widget + helpers internos
+│   ├── fonts/                  # Source Serif 4 (woff2) + OFL
+│   └── img/favicon.svg
+├── data/
+│   ├── cronograma.json         # datas, aulas, avaliações, bibliografia
+│   ├── livro.json              # aula → seções do MCBS (100 remissões)
+│   └── quizzes/aula-04.json
+├── tools/
+│   ├── check_links.py          # confere as âncoras do livro ao vivo
+│   └── conferir_valores.mjs    # confere os números das simulações
+├── tests/valores_esperados.md
+├── DESIGN.md
+├── LICENSE
+└── .nojekyll
+```
+
+## Como editar o conteúdo
+
+### Calendário e avaliações
+
+Tudo vem de `data/cronograma.json`. Para o próximo semestre, troque
+`semestre`, as datas e, se necessário, `titulo`, `titulo_curto`, `descricao`,
+`topicos`, `estudo` e `responsavel`. A entrada de cada aula usa `id`
+(`aula-04`), `numero`, `data` no formato `AAAA-MM-DD` e `pagina` (caminho da
+página publicada ou `null`). Apenas aulas com `pagina` preenchida viram links
+no sumário, no menu e na navegação anterior/próxima.
+
+As avaliações usam `tipo: "avaliacao"`, com `id`, `data`, `titulo`,
+`descricao`, `formato` e `peso`. Feriados usam `tipo: "feriado"`. As regras de
+aprovação aparecem em `regras` e a bibliografia em `bibliografia`.
+
+> **Datas do semestre 2026.1.** As datas de aula seguem um calendário-base de
+> quartas-feiras montado a partir das datas de avaliação informadas (AV 1 em
+> 29/04, AV 2 em 17/06, AV 3 em 08/07, AV F em 15/07, segunda época em 22 e
+> 29/07, feriado em 22/04). Confirme com o cronograma oficial antes de
+> publicar. A segunda época está marcada como **[A CONFIRMAR]**.
+
+O simulador de notas usa as regras de 2026.1 codificadas em
+`assets/js/widgets/simulador-notas.js`. Se as regras mudarem, atualize o JSON,
+o widget e `tests/valores_esperados.md`.
+
+### Aulas
+
+Cada página em `aulas/` segue a estrutura descrita no prompt do projeto:
+cabeçalho, objetivos, pergunta-gancho, seções com figura e formalização,
+erros comuns, quiz, remissões ao livro, bibliografia, navegação e marcação de
+aula concluída.
+
+Para publicar uma aula nova:
+
+1. Copie a estrutura de `aulas/aula-04.html` (e ajuste `data-aula`, título e
+   conteúdo).
+2. Preencha `pagina` no `cronograma.json` (ex.: `"aulas/aula-06.html"`).
+3. Crie `data/quizzes/aula-06.json` e declare
+   `<section class="quiz" data-quiz="aula-06">`.
+4. Preencha as remissões em `data/livro.json` e rode `check_links.py`.
+5. Inclua D3 e/ou KaTeX apenas se a página usar; copie as tags do cabeçalho da
+   Aula 4 mantendo as versões e os hashes.
+6. Marque a entrada em `data/livro.json` e a data no teste de valores, se
+   houver novas simulações.
+
+### Quiz
+
+`data/quizzes/aula-04.json`:
+
+```json
+{
+  "aula": 4,
+  "titulo": "Verifique seu entendimento",
+  "introducao": "Uma frase de contexto.",
+  "questoes": [
+    {
+      "enunciado": "Situação clínica ou de pesquisa…",
+      "contexto": "Opcional.",
+      "alternativas": [
+        { "texto": "…", "correta": false, "explicacao": "Por que está errada." },
+        { "texto": "…", "correta": true, "explicacao": "Por que está certa." }
+      ]
+    }
+  ]
+}
+```
+
+Deve haver **exatamente uma** alternativa correta por questão; o site recusa
+um quiz inválido e mostra uma mensagem de erro. O melhor resultado de cada aula
+fica no `localStorage` do estudante, sem envio para servidor.
+
+### Remissões ao livro
+
+`data/livro.json` tem uma chave por aula (`aula-04`), com `capitulo`,
+`arquivo`, `ancora`, `titulo` e `porque`. As chaves `_base` e `_capitulos` são
+metadados usados pelo componente; não apague. O link é montado como
+`_base + encodeURI(arquivo) + "#" + encodeURIComponent(ancora)`.
+
+Antes de publicar, rode:
+
+```bash
+python3 tools/check_links.py
+```
+
+O script baixa cada página citada, uma vez por arquivo, e confirma que o `id`
+da âncora existe. Use `--aula aula-04` para conferir só uma aula.
+
+### Widgets
+
+No HTML, um widget é um contêiner com `data-widget` e parâmetros `data-*`:
+
+```html
+<div data-widget="populacao-virtual"></div>
+```
+
+O `nav.js` detecta o elemento, carrega `assets/js/widgets/<nome>.js` quando ele
+se aproxima da tela (IntersectionObserver) e chama `init(elemento, opções)`. Os
+parâmetros de `data-*` chegam em `opções` como texto.
+
+A Aula 4 usa os parâmetros para deixar o estado inicial configurável no HTML:
+
+```html
+<div data-widget="populacao-virtual" data-n="60" data-semente="2026"></div>
+<div data-widget="distribuicao-amostral" data-n="40" data-semente="2026"></div>
+<div data-widget="vies-selecao" data-n="60" data-semente="2026" data-quadro="populacao"></div>
+<div data-widget="tamanho-amostral" data-modo="proporcao"></div>
+```
+
+- `data-n`: tamanho inicial da amostra (múltiplo de 10; 20–200 no primeiro e
+  10–200 nos demais).
+- `data-semente`: semente inicial do sorteio.
+- `data-quadro`: `populacao` ou `hospital` (Figura 4.3).
+- `data-modo`: `proporcao` ou `medias` (Figura 4.4).
+
+Widgets irmãos:
+
+| Arquivo | Figura |
+|---|---|
+| `populacao-virtual.js` | 4.1, técnicas de amostragem |
+| `distribuicao-amostral.js` | 4.2, distribuição das médias |
+| `vies-selecao.js` | 4.3, viés de seleção |
+| `tamanho-amostral.js` | 4.4, calculadora de n |
+| `simulador-notas.js` | cronograma, simulador de notas |
+
+Os arquivos `_comum.js` e `_populacao.js` são helpers internos, não widgets. `_populacao.js` é puro (sem DOM) e pode ser importado
+pelo Node nos testes.
+
+### Sementes e reprodutibilidade
+
+- A população virtual é sempre a mesma (`SEMENTE_POPULACAO = 20260101` em
+  `_populacao.js`). O estudante e o professor veem os mesmos 1.024 adultos.
+- Cada sorteio usa uma semente visível no controle. A reprodução exige a mesma
+  semente, a mesma técnica e o mesmo **n**. O professor pode ditar “semente
+  482913, estratificada, n = 60” e todos chegam ao mesmo resultado.
+- Com “fixar semente” marcado, o botão repete a amostra. Para outra, use “nova
+  semente” ou desmarque.
+- Na figura de viés, o gráfico de funil tem semente de simulação própria,
+  exibida abaixo e renovável pelo botão “refazer simulação”.
+- Mudar `n` ou a semente zera o histograma da Figura 4.2, porque médias de
+  tamanhos diferentes não devem ser misturadas.
+
+## Verificação
+
+```bash
+# Âncoras do livro (precisa de internet)
+python3 tools/check_links.py
+
+# Números das simulações e fórmulas (Node 18+)
+node tools/conferir_valores.mjs
+```
+
+Antes de publicar, faça também a checagem manual:
+
+- abrir capa, cronograma e Aula 4 em 360 px e no desktop;
+- console sem erros;
+- navegação completa por teclado em pelo menos uma página;
+- modo escuro e claro;
+- `prefers-reduced-motion` ligado;
+- revisar a lista de proibições do §4.1 do prompt em `DESIGN.md`.
+
+Os valores de referência estão em `tests/valores_esperados.md`.
+
+## Publicação no GitHub Pages
+
+O repositório remoto ainda **não** foi criado e nenhum `push` foi feito.
+
+1. `git init` e commits locais (já feitos no desenvolvimento).
+2. O professor cria o repositório `drhrf/MCI` (ou autoriza
+   `gh repo create drhrf/MCI --public --source=. --push`).
+3. Em *Settings → Pages*: branch `main`, pasta `/ (root)`.
+4. Conferir `https://drhrf.github.io/MCI/` e rodar `check_links.py` de novo
+   contra o site publicado.
+5. Opcional: incluir no MCBS um link de volta para o site da disciplina.
+
+O arquivo `.nojekyll` evita o processamento pelo Jekyll e mantém os caminhos
+com acentos e as pastas como estão.
+
+## Decisões e pendências
+
+- **Licença**: `LICENSE` traz uma proposta provisória (conteúdo CC BY 4.0,
+  código MIT), a confirmar com o professor.
+- **Datas de aula** de 2026.1 são um calendário-base; ver acima.
+- **Segunda época**: datas e peso **[A CONFIRMAR]**.
+- **Conteúdo normativo** (Aula 2: CEP/CONEP, Lei 14.874/2024, Lei
+  11.794/2008; Aula 12: SUS e LGPD) precisa ser conferido em fontes oficiais
+  e datado antes da publicação dessas páginas.
+- **Aula 5** será ajustável pela Profa. Dra. Raphaela Pires; a página ainda não
+  existe.
+- **WebR** será carregado sob demanda apenas na Aula 13 (Fase 3).
+- **Fontes**: Source Serif 4, cópia local autorizada pela SIL OFL; ver
+  `assets/fonts/OFL.txt`.
+- **Dados**: toda a população é fictícia. Nenhum dado de paciente é usado.
+
+## Créditos
+
+Coordenação: Prof. Hércules Rezende Freitas (FCM/UERJ — Campus Cabo Frio).
+Livro de referência: *Metodologia Científica e Bioestatística*.
+D3 (BSD-3-Clause) e KaTeX (MIT) via jsDelivr. Tipografia Source Serif 4
+(Adobe, SIL OFL).
