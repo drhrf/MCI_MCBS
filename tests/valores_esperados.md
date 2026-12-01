@@ -8,10 +8,11 @@ Verificação automática:
 
 ```bash
 node tools/conferir_valores.mjs
+node tools/conferir_valores_fase2.mjs
 python3 tools/check_links.py
 ```
 
-As duas devem terminar com sucesso antes de publicar.
+As três devem terminar com sucesso antes de publicar.
 
 ---
 
@@ -111,10 +112,96 @@ Cálculos feitos em décimos de ponto.
 | 5 | B | cálculo de n para proporção (601) |
 | 6 | B | n é inversamente proporcional a E² |
 
-## 6. Pendências para as próximas fases
+## 6. Tendência central e dispersão (Aulas 7 e 8)
 
-- Aulas 8 e 9: conferir variância amostral (n − 1), desvio-padrão, CV, RR, RC e
-  RP com exemplos numéricos próprios.
+Valores usados nas figuras e nos quizzes, calculados por
+`assets/js/core/estatistica.js`. Quantis pela interpolação linear tipo 7 (R e
+`d3.quantile`).
+
+| Conjunto | Média | Mediana | Moda |
+|---|---|---|---|
+| `[3, 5, 5, 8, 12]` (dias) | 6,6 | 5,0 | 5 (2×) |
+| `[3, 5, 5, 8, 12, 120]` | 25,5 | 6,5 | 5 (2×) |
+
+| Grandeza (conjunto `[2, 4, 4, 6, 9]`, n = 5) | Valor |
+|---|---|
+| Média | 5,0 |
+| Soma dos desvios ao quadrado | 28,0 |
+| Variância com divisor n | 5,6 |
+| Desvio-padrão com divisor n | 2,3664319132398464 |
+| Variância com divisor n − 1 | 7,0 |
+| Desvio-padrão com divisor n − 1 | 2,6457513110645907 |
+
+Boxplot da Aula 8, `[2, 3, 4, 5, 5, 6, 7, 8, 9, 10, 12, 30]` (n = 12):
+Q1 = 4,75; mediana = 6,5; Q3 = 9,25; IQR = 4,5. Cerca superior =
+9,25 + 1,5 × 4,5 = 16,0; os bigodes vão de 2 a 12 e o 30 é outlier.
+
+Coeficiente de variação (desvio-padrão amostral ÷ média): recém-nascidos
+0,5/3,2 = 15,625%; adultos 10/70 = 14,2857%. O quiz 3 da Aula 8 usa 900/9 =
+100 como variância amostral.
+
+Desvio-padrão × erro-padrão, com DP dos indivíduos fixo em 15 mmHg:
+n = 9 → EP = 5,0; n = 36 → 2,5; n = 100 → 1,5.
+
+## 7. Confusão e associação (Aulas 6 e 9)
+
+Simulador de confusão (Aula 6), modelo com 1.000 não fumantes, 500 fumantes e
+400 cafeicultores; risco de infarto de 5% nos não fumantes e 30% nos fumantes
+dentro de cada estrato. Com 80% de fumantes entre os que tomam café:
+
+| Estrato | Café | Sem café |
+|---|---|---|
+| Não fumantes | 4 casos / 80 | 46 casos / 920 |
+| Fumantes | 96 casos / 320 | 54 casos / 180 |
+
+Assim, o risco bruto é 100/400 = 25% entre os que tomam café e 100/1.100 =
+9,09% entre os demais: RR bruto = 2,75. Estratificado por tabagismo, o RR é
+1,00 em ambos os estratos. Com 50% de fumantes entre os cafeicultores, o risco
+bruto cai para 70/400 = 17,5% contra 130/1.100 = 11,82% (RR = 1,48), e o RR
+estratificado continua 1,00.
+
+Tabela 2×2 padrão (a = 20, b = 80, c = 10, d = 90): risco nos expostos = 20%,
+nos não expostos = 10%, RR = 2,00, OR = 2,25. Com c = 0, o RR é infinito e a
+OR não é definida.
+
+Relação entre OR e RR com RR fixo em 2,00: risco basal de 1% → OR = 2,02041;
+10% → OR = 2,25; 40% → OR = 6,00. É o que a Figura 9.3 mostra.
+
+## 8. Quarteto de Anscombe e gráficos (Aula 10)
+
+Médias, correlação de Pearson e reta de mínimos quadrados dos quatro conjuntos:
+
+| Conjunto | Média x | Média y | r | Inclinação | Intercepto |
+|---|---|---|---|---|---|
+| I | 9,0 | 7,500909 | 0,816421 | 0,500091 | 3,000091 |
+| II | 9,0 | 7,500909 | 0,816237 | 0,500000 | 3,000909 |
+| III | 9,0 | 7,500000 | 0,816287 | 0,499727 | 3,002455 |
+| IV | 9,0 | 7,500909 | 0,816521 | 0,499909 | 3,001727 |
+
+As unidades A e B da Figura 10.1 têm 32 pacientes cada e média 135 mmHg por
+construção. A unidade A é bimodal, com desvio-padrão amostral 17,9244; a B é
+unimodal e estreita, com desvio-padrão 5,4164.
+
+Dados de assimetria da Aula 7 (240 valores, semente `assimetria`, sigma 0,60):
+média 11,7592 e mediana 10,1414. Com sigma 1,20, média 19,5329 e mediana
+10,2849 — a cauda cresce e a média se afasta da mediana. A densidade estimada
+por núcleo (KDE gaussiano) integra aproximadamente 1 na grade usada no teste.
+
+## 9. Quiz das Aulas 6 a 10
+
+Respostas corretas, na ordem das questões. As explicações de cada alternativa
+estão em `data/quizzes/`.
+
+| Aula | Respostas |
+|---|---|
+| 6 | B, A, B, A, A, B |
+| 7 | B, A, A, B, A |
+| 8 | B, A, B, A, B, A |
+| 9 | B, B, A, A, A, A |
+| 10 | B, A, A, A, A |
+
+## 10. Pendências para as próximas fases
+
 - Aula 11: conferir probabilidades da binomial, áreas da normal e valor
   preditivo positivo com exemplos de 1.000 pessoas.
 - Aula 12: conferir conversão de contagens do SINASC e do SIM em taxas.

@@ -18,15 +18,15 @@ sem copiar seus trechos.
 | Fase | Conteúdo | Situação |
 |---|---|---|
 | 0 | Esqueleto, capa, cronograma, dados, ferramentas | concluída |
-| 1 | Aula 4 (população e amostra), página-piloto | concluída, aguardando revisão do professor |
-| 2 | Aulas 6, 7, 8, 9, 10 | pendente |
+| 1 | Aula 4 (população e amostra), página-piloto | concluída (aprovada pelo professor) |
+| 2 | Aulas 6, 7, 8, 9, 10 | concluída |
 | 3 | Aulas 11 e 13 | pendente |
 | 4 | Aulas 1, 2, 3, 5, 12 | pendente |
 | 5 | Aula 14, mapa conceitual, banco de questões, glossário | pendente |
 
-Somente a Aula 4 está publicada. As demais aparecem como “em preparação” no
-sumário. O cronograma completo, as regras de aprovação e o simulador de notas
-já funcionam.
+Estão publicadas as Aulas 4, 6, 7, 8, 9 e 10. As demais aparecem como “em
+preparação” no sumário. O cronograma completo, as regras de aprovação e o
+simulador de notas já funcionam.
 
 ## Como abrir localmente
 
@@ -39,9 +39,9 @@ python3 -m http.server 8000
 Abra <http://localhost:8000/>. Não abra os arquivos com `file://`: os módulos
 ES e o `fetch` dos JSON precisam de um servidor HTTP.
 
-A página da Aula 4 carrega D3 e KaTeX pela CDN; é preciso conexão com a
-internet. Fontes, CSS e JavaScript do site são locais. As demais páginas não
-carregam bibliotecas pesadas.
+As páginas de aula carregam D3 e/ou KaTeX pela CDN quando as figuras usam essas
+bibliotecas; é preciso conexão com a internet. Fontes, CSS e JavaScript do site
+são locais. A capa e o cronograma não carregam bibliotecas pesadas.
 
 ## Estrutura
 
@@ -50,12 +50,18 @@ carregam bibliotecas pesadas.
 ├── index.html                  # capa e sumário
 ├── cronograma.html             # calendário, regras e simulador
 ├── aulas/
-│   └── aula-04.html            # página-piloto (Aula 4)
+│   ├── aula-04.html            # página-piloto (Aula 4)
+│   ├── aula-06.html            # Aulas 6 a 10
+│   ├── aula-07.html
+│   ├── aula-08.html
+│   ├── aula-09.html
+│   └── aula-10.html
 ├── assets/
 │   ├── css/base.css            # tokens, tipografia, página, capa, cronograma
 │   ├── css/widgets.css         # controles e gráficos
 │   ├── js/core/nav.js          # masthead, tema, notas, widgets, página de aula
 │   ├── js/core/rng.js          # gerador com semente e utilidades estatísticas
+│   ├── js/core/estatistica.js  # medidas descritivas, 2×2, correlação, KDE
 │   ├── js/core/quiz.js         # quizzes a partir de data/quizzes
 │   ├── js/core/livro.js        # “Aprofunde no livro”
 │   ├── js/core/progress.js     # progresso em localStorage
@@ -67,11 +73,12 @@ carregam bibliotecas pesadas.
 │   └── img/favicon.svg
 ├── data/
 │   ├── cronograma.json         # datas, aulas, avaliações, bibliografia
-│   ├── livro.json              # aula → seções do MCBS (100 remissões)
-│   └── quizzes/aula-04.json
+│   ├── livro.json              # aula → seções do MCBS
+│   └── quizzes/                # aula-04 a aula-10
 ├── tools/
 │   ├── check_links.py          # confere as âncoras do livro ao vivo
-│   └── conferir_valores.mjs    # confere os números das simulações
+│   ├── conferir_valores.mjs    # confere os números da Aula 4
+│   └── conferir_valores_fase2.mjs # conferência das Aulas 6 a 10
 ├── tests/valores_esperados.md
 ├── DESIGN.md
 ├── LICENSE
@@ -192,23 +199,31 @@ A Aula 4 usa os parâmetros para deixar o estado inicial configurável no HTML:
 - `data-quadro`: `populacao` ou `hospital` (Figura 4.3).
 - `data-modo`: `proporcao` ou `medias` (Figura 4.4).
 
-Widgets irmãos:
+Widgets por aula:
 
-| Arquivo | Figura |
+| Aula | Arquivos |
 |---|---|
-| `populacao-virtual.js` | 4.1, técnicas de amostragem |
-| `distribuicao-amostral.js` | 4.2, distribuição das médias |
-| `vies-selecao.js` | 4.3, viés de seleção |
-| `tamanho-amostral.js` | 4.4, calculadora de n |
-| `simulador-notas.js` | cronograma, simulador de notas |
+| 4 | `populacao-virtual.js` (4.1), `distribuicao-amostral.js` (4.2), `vies-selecao.js` (4.3), `tamanho-amostral.js` (4.4) |
+| 6 | `piramide-dados.js` (6.1), `classificador-variaveis.js` (6.2), `simpson.js` (6.3), `galeria-vieses.js` (6.4) |
+| 7 | `reta-central.js` (7.1), `gangorra-media.js` (7.2), `assimetria.js` (7.3) |
+| 8 | `mesma-media-dispersao.js` (8.1), `quadrados-desvios.js` (8.2), `por-que-n-menos-1.js` (8.3), `montar-boxplot.js` (8.4), `coeficiente-variacao.js` (8.5), `dp-versus-ep.js` (8.6) |
+| 9 | `banheira-prevalencia.js` (9.1), `tabela-2x2.js` (9.2), `rc-versus-rr.js` (9.3), `medida-e-desenho.js` (9.4) |
+| 10 | `mesmos-dados-graficos.js` (10.1), `anscombe.js` (10.2), `graficos-enganosos.js` (10.3), `quadro-tabela-grafico.js` (10.4), `escolha-do-grafico.js` (10.5) |
+| cronograma | `simulador-notas.js` |
 
-Os arquivos `_comum.js` e `_populacao.js` são helpers internos, não widgets. `_populacao.js` é puro (sem DOM) e pode ser importado
-pelo Node nos testes.
+Os arquivos `_comum.js`, `_populacao.js` e `_dados-fase2.js` são helpers
+internos, não widgets. `_populacao.js` e `_dados-fase2.js` são puros (sem DOM)
+e podem ser importados pelo Node nos testes. As fórmulas descritivas ficam em
+`core/estatistica.js`, também sem DOM.
 
 ### Sementes e reprodutibilidade
 
 - A população virtual é sempre a mesma (`SEMENTE_POPULACAO = 20260101` em
   `_populacao.js`). O estudante e o professor veem os mesmos 1.024 adultos.
+- As Aulas 7, 8 e 10 usam conjuntos fixos (por exemplo, os dias de internação
+  3, 5, 5, 8, 12) ou gerados com semente (`_dados-fase2.js`). A mesma semente
+  reproduz o mesmo conjunto; os números de referência estão em
+  `tests/valores_esperados.md`.
 - Cada sorteio usa uma semente visível no controle. A reprodução exige a mesma
   semente, a mesma técnica e o mesmo **n**. O professor pode ditar “semente
   482913, estratificada, n = 60” e todos chegam ao mesmo resultado.
@@ -227,11 +242,12 @@ python3 tools/check_links.py
 
 # Números das simulações e fórmulas (Node 18+)
 node tools/conferir_valores.mjs
+node tools/conferir_valores_fase2.mjs
 ```
 
 Antes de publicar, faça também a checagem manual:
 
-- abrir capa, cronograma e Aula 4 em 360 px e no desktop;
+- abrir capa, cronograma e Aulas 4 e 6–10 em 360 px e no desktop;
 - console sem erros;
 - navegação completa por teclado em pelo menos uma página;
 - modo escuro e claro;
