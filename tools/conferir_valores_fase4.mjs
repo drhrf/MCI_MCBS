@@ -14,6 +14,10 @@ import {
   chanceAoMenosUm,
   tAcumulada,
 } from '../assets/js/core/phacking.js';
+import {
+  taxaPorBase,
+  taxaMortalidadeInfantil,
+} from '../assets/js/core/indicadores.js';
 
 const TOL = 1e-10;
 let passos = 0;
@@ -103,6 +107,21 @@ teste('todos os p calculados estão no intervalo [0, 1]', () => {
   todas.forEach((a) => {
     assert.ok(a.resultado.p >= 0 && a.resultado.p <= 1, `p inválido em ${a.chave}`);
   });
+});
+
+/* ---------- Indicadores de saúde (Aula 12) ---------- */
+
+teste('mortalidade infantil: 18 óbitos e 3.000 nascidos vivos = 6,0 por mil', () => {
+  perto(taxaMortalidadeInfantil(18, 3000), 6, TOL, 'taxa');
+  perto(taxaMortalidadeInfantil(18, 6000), 3, TOL, 'denominador dobrado');
+  perto(taxaMortalidadeInfantil(0, 3000), 0, TOL, 'zero óbitos');
+});
+
+teste('taxa por base: 1 em 3 com base 1.000 = 333,333…', () => {
+  perto(taxaPorBase(1, 3, 1000), 333.3333333333333, 1e-12, 'taxa');
+  perto(taxaPorBase(1, 3, 100), 33.33333333333333, 1e-12, 'por 100');
+  assert.equal(taxaPorBase(1, 0), null);
+  assert.equal(taxaPorBase(1, -5), null);
 });
 
 console.log(`\n${passos} verificações concluídas.`);

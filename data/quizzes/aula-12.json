@@ -1,0 +1,157 @@
+{
+  "aula": 12,
+  "titulo": "Verifique seu entendimento",
+  "introducao": "Seis situações sobre sistemas do SUS, indicadores, prontuário e proteção de dados.",
+  "questoes": [
+    {
+      "enunciado": "Qual sistema registra os nascidos vivos no Brasil?",
+      "alternativas": [
+        {
+          "texto": "SINASC.",
+          "correta": true,
+          "explicacao": "O Sistema de Informação sobre Nascidos Vivos usa a Declaração de Nascido Vivo (DNV) e fornece o denominador da mortalidade infantil."
+        },
+        {
+          "texto": "SIM.",
+          "correta": false,
+          "explicacao": "O SIM registra óbitos, por meio da Declaração de Óbito. Nascimentos ficam no SINASC."
+        },
+        {
+          "texto": "SINAN.",
+          "correta": false,
+          "explicacao": "O SINAN registra agravos de notificação compulsória, não nascimentos."
+        },
+        {
+          "texto": "SIH-SUS.",
+          "correta": false,
+          "explicacao": "O SIH registra internações hospitalares financiadas pelo SUS, não nascimentos."
+        }
+      ]
+    },
+    {
+      "enunciado": "Uma doença de notificação compulsória é registrada em qual sistema?",
+      "alternativas": [
+        {
+          "texto": "SISAB.",
+          "correta": false,
+          "explicacao": "O SISAB registra a produção da atenção básica. A notificação compulsória tem um sistema próprio."
+        },
+        {
+          "texto": "SINAN.",
+          "correta": true,
+          "explicacao": "O Sistema de Informação de Agravos de Notificação recebe a ficha de notificação e a investigação do caso."
+        },
+        {
+          "texto": "SIA-SUS.",
+          "correta": false,
+          "explicacao": "O SIA registra a produção ambulatorial para financiamento, não a notificação de agravos."
+        },
+        {
+          "texto": "SIM.",
+          "correta": false,
+          "explicacao": "O SIM registra óbitos. Uma notificação pode levar ao óbito, mas são registros distintos."
+        }
+      ]
+    },
+    {
+      "enunciado": "Uma internação hospitalar financiada pelo SUS aparece em qual sistema?",
+      "alternativas": [
+        {
+          "texto": "SIA-SUS.",
+          "correta": false,
+          "explicacao": "O SIA registra a produção ambulatorial. A internação hospitalar é registrada no SIH."
+        },
+        {
+          "texto": "SISAB.",
+          "correta": false,
+          "explicacao": "O SISAB é da atenção básica. A internação hospitalar está no SIH-SUS."
+        },
+        {
+          "texto": "SIH-SUS.",
+          "correta": true,
+          "explicacao": "O Sistema de Informações Hospitalares usa a Autorização de Internação Hospitalar (AIH) e registra procedimentos, permanência e valores."
+        },
+        {
+          "texto": "SINASC.",
+          "correta": false,
+          "explicacao": "O SINASC registra nascimentos. A internação hospitalar é outro evento e outro sistema."
+        }
+      ]
+    },
+    {
+      "enunciado": "Como se calcula a taxa de mortalidade infantil por 1.000 nascidos vivos?",
+      "alternativas": [
+        {
+          "texto": "Óbitos de menores de 1 ano divididos pela população geral, multiplicados por 1.000.",
+          "correta": false,
+          "explicacao": "A população geral é denominador de outros indicadores. Para a mortalidade infantil, o denominador são os nascidos vivos."
+        },
+        {
+          "texto": "Nascidos vivos divididos por óbitos de menores de 1 ano, multiplicados por 100.",
+          "correta": false,
+          "explicacao": "A fração está invertida e a constante não corresponde à unidade por 1.000 nascidos vivos."
+        },
+        {
+          "texto": "Óbitos de menores de 1 ano divididos pelo número de crianças menores de 1 ano, multiplicados por 1.000.",
+          "correta": false,
+          "explicacao": "O denominador da taxa de mortalidade infantil é o número de nascidos vivos no período, não a população de crianças com menos de 1 ano."
+        },
+        {
+          "texto": "Óbitos de menores de 1 ano divididos pelos nascidos vivos, multiplicados por 1.000.",
+          "correta": true,
+          "explicacao": "O numerador vem do SIM e o denominador, do SINASC. Os dois devem se referir ao mesmo município e período."
+        }
+      ]
+    },
+    {
+      "enunciado": "Qual é o prazo mínimo de guarda de prontuários previsto na Lei 13.787/2018?",
+      "alternativas": [
+        {
+          "texto": "20 anos a partir do último registro.",
+          "correta": true,
+          "explicacao": "A lei fixa o prazo mínimo de 20 anos contados do último registro, sem prejuízo de prazos maiores previstos em normas específicas."
+        },
+        {
+          "texto": "5 anos a partir do primeiro atendimento.",
+          "correta": false,
+          "explicacao": "Cinco anos é insuficiente para o prazo legal. A referência é de 20 anos a partir do último registro."
+        },
+        {
+          "texto": "10 anos a partir da alta.",
+          "correta": false,
+          "explicacao": "A lei não fixa 10 anos; o prazo mínimo é de 20 anos a partir do último registro."
+        },
+        {
+          "texto": "Enquanto o paciente comparecer ao serviço.",
+          "correta": false,
+          "explicacao": "A guarda não termina com o último comparecimento. Há um prazo mínimo legal e regras específicas para o prontuário eletrônico."
+        }
+      ]
+    },
+    {
+      "enunciado": "Um registro de prontuário teve nome, CPF, endereço e telefone removidos. Restam idade, sexo, bairro, data de atendimento e diagnóstico. Qual é a avaliação mais adequada?",
+      "alternativas": [
+        {
+          "texto": "O registro está completamente anônimo, porque não há mais nome.",
+          "correta": false,
+          "explicacao": "A ausência do nome não garante anonimato. A combinação de quase-identificadores pode levar à identificação."
+        },
+        {
+          "texto": "A combinação de idade, sexo, bairro e data pode reidentificar a pessoa; o risco precisa ser avaliado.",
+          "correta": true,
+          "explicacao": "Quase-identificadores estreitam o grupo. Em uma comunidade pequena, poucos campos podem ser suficientes para identificar. O diagnóstico também é dado sensível."
+        },
+        {
+          "texto": "A LGPD deixa de se aplicar porque o nome foi removido.",
+          "correta": false,
+          "explicacao": "Dados pseudonimizados continuam pessoais, e a possibilidade de reidentificação mantém obrigações de proteção."
+        },
+        {
+          "texto": "O diagnóstico não é um dado sensível se a pessoa não for nomeada.",
+          "correta": false,
+          "explicacao": "Dados de saúde são sensíveis pela natureza da informação, independentemente de o nome estar presente."
+        }
+      ]
+    }
+  ]
+}

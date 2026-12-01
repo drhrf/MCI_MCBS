@@ -3609,3 +3609,308 @@ input[type="range"]:disabled {
     padding: 0.35rem 0.25rem;
   }
 }
+
+/* ==========================================================================
+   Aula 12 — jornada do paciente, taxas e anonimização
+   ========================================================================== */
+
+.jornada {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.jornada-intro {
+  max-width: 36rem;
+}
+
+.jornada-trilha {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--cor-fio-forte);
+}
+
+.jornada-item {
+  position: relative;
+}
+
+.jornada-evento {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr) auto;
+  gap: 0.4rem 0.8rem;
+  align-items: baseline;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.75rem 0.6rem 1rem;
+  border: 0;
+  border-bottom: 1px solid var(--cor-fio);
+  background: transparent;
+  color: var(--cor-tinta);
+  font-family: var(--fonte-ui);
+  text-align: left;
+  cursor: pointer;
+}
+
+.jornada-evento::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: 1.1rem;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--cor-fio-forte);
+  border-radius: 50%;
+  background: var(--cor-papel);
+}
+
+.jornada-evento:hover {
+  background: var(--cor-lavagem);
+}
+
+.jornada-evento:focus-visible {
+  outline: 2px solid var(--cor-acento);
+  outline-offset: -2px;
+}
+
+.jornada-evento--ativo {
+  background: var(--cor-lavagem);
+}
+
+.jornada-evento--ativo::before {
+  border-color: var(--cor-acento);
+  background: var(--cor-acento);
+}
+
+.jornada-ano {
+  font-size: 0.78rem;
+  font-weight: 650;
+  color: var(--cor-acento);
+  font-variant-numeric: tabular-nums;
+}
+
+.jornada-titulo {
+  font-size: 0.9rem;
+}
+
+.jornada-sistema {
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cor-tinta-3);
+  white-space: nowrap;
+}
+
+.jornada-detalhe {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.9rem 1rem;
+  border-top: 1px solid var(--cor-fio-forte);
+  background: var(--cor-lavagem);
+}
+
+.jornada-detalhe p {
+  margin: 0;
+}
+
+.jornada-sistema-nome {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.jornada-documento {
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+  color: var(--cor-tinta-2);
+}
+
+.jornada-variaveis {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.jornada-variaveis ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.9rem;
+}
+
+.jornada-prontuario {
+  padding-left: 0.8rem;
+  border-left: 1px solid var(--cor-fio-forte);
+}
+
+.jornada-detalhe a {
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+}
+
+.taxa {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.taxa-intro {
+  max-width: 36rem;
+}
+
+.taxa-leitura {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--cor-fio);
+  border-bottom: 1px solid var(--cor-fio);
+}
+
+.taxa-valor {
+  margin: 0;
+  font-size: 2.6rem;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.taxa-unidade {
+  margin: 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+  color: var(--cor-tinta-2);
+}
+
+.taxa-conta {
+  margin: 0.2rem 0 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.75rem;
+  color: var(--cor-tinta-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.taxa-barra {
+  height: 4px;
+  background: var(--cor-fio);
+}
+
+.taxa-barra span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--cor-acento);
+  transition: width 120ms linear;
+}
+
+.anon {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.anon-intro {
+  max-width: 36rem;
+}
+
+.anon-registro {
+  display: grid;
+  border-top: 1px solid var(--cor-fio-forte);
+}
+
+.anon-campo {
+  display: grid;
+  grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr);
+  gap: 0.5rem 0.8rem;
+  align-items: baseline;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--cor-fio);
+}
+
+.anon-check {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+  color: var(--cor-tinta-2);
+  cursor: pointer;
+}
+
+.anon-check input {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0;
+  accent-color: var(--cor-acento);
+}
+
+.anon-valor {
+  font-family: var(--fonte-ui);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.anon-campo--transformado {
+  border-left: 2px solid var(--cor-acento);
+  padding-left: 0.6rem;
+}
+
+.anon-valor--removido {
+  color: var(--cor-tinta-3);
+  font-style: italic;
+}
+
+.anon-status {
+  margin: 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+  color: var(--cor-tinta-2);
+}
+
+.anon-risco {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.8rem 1rem;
+  border-left: 2px solid var(--cor-acento);
+  background: var(--cor-lavagem);
+}
+
+.anon-risco p {
+  margin: 0;
+}
+
+.anon-nivel {
+  font-weight: 650;
+}
+
+.anon-detalhes {
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+}
+
+.anon-detalhes summary {
+  cursor: pointer;
+  min-height: 2.75rem;
+  padding: 0.5rem 0;
+}
+
+.anon-detalhes dt {
+  font-weight: 650;
+  margin-top: 0.5rem;
+}
+
+.anon-detalhes dd {
+  margin: 0.1rem 0 0;
+  color: var(--cor-tinta-2);
+}
+
+@media (max-width: 40em) {
+  .jornada-evento {
+    grid-template-columns: 3.3rem minmax(0, 1fr);
+  }
+
+  .jornada-sistema {
+    grid-column: 2;
+  }
+
+  .anon-campo {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+
+  .taxa-valor {
+    font-size: 2.2rem;
+  }
+}
