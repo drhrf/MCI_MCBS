@@ -1,0 +1,157 @@
+{
+  "aula": 6,
+  "titulo": "Verifique seu entendimento",
+  "introducao": "Seis situações para separar tipo de variável, confusão e vieses. Cada alternativa traz uma explicação; o resultado não vale nota.",
+  "questoes": [
+    {
+      "enunciado": "A classificação da doença renal crônica é registrada como estágio 1, 2, 3, 4 ou 5. Como essa variável deve ser tratada?",
+      "alternativas": [
+        {
+          "texto": "Como nominal, porque os estágios são apenas nomes.",
+          "correta": false,
+          "explicacao": "Os estágios têm uma ordem de gravidade; não são apenas rótulos sem ordem. A diferença entre 1 e 2, porém, não é necessariamente igual à diferença entre 4 e 5."
+        },
+        {
+          "texto": "Como ordinal, porque há ordem sem distâncias iguais garantidas.",
+          "correta": true,
+          "explicacao": "A escala é ordenada, mas as distâncias entre categorias não são medidas. A mediana e os percentis são resumos adequados; a média só com justificativa."
+        },
+        {
+          "texto": "Como discreta, porque os estágios são números inteiros.",
+          "correta": false,
+          "explicacao": "A variável não é uma contagem de eventos; os números identificam categorias ordenadas. Tratar o estágio 3 como “três unidades” de doença não faz sentido."
+        },
+        {
+          "texto": "Como contínua, porque a doença pode piorar aos poucos.",
+          "correta": false,
+          "explicacao": "A progressão da doença é contínua, mas a variável registrada é uma classificação em cinco categorias. Não existem valores intermediários entre os estágios."
+        }
+      ]
+    },
+    {
+      "enunciado": "Em um prontuário, o “número de consultas no último ano” e a “creatinina sérica” são, respectivamente:",
+      "alternativas": [
+        {
+          "texto": "Uma variável discreta e uma variável contínua.",
+          "correta": true,
+          "explicacao": "O número de consultas é uma contagem: 0, 1, 2, sem valores intermediários. A creatinina é uma medida de laboratório que, em teoria, pode assumir qualquer valor dentro do intervalo; é contínua."
+        },
+        {
+          "texto": "Uma variável contínua e uma variável discreta.",
+          "correta": false,
+          "explicacao": "A ordem está invertida: consultas são contadas; creatinina é medida. As casas decimais não definem a escala, mas a creatinina é contínua pela natureza da grandeza."
+        },
+        {
+          "texto": "Duas variáveis nominais.",
+          "correta": false,
+          "explicacao": "Ambas são quantitativas. Nominal seria, por exemplo, o tipo sanguíneo ou o bairro."
+        },
+        {
+          "texto": "Uma variável ordinal e uma variável discreta.",
+          "correta": false,
+          "explicacao": "O número de consultas não é uma escala ordenada de categorias; é uma contagem. A creatinina também não é ordinal."
+        }
+      ]
+    },
+    {
+      "enunciado": "Um estudo encontra razão de risco bruta de 2,5 entre trabalhar à noite e hipertensão. Ao estratificar por anos de trabalho, a razão é 1,0 em todos os estratos. Qual explicação é mais compatível com esse resultado?",
+      "alternativas": [
+        {
+          "texto": "Erro aleatório, porque a amostra não foi grande o suficiente.",
+          "correta": false,
+          "explicacao": "O padrão é sistemático: a associação forte no bruto desaparece em todos os estratos. Isso sugere que a comparação bruta misturava grupos com tempos de trabalho diferentes."
+        },
+        {
+          "texto": "Confusão por anos de trabalho, que se associa ao turno e à hipertensão.",
+          "correta": true,
+          "explicacao": "Se o tempo de trabalho é mais longo em quem faz turno noturno e também aumenta a pressão, a comparação bruta fica distorcida. Dentro de cada tempo de trabalho, o turno não acrescenta risco."
+        },
+        {
+          "texto": "Viés de aferição, porque a pressão foi medida de forma diferente nos turnos.",
+          "correta": false,
+          "explicacao": "A estratificação por tempo de trabalho mudou a associação. Um problema de aparelho ou avaliador não seria corrigido por essa divisão em particular."
+        },
+        {
+          "texto": "Efeito causal do turno, que só aparece depois de estratificar.",
+          "correta": false,
+          "explicacao": "A estratificação fez a associação desaparecer, não surgir. Além disso, uma mudança de associação após ajuste deve ser interpretada com um modelo causal explícito."
+        }
+      ]
+    },
+    {
+      "enunciado": "Em um estudo sobre atividade física e infarto, a idade aumenta a chance de sedentarismo e também o risco de infarto. A atividade física não altera a idade. Nesse diagrama causal, a idade é:",
+      "alternativas": [
+        {
+          "texto": "Um confundidor.",
+          "correta": true,
+          "explicacao": "A idade se associa à exposição e prediz o desfecho, sem ser consequência dela. É uma causa comum ou um preditor dos dois lados; a comparação bruta mistura os grupos etários."
+        },
+        {
+          "texto": "Um mediador.",
+          "correta": false,
+          "explicacao": "Um mediador fica no caminho entre atividade física e infarto, como uma mudança de pressão causada pelo exercício. A idade não é consequência da atividade física."
+        },
+        {
+          "texto": "Um colisor.",
+          "correta": false,
+          "explicacao": "Um colisor é consequência de duas variáveis; condicionar nele pode criar associação. A idade não é consequência da atividade física nem do infarto."
+        },
+        {
+          "texto": "O desfecho principal.",
+          "correta": false,
+          "explicacao": "O desfecho é o infarto. A idade é uma variável de terceiro plano que participa da confusão."
+        }
+      ]
+    },
+    {
+      "enunciado": "Para descrever a gravidade dos infartos atendidos em uma cidade, um serviço revisa apenas os prontuários de pacientes que receberam alta hospitalar. Quem morreu antes de chegar ou durante a internação não entra na amostra. Qual é o principal problema?",
+      "alternativas": [
+        {
+          "texto": "Viés de sobrevivência, porque os casos mais graves ficaram de fora.",
+          "correta": true,
+          "explicacao": "A amostra é formada por quem sobreviveu até a alta. A gravidade média observada será menor do que a dos casos reais, e o erro não encolhe com mais prontuários."
+        },
+        {
+          "texto": "Apenas erro aleatório; bastaria incluir mais hospitais.",
+          "correta": false,
+          "explicacao": "O problema é sistemático: os óbitos são excluídos em todos os hospitais do mesmo jeito. Um n maior de sobreviventes continua estimando a gravidade de sobreviventes."
+        },
+        {
+          "texto": "Confusão por idade, porque idosos infartam mais.",
+          "correta": false,
+          "explicacao": "A idade pode ser uma variável importante, mas o problema descrito vem de quem entra na amostra: os casos fatais são excluídos."
+        },
+        {
+          "texto": "Viés de memória, porque os médicos esquecem os óbitos.",
+          "correta": false,
+          "explicacao": "A seleção acontece pelo desfecho (sobreviver), não pela lembrança. Registros de óbito mostrariam os casos ausentes."
+        }
+      ]
+    },
+    {
+      "enunciado": "Em um ensaio clínico, a pressão arterial do grupo intervenção foi medida com um aparelho recém-calibrado e a do grupo controle com um aparelho descalibrado que superestima a pressão. Qual viés é mais provável?",
+      "alternativas": [
+        {
+          "texto": "Viés de seleção, porque os grupos foram escolhidos de forma diferente.",
+          "correta": false,
+          "explicacao": "O texto não descreve diferença no recrutamento; descreve uma diferença no instrumento de medida. O problema está na aferição, não em quem entrou."
+        },
+        {
+          "texto": "Viés de aferição, porque o instrumento difere entre os grupos.",
+          "correta": true,
+          "explicacao": "Se um aparelho superestima a pressão em um grupo e o outro não, a comparação entre os grupos fica distorcida. O protocolo e a calibração devem ser iguais, com avaliadores treinados e, se possível, cegos."
+        },
+        {
+          "texto": "Viés de memória, porque os participantes lembram a pressão de forma diferente.",
+          "correta": false,
+          "explicacao": "A pressão foi medida no estudo, não recordada pelos participantes. O viés de memória atua quando a informação depende de lembrança."
+        },
+        {
+          "texto": "Confusão, porque a pressão depende da idade.",
+          "correta": false,
+          "explicacao": "A idade pode confundir outra associação, mas aqui os grupos diferem pelo equipamento usado para medir. O mecanismo descrito é de aferição."
+        }
+      ]
+    }
+  ]
+}

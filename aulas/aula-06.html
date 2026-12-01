@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aula 6 · Dados, variáveis e viés · Metodologia Científica I</title>
+  <meta name="description" content="Dados, informação e conhecimento; tipos de variáveis; confusão e paradoxo de Simpson; vieses de seleção, informação, aferição e sobrevivência.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/widgets.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+  <script>
+    (function () {
+      try {
+        var tema = localStorage.getItem('mci.tema');
+        if (tema !== 'claro' && tema !== 'escuro') {
+          tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+        }
+        document.documentElement.dataset.tema = tema;
+      } catch (e) { /* tema claro por padrão */ }
+    })();
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+</head>
+<body data-aula="aula-06">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="masthead"></header>
+
+  <main id="conteudo" class="pagina pagina--aula" tabindex="-1">
+
+    <header class="cabecalho-aula">
+      <p class="rotulo">Aula 6</p>
+      <h1>Dados e informação: tipos de variáveis e viés</h1>
+      <p class="meta-aula">
+        <span data-data-aula>8 de abril de 2026</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-estudo-aula>60–90 min de estudo</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-responsavel-aula>Prof. Hércules Rezende Freitas</span>
+      </p>
+    </header>
+
+    <section class="objetivos" aria-labelledby="titulo-objetivos">
+      <h2 id="titulo-objetivos">Objetivos de aprendizagem</h2>
+      <ol>
+        <li>Distinguir dado, informação e conhecimento em um caso clínico.</li>
+        <li>Classificar variáveis em nominal, ordinal, discreta e contínua, justificando a escolha.</li>
+        <li>Explicar o que é confusão e reconhecer o paradoxo de Simpson em uma tabela estratificada.</li>
+        <li>Usar um diagrama causal simples para apontar um confundidor.</li>
+        <li>Reconhecer vieses de seleção, informação/memória, aferição e sobrevivência e indicar um controle possível.</li>
+      </ol>
+    </section>
+
+    <div class="gancho">
+      <p>
+        Uma manchete anuncia que tomar café triplica o risco de infarto. Outra reportagem diz que,
+        entre fumantes e não fumantes, o café não faz diferença. As duas podem estar corretas. O
+        que muda é o recorte: o café sozinho ou o café comparado a pessoas com o mesmo hábito de
+        fumar?
+      </p>
+    </div>
+
+    <section class="secao" aria-labelledby="sec-6-1">
+      <h2 id="sec-6-1"><span class="num-sec">6.1</span> Dados, informação e conhecimento</h2>
+
+      <p>
+        Um valor de glicemia anotado às pressas em uma ficha é um dado. Comparado ao ponto de
+        corte e a outras medidas da mesma pessoa, ele vira informação. A regra que orienta o que
+        fazer diante de duas medidas alteradas, sustentada por estudos com muitos pacientes, é
+        conhecimento.
+      </p>
+
+      <p>
+        A distinção parece abstrata, mas evita confusões muito concretas: tratar um banco de
+        dados como se fosse uma conclusão, ou tratar uma opinião como se fosse um dado. Dados
+        vivem de registro e medida; informação, de comparação e contexto; conhecimento, de método
+        e repetição.
+      </p>
+
+      <p>
+        A figura 6.1 percorre os três degraus com o mesmo caso clínico. Não é um elevador
+        automático: acumular mais registros não produz conhecimento por si. Sem pergunta, sem
+        medida adequada e sem comparação, o volume maior apenas produz mais ruído.
+      </p>
+
+      <aside class="nota" id="nota-6-1">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 1.</span> Dado não é sinônimo de número. Um relato de
+            prontuário, uma imagem e um código de exame também são dados. O que os define é serem
+            registros brutos, antes da interpretação que os transforma em informação.
+          </p>
+        </div>
+      </aside>
+
+      <figure class="figura" id="fig-6-1">
+        <div data-widget="piramide-dados" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 6.1</span>
+          Pirâmide de dados, informação e conhecimento aplicada a um caso de glicemia. Os degraus
+          podem ser percorridos clicando neles ou usando os botões. O exemplo mostra o mesmo caso
+          em três níveis de elaboração.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Percorra os três degraus com o mesmo caso. A informação exige uma referência externa; o
+        conhecimento exige comparação entre pessoas e estudos. A pirâmide descreve uma passagem,
+        não uma garantia: muitos dados ruins continuam sendo dados ruins.
+      </p>
+
+      <p>
+        Em um projeto, a pergunta define quais dados coletar; a qualidade do registro limita o
+        que a informação pode dizer; o desenho e a análise constroem o conhecimento. Pular a
+        primeira etapa costuma produzir tabelas cheias e conclusões frágeis. Pular a última
+        costuma produzir opiniões com aparência de resultado.
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-6-2">
+      <h2 id="sec-6-2"><span class="num-sec">6.2</span> Tipos de variáveis e escalas de medida</h2>
+
+      <p>
+        Antes de calcular qualquer resumo, é preciso saber que tipo de variável está na mão. A
+        escala define o que pode ser contado, ordenado, somado ou comparado. Uma média de tipos
+        sanguíneos não significa nada; uma média de estágios pode esconder mais do que mostra.
+      </p>
+
+      <dl class="definicoes">
+        <dt>Variável qualitativa nominal</dt>
+        <dd>
+          Categorias sem ordem natural: tipo sanguíneo, sexo registrado, bairro de residência. A
+          análise usa contagens, proporções e a moda. Não há média.
+        </dd>
+        <dt>Variável qualitativa ordinal</dt>
+        <dd>
+          Categorias com ordem, mas sem distâncias iguais conhecidas: estágio de uma doença,
+          classificação funcional, escala de dor. A mediana e os percentis são resumos aceitáveis;
+          a média exige justificativa.
+        </dd>
+        <dt>Variável quantitativa discreta</dt>
+        <dd>
+          Contagens que assumem valores separados: número de filhos, de consultas, de
+          internações. Entre 1 e 2 não existe 1,5. A média pode ser calculada, mas o resultado
+          também deve ser lido com a natureza discreta em mente.
+        </dd>
+        <dt>Variável quantitativa contínua</dt>
+        <dd>
+          Medidas que, em teoria, podem assumir qualquer valor dentro de um intervalo: pressão
+          arterial, glicemia, peso. A precisão observada é do instrumento; a variável não é
+          discreta por causa das casas decimais registradas.
+        </dd>
+      </dl>
+
+      <p>
+        Um código numérico não transforma uma categoria em quantidade. O sexo codificado como 0 e
+        1, o código CID e o estágio IV continuam sendo rótulos; o número serve para armazenar,
+        não para somar. Da mesma forma, a escala de dor de 0 a 10 é registrada com números, mas o
+        que ela mede é uma ordem percebida, não uma distância física.
+      </p>
+
+      <aside class="nota" id="nota-6-2">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 2.</span> Em algumas áreas, variáveis ordinais são
+            tratadas como se fossem contínuas para permitir médias. A escolha pode ser defensável,
+            mas precisa ser explícita: as distâncias entre categorias não são garantidas.
+          </p>
+        </div>
+      </aside>
+
+      <figure class="figura" id="fig-6-2">
+        <div data-widget="classificador-variaveis" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 6.2</span>
+          Classificador de variáveis: cada cartão traz uma variável de prontuário ou de pesquisa.
+          Escolha nominal, ordinal, discreta ou contínua; a explicação aparece depois da resposta.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Classifique os cartões e leia as explicações. Repare que o número no nome de uma categoria
+        não a torna quantitativa: estágio, código e escala de dor continuam ordinais. A mesma
+        variável pode ser registrada com mais ou menos detalhe, e o detalhe muda o que é possível
+        concluir.
+      </p>
+
+      <div class="tabela-wrap">
+        <table class="tabela">
+          <thead>
+            <tr>
+              <th scope="col">Escala</th>
+              <th scope="col">Exemplo clínico</th>
+              <th scope="col">Resumos e operações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Nominal</td>
+              <td>Tipo sanguíneo</td>
+              <td>Contagens, proporções, moda</td>
+            </tr>
+            <tr>
+              <td>Ordinal</td>
+              <td>Estágio da doença</td>
+              <td>Mediana, percentis; média com cautela</td>
+            </tr>
+            <tr>
+              <td>Discreta</td>
+              <td>Número de internações</td>
+              <td>Média, desvio-padrão, contagens</td>
+            </tr>
+            <tr>
+              <td>Contínua</td>
+              <td>Pressão arterial</td>
+              <td>Média, desvio-padrão, quantis</td>
+            </tr>
+          </tbody>
+          <caption>Resumir respeitando a escala evita médias sem significado.</caption>
+        </table>
+      </div>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-6-3">
+      <h2 id="sec-6-3"><span class="num-sec">6.3</span> Associação, confusão e causalidade</h2>
+
+      <p>
+        Em um estudo observacional, uma associação pode existir sem que a exposição cause o
+        desfecho. Um terceiro fator pode empurrar os dois lados. É o caso clássico do café, do
+        cigarro e do infarto: quem toma café também fuma mais, e fumar aumenta o risco de infarto.
+        No conjunto, o café parece perigoso.
+      </p>
+
+      <p>
+        Um <strong>confundidor</strong> é uma variável associada à exposição e que prediz o
+        desfecho, sem ser consequência da exposição. No diagrama causal da figura 6.3, o tabagismo
+        ocupa esse papel: aponta para o café e para o infarto. A seta tracejada entre café e
+        infarto representa a associação que aparece nos dados; ela não vira uma relação causal só
+        porque é forte.
+      </p>
+
+      <div class="formula">
+        $$ \text{risco} = \frac{\text{nº de casos}}{\text{nº de pessoas no grupo}}, \qquad
+           RR = \frac{\text{risco no grupo exposto}}{\text{risco no grupo não exposto}} $$
+      </div>
+
+      <p>
+        A razão de riscos (RR) compara a frequência do desfecho nos dois grupos. RR = 1 indica
+        riscos iguais; acima de 1, maior risco no exposto; abaixo de 1, menor risco. A tabela
+        bruta mistura os fumantes e não fumantes numa conta só. Ao separar os estratos, cada
+        grupo é comparado com ele mesmo. A figura 6.3 mostra as duas leituras lado a lado.
+      </p>
+
+      <figure class="figura" id="fig-6-3">
+        <div data-widget="simpson" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 6.3</span>
+          Simulador de confusão com café, tabagismo e infarto. Os riscos dentro de cada estrato de
+          tabagismo são fixos (5% e 30%); o slider muda a fração de fumantes entre os que tomam
+          café. As linhas mostram a razão de risco bruta e as razões estratificadas. O diagrama
+          causal resume o caminho de confusão.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Comece na associação bruta. Mude a fração de fumantes entre os que tomam café e veja a
+        razão bruta mudar, até inverter. Ative a estratificação: as razões dentro de cada estrato
+        permanecem em 1. O tabagismo não é um erro de medida; é uma variável que mistura os
+        grupos. O paradoxo de Simpson é justamente essa virada entre a leitura agregada e a
+        leitura estratificada.
+      </p>
+
+      <p>
+        Se o confundidor é medido, é possível controlá-lo no desenho ou na análise: randomizar a
+        exposição, restringir a amostra a um único nível do confundidor, parear os grupos ou
+        ajustar por ele em um modelo. A randomização é a estratégia mais forte porque distribui
+        confundidores conhecidos e desconhecidos. Em estudos observacionais, o ajuste reduz o
+        problema, mas não corrige confundidores que ninguém mediu — nem escolhas de análise feitas
+        depois de ver os dados.
+      </p>
+
+      <aside class="nota" id="nota-6-3">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 3.</span> Um DAG é um conjunto de hipóteses, não um
+            retrato automático da realidade. As setas precisam ser justificadas pelo conhecimento
+            clínico; ajustar por uma variável que está no caminho causal pode criar outro viés.
+          </p>
+        </div>
+      </aside>
+
+      <p>
+        O exemplo tem uma consequência prática. Antes de dizer que um hábito causa uma doença,
+        pergunte quais variáveis podem estar associadas aos dois e não foram medidas. A resposta
+        muda o desenho e o tamanho das conclusões.
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-6-4">
+      <h2 id="sec-6-4"><span class="num-sec">6.4</span> Vieses além da confusão</h2>
+
+      <p>
+        Nem todo desvio da verdade vem de uma terceira variável. O modo de selecionar, perguntar
+        ou medir também produz erros sistemáticos. Chama-se <strong>viés</strong> o erro que empurra
+        a estimativa para um lado, de forma previsível; ele não encolhe quando o número de
+        participantes aumenta. A aula 4 já mostrou isso no sorteio de amostras.
+      </p>
+
+      <p>
+        A confusão é um viés particular: ela distorce a associação entre exposição e desfecho por
+        causa de uma terceira variável. Os vieses desta seção podem ocorrer mesmo sem
+        confundidor. Um estudo pode sortear corretamente e ainda perguntar de um jeito que faz os
+        grupos lembrarem de forma diferente.
+      </p>
+
+      <figure class="figura" id="fig-6-4">
+        <div data-widget="galeria-vieses" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 6.4</span>
+          Galeria de vieses: seleção, informação/memória, aferição e sobrevivência. Cada aba traz
+          um mini-cenário e uma forma de controle.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Leia os quatro cenários e identifique quem fica fora ou é medido de forma diferente. Em
+        todos, o controle possível é uma mudança de desenho ou de coleta, não apenas um teste
+        estatístico mais elaborado. Um projeto pode ter mais de um viés ao mesmo tempo.
+      </p>
+
+      <p>
+        O <strong>viés de seleção</strong> nasce de quem entra no estudo: voluntários, usuários de
+        um serviço, sobreviventes. O <strong>viés de informação ou de memória</strong> aparece
+        quando a medida do desfecho ou da exposição difere entre os grupos, por exemplo na
+        lembrança de quedas. O <strong>viés de aferição</strong> está no instrumento ou no
+        avaliador. O <strong>viés de sobrevivência</strong> é uma forma extrema de seleção: os
+        casos mais graves desaparecem do conjunto observado.
+      </p>
+
+      <p>
+        O controle começa antes da análise. Um quadro de amostragem que alcance a população, um
+        protocolo de medida igual para todos, entrevistas padronizadas, registro prospectivo e
+        busca ativa de óbitos evitam problemas que nenhum modelo corrige depois. Quando a coleta
+        já aconteceu, a análise pode quantificar a incerteza e descrever as limitações, mas o
+        desvio continua no dado.
+      </p>
+    </section>
+
+    <section class="erros-comuns" aria-labelledby="titulo-erros">
+      <h2 id="titulo-erros">Erros comuns</h2>
+      <ol>
+        <li>
+          <strong>“Toda variável que usa números é quantitativa.”</strong> Estágio de doença,
+          código CID e sexo codificado usam números para armazenar categorias. O número não muda a
+          escala.
+        </li>
+        <li>
+          <strong>“Confusão é o mesmo que erro aleatório.”</strong> Confusão é um desvio
+          sistemático de uma associação. Aumentar a amostra não corrige um confundidor.
+        </li>
+        <li>
+          <strong>“Ajustar por todas as variáveis disponíveis resolve.”</strong> Ajustar por
+          mediadores ou colisores pode criar viés; confundidores não medidos continuam no
+          problema. O DAG orienta o ajuste.
+        </li>
+        <li>
+          <strong>“Associação forte é associação causal.”</strong> Força não elimina confusão,
+          seleção ou aferição. O desenho e a temporalidade continuam necessários.
+        </li>
+        <li>
+          <strong>“Uma tabela estratificada é sempre a resposta final.”</strong> Estratos pequenos
+          produzem estimativas instáveis, e pode restar confusão residual. A estratificação é
+          uma ferramenta, não uma garantia.
+        </li>
+      </ol>
+    </section>
+
+    <section class="quiz" data-quiz="aula-06" aria-label="Verifique seu entendimento">
+      <noscript><p class="widget-erro">O quiz precisa de JavaScript.</p></noscript>
+    </section>
+
+    <section class="livro" data-livro="aula-06" aria-label="Aprofunde no livro">
+      <noscript><p class="widget-erro">As remissões ao livro precisam de JavaScript.</p></noscript>
+    </section>
+
+    <section class="bibliografia" data-bibliografia-aula aria-label="Bibliografia básica">
+      <noscript><p class="widget-erro">A bibliografia desta aula é montada a partir do cronograma.</p></noscript>
+    </section>
+
+    <div data-nav-aula></div>
+    <div class="conclusao" data-conclusao></div>
+
+  </main>
+
+  <footer class="rodape"></footer>
+
+  <script type="module" src="../assets/js/core/nav.js"></script>
+</body>
+</html>
