@@ -9,10 +9,11 @@ Verificação automática:
 ```bash
 node tools/conferir_valores.mjs
 node tools/conferir_valores_fase2.mjs
+node tools/conferir_valores_fase3.mjs
 python3 tools/check_links.py
 ```
 
-As três devem terminar com sucesso antes de publicar.
+As quatro devem terminar com sucesso antes de publicar.
 
 ---
 
@@ -200,11 +201,54 @@ estão em `data/quizzes/`.
 | 9 | B, B, A, A, A, A |
 | 10 | B, A, A, A, A |
 
-## 10. Pendências para as próximas fases
+## 10. Probabilidade e distribuições (Aula 11)
 
-- Aula 11: conferir probabilidades da binomial, áreas da normal e valor
-  preditivo positivo com exemplos de 1.000 pessoas.
+Distribuição binomial, com `assets/js/core/probabilidade.js`:
+
+| Grandeza | Valor |
+|---|---|
+| C(20, 6) | 38.760 |
+| P(X = 6) para Binomial(20; 0,3) | 0,19163898275344238 |
+| P(X = 10) para Binomial(20; 0,3) | 0,030817080900085007 |
+| P(X ≤ 4) para Binomial(20; 0,3) | 0,23750777887760133 |
+| P(X ≤ 6) para Binomial(20; 0,3) | 0,6080098122009232 |
+| Média · variância · DP (20; 0,3) | 6 · 4,2 · 2,0493901531919194 |
+| P(X = 5) para Binomial(10; 0,5) | 0,24609375 (quiz 1) |
+
+Normal padrão: densidade em 0 = 0,3989422804014327; P(μ ± 1σ) = 0,6826894921;
+P(μ ± 2σ) = 0,9544997361; P(μ ± 3σ) = 0,9973002039. Para N(135; 15), o
+intervalo de 120 a 150 tem a mesma probabilidade de μ ± 1σ.
+
+Teste diagnóstico com sensibilidade 90%, especificidade 95% e prevalência 1%
+em 1.000 pessoas: 10 doentes, 9 verdadeiros positivos, 1 falso negativo, 49
+falsos positivos e 941 verdadeiros negativos. Os 58 positivos dão VPP =
+9/58 = 15,5172%; o VPP negativo é 941/942 = 99,8938%; a acurácia é 95,0%. Com
+prevalência de 10%, os mesmos parâmetros dão 90/135 = 66,67% de VPP. Com
+sensibilidade 80%, especificidade 90% e prevalência 2%: 16/114 = 14,0351%.
+
+Quiz da Aula 11: C, B, C, C, A, C.
+
+## 11. Exercícios de R (Aula 13)
+
+O vetor `tempos` é `[2, 3, 4, 5, 5, 6, 7, 8, 9, 10, 12, 30]`. As respostas
+esperadas no console webR são calculadas com as mesmas funções de
+`estatistica.js`; o R usa a variância e o desvio-padrão amostrais.
+
+| Comando R | Valor |
+|---|---|
+| `mean(tempos)` | 8,416666666666666 |
+| `median(tempos)` | 6,5 |
+| `sd(tempos)` | 7,4034185387972 |
+| `summary(tempos)` | Min. 2 · 1st Qu. 4,75 · Median 6,5 · Mean 8,417 · 3rd Qu. 9,25 · Max. 30 |
+| `table(tempos > 7)` | FALSE 7 · TRUE 5 |
+
+Quiz da Aula 13: A, B, C, B, A, D.
+
+## 12. Pendências para as próximas fases
+
 - Aula 12: conferir conversão de contagens do SINASC e do SIM em taxas.
 - Aulas 2 e 12: verificar a vigência das normas (Res. CNS 466/2012, 510/2016,
   Lei 14.874/2024, Lei 11.794/2008, LGPD) em fontes oficiais e citar a data da
   consulta.
+- Aula 14: montar o banco de questões e o glossário com os mesmos critérios de
+  conferência dos quizzes.

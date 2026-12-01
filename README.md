@@ -9,6 +9,10 @@ sem copiar seus trechos.
 - Linguagem: HTML, CSS e JavaScript (módulos ES nativos), **sem etapa de build**.
 - Bibliotecas por CDN, com versão fixa e `integrity`: D3 v7.9.2 e KaTeX
   0.16.47. Fontes servidas localmente (Source Serif 4, licença OFL).
+- **webR** v0.6.1 (R compilado em WebAssembly), carregado apenas quando o
+  estudante clica em “iniciar R” na Aula 13. O módulo é fixado pela URL
+  versionada; o navegador não aplica SRI aos assets auxiliares (worker e
+  binários) carregados pelo próprio webR.
 - Publicação prevista: GitHub Pages, branch `main`, pasta raiz, em
   `https://drhrf.github.io/MCI/`.
 - Todos os caminhos são relativos.
@@ -20,12 +24,12 @@ sem copiar seus trechos.
 | 0 | Esqueleto, capa, cronograma, dados, ferramentas | concluída |
 | 1 | Aula 4 (população e amostra), página-piloto | concluída (aprovada pelo professor) |
 | 2 | Aulas 6, 7, 8, 9, 10 | concluída |
-| 3 | Aulas 11 e 13 | pendente |
+| 3 | Aulas 11 e 13 | concluída |
 | 4 | Aulas 1, 2, 3, 5, 12 | pendente |
 | 5 | Aula 14, mapa conceitual, banco de questões, glossário | pendente |
 
-Estão publicadas as Aulas 4, 6, 7, 8, 9 e 10. As demais aparecem como “em
-preparação” no sumário. O cronograma completo, as regras de aprovação e o
+Estão publicadas as Aulas 4, 6, 7, 8, 9, 10, 11 e 13. As demais aparecem como
+“em preparação” no sumário. O cronograma completo, as regras de aprovação e o
 simulador de notas já funcionam.
 
 ## Como abrir localmente
@@ -41,7 +45,8 @@ ES e o `fetch` dos JSON precisam de um servidor HTTP.
 
 As páginas de aula carregam D3 e/ou KaTeX pela CDN quando as figuras usam essas
 bibliotecas; é preciso conexão com a internet. Fontes, CSS e JavaScript do site
-são locais. A capa e o cronograma não carregam bibliotecas pesadas.
+são locais. A capa e o cronograma não carregam bibliotecas pesadas. A Aula 13
+só baixa o webR quando o estudante pede; até lá, a página é leve.
 
 ## Estrutura
 
@@ -55,13 +60,16 @@ são locais. A capa e o cronograma não carregam bibliotecas pesadas.
 │   ├── aula-07.html
 │   ├── aula-08.html
 │   ├── aula-09.html
-│   └── aula-10.html
+│   ├── aula-10.html
+│   ├── aula-11.html            # probabilidade e distribuições
+│   └── aula-13.html            # introdução ao R
 ├── assets/
 │   ├── css/base.css            # tokens, tipografia, página, capa, cronograma
 │   ├── css/widgets.css         # controles e gráficos
 │   ├── js/core/nav.js          # masthead, tema, notas, widgets, página de aula
 │   ├── js/core/rng.js          # gerador com semente e utilidades estatísticas
 │   ├── js/core/estatistica.js  # medidas descritivas, 2×2, correlação, KDE
+│   ├── js/core/probabilidade.js # binomial, normal e testes diagnósticos
 │   ├── js/core/quiz.js         # quizzes a partir de data/quizzes
 │   ├── js/core/livro.js        # “Aprofunde no livro”
 │   ├── js/core/progress.js     # progresso em localStorage
@@ -74,11 +82,12 @@ são locais. A capa e o cronograma não carregam bibliotecas pesadas.
 ├── data/
 │   ├── cronograma.json         # datas, aulas, avaliações, bibliografia
 │   ├── livro.json              # aula → seções do MCBS
-│   └── quizzes/                # aula-04 a aula-10
+│   └── quizzes/                # aulas publicadas
 ├── tools/
 │   ├── check_links.py          # confere as âncoras do livro ao vivo
 │   ├── conferir_valores.mjs    # confere os números da Aula 4
-│   └── conferir_valores_fase2.mjs # conferência das Aulas 6 a 10
+│   ├── conferir_valores_fase2.mjs # conferência das Aulas 6 a 10
+│   └── conferir_valores_fase3.mjs # conferência das Aulas 11 e 13
 ├── tests/valores_esperados.md
 ├── DESIGN.md
 ├── LICENSE
@@ -209,12 +218,16 @@ Widgets por aula:
 | 8 | `mesma-media-dispersao.js` (8.1), `quadrados-desvios.js` (8.2), `por-que-n-menos-1.js` (8.3), `montar-boxplot.js` (8.4), `coeficiente-variacao.js` (8.5), `dp-versus-ep.js` (8.6) |
 | 9 | `banheira-prevalencia.js` (9.1), `tabela-2x2.js` (9.2), `rc-versus-rr.js` (9.3), `medida-e-desenho.js` (9.4) |
 | 10 | `mesmos-dados-graficos.js` (10.1), `anscombe.js` (10.2), `graficos-enganosos.js` (10.3), `quadro-tabela-grafico.js` (10.4), `escolha-do-grafico.js` (10.5) |
+| 11 | `galton.js` (11.1), `binomial.js` (11.2), `normal.js` (11.3), `tcl.js` (11.4), `bayes.js` (11.5) |
+| 13 | `logica-programacao.js` (13.1), `console-r.js` (13.2) |
 | cronograma | `simulador-notas.js` |
 
 Os arquivos `_comum.js`, `_populacao.js` e `_dados-fase2.js` são helpers
 internos, não widgets. `_populacao.js` e `_dados-fase2.js` são puros (sem DOM)
 e podem ser importados pelo Node nos testes. As fórmulas descritivas ficam em
-`core/estatistica.js`, também sem DOM.
+`core/estatistica.js` e as de probabilidade em `core/probabilidade.js`, também
+sem DOM. O `console-r.js` importa o webR dinamicamente; nenhum outro widget
+depende dele.
 
 ### Sementes e reprodutibilidade
 
@@ -224,6 +237,9 @@ e podem ser importados pelo Node nos testes. As fórmulas descritivas ficam em
   3, 5, 5, 8, 12) ou gerados com semente (`_dados-fase2.js`). A mesma semente
   reproduz o mesmo conjunto; os números de referência estão em
   `tests/valores_esperados.md`.
+- O tabuleiro de Galton e a simulação do teorema central do limite usam
+  sementes visíveis na Aula 11. Mudar as fileiras, o tamanho da amostra ou a
+  população zera as simulações, para não misturar desenhos diferentes.
 - Cada sorteio usa uma semente visível no controle. A reprodução exige a mesma
   semente, a mesma técnica e o mesmo **n**. O professor pode ditar “semente
   482913, estratificada, n = 60” e todos chegam ao mesmo resultado.
@@ -243,15 +259,17 @@ python3 tools/check_links.py
 # Números das simulações e fórmulas (Node 18+)
 node tools/conferir_valores.mjs
 node tools/conferir_valores_fase2.mjs
+node tools/conferir_valores_fase3.mjs
 ```
 
 Antes de publicar, faça também a checagem manual:
 
-- abrir capa, cronograma e Aulas 4 e 6–10 em 360 px e no desktop;
+- abrir capa, cronograma e Aulas 4, 6–11 e 13 em 360 px e no desktop;
 - console sem erros;
 - navegação completa por teclado em pelo menos uma página;
 - modo escuro e claro;
 - `prefers-reduced-motion` ligado;
+- na Aula 13, iniciar o webR, rodar os cinco exercícios e conferir as respostas;
 - revisar a lista de proibições do §4.1 do prompt em `DESIGN.md`.
 
 Os valores de referência estão em `tests/valores_esperados.md`.
@@ -282,7 +300,11 @@ com acentos e as pastas como estão.
   e datado antes da publicação dessas páginas.
 - **Aula 5** será ajustável pela Profa. Dra. Raphaela Pires; a página ainda não
   existe.
-- **WebR** será carregado sob demanda apenas na Aula 13 (Fase 3).
+- **webR**: versão 0.6.1 fixada na URL e carregada sob demanda apenas na Aula
+  13. O R roda em Web Worker; nada é enviado a servidor. Não há SRI possível
+  para os assets auxiliares (worker e binários) que o próprio módulo baixa.
+- **Fase 4** (Aulas 1, 2, 3, 5 e 12) e **Fase 5** (Aula 14, mapa conceitual,
+  banco de questões e glossário) seguem pendentes.
 - **Fontes**: Source Serif 4, cópia local autorizada pela SIL OFL; ver
   `assets/fonts/OFL.txt`.
 - **Dados**: toda a população é fictícia. Nenhum dado de paciente é usado.
