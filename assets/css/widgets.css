@@ -335,6 +335,20 @@ input[type="range"]:disabled {
   color: var(--cor-acento);
 }
 
+.leitura--quatro {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem 2rem;
+}
+
+.leitura--quatro .leitura-item {
+  min-width: 0;
+}
+
+.leitura--quatro .leitura-rotulo {
+  line-height: 1.35;
+}
+
 .leitura-nota {
   font-family: var(--fonte-ui);
   font-size: 0.7rem;
@@ -695,4 +709,881 @@ input[type="range"]:disabled {
   .leitura-valor {
     font-size: 1.18rem;
   }
+}
+
+/* ===================== Aula 6 — dados, variáveis e vieses ===================== */
+
+.piramide-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: 1.2rem 2rem;
+  align-items: center;
+  margin: 0.4rem 0 0;
+}
+
+.piramide-svg svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 20rem;
+}
+
+.piramide-nivel {
+  cursor: pointer;
+  outline: none;
+}
+
+.piramide-nivel-poly {
+  fill: var(--cor-papel);
+  stroke: var(--cor-fio-forte);
+  stroke-width: 1;
+  transition: fill 0.15s ease, stroke 0.15s ease;
+}
+
+.piramide-nivel--ativo .piramide-nivel-poly {
+  fill: var(--cor-lavagem);
+  stroke: var(--cor-acento);
+  stroke-width: 2;
+}
+
+.piramide-nivel-texto {
+  font-family: var(--fonte-ui);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  fill: var(--cor-tinta-2);
+}
+
+.piramide-nivel--ativo .piramide-nivel-texto {
+  fill: var(--cor-tinta);
+  font-weight: 650;
+}
+
+.piramide-nivel:focus-visible .piramide-nivel-poly {
+  stroke: var(--cor-acento);
+  stroke-dasharray: 4 3;
+}
+
+.piramide-texto {
+  min-width: 0;
+}
+
+.piramide-titulo {
+  margin: 0.15rem 0 0.35rem;
+  font-family: var(--fonte-texto);
+  font-size: 1.22rem;
+  font-weight: 600;
+}
+
+.piramide-corpo {
+  margin: 0 0 0.7rem;
+}
+
+.piramide-exemplo {
+  margin: 0 0 0.6rem;
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--cor-fio-forte);
+  font-size: 0.92rem;
+  color: var(--cor-tinta-2);
+}
+
+.classificador-topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  align-items: baseline;
+}
+
+.classificador-topo .rotulo {
+  margin: 0;
+}
+
+.classificador-placar {
+  font-family: var(--fonte-ui);
+  font-size: 0.75rem;
+  color: var(--cor-tinta-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.cartao-variavel {
+  margin: 0.45rem 0 0.9rem;
+  padding: 1rem 0 1.05rem;
+  border-top: 2px solid var(--cor-tinta);
+  border-bottom: 1px solid var(--cor-fio);
+}
+
+.variavel-nome {
+  margin: 0 0 0.15rem;
+  font-family: var(--fonte-texto);
+  font-size: 1.28rem;
+  font-weight: 600;
+}
+
+.variavel-exemplos {
+  margin: 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.8rem;
+  color: var(--cor-tinta-2);
+}
+
+.botoes-classificar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.botoes-classificar .botao {
+  flex: 1 1 7rem;
+}
+
+.botao.botao--acerto {
+  border-color: var(--fig-verde);
+  background: var(--cor-lavagem);
+  color: var(--cor-tinta);
+}
+
+.botao.botao--erro {
+  border-color: var(--fig-vermelho);
+  color: var(--cor-tinta);
+}
+
+.classificador-feedback .feedback {
+  margin-top: 0.8rem;
+}
+
+.classificador-resumo {
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 2px solid var(--cor-tinta);
+}
+
+.classificador-resumo .botao {
+  margin-top: 0.6rem;
+}
+
+.simpson-tabela .tabela-wrap {
+  margin: 0.2rem 0 0.35rem;
+}
+
+.simpson-medidas {
+  margin: 0.2rem 0 0.9rem;
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--cor-tinta-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabela--widget .linha-grupo th {
+  background: var(--cor-lavagem);
+  font-family: var(--fonte-ui);
+  font-size: 0.66rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--cor-tinta-2);
+  border-top: 1px solid var(--cor-fio-forte);
+  border-bottom: 1px solid var(--cor-fio);
+}
+
+.simpson-dag svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 24rem;
+  margin: 0.1rem auto 0;
+}
+
+.dag-no text {
+  font-family: var(--fonte-ui);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  fill: var(--cor-tinta);
+}
+
+.dag-no line {
+  stroke: var(--cor-fio-forte);
+  stroke-width: 1;
+}
+
+.dag-seta {
+  stroke: var(--cor-tinta-2);
+  stroke-width: 1.3;
+  fill: none;
+}
+
+.dag-seta--associacao {
+  stroke: var(--cor-acento);
+  stroke-dasharray: 5 4;
+}
+
+.dag-texto {
+  font-family: var(--fonte-ui);
+  font-size: 9.5px;
+  fill: var(--cor-tinta-3);
+}
+
+.dag--estratificado .dag-seta--associacao {
+  stroke: var(--cor-fio-forte);
+  opacity: 0.55;
+}
+
+.dag--estratificado .dag-seta--fumo-cafe,
+.dag--estratificado .dag-seta--fumo-infarto {
+  stroke: var(--cor-acento);
+}
+
+.rr-escala {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.8rem 0 0.4rem;
+}
+
+.rr-linha {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) 3.2rem;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.rr-rotulo {
+  font-family: var(--fonte-ui);
+  font-size: 0.75rem;
+  color: var(--cor-tinta-2);
+}
+
+.rr-trilho {
+  position: relative;
+  display: block;
+  height: 1.1rem;
+  border-bottom: 1px solid var(--cor-fio);
+}
+
+.rr-referencia {
+  position: absolute;
+  left: 25%;
+  top: -0.2rem;
+  bottom: -0.2rem;
+  border-left: 1px dashed var(--cor-fio-forte);
+}
+
+.rr-ponto {
+  position: absolute;
+  top: 50%;
+  width: 0.68rem;
+  height: 0.68rem;
+  border-radius: 50%;
+  background: var(--cor-tinta);
+  transform: translate(-50%, -50%);
+}
+
+.rr-valor {
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+  text-align: right;
+  color: var(--cor-tinta);
+  font-variant-numeric: tabular-nums;
+}
+
+.simpson-resumo {
+  margin: 0.45rem 0 0.6rem;
+  font-size: 0.95rem;
+}
+
+.vies-painel {
+  margin: 0.7rem 0 0;
+  padding: 0.9rem 0 1rem;
+  border-top: 1px solid var(--cor-fio);
+  border-bottom: 1px solid var(--cor-fio);
+}
+
+.vies-titulo {
+  margin: 0 0 0.45rem;
+  font-family: var(--fonte-texto);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.vies-cenario {
+  margin: 0 0 0.7rem;
+}
+
+.vies-controle {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--cor-tinta-2);
+}
+
+.vies-controle .rotulo {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--cor-acento);
+}
+
+@media (max-width: 40em) {
+  .piramide-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .piramide-svg svg {
+    max-width: 19rem;
+    margin: 0 auto;
+  }
+
+  .classificador-topo {
+    gap: 0.25rem 0.8rem;
+  }
+
+  .rr-linha {
+    grid-template-columns: 6.2rem minmax(0, 1fr) 3rem;
+    gap: 0.5rem;
+  }
+
+  .simpson-dag svg {
+    max-width: 100%;
+  }
+}
+
+/* ===================== Aula 7 — tendência central ===================== */
+
+.reta-grafico svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ponto-reta {
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+.ponto-reta.ponto-arrastando {
+  cursor: grabbing;
+}
+
+.ponto-reta .ponto-alvo {
+  fill: transparent;
+}
+
+.ponto-reta .ponto-circulo {
+  fill: var(--cor-papel);
+  stroke: var(--cor-tinta);
+  stroke-width: 1.5;
+  transition: fill 0.12s ease, stroke 0.12s ease;
+}
+
+.ponto-reta:hover .ponto-circulo {
+  fill: var(--cor-lavagem);
+}
+
+.ponto-reta:focus-visible .ponto-circulo {
+  stroke: var(--cor-acento);
+  stroke-width: 2.5;
+  fill: var(--cor-lavagem);
+}
+
+.ponto-reta.ponto-arrastando .ponto-circulo,
+.ponto-reta.ponto-extra .ponto-circulo {
+  fill: var(--cor-acento);
+  stroke: var(--cor-acento);
+}
+
+.ponto-valor {
+  font-family: var(--fonte-ui);
+  font-size: 10px;
+  fill: var(--cor-tinta-2);
+}
+
+.marcador-estatistica .marcador-rotulo {
+  font-family: var(--fonte-ui);
+  font-size: 10.5px;
+  fill: var(--cor-tinta-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.marcador-media .forma {
+  fill: var(--cor-acento);
+}
+
+.marcador-mediana .forma {
+  stroke: var(--cor-tinta);
+  stroke-width: 1.8;
+}
+
+.leitura-valor--texto {
+  font-family: var(--fonte-ui);
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.gangorra {
+  margin: 0.5rem 0 0;
+}
+
+.gangorra svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gangorra-peso {
+  fill: var(--cor-papel);
+  stroke: var(--cor-tinta);
+  stroke-width: 1.5;
+}
+
+.gangorra-peso-rotulo {
+  font-family: var(--fonte-ui);
+  font-size: 9.5px;
+  fill: var(--cor-tinta);
+}
+
+.gangorra-viga {
+  stroke: var(--cor-tinta);
+  stroke-width: 2;
+}
+
+.gangorra-apoio {
+  fill: var(--cor-acento);
+}
+
+.gangorra-base {
+  stroke: var(--cor-fio-forte);
+  stroke-width: 1;
+}
+
+.gangorra-rotulo {
+  font-family: var(--fonte-ui);
+  font-size: 10px;
+  fill: var(--cor-tinta-3);
+}
+
+.linha-media {
+  stroke: var(--cor-acento);
+  stroke-width: 1.5;
+}
+
+.linha-mediana {
+  stroke: var(--cor-tinta);
+  stroke-width: 1.3;
+  stroke-dasharray: 4 3;
+}
+
+.nuvem-ponto {
+  opacity: 0.68;
+}
+
+.quadrado-desvio {
+  fill: var(--cor-lavagem);
+  stroke: var(--cor-fio-forte);
+  stroke-width: 1;
+}
+
+.quadrado-rotulo {
+  font-family: var(--fonte-ui);
+  font-size: 9.5px;
+  fill: var(--cor-tinta-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.ponto-valor-reta {
+  font-family: var(--fonte-ui);
+  font-size: 10px;
+  fill: var(--cor-tinta-3);
+}
+
+.ponto-quadrado {
+  fill: var(--cor-tinta);
+}
+
+.caixa-boxplot {
+  fill: var(--cor-lavagem);
+  stroke: var(--cor-tinta);
+  stroke-width: 1.4;
+}
+
+.mediana-boxplot {
+  stroke: var(--cor-acento);
+  stroke-width: 2;
+}
+
+.bigode-boxplot {
+  stroke: var(--cor-tinta);
+  stroke-width: 1.4;
+}
+
+.cerca-boxplot {
+  stroke: var(--cor-fio-forte);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+
+.ponto-boxplot {
+  fill: var(--cor-tinta);
+}
+
+.outlier-boxplot {
+  fill: var(--cor-papel);
+  stroke: var(--cor-acento);
+  stroke-width: 1.8;
+}
+
+.rotulo-quartil {
+  font-family: var(--fonte-ui);
+  font-size: 10px;
+  fill: var(--cor-tinta-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.boxplot-legenda {
+  margin: 0.35rem 0 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: var(--cor-tinta-2);
+}
+
+.linha-normal.linha-normal--azul {
+  stroke: var(--fig-azul);
+  stroke-dasharray: none;
+}
+
+.linha-normal.linha-normal--verde {
+  stroke: var(--fig-verde);
+  stroke-dasharray: 5 3;
+}
+
+/* ===================== Aula 9 — frequência e associação ===================== */
+
+.banheira svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 30rem;
+  margin: 0 auto;
+}
+
+.banheira-agua {
+  fill: var(--fig-celeste);
+  opacity: 0.55;
+}
+
+.banheira-nivel {
+  stroke: var(--fig-azul);
+  stroke-width: 1.4;
+}
+
+.banheira-contorno {
+  fill: none;
+  stroke: var(--cor-tinta-2);
+  stroke-width: 1.4;
+}
+
+.banheira-fluxo {
+  fill: none;
+  stroke: var(--cor-tinta-2);
+  stroke-width: 1.2;
+}
+
+.banheira-texto {
+  font-family: var(--fonte-ui);
+  font-size: 10px;
+  fill: var(--cor-tinta-3);
+}
+
+.banheira-rotulo {
+  font-family: var(--fonte-ui);
+  font-size: 10.5px;
+  font-weight: 600;
+  fill: var(--cor-tinta);
+}
+
+.banheira-escala {
+  stroke: var(--cor-fio-forte);
+  stroke-width: 1;
+}
+
+.tabela--2x2 {
+  font-size: 0.8rem;
+}
+
+.tabela--2x2 th,
+.tabela--2x2 td {
+  padding: 0.4rem 0.35rem;
+}
+
+.campo-celula {
+  width: 7ch;
+  padding: 0.25rem 0.3rem;
+  border: 1px solid var(--cor-fio-forte);
+  border-radius: var(--raio);
+  background: var(--cor-papel);
+  font-family: var(--fonte-ui);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.medidas-2x2 {
+  margin: 0.6rem 0 0.7rem;
+  font-family: var(--fonte-ui);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--cor-tinta-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.icones-grupos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0.9rem 0 0.4rem;
+}
+
+.icones-grupo {
+  min-width: 0;
+}
+
+.icones-grupo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 11rem;
+  margin: 0.3rem 0 0;
+}
+
+.icone-caso {
+  fill: var(--cor-acento);
+}
+
+.icone-nao {
+  fill: var(--cor-papel);
+  stroke: var(--cor-fio-forte);
+  stroke-width: 0.8;
+}
+
+.icones-rotulo {
+  margin: 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+  color: var(--cor-tinta);
+}
+
+.icones-risco {
+  margin: 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.72rem;
+  color: var(--cor-tinta-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.legenda-icones {
+  margin: 0.2rem 0 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.7rem;
+  color: var(--cor-tinta-3);
+}
+
+@media (max-width: 40em) {
+  .icones-grupos {
+    gap: 0.7rem;
+  }
+
+  .icones-grupo svg {
+    max-width: 9.5rem;
+  }
+}
+
+.desenhos {
+  display: grid;
+  gap: 0;
+  margin: 0.3rem 0 0.9rem;
+  border-top: 2px solid var(--cor-tinta);
+}
+
+.desenho-linha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 13rem;
+  gap: 0.5rem 1.4rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--cor-fio);
+}
+
+.desenho-texto {
+  min-width: 0;
+}
+
+.desenho-texto > .rotulo {
+  margin: 0 0 0.2rem;
+  color: var(--cor-acento);
+}
+
+.desenho-cenario {
+  margin: 0;
+  font-size: 0.93rem;
+}
+
+.desenho-escolha {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.selecao-medida {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--cor-fio-forte);
+  border-radius: var(--raio);
+  background: var(--cor-papel);
+  font-family: var(--fonte-ui);
+  font-size: 0.85rem;
+  color: var(--cor-tinta);
+}
+
+.desenho-feedback:empty {
+  display: none;
+}
+
+.desenho-feedback .feedback {
+  margin-top: 0.55rem;
+}
+
+.feedback-falta {
+  margin: 0.4rem 0 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+  color: var(--cor-tinta-3);
+}
+
+@media (max-width: 40em) {
+  .desenho-linha {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+}
+
+.violino {
+  fill-opacity: 0.22;
+  stroke-width: 1.3;
+}
+
+.violino--azul {
+  fill: var(--fig-azul);
+  stroke: var(--fig-azul);
+}
+
+.violino--verde {
+  fill: var(--fig-verde);
+  stroke: var(--fig-verde);
+}
+
+.historico-area--azul {
+  fill: var(--fig-azul);
+  fill-opacity: 0.22;
+}
+
+.historico-area--verde {
+  fill: var(--fig-verde);
+  fill-opacity: 0.22;
+}
+
+.historico-contorno {
+  fill: none;
+  stroke-width: 1.4;
+}
+
+.quarteto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem 1.4rem;
+  margin: 0.8rem 0 0;
+}
+
+.quarteto-item {
+  min-width: 0;
+}
+
+.quarteto-titulo {
+  margin: 0 0 0.15rem;
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+  font-weight: 650;
+  color: var(--cor-tinta);
+}
+
+.quarteto-descricao {
+  margin: 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.72rem;
+  color: var(--cor-tinta-3);
+  line-height: 1.45;
+}
+
+.quarteto-grafico svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 0.25rem;
+}
+
+.quarteto-stats {
+  margin: 0.15rem 0 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.7rem;
+  color: var(--cor-tinta-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.caixa-marcar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+  color: var(--cor-tinta-2);
+  cursor: pointer;
+}
+
+.caixa-marcar input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--cor-acento);
+}
+
+.escolha-painel {
+  margin: 0.6rem 0 0;
+  padding: 0.9rem 0 1rem;
+  border-top: 1px solid var(--cor-fio);
+  border-bottom: 1px solid var(--cor-fio);
+}
+
+.escolha-titulo {
+  margin: 0 0 0.45rem;
+  font-family: var(--fonte-texto);
+  font-size: 1.12rem;
+  font-weight: 600;
+}
+
+.escolha-texto {
+  margin: 0;
+  font-size: 0.94rem;
+}
+
+.formatos-painel {
+  margin: 0.6rem 0 0;
+}
+
+.linha-regressao {
+  stroke: var(--cor-tinta-2);
+  stroke-width: 1.2;
+}
+
+.barra-3d-topo {
+  fill-opacity: 0.55;
+}
+
+.barra-3d-lado {
+  fill-opacity: 0.35;
 }

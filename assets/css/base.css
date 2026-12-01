@@ -980,6 +980,16 @@ figcaption {
   vertical-align: top;
 }
 
+.tabela tbody th {
+  border-top: 0;
+  border-bottom: 1px solid var(--cor-fio);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--cor-tinta);
+}
+
 .tabela tr:last-child td {
   border-bottom: 1px solid var(--cor-fio-forte);
 }

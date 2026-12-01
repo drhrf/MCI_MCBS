@@ -282,6 +282,48 @@ export function criarTabela(cabecalhos, linhas = []) {
   return { wrap, tabela, corpo: tbody };
 }
 
+
+/** Atalho para criar um botão. */
+export function criarBotao(texto, { classe = 'botao', tipo = 'button', titulo } = {}) {
+  const botao = criar('button', classe, texto);
+  botao.type = tipo;
+  if (titulo) botao.title = titulo;
+  return botao;
+}
+
+/**
+ * Bloco de leituras numéricas. `itens` é uma lista de
+ * { chave, rotulo, inicial, nota }.
+ * Devolve { el, valores, notas, definir(chave, texto) }.
+ */
+export function criarLeitura(itens, { classe = 'leitura' } = {}) {
+  const el = criar('div', classe);
+  const valores = {};
+  const notas = {};
+  itens.forEach((item) => {
+    const caixa = criar('div', 'leitura-item');
+    caixa.appendChild(criar('span', 'leitura-rotulo', item.rotulo));
+    const valor = criar('span', 'leitura-valor', item.inicial === undefined ? '—' : item.inicial);
+    caixa.appendChild(valor);
+    const nota = criar('span', 'leitura-nota', item.nota || '');
+    caixa.appendChild(nota);
+    el.appendChild(caixa);
+    valores[item.chave] = valor;
+    notas[item.chave] = nota;
+  });
+  return {
+    el,
+    valores,
+    notas,
+    definir(chave, texto) {
+      if (valores[chave]) valores[chave].textContent = texto;
+    },
+    definirNota(chave, texto) {
+      if (notas[chave]) notas[chave].textContent = texto;
+    },
+  };
+}
+
 /** Atalho para criar o parágrafo de "o que observar" interno ao widget. */
 export function criarNota(texto) {
   return criar('p', 'nota-controlo', texto);
