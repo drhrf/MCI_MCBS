@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aula 9 · Medidas de frequência e de associação · Metodologia Científica I</title>
+  <meta name="description" content="Prevalência e incidência, a banheira da prevalência, tabela 2×2, risco relativo, razão de chances, razão de prevalências e escolha da medida pelo desenho.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/widgets.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+  <script>
+    (function () {
+      try {
+        var tema = localStorage.getItem('mci.tema');
+        if (tema !== 'claro' && tema !== 'escuro') {
+          tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+        }
+        document.documentElement.dataset.tema = tema;
+      } catch (e) { /* tema claro por padrão */ }
+    })();
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js" integrity="sha384-LxfWGZyh6PaLjBRPf7NWiEYs9Mn0UQ6ZmqbLLZhxlOBBNWF2a2K0Pfc5efkrNnhQ" crossorigin="anonymous"></script>
+</head>
+<body data-aula="aula-09">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="masthead"></header>
+
+  <main id="conteudo" class="pagina pagina--aula" tabindex="-1">
+
+    <header class="cabecalho-aula">
+      <p class="rotulo">Aula 9</p>
+      <h1>Medidas de frequência e de associação</h1>
+      <p class="meta-aula">
+        <span data-data-aula>13 de maio de 2026</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-estudo-aula>60–90 min de estudo</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-responsavel-aula>Prof. Hércules Rezende Freitas</span>
+      </p>
+    </header>
+
+    <section class="objetivos" aria-labelledby="titulo-objetivos">
+      <h2 id="titulo-objetivos">Objetivos de aprendizagem</h2>
+      <ol>
+        <li>Distinguir prevalência de incidência e explicar por que a duração da doença altera a prevalência.</li>
+        <li>Construir uma tabela 2×2 e calcular riscos, razão de riscos, razão de chances e razão de prevalências.</li>
+        <li>Explicar quando a razão de chances se aproxima ou se afasta da razão de riscos.</li>
+        <li>Escolher a medida de associação adequada ao desenho do estudo.</li>
+        <li>Interpretar o efeito de um tratamento que prolonga a vida sem curar sobre a prevalência.</li>
+      </ol>
+    </section>
+
+    <div class="gancho">
+      <p>
+        O número de pessoas com diabetes em uma cidade aumentou. Isso significa que mais gente
+        está adoecendo? Não necessariamente. Se quem já tem a doença vive mais, a prevalência sobe
+        mesmo com a incidência estável. Antes de chamar um aumento de epidemia, é preciso saber se
+        o que cresceu foi a entrada de casos novos ou o tempo que as pessoas passam doentes.
+      </p>
+    </div>
+
+    <section class="secao" aria-labelledby="sec-9-1">
+      <h2 id="sec-9-1"><span class="num-sec">9.1</span> Prevalência, incidência e a banheira</h2>
+
+      <p>
+        <strong>Prevalência</strong> é a proporção de pessoas com a doença em um momento. O
+        numerador são os casos existentes; o denominador, a população naquele momento.
+        <strong>Incidência</strong> é a entrada de casos novos: quantas pessoas saudáveis adoecem
+        por unidade de tempo. Uma descreve o estoque; a outra, o fluxo.
+      </p>
+
+      <div class="formula">
+        $$ \text{prevalência} = \frac{\text{casos existentes}}{\text{população no momento}}, \qquad
+           \text{incidência} = \frac{\text{casos novos}}{\text{pessoas em risco no período}} $$
+      </div>
+
+      <p>
+        A relação entre as duas depende da duração da doença. De forma aproximada, prevalência ≈
+        incidência × duração. Uma doença que dura pouco pode ter incidência alta e prevalência
+        baixa; uma doença crônica acumula casos. A banheira da figura 9.1 mostra o estoque: a
+        torneira é a incidência, os ralos são a cura e o óbito, e o nível da água é a prevalência.
+      </p>
+
+      <figure class="figura" id="fig-9-1">
+        <div data-widget="banheira-prevalencia" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 9.1</span>
+          Banheira da prevalência em equilíbrio. A torneira representa a incidência; os ralos, a
+          cura e o óbito; o nível da água, a prevalência. O tratamento que prolonga a vida sem
+          curar fecha parcialmente o ralo de óbito e faz o nível subir.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Abra a torneira da incidência e o nível sobe. Aumente a cura ou o óbito e o nível desce.
+        Ative o tratamento que prolonga a vida sem curar: o ralo de óbito diminui, mas a cura não
+        muda; a prevalência aumenta porque as pessoas vivem mais tempo com a doença. O nível do
+        modelo é o de equilíbrio, não o valor imediato após a intervenção.
+      </p>
+
+      <aside class="nota" id="nota-9-1">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 1.</span> Incidência e prevalência respondem a perguntas
+            diferentes. “Quantos casos existem hoje?” pede prevalência. “Qual é a chance de uma
+            pessoa saudável adoecer este ano?” pede incidência. A primeira ajuda a planejar
+            serviços; a segunda, a investigar causas.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-9-2">
+      <h2 id="sec-9-2"><span class="num-sec">9.2</span> A tabela 2×2 e as medidas de associação</h2>
+
+      <p>
+        Para comparar a frequência de um desfecho entre dois grupos, quase tudo começa com uma
+        tabela 2×2. As linhas são exposição; as colunas, desfecho. As quatro células trazem casos e
+        não casos em cada grupo. A partir delas calculamos riscos e razões.
+      </p>
+
+      <div class="formula">
+        $$ \text{risco no exposto} = \frac{a}{a+b}, \qquad
+           \text{risco no não exposto} = \frac{c}{c+d} $$
+        $$ RR = \frac{a/(a+b)}{c/(c+d)}, \qquad
+           OR = \frac{a/b}{c/d} = \frac{a\,d}{b\,c}, \qquad
+           RP = \frac{a/(a+b)}{c/(c+d)} $$
+      </div>
+
+      <p>
+        O <strong>risco relativo</strong> (RR) compara os riscos. RR = 1 significa riscos iguais;
+        acima de 1, maior risco no exposto; abaixo, menor. A <strong>razão de chances</strong> (OR)
+        compara as chances de o desfecho ocorrer em cada grupo. Chance é casos divididos por não
+        casos, não casos divididos pelo total. A <strong>razão de prevalências</strong> (RP) usa a
+        mesma conta do RR quando o desfecho é medido no mesmo instante; o nome muda com o desenho e
+        com o tipo de medida.
+      </p>
+
+      <figure class="figura" id="fig-9-2">
+        <div data-widget="tabela-2x2" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 9.2</span>
+          Tabela 2×2 editável. Altere as quatro células e compare o risco nos dois grupos, o RR, a
+          RP e a OR. Os diagramas de 100 ícones mostram a proporção de casos em cada grupo; os
+          valores exatos ficam na tabela e nas leituras.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Comece pela tabela exemplo e confira RR = 2,00 e OR = 2,25. A RP tem o mesmo valor do RR
+        porque a conta é a mesma. Troque para o exemplo de desfecho raro e depois para o de
+        desfecho comum: no segundo, a OR se afasta do RR. A OR não é o risco do exposto; é a razão
+        entre duas chances.
+      </p>
+
+      <aside class="nota" id="nota-9-2">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 2.</span> A OR é uma razão de chances, não de riscos.
+            Quando o desfecho é raro, chances e riscos são próximos e a OR aproxima o RR. Quando o
+            desfecho é comum, a OR pode parecer maior do que o efeito que um leitor esperaria.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-9-3">
+      <h2 id="sec-9-3"><span class="num-sec">9.3</span> Quando a razão de chances se afasta do risco relativo</h2>
+
+      <p>
+        A figura 9.3 fixa o RR em 2 e varia o risco basal. Com desfechos raros, OR e RR ficam
+        próximos. Com desfechos comuns, a OR cresce mais rápido. Não é um erro de conta: são
+        medidas diferentes. O problema aparece quando alguém lê uma OR de 4 como se fosse “quatro
+        vezes mais risco”.
+      </p>
+
+      <div class="formula">
+        $$ OR = \frac{p_1/(1-p_1)}{p_0/(1-p_0)} $$
+      </div>
+
+      <p>
+        A razão de chances é a medida natural do estudo caso-controle, porque esse desenho começa
+        pelo desfecho e não permite estimar a incidência na população. Quando o desfecho é raro, a
+        OR serve como aproximação do RR. Quando é comum, a aproximação fica ruim ou enganosa.
+      </p>
+
+      <figure class="figura" id="fig-9-3">
+        <div data-widget="rc-versus-rr" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 9.3</span>
+          Razão de riscos fixa em 2,00 e razão de chances conforme o risco basal. O slider muda o
+          risco no grupo não exposto; quanto mais comum o desfecho, mais a OR se afasta do RR. O
+          marcador mostra a situação atual.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Aumente o risco basal de 10% para 30% ou 40%. O RR continua em 2,00; a OR cresce. Em um
+        desfecho com 40% no grupo não exposto e 80% no exposto, a OR é 6,00, embora o RR seja 2,00.
+        O número 6 não significa “seis vezes mais risco”.
+      </p>
+
+      <aside class="nota" id="nota-9-3">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 3.</span> A “regra do desfecho raro” costuma usar um
+            limite prático em torno de 10%. Abaixo dele, OR e RR são parecidos; acima, a diferença
+            pode mudar a conclusão de quem lê o artigo.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-9-4">
+      <h2 id="sec-9-4"><span class="num-sec">9.4</span> Qual medida para qual desenho</h2>
+
+      <p>
+        A medida não é escolhida pelo gosto do autor. O desenho define o que pode ser estimado. Uma
+        coorte acompanha os grupos ao longo do tempo e mede incidência; dela sai o risco relativo.
+        Um caso-controle seleciona pelo desfecho e estima a razão de chances. Um transversal mede
+        exposição e desfecho no mesmo instante; o que se compara é a prevalência.
+      </p>
+
+      <figure class="figura" id="fig-9-4">
+        <div data-widget="medida-e-desenho" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 9.4</span>
+          Ligue cada desenho à medida que ele permite estimar. As listas de seleção são operáveis
+          por teclado e no celular; a conferência explica cada ligação.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Não basta calcular a razão; é preciso saber o que ela estima. A mesma tabela 2×2 pode
+        produzir três números, mas só um deles corresponde à pergunta do desenho. Em um
+        caso-controle, o RR calculado com os casos e controles selecionados não é interpretável
+        como risco da população.
+      </p>
+    </section>
+
+    <section class="erros-comuns" aria-labelledby="titulo-erros">
+      <h2 id="titulo-erros">Erros comuns</h2>
+      <ol>
+        <li>
+          <strong>“Prevalência e incidência são sinônimos.”</strong> Prevalência é estoque; incidência
+          é entrada de casos novos. Uma doença de longa duração pode ter prevalência alta com
+          incidência baixa.
+        </li>
+        <li>
+          <strong>“Um tratamento que reduz a mortalidade reduz a prevalência.”</strong> Se o
+          tratamento prolonga a vida sem curar, ele aumenta o tempo com a doença e a prevalência
+          pode subir.
+        </li>
+        <li>
+          <strong>“RR e OR são sempre parecidos.”</strong> A aproximação vale para desfechos raros.
+          Com desfechos comuns, a diferença é grande e muda a interpretação.
+        </li>
+        <li>
+          <strong>“A OR de 2,5 significa 2,5 vezes mais risco.”</strong> A OR compara chances. Para
+          virar risco relativo, depende da frequência do desfecho; sem isso, a frase está errada.
+        </li>
+        <li>
+          <strong>“Qualquer desenho permite calcular RR.”</strong> No caso-controle, os grupos são
+          formados pelo desfecho; a incidência não é estimável. Use OR e saiba o que ela significa.
+        </li>
+      </ol>
+    </section>
+
+    <section class="quiz" data-quiz="aula-09" aria-label="Verifique seu entendimento">
+      <noscript><p class="widget-erro">O quiz precisa de JavaScript.</p></noscript>
+    </section>
+
+    <section class="livro" data-livro="aula-09" aria-label="Aprofunde no livro">
+      <noscript><p class="widget-erro">As remissões ao livro precisam de JavaScript.</p></noscript>
+    </section>
+
+    <section class="bibliografia" data-bibliografia-aula aria-label="Bibliografia básica">
+      <noscript><p class="widget-erro">A bibliografia desta aula é montada a partir do cronograma.</p></noscript>
+    </section>
+
+    <div data-nav-aula></div>
+    <div class="conclusao" data-conclusao></div>
+
+  </main>
+
+  <footer class="rodape"></footer>
+
+  <script type="module" src="../assets/js/core/nav.js"></script>
+</body>
+</html>
