@@ -26,8 +26,8 @@ const EVENTOS = [
     ],
     prontuario:
       'No prontuário da maternidade ficam o partograma, as evoluções, os exames e a identificação da mãe e do recém-nascido.',
-    link: 'https://datasus.saude.gov.br/informacoes-de-saude-tabnet/',
-    textoLink: 'TabNet/DATASUS',
+    link: 'https://datasus.saude.gov.br/nascidos-vivos-desde-1994/',
+    textoLink: 'SINASC — DATASUS',
   },
   {
     ano: '2024',
@@ -83,8 +83,8 @@ const EVENTOS = [
     ],
     prontuario:
       'O prontuário hospitalar contém a evolução diária, os exames e a prescrição. A AIH resume o que será cobrado, não tudo o que aconteceu.',
-    link: 'https://datasus.saude.gov.br/transferencia-de-arquivos/',
-    textoLink: 'DATASUS — transferência de arquivos',
+    link: 'https://datasus.saude.gov.br/sistemas/',
+    textoLink: 'DATASUS — sistemas',
   },
   {
     ano: '2026',
@@ -102,8 +102,8 @@ const EVENTOS = [
     ],
     prontuario:
       'O prontuário do serviço guarda o resultado do exame, a evolução e as orientações. O SIA registra a produção para pagamento.',
-    link: 'https://datasus.saude.gov.br/transferencia-de-arquivos/',
-    textoLink: 'DATASUS — transferência de arquivos',
+    link: 'https://datasus.saude.gov.br/sistemas/',
+    textoLink: 'DATASUS — sistemas',
   },
   {
     ano: '2026',
