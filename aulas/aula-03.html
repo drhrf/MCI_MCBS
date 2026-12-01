@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aula 3 · Tipos de pesquisa, estrutura de trabalhos e busca bibliográfica · Metodologia Científica I</title>
+  <meta name="description" content="Pesquisa quantitativa e qualitativa, desenhos de estudo, estrutura IMRaD, bases de dados, PICO e busca booleana.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/widgets.css">
+  <script>
+    (function () {
+      try {
+        var tema = localStorage.getItem('mci.tema');
+        if (tema !== 'claro' && tema !== 'escuro') {
+          tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+        }
+        document.documentElement.dataset.tema = tema;
+      } catch (e) { /* tema claro por padrão */ }
+    })();
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js" integrity="sha384-LxfWGZyh6PaLjBRPf7NWiEYs9Mn0UQ6ZmqbLLZhxlOBBNWF2a2K0Pfc5efkrNnhQ" crossorigin="anonymous"></script>
+</head>
+<body data-aula="aula-03">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="masthead"></header>
+
+  <main id="conteudo" class="pagina pagina--aula" tabindex="-1">
+
+    <header class="cabecalho-aula">
+      <p class="rotulo">Aula 3</p>
+      <h1>Tipos de pesquisa, estrutura de trabalhos acadêmicos e busca bibliográfica</h1>
+      <p class="meta-aula">
+        <span data-data-aula>18 de março de 2026</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-estudo-aula>60–90 min de estudo</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-responsavel-aula>Prof. Hércules Rezende Freitas</span>
+      </p>
+    </header>
+
+    <section class="objetivos" aria-labelledby="titulo-objetivos">
+      <h2 id="titulo-objetivos">Objetivos de aprendizagem</h2>
+      <ol>
+        <li>Distinguir pesquisa quantitativa e qualitativa e reconhecer o que cada abordagem responde.</li>
+        <li>Classificar desenhos quantitativos a partir da intervenção e da temporalidade.</li>
+        <li>Identificar as partes do IMRaD e a diferença entre monografia, dissertação, tese e artigo.</li>
+        <li>Transformar um tema em pergunta pesquisável com PICO e montar uma busca com operadores booleanos.</li>
+        <li>Escolher bases de dados adequadas e reconhecer os limites de cada uma.</li>
+      </ol>
+    </section>
+
+    <div class="gancho">
+      <p>
+        “Café faz bem ao coração?” A pergunta parece simples, mas ainda não é
+        pesquisável: falta dizer em quem, qual exposição, comparada a quê e qual
+        desfecho. Sem esses elementos, uma busca devolve milhares de artigos e
+        nenhuma resposta clara. A primeira tarefa do pesquisador é transformar a
+        curiosidade em uma pergunta que possa ser respondida com um desenho e uma
+        busca.
+      </p>
+    </div>
+
+    <section class="secao" aria-labelledby="sec-3-1">
+      <h2 id="sec-3-1"><span class="num-sec">3.1</span> Quantitativa, qualitativa ou as duas</h2>
+
+      <p>
+        A pesquisa <strong>quantitativa</strong> mede. Ela pergunta “quanto”, “com que
+        frequência” e “qual a associação entre” variáveis. Um inquérito de prevalência,
+        um ensaio clínico e um estudo de coorte são exemplos. A pesquisa
+        <strong>qualitativa</strong> busca compreender experiências, significados e
+        processos. Ela pergunta como as pessoas vivem uma situação, por que uma prática
+        se organiza de determinada forma e que sentidos circulam em um serviço. Entrevistas,
+        grupos focais e observação participante são métodos comuns.
+      </p>
+
+      <p>
+        As duas abordagens não formam uma hierarquia. Um estudo qualitativo não é um
+        estudo quantitativo com menos números, e um estudo quantitativo não é
+        automaticamente mais objetivo. A escolha depende da pergunta. Muitas pesquisas
+        em saúde combinam as duas: a parte qualitativa ajuda a entender por que uma
+        intervenção funciona ou falha; a quantitativa mede a extensão do fenômeno.
+        Quando as duas se integram no mesmo projeto, fala-se em métodos mistos.
+      </p>
+
+      <aside class="nota" id="nota-3-1">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 1.</span> Quantitativo e qualitativo não
+            descrevem o instrumento, e sim a lógica da pergunta. Uma entrevista pode
+            gerar contagens, e um questionário pode conter perguntas abertas. O que
+            define a abordagem é o tipo de inferência que o estudo quer sustentar.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-3-2">
+      <h2 id="sec-3-2"><span class="num-sec">3.2</span> Da pergunta ao desenho</h2>
+
+      <p>
+        Os desenhos quantitativos se organizam por duas perguntas: o pesquisador
+        atribui a exposição? e o estudo acompanha os participantes no tempo? Quando há
+        intervenção atribuída pelo pesquisador, o estudo é experimental. Quando não há,
+        é observacional. A temporalidade separa o que mede prevalência no mesmo momento
+        do que acompanha a ocorrência de desfechos ao longo do tempo.
+      </p>
+
+      <p>
+        Nenhum desenho é melhor em tudo. O ensaio randomizado é forte para causalidade,
+        mas pode ser caro e pouco representativo da rotina. O transversal é rápido para
+        descrever prevalência, mas não estabelece ordem temporal. O caso-controle é
+        eficiente para doenças raras, mas depende da memória e da escolha dos controles.
+        A pergunta define o desenho possível; o relato precisa deixar claro o que ele
+        permite concluir.
+      </p>
+
+      <figure class="figura" id="fig-3-1">
+        <div data-widget="da-pergunta-ao-desenho" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 3.1</span>
+          Fluxograma de decisão entre ensaio randomizado, quase-experimento, coorte,
+          caso-controle e transversal. O cartão do desenho indicado fica em destaque.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        A primeira pergunta separa intervenção de observação; a segunda separa o
+        acompanhamento no tempo do retrato instantâneo. Na coorte, parte-se da
+        exposição; no caso-controle, do desfecho. Trocar a ordem muda o desenho e a
+        medida de associação adequada.
+      </p>
+
+      <aside class="nota" id="nota-3-2">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 2.</span> “Experimental” não significa
+            necessariamente com seres humanos. Um experimento pode ser feito em células,
+            animais ou modelos computacionais. O que o define é a manipulação de uma
+            condição pelo pesquisador.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-3-3">
+      <h2 id="sec-3-3"><span class="num-sec">3.3</span> Do trabalho acadêmico ao artigo</h2>
+
+      <p>
+        Monografia, dissertação, tese e artigo não são o mesmo gênero com nomes
+        diferentes. Eles mudam de público, extensão e exigência de originalidade. A
+        monografia costuma concluir a graduação ou a especialização; a dissertação
+        pertence ao mestrado; a tese, ao doutorado. O artigo é a comunicação em
+        periódico, submetida a revisão por pares e organizada, em geral, no formato
+        IMRaD.
+      </p>
+
+      <div class="tabela-wrap">
+        <table class="tabela">
+          <caption>Gêneros acadêmicos e o que se espera de cada um. As regras da instituição e da revista sempre prevalecem.</caption>
+          <thead>
+            <tr><th>Tipo</th><th>Onde aparece</th><th>Traço principal</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Monografia</th><td>Graduação e especialização</td><td>Um tema delimitado, com orientação; pode ser revisão ou pesquisa original.</td></tr>
+            <tr><th scope="row">Dissertação</th><td>Mestrado</td><td>Pesquisa com método explicitado e contribuição original para a área.</td></tr>
+            <tr><th scope="row">Tese</th><td>Doutorado</td><td>Contribuição original e robusta, defendida publicamente.</td></tr>
+            <tr><th scope="row">Artigo</th><td>Periódico científico</td><td>Comunicação breve, revisão por pares e estrutura IMRaD na maioria das áreas.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        A estrutura IMRaD não é uma receita de escrita, e sim uma forma de o leitor
+        encontrar o que procura: a pergunta na Introdução, o procedimento nos Métodos,
+        os achados nos Resultados e a interpretação na Discussão. Um leitor experiente
+        lê os métodos antes de acreditar nos resultados. A ordem do relato não precisa
+        corresponder à ordem cronológica em que o trabalho foi feito.
+      </p>
+
+      <figure class="figura" id="fig-3-2">
+        <div data-widget="montador-imrad" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 3.2</span>
+          Parágrafos de um artigo fictício sobre adesão à hipertensão para organizar em
+          Introdução, Métodos, Resultados e Discussão.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        A Introdução justifica e delimita; os Métodos permitem repetir; os Resultados
+        relatam sem interpretar; a Discussão compara, explica e reconhece limites.
+        Quando um parágrafo parece caber em duas seções, pergunte o que ele faz pelo
+        leitor: ele introduz, descreve o procedimento, mostra um achado ou interpreta?
+      </p>
+
+      <aside class="nota" id="nota-3-3">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 3.</span> O IMRaD é o formato mais comum em
+            revistas biomédicas, mas não é universal. Revisões sistemáticas seguem
+            diretrizes próprias (PRISMA), relatos de caso têm outra estrutura e
+            pesquisas qualitativas usam critérios específicos (COREQ). Leia as
+            instruções do periódico antes de escrever.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-3-4">
+      <h2 id="sec-3-4"><span class="num-sec">3.4</span> Onde buscar</h2>
+
+      <p>
+        Não existe uma base que contenha tudo. O PubMed/MEDLINE é a referência em
+        biomedicina e usa o vocabulário MeSH. A Scopus e a Web of Science cobrem várias
+        áreas e trazem métricas de citação; o acesso depende da assinatura da
+        instituição. O ClinicalTrials.gov e o ReBEC registram ensaios clínicos, incluindo
+        estudos que ainda não foram publicados. O Google Scholar é amplo e fácil, mas
+        pouco transparente: a mesma busca pode devolver resultados diferentes depois, e
+        não há controle de qualidade equivalente ao de uma base indexada.
+      </p>
+
+      <div class="tabela-wrap">
+        <table class="tabela">
+          <caption>Bases e registros citados nesta aula. A escolha depende da pergunta, do acesso institucional e do tipo de estudo.</caption>
+          <thead>
+            <tr><th>Fonte</th><th>Cobertura</th><th>Uso típico</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer">PubMed/MEDLINE</a></th><td>Biomedicina</td><td>Busca com MeSH, filtros e leitura de resumos.</td></tr>
+            <tr><th scope="row"><a href="https://www.scopus.com/" target="_blank" rel="noopener noreferrer">Scopus</a></th><td>Multidisciplinar</td><td>Citações e cobertura ampliada; exige assinatura.</td></tr>
+            <tr><th scope="row"><a href="https://www.webofscience.com/" target="_blank" rel="noopener noreferrer">Web of Science</a></th><td>Multidisciplinar</td><td>Citações e análise de periódicos; exige assinatura.</td></tr>
+            <tr><th scope="row"><a href="https://clinicaltrials.gov/" target="_blank" rel="noopener noreferrer">ClinicalTrials.gov</a></th><td>Ensaios clínicos</td><td>Protocolos e resultados registrados.</td></tr>
+            <tr><th scope="row"><a href="https://ensaiosclinicos.gov.br/" target="_blank" rel="noopener noreferrer">ReBEC</a></th><td>Ensaios no Brasil</td><td>Registro brasileiro de estudos clínicos.</td></tr>
+            <tr><th scope="row"><a href="https://bvsalud.org/" target="_blank" rel="noopener noreferrer">BVS/LILACS</a></th><td>América Latina</td><td>Literatura regional e em português.</td></tr>
+            <tr><th scope="row"><a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer">Google Scholar</a></th><td>Amplo, pouco transparente</td><td>Busca inicial e localização de textos completos.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Uma busca não termina na primeira lista. Os artigos encontrados levam a outros
+        por meio das referências (busca para trás) e das citações (busca para frente).
+        Gerenciadores de referência ajudam a guardar, deduplicar e citar. O critério de
+        inclusão e a data da busca devem ser registrados: sem isso, a busca não é
+        reproduzível.
+      </p>
+
+      <aside class="nota" id="nota-3-4">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 4.</span> Revisão de literatura não é o mesmo
+            que revisão sistemática. A revisão narrativa seleciona e interpreta o que o
+            autor considera relevante. A sistemática segue um protocolo explícito,
+            critérios de inclusão e uma estratégia reprodutível. As duas podem ser
+            úteis, mas respondem a perguntas diferentes.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-3-5">
+      <h2 id="sec-3-5"><span class="num-sec">3.5</span> Operadores booleanos</h2>
+
+      <p>
+        AND restringe; OR amplia; NOT exclui. A armadilha mais comum é ligar sinônimos
+        com AND. “Hipertensão AND pressão alta” não recupera mais: exige que as duas
+        expressões apareçam no mesmo registro, quando uma costuma bastar. Sinônimos do
+        mesmo conceito vão com OR dentro de um bloco; os blocos de conceitos diferentes
+        se ligam com AND. O diagrama mostra o que cada operador recupera em um universo
+        fictício de 100 referências.
+      </p>
+
+      <figure class="figura" id="fig-3-3">
+        <div data-widget="busca-booleana" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 3.3</span>
+          Construtor de busca com dois termos e os operadores E, OU e NÃO. O diagrama de
+          Venn mostra o conjunto recuperado; o botão leva a string ao PubMed.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        A interseção é o que os dois conjuntos têm em comum; a união inclui tudo o que
+        está em pelo menos um deles; o NÃO retira do conjunto A os registros que também
+        estão em B. A busca no PubMed usa aspas para expressões e parênteses para
+        agrupar blocos. Revise a string antes de executá-la: um parêntese mal colocado
+        muda o conjunto inteiro.
+      </p>
+
+      <aside class="nota" id="nota-3-5">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 5.</span> O vocabulário controlado também
+            ajuda. No PubMed, o MeSH descreve o assunto do artigo com termos padronizados;
+            na BVS, o DeCS cumpre papel semelhante em português. Combinar termos livres
+            com termos controlados costuma recuperar mais do que usar só um dos dois.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-3-6">
+      <h2 id="sec-3-6"><span class="num-sec">3.6</span> A pergunta em PICO</h2>
+
+      <p>
+        PICO organiza a pergunta em População, Intervenção, Comparação e Desfecho. Nem
+        todo estudo tem os quatro elementos: uma pesquisa descritiva pode não ter
+        comparação. O exercício de preencher os campos força a dizer quem, o que, contra
+        o quê e para qual resultado. A partir daí, a busca fica mais precisa e o desenho
+        possível aparece com mais clareza.
+      </p>
+
+      <figure class="figura" id="fig-3-4">
+        <div data-widget="construtor-pico" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 3.4</span>
+          Construtor PICO: preencha os campos e veja uma sugestão de busca. A string
+          principal combina população e intervenção; a comparação fica como variação.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Uma pergunta PICO bem delimitada já sugere o desenho. Se a intervenção é
+        atribuída pelo pesquisador, surge o ensaio; se o estudo parte da exposição e
+        acompanha o desfecho, surge a coorte. A comparação também indica o contraste que
+        o resultado precisa medir. Sem ela, “melhorar” pode significar qualquer coisa.
+      </p>
+
+      <aside class="nota" id="nota-3-6">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 6.</span> Em algumas perguntas, o formato
+            muda: para estudos qualitativos, PICO não se aplica bem. Para perguntas de
+            diagnóstico, acrescenta-se o teste índice e o padrão de referência; para
+            prognóstico, o tempo de seguimento. O princípio permanece: explicitar os
+            elementos que tornam a pergunta respondível.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="erros-comuns" aria-labelledby="titulo-erros">
+      <h2 id="titulo-erros">Erros comuns</h2>
+      <ol>
+        <li>
+          <strong>“Pesquisa qualitativa é pesquisa sem números.”</strong> A abordagem
+          qualitativa pode usar contagens, mas sua lógica é compreender significados e
+          processos. O que a define não é a ausência de números.
+        </li>
+        <li>
+          <strong>“Caso-controle e coorte são a mesma coisa, só mudam o nome.”</strong>
+          A coorte parte da exposição e observa o desfecho; o caso-controle parte do
+          desfecho e investiga a exposição. A direção muda a medida de associação.
+        </li>
+        <li>
+          <strong>“Para achar mais artigos, é só usar AND.”</strong> AND restringe.
+          Para ampliar, use OR entre sinônimos e termos relacionados; para excluir um
+          conceito, use NOT com cuidado.
+        </li>
+        <li>
+          <strong>“Google Scholar é suficiente para uma revisão séria.”</strong> Ele é
+          útil para começar, mas não é transparente nem reprodutível como uma base
+          indexada. Registre as bases, a data e a estratégia usadas.
+        </li>
+        <li>
+          <strong>“O artigo deve seguir a ordem em que a pesquisa foi feita.”</strong>
+          O IMRaD organiza o relato para o leitor. A pesquisa pode ter começado pela
+          discussão e voltado aos métodos; o texto não precisa contar essa cronologia.
+        </li>
+      </ol>
+    </section>
+
+    <section class="quiz" data-quiz="aula-03" aria-label="Verifique seu entendimento">
+      <noscript><p class="widget-erro">O quiz precisa de JavaScript.</p></noscript>
+    </section>
+
+    <section class="livro" data-livro="aula-03" aria-label="Aprofunde no livro">
+      <noscript><p class="widget-erro">As remissões ao livro precisam de JavaScript.</p></noscript>
+    </section>
+
+    <section class="bibliografia" data-bibliografia-aula aria-label="Bibliografia básica">
+      <noscript><p class="widget-erro">A bibliografia desta aula é montada a partir do cronograma.</p></noscript>
+    </section>
+
+    <div data-nav-aula></div>
+    <div class="conclusao" data-conclusao></div>
+
+  </main>
+
+  <footer class="rodape"></footer>
+
+  <script type="module" src="../assets/js/core/nav.js"></script>
+</body>
+</html>
