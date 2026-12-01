@@ -75,6 +75,7 @@ export function init(raiz) {
   abas.setAttribute('aria-label', 'Dimensões da qualidade');
 
   const painel = criar('div', 'qualidade-painel');
+  painel.id = 'qualidade-painel';
   painel.setAttribute('tabindex', '-1');
 
   const tabelaWrap = criar('div', 'tabela-wrap qualidade-tabela-wrap');

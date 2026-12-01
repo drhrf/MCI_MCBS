@@ -135,7 +135,8 @@ o widget e `tests/valores_esperados.md`.
 Cada página em `aulas/` segue a estrutura descrita no prompt do projeto:
 cabeçalho, objetivos, pergunta-gancho, seções com figura e formalização,
 erros comuns, quiz, remissões ao livro, bibliografia, navegação e marcação de
-aula concluída.
+aula concluída. A Aula 14 é a exceção: no lugar de um quiz próprio, usa o banco
+de questões que reúne os quizzes das Aulas 1 a 13.
 
 Para publicar uma aula nova:
 
