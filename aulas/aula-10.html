@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aula 10 · Visualização de dados · Metodologia Científica I</title>
+  <meta name="description" content="Quadros, tabelas e gráficos: o mesmo dado em várias formas, o quarteto de Anscombe, gráficos enganosos e como escolher a figura adequada.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/widgets.css">
+  <script>
+    (function () {
+      try {
+        var tema = localStorage.getItem('mci.tema');
+        if (tema !== 'claro' && tema !== 'escuro') {
+          tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+        }
+        document.documentElement.dataset.tema = tema;
+      } catch (e) { /* tema claro por padrão */ }
+    })();
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js" integrity="sha384-LxfWGZyh6PaLjBRPf7NWiEYs9Mn0UQ6ZmqbLLZhxlOBBNWF2a2K0Pfc5efkrNnhQ" crossorigin="anonymous"></script>
+</head>
+<body data-aula="aula-10">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="masthead"></header>
+
+  <main id="conteudo" class="pagina pagina--aula" tabindex="-1">
+
+    <header class="cabecalho-aula">
+      <p class="rotulo">Aula 10</p>
+      <h1>Visualização de dados: quadros, tabelas e gráficos</h1>
+      <p class="meta-aula">
+        <span data-data-aula>20 de maio de 2026</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-estudo-aula>60–90 min de estudo</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-responsavel-aula>Prof. Hércules Rezende Freitas</span>
+      </p>
+    </header>
+
+    <section class="objetivos" aria-labelledby="titulo-objetivos">
+      <h2 id="titulo-objetivos">Objetivos de aprendizagem</h2>
+      <ol>
+        <li>Escolher formas de visualização adequadas ao tipo de variável e à pergunta.</li>
+        <li>Reconhecer o que uma barra de médias esconde e o que os pontos revelam.</li>
+        <li>Explicar por que estatísticas iguais não garantem gráficos iguais.</li>
+        <li>Identificar truncamento de eixo, pizza e 3D como recursos que distorcem a leitura.</li>
+        <li>Decidir entre texto, tabela e gráfico para comunicar o mesmo resultado.</li>
+      </ol>
+    </section>
+
+    <div class="gancho">
+      <p>
+        Uma reportagem anuncia que a adesão ao tratamento “quase dobrou”. O gráfico ao lado começa o
+        eixo em 30% e transforma uma diferença de sete pontos em barras de alturas muito
+        diferentes. Os números estão corretos; a impressão, não. Um gráfico é uma afirmação sobre
+        os dados, e a forma escolhida decide o que o leitor vê primeiro.
+      </p>
+    </div>
+
+    <section class="secao" aria-labelledby="sec-10-1">
+      <h2 id="sec-10-1"><span class="num-sec">10.1</span> O mesmo dado, gráficos diferentes</h2>
+
+      <p>
+        Duas unidades têm a mesma média de pressão arterial. Se mostrarmos só duas barras de
+        médias, elas serão idênticas. Se mostrarmos os pacientes como pontos, aparece outra
+        história: em uma unidade, os valores se dividem em duas concentrações, com poucos pacientes
+        no meio. A média é a mesma; a distribuição, não. A barra resume o centro e apaga o resto.
+      </p>
+
+      <p>
+        O boxplot também pode esconder essa forma. Ele informa quartis, mediana e extremos, mas não
+        mostra que existem dois grupos dentro dos dados. O violino e o histograma são mais
+        reveladores quando a forma importa; os pontos individuais são os mais diretos de todos. A
+        escolha depende do que o leitor precisa comparar.
+      </p>
+
+      <figure class="figura" id="fig-10-1">
+        <div data-widget="mesmos-dados-graficos" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 10.1</span>
+          Os mesmos dois grupos de pressão sistólica em cinco formas: barras de médias, pontos
+          individuais, boxplot, violino e histograma. As médias são iguais (135 mmHg); a forma e a
+          dispersão não. Troque a forma no controle.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Comece pelas barras: elas são idênticas. Mude para pontos: a unidade A tem duas
+        concentrações; a B está mais junta. Passe pelo boxplot, pelo violino e pelo histograma e
+        veja quanto da forma cada um revela. A média não está errada; ela só não é a história
+        completa.
+      </p>
+
+      <p>
+        O quarteto de Anscombe leva a mesma ideia ao extremo. Quatro conjuntos diferentes têm média
+        de x, média de y, variâncias, correlação e reta de regressão praticamente iguais. Olhando
+        só as estatísticas, os quatro parecem o mesmo conjunto; olhando os gráficos, um é linear,
+        outro é curvo, outro tem um ponto extremo e outro tem todos os pontos numa coluna. Foi
+        justamente para mostrar os limites dos resumos numéricos que Anscombe publicou o exemplo
+        em 1973.
+      </p>
+
+      <figure class="figura" id="fig-10-2">
+        <div data-widget="anscombe" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 10.2</span>
+          Quarteto de Anscombe (1973). Quatro conjuntos com estatísticas quase idênticas e formas
+          completamente diferentes. A caixa mostra ou esconde as retas e as estatísticas; sem os
+          pontos, os resumos seriam praticamente indistinguíveis.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Compare as estatísticas dos quatro cartões: médias e correlação são quase as mesmas.
+        Desligue as retas e olhe os pontos: a forma muda em cada conjunto. Nenhum resumo numérico
+        substitui a inspeção dos dados; um gráfico bem feito mostra o que a tabela esconde.
+      </p>
+
+      <aside class="nota" id="nota-10-1">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 1.</span> Antes de escolher o gráfico, faça o gráfico
+            mais simples que responda à pergunta. Um diagrama de dispersão, um histograma ou um
+            conjunto de pontos costuma revelar mais do que uma figura elaborada.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-10-2">
+      <h2 id="sec-10-2"><span class="num-sec">10.2</span> Como um gráfico engana</h2>
+
+      <p>
+        A distorção mais comum é o eixo truncado. Em barras, a altura deve ser proporcional ao
+        valor desde zero; começar o eixo em 30% faz a diferença entre 42% e 35% parecer muito maior
+        do que é. Em uma linha de tempo, um eixo ampliado pode ser aceitável quando o interesse é a
+        variação e a escala está visível, mas a regra muda com o tipo de gráfico.
+      </p>
+
+      <p>
+        A pizza cria outra armadilha: ela representa partes de um todo. Comparar dois grupos
+        separados com fatias de uma mesma pizza inventa um todo que não existe. O 3D adiciona
+        profundidade, sombra e área; o olho lê volume onde havia comprimento. Área e ângulo são
+        mais difíceis de comparar do que posição e comprimento, e a perspectiva amplifica o erro.
+      </p>
+
+      <figure class="figura" id="fig-10-3">
+        <div data-widget="graficos-enganosos" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 10.3</span>
+          A mesma diferença de 7 pontos percentuais em quatro formas. As barras com eixo em zero
+          são a leitura honesta; o eixo truncado, a pizza e o 3D distorcem a percepção. Os valores
+          reais ficam escritos abaixo da figura.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Alterne entre as formas. No eixo truncado, 42% e 35% parecem muito distantes. Na pizza, os
+        dois grupos viram fatias de um todo que não existe. No 3D, a profundidade aumenta a
+        diferença percebida. Os números não mudaram em nenhuma das versões; só a leitura.
+      </p>
+
+      <aside class="nota" id="nota-10-2">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 2.</span> Eixo de barras em zero, eixos rotulados,
+            unidades explícitas, escalas comparáveis e legendas próximas do que descrevem. Nenhuma
+            dessas regras é decoração: cada uma impede uma leitura errada.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-10-3">
+      <h2 id="sec-10-3"><span class="num-sec">10.3</span> Quadro, tabela ou gráfico?</h2>
+
+      <p>
+        Texto, tabela e gráfico não competem; respondem a necessidades diferentes. O texto conduz
+        o raciocínio e destaca o ponto principal. A tabela preserva números exatos e permite
+        comparações detalhadas. O gráfico mostra padrões, diferenças e tendências de forma rápida.
+        A mesma informação pode passar pelos três, e a escolha depende do que o leitor precisa
+        fazer com ela.
+      </p>
+
+      <figure class="figura" id="fig-10-4">
+        <div data-widget="quadro-tabela-grafico" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 10.4</span>
+          A mesma informação sobre adesão por faixa etária em texto, tabela e gráfico. Alterne
+          entre os formatos e leia o guia: cada um tem um uso, e nenhum é sempre superior.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        O texto destaca a tendência; a tabela permite conferir os valores exatos; o gráfico mostra
+        a subida com a idade em uma olhada. Em um artigo, a escolha depende da pergunta: um único
+        número importante pede frase; muitos números, tabela; um padrão, gráfico.
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-10-4">
+      <h2 id="sec-10-4"><span class="num-sec">10.4</span> Escolhendo a figura</h2>
+
+      <p>
+        A primeira pergunta não é “qual é o gráfico mais bonito?”, mas “o que o leitor precisa
+        comparar?”. O tipo das variáveis reduz as opções. Uma variável qualitativa pede contagens
+        ou proporções; uma quantitativa pede a distribuição; duas quantitativas pedem dispersão;
+        uma qualitativa com uma quantitativa pede a comparação de distribuições entre grupos.
+      </p>
+
+      <figure class="figura" id="fig-10-5">
+        <div data-widget="escolha-do-grafico" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 10.5</span>
+          Guia de escolha por tipo de variável. Selecione o cenário e leia as formas adequadas; a
+          decisão final continua dependendo da pergunta e do que se quer mostrar.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        O guia sugere famílias de gráficos, não uma resposta única. Em qualquer cenário, evite
+        esconder a distribuição atrás de uma média, use rótulos diretos e não dependa só da cor.
+        Um gráfico com muitos recursos pode ser mais difícil de ler do que um simples.
+      </p>
+
+      <aside class="nota" id="nota-10-3">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 3.</span> Cor não deve ser o único canal: use também
+            forma, traço ou rótulo. A paleta Okabe–Ito deste site é uma opção para séries
+            categóricas; a cor de destaque fica para o que o leitor deve manipular ou encontrar.
+          </p>
+        </div>
+      </aside>
+
+      <p>
+        Ao revisar uma figura, faça três perguntas: a pergunta do estudo aparece nela? Os eixos,
+        unidades e rótulos permitem ler os valores sem adivinhar? A forma escolhida mostra a
+        distribuição quando ela importa? Se as três respostas forem sim, a figura provavelmente
+        está honesta e útil.
+      </p>
+    </section>
+
+    <section class="erros-comuns" aria-labelledby="titulo-erros">
+      <h2 id="titulo-erros">Erros comuns</h2>
+      <ol>
+        <li>
+          <strong>“O gráfico fala por si.”</strong> Toda figura é uma escolha. Eixos, escalas,
+          agrupamentos e cores mudam a leitura; o autor precisa justificar as escolhas.
+        </li>
+        <li>
+          <strong>“Barras de médias mostram a distribuição.”</strong> Mostram só o centro. Dois
+          grupos com a mesma média podem ter formas completamente diferentes.
+        </li>
+        <li>
+          <strong>“Estatísticas iguais significam dados iguais.”</strong> O quarteto de Anscombe é
+          o contraexemplo clássico: médias, variâncias e correlação quase iguais, formas distintas.
+        </li>
+        <li>
+          <strong>“Truncar o eixo é sempre errado.”</strong> Em uma linha de tempo, ampliar uma
+          faixa pode ser útil se a escala estiver visível. Em barras, o comprimento deve começar em
+          zero; o truncamento distorce a magnitude.
+        </li>
+        <li>
+          <strong>“Pizza serve para qualquer comparação.”</strong> A pizza representa partes de um
+          todo. Para comparar grupos separados, use barras, pontos ou uma tabela.
+        </li>
+      </ol>
+    </section>
+
+    <section class="quiz" data-quiz="aula-10" aria-label="Verifique seu entendimento">
+      <noscript><p class="widget-erro">O quiz precisa de JavaScript.</p></noscript>
+    </section>
+
+    <section class="livro" data-livro="aula-10" aria-label="Aprofunde no livro">
+      <noscript><p class="widget-erro">As remissões ao livro precisam de JavaScript.</p></noscript>
+    </section>
+
+    <section class="bibliografia" data-bibliografia-aula aria-label="Bibliografia básica">
+      <noscript><p class="widget-erro">A bibliografia desta aula é montada a partir do cronograma.</p></noscript>
+    </section>
+
+    <div data-nav-aula></div>
+    <div class="conclusao" data-conclusao></div>
+
+  </main>
+
+  <footer class="rodape"></footer>
+
+  <script type="module" src="../assets/js/core/nav.js"></script>
+</body>
+</html>
