@@ -1,0 +1,157 @@
+{
+  "aula": 1,
+  "titulo": "Verifique seu entendimento",
+  "introducao": "Seis situações para distinguir concepções de conhecimento, etapas do ciclo, falseabilidade e formas de raciocínio.",
+  "questoes": [
+    {
+      "enunciado": "Uma equipe afirma que o conhecimento seguro deve ser deduzido de princípios que a razão reconhece como evidentes, sem confiar nos sentidos. Qual concepção essa posição representa?",
+      "alternativas": [
+        {
+          "texto": "Empirismo.",
+          "correta": false,
+          "explicacao": "O empirismo valoriza a experiência e a observação como base do conhecimento. Aqui a equipe desconfia justamente dos sentidos."
+        },
+        {
+          "texto": "Construtivismo.",
+          "correta": false,
+          "explicacao": "O construtivismo destaca a construção do conhecimento na interação entre sujeito e objeto, não a dedução a partir de princípios evidentes."
+        },
+        {
+          "texto": "Racionalismo.",
+          "correta": true,
+          "explicacao": "A confiança na razão e a desconfiança dos sentidos são marcas do racionalismo. A geometria de Descartes é o exemplo clássico de conhecimento deduzido de princípios."
+        },
+        {
+          "texto": "Falsificacionismo.",
+          "correta": false,
+          "explicacao": "O falsificacionismo é um critério sobre hipóteses científicas, não uma concepção sobre a origem do conhecimento. Ele pergunta se a hipótese pode ser contrariada por um teste."
+        }
+      ]
+    },
+    {
+      "enunciado": "No ciclo hipotético-dedutivo, o que vem imediatamente depois da formulação de uma hipótese?",
+      "alternativas": [
+        {
+          "texto": "A publicação dos resultados.",
+          "correta": false,
+          "explicacao": "A publicação vem depois do estudo, não logo após a hipótese. Antes dela, é preciso derivar uma consequência observável e testá-la."
+        },
+        {
+          "texto": "A predição de uma consequência observável.",
+          "correta": true,
+          "explicacao": "A hipótese precisa gerar uma predição: um resultado que deveria ocorrer se ela fosse verdadeira. Sem essa ponte, não há o que testar."
+        },
+        {
+          "texto": "A escolha do título do artigo.",
+          "correta": false,
+          "explicacao": "O título é uma decisão de comunicação e não uma etapa do raciocínio científico. A etapa seguinte é a predição testável."
+        },
+        {
+          "texto": "A generalização indutiva dos casos observados.",
+          "correta": false,
+          "explicacao": "A indução pode ter ajudado a gerar a hipótese, mas o ciclo segue para a dedução de uma consequência observável, não para outra generalização."
+        }
+      ]
+    },
+    {
+      "enunciado": "Um estudante testa 2-4-6, 4-6-8 e 10-12-14 e conclui que a regra oculta é “números pares em ordem crescente”. Por que essa conclusão é fraca?",
+      "alternativas": [
+        {
+          "texto": "Porque ele só testou casos que a hipótese já previa como válidos, em vez de tentar refutá-la.",
+          "correta": true,
+          "explicacao": "Todos os testes confirmaram a hipótese. A regra verdadeira também admite 1, 5 e 9; só um caso como esse poderia mostrar que a hipótese dos pares é estreita."
+        },
+        {
+          "texto": "Porque ele fez testes demais e deveria ter parado no primeiro.",
+          "correta": false,
+          "explicacao": "O problema não é o número de testes, mas o tipo: todos foram escolhidos para confirmar a mesma ideia. Mais testes do mesmo tipo não ampliam o conhecimento."
+        },
+        {
+          "texto": "Porque a regra verdadeira é que a soma dos três números é 12.",
+          "correta": false,
+          "explicacao": "A regra verdadeira é mais ampla: três números inteiros em ordem crescente. A soma 12 não é o critério."
+        },
+        {
+          "texto": "Porque três testes são sempre uma amostra pequena demais em qualquer pesquisa.",
+          "correta": false,
+          "explicacao": "O tamanho importa, mas o problema central é a estratégia de teste. Mesmo muitos testes que só confirmam a hipótese deixam de investigar as alternativas."
+        }
+      ]
+    },
+    {
+      "enunciado": "Qual das afirmações abaixo é uma hipótese científica falseável?",
+      "alternativas": [
+        {
+          "texto": "Toda doença tem uma causa espiritual que a ciência não pode medir.",
+          "correta": false,
+          "explicacao": "A afirmação se protege de qualquer teste: se a causa não pode ser medida, nenhum resultado pode contrariá-la."
+        },
+        {
+          "texto": "O universo conspira a favor de quem tem coragem.",
+          "correta": false,
+          "explicacao": "Não há resultado observável que possa derrubar essa frase. Ela pode ser inspiradora, mas não é uma hipótese testável."
+        },
+        {
+          "texto": "O tratamento funciona quando o paciente acredita que vai funcionar.",
+          "correta": false,
+          "explicacao": "Sem especificar como o efeito será medido e que resultado o contrariaria, a afirmação é vaga demais. “Acreditar” e “funcionar” precisam de definições observáveis."
+        },
+        {
+          "texto": "Pacientes que recebem o medicamento X terão pressão arterial média menor após oito semanas do que o grupo placebo.",
+          "correta": true,
+          "explicacao": "A afirmação especifica grupo, desfecho, prazo e comparação. Um resultado sem diferença, ou com diferença no sentido oposto, a contrariaria."
+        }
+      ]
+    },
+    {
+      "enunciado": "Uma equipe parte da hipótese “se a água do bebedouro está contaminada, então as crianças que beberam dela devem ter mais diarreia” e conclui que, entre as crianças que beberam, deve haver mais casos. Que forma de raciocínio a equipe usou?",
+      "alternativas": [
+        {
+          "texto": "Indução, porque partiu de casos particulares.",
+          "correta": false,
+          "explicacao": "A indução iria dos casos observados para uma regra geral. Aqui a equipe parte de uma hipótese geral e deriva uma consequência particular."
+        },
+        {
+          "texto": "Abdução, porque escolheu a explicação mais plausível.",
+          "correta": false,
+          "explicacao": "A abdução proporia a hipótese diante de um achado. Neste trecho, a hipótese já está dada; o que se faz é derivar dela uma previsão."
+        },
+        {
+          "texto": "Dedução, porque derivou uma consequência particular de uma premissa geral.",
+          "correta": true,
+          "explicacao": "O raciocínio vai do geral para o particular: se a hipótese é verdadeira, então um grupo específico deve apresentar o padrão previsto."
+        },
+        {
+          "texto": "Analogia, porque comparou dois grupos diferentes.",
+          "correta": false,
+          "explicacao": "A analogia compara situações semelhantes para sugerir uma conclusão. O trecho descreve uma implicação lógica entre hipótese e previsão."
+        }
+      ]
+    },
+    {
+      "enunciado": "Um pesquisador quer avaliar se um novo exame detecta uma doença. Ele inclui apenas pacientes que já têm o diagnóstico confirmado e verifica que o exame é positivo em todos eles. Qual é o problema dessa estratégia?",
+      "alternativas": [
+        {
+          "texto": "Nenhum, porque todos os doentes tiveram resultado positivo.",
+          "correta": false,
+          "explicacao": "O resultado mostra apenas que o exame é positivo entre os doentes. Não avalia se ele também é positivo entre pessoas sem a doença."
+        },
+        {
+          "texto": "Ela não avalia os falsos positivos, porque não inclui pessoas sem a doença.",
+          "correta": true,
+          "explicacao": "Para saber se o exame distingue doentes de não doentes, é preciso incluir os dois grupos. Testar só os doentes confirma a hipótese sem dar chance de refutá-la."
+        },
+        {
+          "texto": "O tamanho da amostra é sempre pequeno quando só há doentes.",
+          "correta": false,
+          "explicacao": "O número de participantes pode ser grande; o problema é a composição da amostra, não necessariamente o tamanho."
+        },
+        {
+          "texto": "A sensibilidade não pode ser calculada em pacientes doentes.",
+          "correta": false,
+          "explicacao": "A sensibilidade é justamente a proporção de positivos entre os doentes. O que falta é a avaliação dos não doentes, necessária para estimar a especificidade e os falsos positivos."
+        }
+      ]
+    }
+  ]
+}

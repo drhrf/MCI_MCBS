@@ -2107,3 +2107,436 @@ input[type="range"]:disabled {
     display: table-cell;
   }
 }
+
+/* ==========================================================================
+   Aula 1 — jogo 2-4-6, ciclo, concepções e formas de raciocínio
+   ========================================================================== */
+
+.jogo246 {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.jogo246-intro {
+  max-width: 36rem;
+}
+
+.jogo246-hipotese {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.8rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--cor-fio);
+  border-bottom: 1px solid var(--cor-fio);
+  font-family: var(--fonte-ui);
+}
+
+.jogo246-hipotese label {
+  font-size: 0.78rem;
+  color: var(--cor-tinta-2);
+}
+
+.jogo246-select {
+  flex: 1 1 16rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--cor-fio-forte);
+  border-radius: var(--raio);
+  background: var(--cor-papel);
+  color: var(--cor-tinta);
+  font-family: var(--fonte-ui);
+  font-size: 0.82rem;
+}
+
+.jogo246-campos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.jogo246-campo {
+  display: grid;
+  gap: 0.25rem;
+  flex: 0 1 7.5rem;
+}
+
+.jogo246-campo input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--cor-fio-forte);
+  border-radius: var(--raio);
+  background: transparent;
+  color: var(--cor-tinta);
+  font-family: var(--fonte-ui);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.jogo246-form {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.jogo246-contador {
+  margin: 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+  color: var(--cor-tinta-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.jogo246-feedback {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.jogo246-revelacao {
+  padding: 0.9rem 1rem;
+  border-left: 2px solid var(--cor-acento);
+  background: var(--cor-lavagem);
+}
+
+.jogo246-regra {
+  font-weight: 650;
+}
+
+.jogo246-licao {
+  font-size: 0.92rem;
+}
+
+.jogo246-historico {
+  overflow-x: auto;
+}
+
+.jogo246-tabela {
+  width: 100%;
+}
+
+.ciclo {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.ciclo-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
+
+.ciclo-topo .rotulo {
+  margin: 0;
+}
+
+.ciclo-status {
+  margin: 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+  color: var(--cor-tinta-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.ciclo-passos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--cor-fio-forte);
+}
+
+.ciclo-passo {
+  display: flex;
+  gap: 0.9rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--cor-fio);
+}
+
+.ciclo-numero {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--cor-fio-forte);
+  border-radius: 50%;
+  font-family: var(--fonte-ui);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--cor-tinta-2);
+}
+
+.ciclo-passo--atual .ciclo-numero {
+  border-color: var(--cor-acento);
+  background: var(--cor-acento);
+  color: var(--cor-papel);
+}
+
+.ciclo-corpo {
+  min-width: 0;
+}
+
+.ciclo-titulo {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+.ciclo-texto {
+  margin: 0;
+}
+
+.ciclo-pergunta {
+  margin: 0.45rem 0 0;
+  padding-left: 0.8rem;
+  border-left: 1px solid var(--cor-fio-forte);
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+  color: var(--cor-tinta-2);
+}
+
+.concepcoes {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.concepcoes-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
+
+.concepcoes-topo .rotulo {
+  margin: 0;
+}
+
+.concepcoes-painel {
+  display: grid;
+  gap: 1rem;
+}
+
+.concepcoes-cartoes {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.concepcao-cartao {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--cor-fio-forte);
+  border-radius: var(--raio);
+  background: transparent;
+  color: var(--cor-tinta);
+  font: inherit;
+  font-size: 0.92rem;
+  text-align: left;
+  cursor: grab;
+}
+
+.concepcao-cartao:hover {
+  border-color: var(--cor-tinta-3);
+}
+
+.concepcao-cartao:focus-visible {
+  outline: 2px solid var(--cor-acento);
+  outline-offset: 2px;
+}
+
+.concepcao-cartao--selecionado {
+  border-color: var(--cor-acento);
+  background: var(--cor-lavagem);
+}
+
+.concepcao-cartao--arrastando {
+  opacity: 0.6;
+}
+
+.concepcao-cartao:disabled {
+  cursor: default;
+}
+
+.concepcao-cartao--correta {
+  border-left: 3px solid var(--fig-verde);
+}
+
+.concepcao-cartao--errada {
+  border-left: 3px solid var(--cor-acento);
+}
+
+.concepcao-marca {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--fonte-ui);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cor-tinta-3);
+}
+
+.concepcoes-bancadas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.concepcao-bancada {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 11rem;
+  padding: 0.75rem;
+  border-top: 2px solid var(--cor-fio-forte);
+  background: transparent;
+}
+
+.concepcao-bancada--alvo {
+  background: var(--cor-lavagem);
+  border-top-color: var(--cor-acento);
+}
+
+.concepcao-titulo {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.concepcao-descricao {
+  margin: 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--cor-tinta-3);
+}
+
+.concepcao-lista {
+  display: grid;
+  gap: 0.4rem;
+  flex: 1;
+}
+
+.concepcao-colocar {
+  width: 100%;
+}
+
+.concepcoes-resumo {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--cor-fio-forte);
+}
+
+.raciocinios {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.raciocinios-cenario {
+  margin: 0;
+}
+
+.raciocinios-abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  border-bottom: 1px solid var(--cor-fio-forte);
+  padding-bottom: 0.45rem;
+}
+
+.raciocinio-aba {
+  display: grid;
+  gap: 0.1rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--cor-fio);
+  border-radius: var(--raio);
+  background: transparent;
+  color: var(--cor-tinta-2);
+  font-family: var(--fonte-ui);
+  text-align: left;
+  cursor: pointer;
+}
+
+.raciocinio-aba:hover {
+  border-color: var(--cor-tinta-3);
+  color: var(--cor-tinta);
+}
+
+.raciocinio-aba--ativa {
+  border-color: var(--cor-acento);
+  background: var(--cor-lavagem);
+  color: var(--cor-tinta);
+}
+
+.raciocinio-aba:focus-visible {
+  outline: 2px solid var(--cor-acento);
+  outline-offset: 2px;
+}
+
+.raciocinio-aba-rotulo {
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.raciocinio-aba-resumo {
+  font-size: 0.66rem;
+  color: var(--cor-tinta-3);
+}
+
+.raciocinios-painel {
+  display: grid;
+  gap: 0.7rem;
+  padding-top: 0.3rem;
+}
+
+.raciocinio-titulo {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.raciocinio-bloco {
+  display: grid;
+  gap: 0.15rem;
+  padding-left: 0.8rem;
+  border-left: 1px solid var(--cor-fio);
+}
+
+.raciocinio-rotulo {
+  margin: 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cor-tinta-3);
+}
+
+@media (max-width: 52em) {
+  .concepcoes-bancadas {
+    grid-template-columns: 1fr;
+  }
+
+  .concepcao-bancada {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 40em) {
+  .jogo246-campo {
+    flex: 1 1 5rem;
+  }
+
+  .raciocinios-abas {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .jogo246 .tabela--widget th:nth-child(2),
+  .jogo246 .tabela--widget td:nth-child(2),
+  .jogo246 .tabela--widget th:nth-child(3),
+  .jogo246 .tabela--widget td:nth-child(3) {
+    display: table-cell;
+  }
+}

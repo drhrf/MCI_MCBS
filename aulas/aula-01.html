@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aula 1 · Metodologia científica e a construção do conhecimento · Metodologia Científica I</title>
+  <meta name="description" content="Racionalismo, empirismo e construtivismo; o ciclo hipotético-dedutivo, a falseabilidade de Popper e as formas de raciocínio científico.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/widgets.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+  <script>
+    (function () {
+      try {
+        var tema = localStorage.getItem('mci.tema');
+        if (tema !== 'claro' && tema !== 'escuro') {
+          tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+        }
+        document.documentElement.dataset.tema = tema;
+      } catch (e) { /* tema claro por padrão */ }
+    })();
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+</head>
+<body data-aula="aula-01">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="masthead"></header>
+
+  <main id="conteudo" class="pagina pagina--aula" tabindex="-1">
+
+    <header class="cabecalho-aula">
+      <p class="rotulo">Aula 1</p>
+      <h1>Metodologia científica e a construção do conhecimento</h1>
+      <p class="meta-aula">
+        <span data-data-aula>4 de março de 2026</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-estudo-aula>60–90 min de estudo</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-responsavel-aula>Prof. Hércules Rezende Freitas</span>
+      </p>
+    </header>
+
+    <section class="objetivos" aria-labelledby="titulo-objetivos">
+      <h2 id="titulo-objetivos">Objetivos de aprendizagem</h2>
+      <ol>
+        <li>Distinguir racionalismo, empirismo e construtivismo como concepções sobre a origem do conhecimento.</li>
+        <li>Descrever o ciclo hipotético-dedutivo e reconhecer cada etapa em um exemplo clínico.</li>
+        <li>Explicar por que uma hipótese científica precisa poder ser contrariada por um teste.</li>
+        <li>Diferenciar indução, dedução e abdução em um mesmo cenário de saúde.</li>
+        <li>Identificar situações em que confirmar uma hipótese não é o mesmo que demonstrá-la.</li>
+      </ol>
+    </section>
+
+    <div class="gancho">
+      <p>
+        Durante o plantão, três pacientes com dor lombar melhoraram depois de uma injeção.
+        O residente conclui que a injeção funciona. O que ele não viu: os pacientes que
+        receberam a injeção e não melhoraram, os que melhoraram sem ela e a história natural
+        da dor, que costuma ceder sozinha em alguns dias. A conclusão pode estar certa, mas
+        a observação que a sustenta ainda não é suficiente.
+      </p>
+    </div>
+
+    <section class="secao" aria-labelledby="sec-1-1">
+      <h2 id="sec-1-1"><span class="num-sec">1.1</span> De onde vem o conhecimento</h2>
+
+      <p>
+        A pergunta parece de filosofia, mas aparece em toda decisão clínica. Quando um
+        profissional afirma que uma conduta funciona, ele está apoiado em quê? Em
+        princípios que considera evidentes, em observações repetidas ou em um modelo
+        construído e testado? Três tradições respondem de formas diferentes.
+      </p>
+
+      <p>
+        O <strong>racionalismo</strong> desconfia dos sentidos e procura um fundamento na
+        razão. Descartes é o nome mais lembrado: para ele, o conhecimento seguro não pode
+        depender de uma percepção que engana. O <strong>empirismo</strong> segue o caminho
+        oposto: a experiência é a origem e o teste do conhecimento. Bacon e Hume associam
+        conhecer a observar, comparar e generalizar. O <strong>construtivismo</strong>, por
+        sua vez, sustenta que o sujeito não recebe o mundo passivamente nem o deduz de
+        ideias inatas: ele constrói estruturas na interação com o objeto. Piaget descreveu
+        essa construção no desenvolvimento infantil; nas ciências, a ideia aparece na
+        atenção aos paradigmas, instrumentos e perguntas que moldam o que chamamos de fato.
+      </p>
+
+      <p>
+        Nenhuma das três tradições descreve sozinha o trabalho científico. A pesquisa
+        atual combina observação, dedução e construção de modelos. As três palavras
+        ajudam a reconhecer o que cada argumento enfatiza, não a separar cientistas em
+        times.
+      </p>
+
+      <figure class="figura" id="fig-1-1">
+        <div data-widget="classificador-concepcoes" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 1.1</span>
+          Seis afirmações sobre o conhecimento para classificar em racionalismo, empirismo
+          e construtivismo. Cada resposta traz uma explicação e uma marca no cartão.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        As afirmações não são caricaturas. O racionalismo valoriza a dedução a partir de
+        princípios; o empirismo valoriza a observação e a indução; o construtivismo
+        pergunta como perguntas, instrumentos e conceitos anteriores participam da
+        construção do objeto. Reconhecer a ênfase de cada frase é mais útil do que
+        decorar definições.
+      </p>
+
+      <aside class="nota" id="nota-1-1">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 1.</span> O construtivismo não defende que
+            qualquer explicação vale. Ele chama a atenção para o fato de que observações
+            não falam sozinhas: são feitas com instrumentos, categorias e perguntas. A
+            crítica não dispensa o teste; torna mais exigente a descrição do que foi
+            testado.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-1-2">
+      <h2 id="sec-1-2"><span class="num-sec">1.2</span> O método como ciclo, não como receita</h2>
+
+      <p>
+        O método científico costuma ser ensinado como uma sequência de passos. A imagem
+        ajuda no começo, mas esconde o essencial: o processo volta atrás. Uma observação
+        levanta um problema; uma hipótese responde ao problema; a hipótese gera uma
+        predição; a predição é testada; o resultado corrobora ou refuta a hipótese e
+        abre novas perguntas. Esse é o ciclo hipotético-dedutivo.
+      </p>
+
+      <p>
+        O exemplo abaixo percorre o ciclo com uma situação de gestão hospitalar. A
+        hipótese não é uma opinião sobre o hospital: é uma explicação específica, que
+        pode ser comparada com dados. O teste precisa ser desenhado para dar à hipótese
+        uma chance real de falhar.
+      </p>
+
+      <figure class="figura" id="fig-1-2">
+        <div data-widget="ciclo-hipotetico-dedutivo" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 1.2</span>
+          O ciclo hipotético-dedutivo aplicado à taxa de cesáreas de um hospital. Avance
+          passo a passo e observe o que cada etapa acrescenta.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        A observação inicial não é o problema, e a hipótese não é a conclusão. Entre uma
+        etapa e outra, há uma pergunta que precisa ser respondida. Repare também que a
+        última etapa não fecha o ciclo com uma certeza: ela indica o que os dados
+        sustentam e o que ainda precisa de investigação.
+      </p>
+
+      <p>
+        A forma lógica que sustenta o teste é a negação do consequente. Se a hipótese
+        <em>H</em> implica a predição <em>P</em>, e o teste mostra que <em>P</em> é falsa,
+        então <em>H</em> não se sustenta:
+      </p>
+
+      <div class="formula">
+        $$(H \rightarrow P) \land \neg P \;\Rightarrow\; \neg H$$
+      </div>
+
+      <p>
+        A fórmula vale para a lógica, não para toda pesquisa real. Em estudos com
+        incerteza, o resultado raramente é um “falso” limpo: há erro de medida,
+        variabilidade e hipóteses auxiliares. Por isso se fala em corroborar ou refutar
+        uma hipótese com determinada força de evidência, não em prová-la para sempre.
+      </p>
+
+      <aside class="nota" id="nota-1-2">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 2.</span> Uma hipótese precisa ser específica o
+            bastante para gerar uma predição. “O hospital atende casos mais graves” é
+            vago; “a diferença persiste após ajustar por idade, hipertensão e gestação
+            múltipla” é uma afirmação que pode ser testada.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-1-3">
+      <h2 id="sec-1-3"><span class="num-sec">1.3</span> O jogo 2-4-6 e o teste que tenta refutar</h2>
+
+      <p>
+        Em 1960, Peter Wason propôs uma tarefa simples. O experimentador tem uma regra
+        oculta e diz que a sequência 2, 4, 6 a satisfaz. O participante deve propor
+        outras sequências para descobrir a regra. A maioria testa casos que já imagina
+        corretos, como 8, 10, 12, e recebe sempre a mesma resposta: “segue a regra”.
+        Depois de várias confirmações, conclui que a regra é “números pares em ordem
+        crescente”. A regra verdadeira é mais ampla: três números inteiros em ordem
+        crescente. A sequência 1, 5, 9 também valeria.
+      </p>
+
+      <p>
+        O erro não é de lógica, é de estratégia. Quem procura apenas confirmação não
+        aprende nada novo: todo teste já era previsto pela hipótese. O teste informativo
+        é o que poderia mostrar que a hipótese está errada. Karl Popper fez dessa ideia
+        um critério: uma hipótese científica precisa ser <strong>falseável</strong>,
+        isto é, precisa especificar que resultado a contrariaria.
+      </p>
+
+      <figure class="figura" id="fig-1-3">
+        <div data-widget="jogo-2-4-6" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 1.3</span>
+          Tarefa de Wason com a regra oculta dos números. O placar separa os testes que
+          confirmam a hipótese declarada dos que poderiam refutá-la.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Se todos os seus testes confirmam a hipótese, você ainda não sabe se ela é
+        verdadeira: sabe apenas que ela resistiu a casos que ela mesma previa. A
+        sequência 1, 5, 9, por exemplo, não é de números pares. Se ela segue a regra, a
+        hipótese dos pares está incompleta. Testar esse caso ensina mais do que repetir
+        2, 4, 6.
+      </p>
+
+      <aside class="nota" id="nota-1-3">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 3.</span> Falseabilidade não significa que a
+            hipótese seja falsa. Significa que existe um resultado observável que a
+            derrubaria. Afirmações que se ajustam a qualquer resultado — “deu certo porque
+            era o momento”, “não deu certo porque faltou fé” — não são hipóteses
+            científicas, porque nenhum teste as contraria.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-1-4">
+      <h2 id="sec-1-4"><span class="num-sec">1.4</span> Indução, dedução e abdução</h2>
+
+      <p>
+        Três formas de raciocínio aparecem no ciclo. A <strong>indução</strong> parte de
+        casos particulares e chega a uma generalização provisória: várias crianças que
+        usaram o bebedouro adoeceram, então a água pode ser a fonte. A
+        <strong>dedução</strong> parte de premissas e chega a uma consequência: se a água
+        está contaminada, quem bebeu deve ter risco maior. A <strong>abdução</strong>
+        parte de um achado surpreendente e propõe a explicação mais plausível: o surto
+        concentrado sugere contaminação do bebedouro, mas outras hipóteses precisam ser
+        comparadas.
+      </p>
+
+      <p>
+        O mesmo cenário pode ser lido pelas três lentes. A indução sugere a regra, a
+        dedução extrai dela uma previsão testável e a abdução inventa a hipótese que
+        melhor explica o que foi visto. Nenhuma das três, isolada, entrega a resposta
+        final.
+      </p>
+
+      <figure class="figura" id="fig-1-4">
+        <div data-widget="inducao-deducao-abducao" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 1.4</span>
+          Um surto de diarreia em uma creche raciocinado por indução, dedução e abdução.
+          Altere a aba e compare o que cada forma ganha e o que deixa em aberto.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        A indução propõe uma generalização, mas não a prova. A dedução transforma a
+        hipótese em previsão, mas depende das premissas. A abdução gera a hipótese, mas
+        pode escolher a explicação errada. Na prática, o pesquisador usa as três e
+        submete o resultado ao teste.
+      </p>
+
+      <aside class="nota" id="nota-1-4">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 4.</span> No plantão, a abdução é constante:
+            diante de um quadro atípico, o médico imagina a doença que melhor explica os
+            sinais. A diferença entre o raciocínio clínico e a pesquisa é que a pesquisa
+            torna a hipótese pública, especifica a predição e planeja o teste que poderia
+            contrariá-la.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="erros-comuns" aria-labelledby="titulo-erros">
+      <h2 id="titulo-erros">Erros comuns</h2>
+      <ol>
+        <li>
+          <strong>“O método científico é uma sequência fixa de passos.”</strong> O ciclo
+          volta atrás: um resultado inesperado muda a pergunta, a hipótese ou o teste. A
+          ordem ajuda a organizar o relato, não a descrever todo o processo real.
+        </li>
+        <li>
+          <strong>“Muitos casos confirmando a hipótese a provam.”</strong> Confirmações
+          mostram compatibilidade. O teste que tenta derrubar a hipótese é o que mais
+          informa, porque pode revelar que ela é estreita ou falsa.
+        </li>
+        <li>
+          <strong>“Hipótese é qualquer opinião sobre o tema.”</strong> Uma hipótese precisa
+          ser específica, gerar predições e poder ser contrariada por um resultado
+          observável.
+        </li>
+        <li>
+          <strong>“Indução e dedução são a mesma coisa.”</strong> A indução vai do caso à
+          regra; a dedução vai da regra ao caso. A primeira amplia o conhecimento com
+          risco; a segunda preserva a validade se as premissas forem verdadeiras.
+        </li>
+        <li>
+          <strong>“Se a predição falhou, basta abandonar a hipótese e parar.”</strong> Uma
+          falha pode indicar hipótese errada, medida inadequada ou premissa auxiliar
+          falsa. O passo seguinte é investigar qual dessas peças falhou.
+        </li>
+      </ol>
+    </section>
+
+    <section class="quiz" data-quiz="aula-01" aria-label="Verifique seu entendimento">
+      <noscript><p class="widget-erro">O quiz precisa de JavaScript.</p></noscript>
+    </section>
+
+    <section class="livro" data-livro="aula-01" aria-label="Aprofunde no livro">
+      <noscript><p class="widget-erro">As remissões ao livro precisam de JavaScript.</p></noscript>
+    </section>
+
+    <section class="bibliografia" data-bibliografia-aula aria-label="Bibliografia básica">
+      <noscript><p class="widget-erro">A bibliografia desta aula é montada a partir do cronograma.</p></noscript>
+    </section>
+
+    <div data-nav-aula></div>
+    <div class="conclusao" data-conclusao></div>
+
+  </main>
+
+  <footer class="rodape"></footer>
+
+  <script type="module" src="../assets/js/core/nav.js"></script>
+</body>
+</html>
