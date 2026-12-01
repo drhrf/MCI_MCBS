@@ -3914,3 +3914,372 @@ input[type="range"]:disabled {
     font-size: 2.2rem;
   }
 }
+
+/* ==========================================================================
+   Aula 14 — mapa conceitual, banco de questões e glossário
+   ========================================================================== */
+
+.mapa {
+  display: grid;
+  gap: 1rem;
+}
+
+.mapa-centro {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem;
+  border-top: 2px solid var(--cor-acento);
+  border-bottom: 1px solid var(--cor-fio-forte);
+  background: var(--cor-lavagem);
+}
+
+.mapa-centro .rotulo {
+  margin: 0;
+}
+
+.mapa-titulo {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 650;
+}
+
+.mapa-descricao {
+  margin: 0;
+  max-width: 36rem;
+}
+
+.mapa-ramos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.mapa-ramo {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.8rem;
+  border-top: 1px solid var(--cor-fio-forte);
+}
+
+.mapa-ramo-titulo {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.mapa-ramo-descricao {
+  margin: 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--cor-tinta-3);
+}
+
+.mapa-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.mapa-lista li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  align-items: baseline;
+  font-size: 0.88rem;
+}
+
+.mapa-aula {
+  font-family: var(--fonte-ui);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cor-tinta-3);
+  white-space: nowrap;
+}
+
+.banco {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.banco-intro {
+  max-width: 36rem;
+}
+
+.banco-modos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.banco-modos .botao[aria-pressed="true"] {
+  border-color: var(--cor-acento);
+}
+
+.banco-controles {
+  border-top: 1px solid var(--cor-fio);
+  border-bottom: 1px solid var(--cor-fio);
+  padding: 0.8rem 0;
+}
+
+.banco-controles .controles-linha {
+  align-items: end;
+}
+
+.banco-select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--cor-fio-forte);
+  border-radius: var(--raio);
+  background: var(--cor-papel);
+  color: var(--cor-tinta);
+  font-family: var(--fonte-ui);
+  font-size: 0.82rem;
+}
+
+.banco-semente {
+  margin-top: 0.6rem;
+}
+
+.banco-acoes {
+  margin-top: 0.7rem;
+}
+
+.banco-status {
+  margin: 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.75rem;
+  color: var(--cor-tinta-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.banco-sessao {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.banco-sessao-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--cor-fio-forte);
+}
+
+.banco-sessao-topo .rotulo {
+  margin: 0;
+}
+
+.banco-fonte {
+  margin: 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.72rem;
+  color: var(--cor-tinta-3);
+}
+
+.banco-questao {
+  border-top: 0;
+}
+
+.banco-feedback {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.banco-cartao {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1rem;
+  border-top: 1px solid var(--cor-fio-forte);
+  border-bottom: 1px solid var(--cor-fio);
+  background: var(--cor-lavagem);
+}
+
+.banco-cartao-pergunta {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 650;
+}
+
+.banco-resposta {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.banco-resultado {
+  display: grid;
+  gap: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 2px solid var(--cor-fio-forte);
+}
+
+.banco-resultado-titulo {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.banco-placar {
+  margin: 0;
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.banco-erros {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.88rem;
+}
+
+.banco-erros li {
+  margin-bottom: 0.3rem;
+}
+
+.glossario {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.glossario-intro {
+  max-width: 36rem;
+}
+
+.glossario-livro {
+  margin: 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+}
+
+.glossario-busca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.5rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--cor-fio);
+  border-bottom: 1px solid var(--cor-fio);
+}
+
+.glossario-busca .controle-rotulo {
+  flex-basis: 100%;
+}
+
+.glossario-campo {
+  flex: 1 1 12rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--cor-fio-forte);
+  border-radius: var(--raio);
+  background: transparent;
+  color: var(--cor-tinta);
+  font-family: var(--fonte-ui);
+  font-size: 0.9rem;
+}
+
+.glossario-letras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.glossario-letra {
+  min-width: 2.2rem;
+  min-height: 2.2rem;
+  padding: 0.2rem 0.4rem;
+  border: 1px solid var(--cor-fio);
+  border-radius: var(--raio);
+  background: transparent;
+  color: var(--cor-tinta-2);
+  font-family: var(--fonte-ui);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.glossario-letra:hover {
+  border-color: var(--cor-tinta-3);
+  color: var(--cor-tinta);
+}
+
+.glossario-letra--ativa {
+  border-color: var(--cor-acento);
+  background: var(--cor-lavagem);
+  color: var(--cor-tinta);
+}
+
+.glossario-letra:focus-visible {
+  outline: 2px solid var(--cor-acento);
+  outline-offset: 2px;
+}
+
+.glossario-status {
+  margin: 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.75rem;
+  color: var(--cor-tinta-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.glossario-lista {
+  display: grid;
+}
+
+.glossario-letra-titulo {
+  margin: 0.8rem 0 0;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid var(--cor-fio-forte);
+  font-family: var(--fonte-ui);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--cor-acento);
+}
+
+.glossario-item {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--cor-fio);
+}
+
+.glossario-termo {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.glossario-definicao {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.glossario-fonte {
+  margin: 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.7rem;
+}
+
+.glossario-vazio {
+  margin: 0.8rem 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.8rem;
+  color: var(--cor-tinta-3);
+}
+
+@media (max-width: 52em) {
+  .mapa-ramos {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 40em) {
+  .banco-modos {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .banco-sessao-topo {
+    display: grid;
+  }
+}

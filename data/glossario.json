@@ -1,0 +1,536 @@
+{
+  "fonte": {
+    "texto": "Glossário de termos do MCBS",
+    "url": "https://drhrf.github.io/MCBS/recursos-adicionais.html#gloss%C3%A1rio-de-termos"
+  },
+  "termos": [
+    {
+      "termo": "Abdução",
+      "definicao": "Raciocínio que propõe a explicação mais plausível para um achado surpreendente. Gera hipóteses, mas não as prova.",
+      "aula": "Aula 1",
+      "href": "aula-01.html#sec-1-4"
+    },
+    {
+      "termo": "Amostra",
+      "definicao": "Parte da população selecionada para o estudo; serve para estimar características do todo.",
+      "aula": "Aula 4",
+      "href": "aula-04.html#sec-4-1"
+    },
+    {
+      "termo": "Amostragem aleatória simples",
+      "definicao": "Cada indivíduo da população tem a mesma chance de ser sorteado, e o sorteio é feito sem reposição.",
+      "aula": "Aula 4",
+      "href": "aula-04.html#sec-4-1"
+    },
+    {
+      "termo": "Amostragem estratificada",
+      "definicao": "A população é dividida em estratos e uma amostra é sorteada dentro de cada um; garante representação dos grupos.",
+      "aula": "Aula 4",
+      "href": "aula-04.html#sec-4-1"
+    },
+    {
+      "termo": "Amostragem por conglomerados",
+      "definicao": "Sorteiam-se grupos inteiros (quarteirões, escolas, equipes) e todos os seus integrantes entram na amostra.",
+      "aula": "Aula 4",
+      "href": "aula-04.html#sec-4-1"
+    },
+    {
+      "termo": "Amostragem sistemática",
+      "definicao": "Depois de sortear o ponto de partida, seleciona-se um indivíduo a cada k posições da lista.",
+      "aula": "Aula 4",
+      "href": "aula-04.html#sec-4-1"
+    },
+    {
+      "termo": "Amplitude",
+      "definicao": "Diferença entre o maior e o menor valor. É simples de calcular e muito sensível a um extremo.",
+      "aula": "Aula 8",
+      "href": "aula-08.html#sec-8-1"
+    },
+    {
+      "termo": "Anonimização",
+      "definicao": "Conjunto de transformações que reduz a possibilidade de identificar uma pessoa. Apagar o nome é apenas o começo.",
+      "aula": "Aula 12",
+      "href": "aula-12.html#sec-12-5"
+    },
+    {
+      "termo": "Assimetria",
+      "definicao": "Forma de uma distribuição com cauda mais longa de um lado. Em distribuições assimétricas, média e mediana se separam.",
+      "aula": "Aula 7",
+      "href": "aula-07.html#sec-7-3"
+    },
+    {
+      "termo": "Autoria fantasma",
+      "definicao": "Atribuição indevida de autoria: incluir quem não contribuiu ou omitir quem contribuiu de forma substancial.",
+      "aula": "Aula 2",
+      "href": "aula-02.html#sec-2-4"
+    },
+    {
+      "termo": "Bayes, teorema de",
+      "definicao": "Atualiza a probabilidade de uma doença combinando prevalência, sensibilidade e especificidade do teste.",
+      "aula": "Aula 11",
+      "href": "aula-11.html#sec-11-5"
+    },
+    {
+      "termo": "Binomial",
+      "definicao": "Distribuição do número de sucessos em n ensaios independentes, cada um com probabilidade p de sucesso.",
+      "aula": "Aula 11",
+      "href": "aula-11.html#sec-11-2"
+    },
+    {
+      "termo": "Boxplot",
+      "definicao": "Gráfico que resume quartis, mediana, extremos e valores atípicos de uma distribuição.",
+      "aula": "Aula 8",
+      "href": "aula-08.html#sec-8-3"
+    },
+    {
+      "termo": "Caso-controle",
+      "definicao": "Estudo que parte do desfecho: seleciona doentes e controles e investiga a exposição anterior. Estima razão de chances.",
+      "aula": "Aula 3",
+      "href": "aula-03.html#sec-3-2"
+    },
+    {
+      "termo": "CEP",
+      "definicao": "Comitê de Ética em Pesquisa. Colegiado institucional que avalia protocolos de pesquisa com seres humanos antes do início.",
+      "aula": "Aula 2",
+      "href": "aula-02.html#sec-2-2"
+    },
+    {
+      "termo": "CEUA",
+      "definicao": "Comissão de Ética no Uso de Animais. Avalia protocolos com animais vertebrados no âmbito da Lei 11.794/2008.",
+      "aula": "Aula 2",
+      "href": "aula-02.html#sec-2-2"
+    },
+    {
+      "termo": "Coeficiente de variação",
+      "definicao": "Desvio-padrão dividido pela média. Permite comparar a variabilidade de grandezas medidas em escalas diferentes.",
+      "aula": "Aula 8",
+      "href": "aula-08.html#sec-8-3"
+    },
+    {
+      "termo": "Coorte",
+      "definicao": "Estudo que parte da exposição e acompanha os participantes no tempo para observar desfechos. Permite incidência e risco relativo.",
+      "aula": "Aula 3",
+      "href": "aula-03.html#sec-3-2"
+    },
+    {
+      "termo": "Completude",
+      "definicao": "Dimensão da qualidade dos dados: os campos necessários estão preenchidos? Ausência não é zero.",
+      "aula": "Aula 5",
+      "href": "aula-05.html#sec-5-2"
+    },
+    {
+      "termo": "Confusão",
+      "definicao": "Distorção da associação entre exposição e desfecho causada por uma terceira variável ligada aos dois.",
+      "aula": "Aula 6",
+      "href": "aula-06.html#sec-6-3"
+    },
+    {
+      "termo": "Consistência",
+      "definicao": "Dimensão da qualidade: as informações concordam entre si? Uma alta anterior à admissão é inconsistente.",
+      "aula": "Aula 5",
+      "href": "aula-05.html#sec-5-2"
+    },
+    {
+      "termo": "Construtivismo",
+      "definicao": "Concepção segundo a qual o conhecimento é construído na interação entre sujeito e objeto, com perguntas, conceitos e instrumentos.",
+      "aula": "Aula 1",
+      "href": "aula-01.html#sec-1-1"
+    },
+    {
+      "termo": "Dado",
+      "definicao": "Registro bruto de um evento ou medida. Vira informação quando é organizado e interpretado com contexto.",
+      "aula": "Aula 6",
+      "href": "aula-06.html#sec-6-1"
+    },
+    {
+      "termo": "DATASUS",
+      "definicao": "Departamento de Informática do SUS. Mantém sistemas nacionais e disponibiliza dados para consulta e pesquisa.",
+      "aula": "Aula 12",
+      "href": "aula-12.html#sec-12-1"
+    },
+    {
+      "termo": "Dedução",
+      "definicao": "Raciocínio que parte de premissas gerais e deriva uma consequência particular. Preserva a validade se as premissas forem verdadeiras.",
+      "aula": "Aula 1",
+      "href": "aula-01.html#sec-1-4"
+    },
+    {
+      "termo": "Desvio-padrão",
+      "definicao": "Raiz quadrada da variância; expressa a dispersão na mesma unidade dos dados.",
+      "aula": "Aula 8",
+      "href": "aula-08.html#sec-8-1"
+    },
+    {
+      "termo": "Empirismo",
+      "definicao": "Concepção que toma a experiência e a observação como origem e teste do conhecimento.",
+      "aula": "Aula 1",
+      "href": "aula-01.html#sec-1-1"
+    },
+    {
+      "termo": "Ensaio clínico randomizado",
+      "definicao": "Estudo experimental em que o pesquisador atribui a intervenção e sorteia a alocação dos participantes.",
+      "aula": "Aula 3",
+      "href": "aula-03.html#sec-3-2"
+    },
+    {
+      "termo": "Erro padrão",
+      "definicao": "Desvio-padrão da distribuição amostral de uma estimativa. Diminui com o aumento de n; não é o desvio-padrão dos indivíduos.",
+      "aula": "Aula 8",
+      "href": "aula-08.html#sec-8-4"
+    },
+    {
+      "termo": "Especificidade",
+      "definicao": "Proporção de resultados negativos entre as pessoas que não têm a doença.",
+      "aula": "Aula 11",
+      "href": "aula-11.html#sec-11-5"
+    },
+    {
+      "termo": "Estudo transversal",
+      "definicao": "Estudo que mede exposição e desfecho no mesmo momento. Descreve prevalência e associações, sem ordem temporal.",
+      "aula": "Aula 3",
+      "href": "aula-03.html#sec-3-2"
+    },
+    {
+      "termo": "Fabricação",
+      "definicao": "Má conduta que consiste em inventar dados, resultados ou referências que não existem.",
+      "aula": "Aula 2",
+      "href": "aula-02.html#sec-2-4"
+    },
+    {
+      "termo": "Falseabilidade",
+      "definicao": "Critério de Popper: uma hipótese científica precisa especificar um resultado observável que a contrariaria.",
+      "aula": "Aula 1",
+      "href": "aula-01.html#sec-1-3"
+    },
+    {
+      "termo": "Falsificação",
+      "definicao": "Má conduta que altera, omite ou maquia dados existentes para obter o resultado desejado.",
+      "aula": "Aula 2",
+      "href": "aula-02.html#sec-2-4"
+    },
+    {
+      "termo": "Fonte primária",
+      "definicao": "Dados coletados especificamente para a pesquisa em questão, com instrumentos e critérios definidos pelo estudo.",
+      "aula": "Aula 5",
+      "href": "aula-05.html#sec-5-1"
+    },
+    {
+      "termo": "Fonte secundária",
+      "definicao": "Dados que já existiam para outra finalidade e são reutilizados na pesquisa.",
+      "aula": "Aula 5",
+      "href": "aula-05.html#sec-5-1"
+    },
+    {
+      "termo": "Função (R)",
+      "definicao": "Chamada com nome e parênteses que recebe argumentos e devolve um resultado. Sem parênteses, o nome se refere ao código da função.",
+      "aula": "Aula 13",
+      "href": "aula-13.html#sec-13-2"
+    },
+    {
+      "termo": "HARKing",
+      "definicao": "Prática de apresentar uma hipótese formulada depois de ver os resultados como se tivesse sido definida antes do estudo.",
+      "aula": "Aula 2",
+      "href": "aula-02.html#sec-2-5"
+    },
+    {
+      "termo": "Histograma",
+      "definicao": "Gráfico que agrupa uma variável contínua em classes e mostra a frequência de cada faixa.",
+      "aula": "Aula 10",
+      "href": "aula-10.html#sec-10-1"
+    },
+    {
+      "termo": "Hipótese",
+      "definicao": "Explicação específica e testável para um problema de pesquisa; deve gerar predições que possam ser observadas.",
+      "aula": "Aula 1",
+      "href": "aula-01.html#sec-1-2"
+    },
+    {
+      "termo": "Identificador direto",
+      "definicao": "Campo que aponta diretamente para a pessoa: nome, CPF, cartão SUS, prontuário, telefone, endereço.",
+      "aula": "Aula 12",
+      "href": "aula-12.html#sec-12-5"
+    },
+    {
+      "termo": "IMRaD",
+      "definicao": "Estrutura de artigo científico: Introdução, Métodos, Resultados e Discussão.",
+      "aula": "Aula 3",
+      "href": "aula-03.html#sec-3-3"
+    },
+    {
+      "termo": "Incidência",
+      "definicao": "Número de casos novos em uma população em risco, dividido pelo tempo de acompanhamento.",
+      "aula": "Aula 9",
+      "href": "aula-09.html#sec-9-1"
+    },
+    {
+      "termo": "Indução",
+      "definicao": "Raciocínio que parte de casos particulares para uma generalização provisória. Amplia o conhecimento, mas não prova a regra.",
+      "aula": "Aula 1",
+      "href": "aula-01.html#sec-1-4"
+    },
+    {
+      "termo": "INAEP",
+      "definicao": "Instância Nacional de Ética em Pesquisa, criada pelo Decreto 12.651/2025 para coordenar o sistema nacional de ética.",
+      "aula": "Aula 2",
+      "href": "aula-02.html#sec-2-2"
+    },
+    {
+      "termo": "Intervalo de confiança",
+      "definicao": "Faixa de valores plausíveis para um parâmetro, construída com um nível de confiança. Expressa a incerteza da estimativa.",
+      "aula": "Aula 9",
+      "href": "aula-09.html#sec-9-2"
+    },
+    {
+      "termo": "LGPD",
+      "definicao": "Lei Geral de Proteção de Dados. Dados de saúde são pessoais sensíveis e exigem base legal, finalidade e segurança.",
+      "aula": "Aula 2",
+      "href": "aula-02.html#sec-2-3"
+    },
+    {
+      "termo": "Média",
+      "definicao": "Soma dos valores dividida pelo número de observações. É o ponto de equilíbrio dos dados e é sensível a extremos.",
+      "aula": "Aula 7",
+      "href": "aula-07.html#sec-7-1"
+    },
+    {
+      "termo": "Mediana",
+      "definicao": "Valor que ocupa a posição central nos dados ordenados. É robusta a valores extremos.",
+      "aula": "Aula 7",
+      "href": "aula-07.html#sec-7-1"
+    },
+    {
+      "termo": "MeSH e DeCS",
+      "definicao": "Vocabulários controlados usados para descrever assuntos no PubMed (MeSH) e na BVS (DeCS).",
+      "aula": "Aula 3",
+      "href": "aula-03.html#sec-3-5"
+    },
+    {
+      "termo": "Moda",
+      "definicao": "Valor que aparece com maior frequência. É útil para variáveis nominais e para descrever picos de uma distribuição.",
+      "aula": "Aula 7",
+      "href": "aula-07.html#sec-7-1"
+    },
+    {
+      "termo": "Normal",
+      "definicao": "Distribuição contínua simétrica em forma de sino, definida pela média μ e pelo desvio-padrão σ.",
+      "aula": "Aula 11",
+      "href": "aula-11.html#sec-11-3"
+    },
+    {
+      "termo": "Operador booleano",
+      "definicao": "AND, OR e NOT combinam conjuntos em uma busca. AND restringe; OR amplia; NOT exclui.",
+      "aula": "Aula 3",
+      "href": "aula-03.html#sec-3-5"
+    },
+    {
+      "termo": "Oportunidade",
+      "definicao": "Dimensão da qualidade: o dado chega a tempo de orientar uma decisão ou uma ação de vigilância.",
+      "aula": "Aula 5",
+      "href": "aula-05.html#sec-5-2"
+    },
+    {
+      "termo": "P-hacking",
+      "definicao": "Escolher desfechos, subgrupos ou exclusões depois de ver os dados e relatar apenas a análise que ficou significativa.",
+      "aula": "Aula 2",
+      "href": "aula-02.html#sec-2-5"
+    },
+    {
+      "termo": "PICO",
+      "definicao": "Formato de pergunta: População, Intervenção, Comparação e Desfecho.",
+      "aula": "Aula 3",
+      "href": "aula-03.html#sec-3-6"
+    },
+    {
+      "termo": "Plágio",
+      "definicao": "Apropriar-se de texto, ideia ou figura de outra pessoa sem crédito e, quando necessário, sem permissão.",
+      "aula": "Aula 2",
+      "href": "aula-02.html#sec-2-4"
+    },
+    {
+      "termo": "População",
+      "definicao": "Conjunto completo de indivíduos ou eventos sobre o qual se quer inferir.",
+      "aula": "Aula 4",
+      "href": "aula-04.html#sec-4-1"
+    },
+    {
+      "termo": "Prevalência",
+      "definicao": "Proporção de pessoas com a condição em um momento ou período; mede a carga existente, não os casos novos.",
+      "aula": "Aula 9",
+      "href": "aula-09.html#sec-9-1"
+    },
+    {
+      "termo": "Probabilidade",
+      "definicao": "Medida de chance de um evento, entre 0 e 1, em um modelo que representa a incerteza.",
+      "aula": "Aula 11",
+      "href": "aula-11.html#sec-11-1"
+    },
+    {
+      "termo": "Prontuário",
+      "definicao": "Conjunto de documentos padronizados com informações de saúde de uma pessoa; registro clínico e legal do atendimento.",
+      "aula": "Aula 12",
+      "href": "aula-12.html#sec-12-4"
+    },
+    {
+      "termo": "Pseudonimização",
+      "definicao": "Substituição de identificadores por códigos, mantendo uma chave separada. Os dados continuam pessoais para a LGPD.",
+      "aula": "Aula 12",
+      "href": "aula-12.html#sec-12-5"
+    },
+    {
+      "termo": "Quase-identificador",
+      "definicao": "Campo que, isolado, pode não identificar, mas combinado com outros estreita o grupo até uma pessoa.",
+      "aula": "Aula 12",
+      "href": "aula-12.html#sec-12-5"
+    },
+    {
+      "termo": "Quartil",
+      "definicao": "Valor que divide os dados ordenados em quatro partes. Q1, Q2 (mediana) e Q3 delimitam os intervalos.",
+      "aula": "Aula 8",
+      "href": "aula-08.html#sec-8-3"
+    },
+    {
+      "termo": "Racionalismo",
+      "definicao": "Concepção que toma a razão como via principal do conhecimento e desconfia dos sentidos.",
+      "aula": "Aula 1",
+      "href": "aula-01.html#sec-1-1"
+    },
+    {
+      "termo": "Razão de chances (OR)",
+      "definicao": "Razão entre as chances de exposição nos casos e nos controles. É a medida usual em estudos de caso-controle.",
+      "aula": "Aula 9",
+      "href": "aula-09.html#sec-9-2"
+    },
+    {
+      "termo": "Razão de prevalência (RP)",
+      "definicao": "Prevalência do desfecho nos expostos dividida pela prevalência nos não expostos.",
+      "aula": "Aula 9",
+      "href": "aula-09.html#sec-9-2"
+    },
+    {
+      "termo": "Risco relativo (RR)",
+      "definicao": "Risco do desfecho nos expostos dividido pelo risco nos não expostos. É a medida usual em coortes.",
+      "aula": "Aula 9",
+      "href": "aula-09.html#sec-9-2"
+    },
+    {
+      "termo": "Sensibilidade",
+      "definicao": "Proporção de resultados positivos entre as pessoas que têm a doença.",
+      "aula": "Aula 11",
+      "href": "aula-11.html#sec-11-5"
+    },
+    {
+      "termo": "SIA-SUS",
+      "definicao": "Sistema de Informações Ambulatoriais do SUS; registra a produção ambulatorial financiada pelo SUS.",
+      "aula": "Aula 12",
+      "href": "aula-12.html#sec-12-2"
+    },
+    {
+      "termo": "SIH-SUS",
+      "definicao": "Sistema de Informações Hospitalares do SUS; registra internações financiadas pelo SUS por meio da AIH.",
+      "aula": "Aula 12",
+      "href": "aula-12.html#sec-12-2"
+    },
+    {
+      "termo": "SIM",
+      "definicao": "Sistema de Informação sobre Mortalidade; registra óbitos a partir da Declaração de Óbito.",
+      "aula": "Aula 12",
+      "href": "aula-12.html#sec-12-2"
+    },
+    {
+      "termo": "SINAN",
+      "definicao": "Sistema de Informação de Agravos de Notificação; registra doenças e agravos de notificação compulsória.",
+      "aula": "Aula 12",
+      "href": "aula-12.html#sec-12-2"
+    },
+    {
+      "termo": "SINASC",
+      "definicao": "Sistema de Informação sobre Nascidos Vivos; registra nascimentos a partir da Declaração de Nascido Vivo.",
+      "aula": "Aula 12",
+      "href": "aula-12.html#sec-12-2"
+    },
+    {
+      "termo": "SISAB",
+      "definicao": "Sistema de Informação em Saúde para a Atenção Básica; reúne dados do e-SUS APS.",
+      "aula": "Aula 12",
+      "href": "aula-12.html#sec-12-2"
+    },
+    {
+      "termo": "Tabela 2×2",
+      "definicao": "Cruzamento entre exposição e desfecho com quatro células: a, b, c e d. Dela saem RR, OR e RP.",
+      "aula": "Aula 9",
+      "href": "aula-09.html#sec-9-2"
+    },
+    {
+      "termo": "Tamanho amostral",
+      "definicao": "Número de participantes necessário para estimar um parâmetro ou detectar um efeito com confiança e poder definidos.",
+      "aula": "Aula 4",
+      "href": "aula-04.html#sec-4-4"
+    },
+    {
+      "termo": "TCLE",
+      "definicao": "Termo de Consentimento Livre e Esclarecido. Documenta uma decisão informada e voluntária; o consentimento é um processo, não só a assinatura.",
+      "aula": "Aula 2",
+      "href": "aula-02.html#sec-2-3"
+    },
+    {
+      "termo": "Teorema central do limite",
+      "definicao": "Quando n cresce, a distribuição das médias amostrais tende à normal, com centro em μ e erro padrão σ/√n.",
+      "aula": "Aula 11",
+      "href": "aula-11.html#sec-11-4"
+    },
+    {
+      "termo": "Validade",
+      "definicao": "Dimensão da qualidade: o valor mede o que deveria medir e está em uma faixa plausível.",
+      "aula": "Aula 5",
+      "href": "aula-05.html#sec-5-2"
+    },
+    {
+      "termo": "Variância",
+      "definicao": "Média dos desvios ao quadrado em relação à média. Na amostra, usa-se o divisor n − 1.",
+      "aula": "Aula 8",
+      "href": "aula-08.html#sec-8-2"
+    },
+    {
+      "termo": "Variável contínua",
+      "definicao": "Variável que pode assumir qualquer valor em um intervalo, limitado pela precisão do instrumento.",
+      "aula": "Aula 6",
+      "href": "aula-06.html#sec-6-2"
+    },
+    {
+      "termo": "Variável discreta",
+      "definicao": "Variável de contagem, com valores inteiros e separados uns dos outros.",
+      "aula": "Aula 6",
+      "href": "aula-06.html#sec-6-2"
+    },
+    {
+      "termo": "Variável nominal",
+      "definicao": "Variável qualitativa cujas categorias não têm ordem natural.",
+      "aula": "Aula 6",
+      "href": "aula-06.html#sec-6-2"
+    },
+    {
+      "termo": "Variável ordinal",
+      "definicao": "Variável qualitativa com categorias ordenadas, sem distância constante entre elas.",
+      "aula": "Aula 6",
+      "href": "aula-06.html#sec-6-2"
+    },
+    {
+      "termo": "Viés",
+      "definicao": "Erro sistemático que desloca a estimativa e não diminui com o aumento de n. Não é o mesmo que erro aleatório.",
+      "aula": "Aula 4",
+      "href": "aula-04.html#sec-4-3"
+    },
+    {
+      "termo": "VPN",
+      "definicao": "Valor preditivo negativo: proporção de verdadeiros negativos entre os resultados negativos.",
+      "aula": "Aula 11",
+      "href": "aula-11.html#sec-11-5"
+    },
+    {
+      "termo": "VPP",
+      "definicao": "Valor preditivo positivo: proporção de verdadeiros positivos entre os resultados positivos.",
+      "aula": "Aula 11",
+      "href": "aula-11.html#sec-11-5"
+    }
+  ]
+}
