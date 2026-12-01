@@ -24,13 +24,13 @@
       "data": "2026-03-11",
       "titulo": "Ética na pesquisa científica",
       "titulo_curto": "Ética em pesquisa",
-      "descricao": "Quem aprova um projeto no Brasil: CEP, CONEP, CEUA e registro prévio.",
+      "descricao": "Quem aprova um projeto no Brasil: CEP, CEUA, consentimento e integridade.",
       "topicos": "CEP/CONEP, CEUA, registro de ensaios clínicos, ética na publicação.",
       "local": "FCM/UERJ — Cabo Frio",
       "estudo": "60–90 min",
       "responsavel": "Prof. Hércules Rezende Freitas",
       "bibliografia": ["popper"],
-      "pagina": null
+      "pagina": "aulas/aula-02.html"
     },
     {
       "tipo": "aula",

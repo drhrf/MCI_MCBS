@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aula 2 · Ética na pesquisa científica · Metodologia Científica I</title>
+  <meta name="description" content="CEP, CEUA, consentimento, LGPD, más condutas e p-hacking: como a ética entra no desenho da pesquisa.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/widgets.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+  <script>
+    (function () {
+      try {
+        var tema = localStorage.getItem('mci.tema');
+        if (tema !== 'claro' && tema !== 'escuro') {
+          tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+        }
+        document.documentElement.dataset.tema = tema;
+      } catch (e) { /* tema claro por padrão */ }
+    })();
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+</head>
+<body data-aula="aula-02">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="masthead"></header>
+
+  <main id="conteudo" class="pagina pagina--aula" tabindex="-1">
+
+    <header class="cabecalho-aula">
+      <p class="rotulo">Aula 2</p>
+      <h1>Ética na pesquisa científica</h1>
+      <p class="meta-aula">
+        <span data-data-aula>11 de março de 2026</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-estudo-aula>60–90 min de estudo</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-responsavel-aula>Prof. Hércules Rezende Freitas</span>
+      </p>
+    </header>
+
+    <section class="objetivos" aria-labelledby="titulo-objetivos">
+      <h2 id="titulo-objetivos">Objetivos de aprendizagem</h2>
+      <ol>
+        <li>Localizar, na história dos marcos éticos, os casos que deram origem às regras atuais.</li>
+        <li>Distinguir o papel do CEP, da instância nacional e da CEUA.</li>
+        <li>Reconhecer quando um projeto deve ser submetido à análise ética.</li>
+        <li>Explicar os elementos do consentimento livre e esclarecido e as exigências da LGPD para dados de saúde.</li>
+        <li>Identificar más condutas e práticas questionáveis, incluindo o p-hacking.</li>
+      </ol>
+    </section>
+
+    <div class="gancho">
+      <p>
+        Um estudante quer levantar, no ambulatório, quantos pacientes com hipertensão
+        faltam às consultas. Ele planeja entrevistar os pacientes e cruzar as respostas
+        com dados do prontuário. O projeto é pequeno, mas envolve pessoas, dados de
+        saúde e uma instituição. Antes da primeira entrevista, ele precisa saber por
+        onde passa a análise ética e o que vai dizer a cada participante.
+      </p>
+    </div>
+
+    <section class="secao" aria-labelledby="sec-2-1">
+      <h2 id="sec-2-1"><span class="num-sec">2.1</span> De Nuremberg ao Brasil</h2>
+
+      <p>
+        As regras de ética em pesquisa não nasceram de uma reflexão abstrata. Elas
+        foram escritas depois de abusos documentados. O Código de Nuremberg, de 1947,
+        respondeu aos experimentos nazistas e colocou o consentimento voluntário no
+        centro. A Declaração de Helsinque, de 1964, levou os princípios para a pesquisa
+        médica. O estudo de Tuskegee, iniciado em 1932 e denunciado em 1972, mostrou
+        como uma população vulnerável podia ser mantida sem tratamento em nome do
+        conhecimento. O Relatório Belmont, de 1979, organizou a resposta em três
+        princípios: respeito pelas pessoas, beneficência e justiça.
+      </p>
+
+      <p>
+        No Brasil, a Resolução CNS 196/1996 criou a estrutura de comitês de ética. A
+        Resolução CNS 466/2012 consolidou as normas para pesquisa com seres humanos. A
+        Resolução CNS 510/2016 tratou das especificidades das ciências humanas e
+        sociais. Em 2024, a Lei 14.874/2024 instituiu um novo marco legal, e o Decreto
+        12.651/2025 regulamentou a criação da Instância Nacional de Ética em Pesquisa.
+        A linha do tempo permite percorrer esses marcos e ver o que cada um deixou para
+        a prática atual.
+      </p>
+
+      <figure class="figura" id="fig-2-1">
+        <div data-widget="linha-tempo-etica" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 2.1</span>
+          Linha do tempo rolável dos marcos da ética em pesquisa. Cada marco traz o que
+          aconteceu e por que ele ainda importa na avaliação de um projeto hoje.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        A história não é uma sequência de datas para decorar. Cada marco responde a um
+        problema concreto: consentimento sem coerção, revisão independente, proteção de
+        populações vulneráveis e distribuição justa dos benefícios. As regras de hoje
+        carregam essas respostas.
+      </p>
+
+      <aside class="nota" id="nota-2-1">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 1.</span> Ética em pesquisa não é sinônimo de
+            cumprir um formulário. O CEP pode apontar um problema no protocolo, mas a
+            responsabilidade pelo que acontece com os participantes é de quem conduz o
+            estudo. A aprovação não transfere essa responsabilidade para o comitê.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-2-2">
+      <h2 id="sec-2-2"><span class="num-sec">2.2</span> Quem analisa o quê</h2>
+
+      <p>
+        O <strong>CEP</strong> é um colegiado interdisciplinar, vinculado à instituição,
+        que avalia protocolos de pesquisa com seres humanos antes do início da coleta.
+        Ele examina o desenho, os riscos, o consentimento, a proteção de dados e a
+        relação entre benefícios e riscos. A <strong>CEUA</strong> cuida da pesquisa com
+        animais vertebrados, no âmbito da Lei 11.794/2008, do CONCEA e do
+        credenciamento institucional. São instâncias diferentes, com objetos diferentes.
+      </p>
+
+      <p>
+        A organização nacional também mudou. Até 2024, falava-se em Sistema CEP/Conep.
+        A Lei 14.874/2024 criou o Sistema Nacional de Ética em Pesquisa com Seres
+        Humanos (SINEP); o Decreto 12.651/2025 criou a Instância Nacional de Ética em
+        Pesquisa (INAEP), que assumiu a coordenação, a normatização e a fiscalização do
+        sistema. Os CEPs continuam sendo a instância que analisa os protocolos. A Conep
+        atua como instância recursal durante a transição. A Resolução CNS 466/2012 segue
+        aplicável no que não contrariar a nova legislação, e a Resolução CNS 510/2016
+        continua específica para as ciências humanas e sociais.
+      </p>
+
+      <p>
+        A árvore abaixo resume os encaminhamentos mais comuns. Ela não substitui a
+        consulta ao CEP: serve para chegar à conversa com uma pergunta melhor.
+      </p>
+
+      <figure class="figura" id="fig-2-2">
+        <div data-widget="arvore-cep" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 2.2</span>
+          Árvore de decisão sobre a necessidade de análise ética. Responda às perguntas
+          para ver o encaminhamento e os passos seguintes.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        A pergunta decisiva não é o tamanho do projeto, mas o que ele faz: envolve
+        pessoas, dados identificáveis, material biológico ou animais? Um projeto pequeno
+        com prontuários pode precisar de CEP; uma revisão de literatura, em regra, não.
+        Na dúvida, a resposta segura é consultar o comitê antes de começar.
+      </p>
+
+      <aside class="nota" id="nota-2-2">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 2.</span> Normas consultadas em 01/12/2026:
+            Lei 14.874/2024 e Decreto 12.651/2025 (Planalto); Resoluções CNS 466/2012 e
+            510/2016 (Conselho Nacional de Saúde); Lei 11.794/2008 (animais); Lei
+            13.709/2018 (LGPD). Antes de submeter um projeto, confira a versão vigente e
+            as orientações da INAEP, porque a regulamentação está em transição.
+          </p>
+        </div>
+      </aside>
+
+      <p class="nota-tecnica">
+        Fontes oficiais consultadas em 01/12/2026:
+        <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14874.htm" target="_blank" rel="noopener noreferrer">Lei 14.874/2024</a> ·
+        <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12651.htm" target="_blank" rel="noopener noreferrer">Decreto 12.651/2025</a> ·
+        <a href="https://conselho.saude.gov.br/resolucoes/2012/Reso466.pdf" target="_blank" rel="noopener noreferrer">Resolução CNS 466/2012</a> ·
+        <a href="https://conselho.saude.gov.br/resolucoes/2016/Reso510.pdf" target="_blank" rel="noopener noreferrer">Resolução CNS 510/2016</a> ·
+        <a href="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11794.htm" target="_blank" rel="noopener noreferrer">Lei 11.794/2008</a> ·
+        <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei 13.709/2018 (LGPD)</a>.
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-2-3">
+      <h2 id="sec-2-3"><span class="num-sec">2.3</span> Consentimento e dados pessoais</h2>
+
+      <p>
+        O consentimento livre e esclarecido é um processo, não uma assinatura isolada. O
+        participante precisa entender o objetivo da pesquisa, os procedimentos, os
+        riscos e benefícios, as alternativas, a forma de proteção dos dados e o direito
+        de sair a qualquer momento sem prejuízo. O registro escrito é a forma usual de
+        documentar a decisão; em situações específicas, a Resolução CNS 510/2016 admite
+        registro oral ou gestual, com justificativa.
+      </p>
+
+      <p>
+        Crianças, adolescentes, pessoas com deficiência cognitiva, gestantes, presos e
+        outras populações vulneráveis exigem proteções adicionais, como consentimento
+        do responsável e assentimento do participante quando possível. A
+        <strong>LGPD</strong> classifica dados de saúde como dados pessoais sensíveis e
+        exige base legal específica, finalidade, necessidade, segurança e transparência.
+        Anonimizar reduz o risco, mas não é mágica: a combinação de idade, bairro,
+        data e diagnóstico pode reidentificar alguém.
+      </p>
+
+      <p>
+        Em pesquisa com prontuários ou bases administrativas, vale uma regra prática:
+        usar o mínimo de dados necessários, guardar pelo tempo necessário, restringir o
+        acesso a quem precisa e descrever no protocolo como os dados serão protegidos.
+        O consentimento não é o único caminho da LGPD, mas a dispensa precisa de base
+        legal e de aprovação ética quando a pesquisa envolve seres humanos.
+      </p>
+
+      <aside class="nota" id="nota-2-3">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 3.</span> “Anonimizado” não é o mesmo que
+            “pseudonimizado”. Na pseudonimização, um código substitui o identificador,
+            mas a informação que permite reconectar o código à pessoa continua existindo
+            em outro lugar. Os dados pseudonimizados continuam sendo dados pessoais para
+            a LGPD.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-2-4">
+      <h2 id="sec-2-4"><span class="num-sec">2.4</span> Más condutas e más práticas</h2>
+
+      <p>
+        Fabricar dados, falsificar resultados, plagiar texto ou figura e atribuir autoria
+        indevidamente são más condutas claras. Ao lado delas, existe uma faixa cinzenta
+        de práticas questionáveis: escolher o desfecho depois de ver os dados, excluir
+        observações sem critério, relatar só o subgrupo que deu significativo ou
+        transformar uma hipótese surgida depois em hipótese “planejada desde o início”.
+      </p>
+
+      <p>
+        A diferença entre má conduta e prática questionável não está no talento
+        estatístico de quem analisa. Está na correspondência entre o que foi feito e o
+        que é relatado. Um relatório que declara todas as decisões permite ao leitor
+        julgar o resultado. Um relatório que esconde o caminho faz o acaso parecer
+        descoberta.
+      </p>
+
+      <figure class="figura" id="fig-2-3">
+        <div data-widget="cartoes-ma-conduta" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 2.3</span>
+          Oito casos de má conduta para classificar em fabricação, falsificação, plágio
+          e autoria fantasma. Cada resposta explica a categoria.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Fabricação cria dados que não existem; falsificação altera ou omite dados que
+        existem; plágio se apropria de texto ou ideia de outra pessoa; autoria fantasma
+        inclui quem não contribuiu ou omite quem contribuiu. A fronteira pode ser
+        discutida, mas o efeito é o mesmo: o registro do que foi feito deixa de ser
+        confiável.
+      </p>
+
+      <aside class="nota" id="nota-2-4">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 4.</span> A autoria deve seguir contribuição
+            real. A ordem dos autores também comunica quem fez o quê. Caber ao
+            orientador decidir sozinho a lista de autores é um sinal de que a conversa
+            sobre contribuição precisa acontecer cedo e por escrito.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-2-5">
+      <h2 id="sec-2-5"><span class="num-sec">2.5</span> O jardim dos caminhos que se bifurcam</h2>
+
+      <p>
+        O p-hacking não exige má-fé. Basta fazer muitas escolhas razoáveis — qual
+        desfecho usar, qual subgrupo analisar, excluir ou não valores extremos — e
+        relatar a análise que ficou interessante. Se os dados não têm efeito verdadeiro,
+        cada escolha é uma chance de encontrar uma diferença por acaso. Com muitas
+        escolhas, a probabilidade de ao menos um p &lt; 0,05 cresce. Se os testes fossem
+        independentes e cada um usasse α = 0,05, a chance seria
+      </p>
+
+      <div class="formula">
+        $$P(\text{ao menos um } p \lt 0{,}05) = 1 - (1 - 0{,}05)^k$$
+      </div>
+
+      <p>
+        Em que <em>k</em> é o número de testes. A fórmula superestima a dependência real
+        entre análises feitas sobre os mesmos dados, mas mostra o essencial: procurar
+        muito aumenta a chance de achar algo. O problema não está em explorar; está em
+        apresentar a análise escolhida como se fosse a única planejada. A solução
+        prática é registrar a pergunta e o plano antes de ver os dados, e relatar todas
+        as análises previstas.
+      </p>
+
+      <figure class="figura" id="fig-2-4">
+        <div data-widget="phacking" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 2.4</span>
+          Simulador do jardim dos caminhos. Os dados não têm efeito verdadeiro; o
+          estudante muda o desfecho, o subgrupo e a exclusão de extremos. O contador
+          mostra quantas análises foram exploradas e o menor p encontrado.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        A primeira análise pode não dar nada. Depois de algumas trocas de desfecho e
+        subgrupo, aparece um p menor. O resultado não ficou mais verdadeiro: ficou mais
+        escolhido. Se o estudo tivesse registrado uma única análise antes da coleta, o
+        p não teria sido inflado pela busca.
+      </p>
+
+      <aside class="nota" id="nota-2-5">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 5.</span> HARKing é o nome de uma variação:
+            apresentar uma hipótese formulada depois de ver os resultados como se tivesse
+            sido definida antes. O registro prévio do protocolo e a distinção entre
+            análises confirmatórias e exploratórias são as defesas mais simples.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="erros-comuns" aria-labelledby="titulo-erros">
+      <h2 id="titulo-erros">Erros comuns</h2>
+      <ol>
+        <li>
+          <strong>“Todo projeto precisa de CEP, inclusive uma revisão de literatura.”</strong>
+          Não é bem assim: a Resolução CNS 510/2016 lista situações que, em regra, não
+          passam pelo sistema. A lista tem exceções, e trabalhos de conclusão não são
+          automaticamente dispensados. Na dúvida, consulte o CEP.
+        </li>
+        <li>
+          <strong>“A aprovação do CEP garante que a pesquisa é eticamente perfeita.”</strong>
+          O parecer é uma análise do protocolo, não uma garantia sobre o que acontecerá
+          na execução. A responsabilidade continua com a equipe.
+        </li>
+        <li>
+          <strong>“Consentimento é a assinatura no fim do formulário.”</strong>
+          O documento registra uma decisão que precisa ser informada, voluntária e
+          contínua. O participante pode tirar dúvidas e sair a qualquer momento.
+        </li>
+        <li>
+          <strong>“Se o dado foi anonimizado, a LGPD não se aplica de jeito nenhum.”</strong>
+          Dados verdadeiramente anonimizados saem do escopo, mas a reidentificação por
+          combinação de variáveis é um risco real. Dados pseudonimizados continuam
+          pessoais.
+        </li>
+        <li>
+          <strong>“p-hacking é só trocar o teste estatístico.”</strong>
+          A escolha do teste é apenas uma das decisões. Desfecho, subgrupo, exclusões,
+          ponto de parada e forma de relatar também participam do jardim dos caminhos.
+        </li>
+      </ol>
+    </section>
+
+    <section class="quiz" data-quiz="aula-02" aria-label="Verifique seu entendimento">
+      <noscript><p class="widget-erro">O quiz precisa de JavaScript.</p></noscript>
+    </section>
+
+    <section class="livro" data-livro="aula-02" aria-label="Aprofunde no livro">
+      <noscript><p class="widget-erro">As remissões ao livro precisam de JavaScript.</p></noscript>
+    </section>
+
+    <section class="bibliografia" data-bibliografia-aula aria-label="Bibliografia básica">
+      <noscript><p class="widget-erro">A bibliografia desta aula é montada a partir do cronograma.</p></noscript>
+    </section>
+
+    <div data-nav-aula></div>
+    <div class="conclusao" data-conclusao></div>
+
+  </main>
+
+  <footer class="rodape"></footer>
+
+  <script type="module" src="../assets/js/core/nav.js"></script>
+</body>
+</html>

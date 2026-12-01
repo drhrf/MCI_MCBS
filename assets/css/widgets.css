@@ -2540,3 +2540,341 @@ input[type="range"]:disabled {
     display: table-cell;
   }
 }
+
+/* ==========================================================================
+   Aula 2 — ética: linha do tempo, árvore, p-hacking e má conduta
+   ========================================================================== */
+
+.linha-etica {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.linha-etica-wrap {
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+.linha-etica-trilha {
+  display: flex;
+  gap: 0.45rem;
+  min-width: max-content;
+}
+
+.marco-etico {
+  display: grid;
+  gap: 0.25rem;
+  width: 10.5rem;
+  min-height: 4.2rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--cor-fio);
+  border-top: 2px solid var(--cor-fio-forte);
+  border-radius: var(--raio);
+  background: transparent;
+  color: var(--cor-tinta);
+  font-family: var(--fonte-ui);
+  text-align: left;
+  cursor: pointer;
+  scroll-snap-align: start;
+}
+
+.marco-etico:hover {
+  border-color: var(--cor-tinta-3);
+}
+
+.marco-etico:focus-visible {
+  outline: 2px solid var(--cor-acento);
+  outline-offset: 2px;
+}
+
+.marco-etico--ativo {
+  border-top-color: var(--cor-acento);
+  background: var(--cor-lavagem);
+}
+
+.marco-ano {
+  font-size: 0.78rem;
+  font-weight: 650;
+  color: var(--cor-acento);
+  font-variant-numeric: tabular-nums;
+}
+
+.marco-titulo {
+  font-size: 0.76rem;
+  line-height: 1.3;
+  color: var(--cor-tinta-2);
+}
+
+.linha-etica-detalhe {
+  display: grid;
+  gap: 0.35rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--cor-fio-forte);
+}
+
+.marco-detalhe-ano {
+  margin: 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cor-acento);
+  font-variant-numeric: tabular-nums;
+}
+
+.marco-detalhe-titulo {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.marco-hoje {
+  margin-top: 0.4rem;
+  padding-left: 0.8rem;
+  border-left: 1px solid var(--cor-acento);
+}
+
+.marco-hoje p {
+  margin: 0.15rem 0;
+}
+
+.arvore {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.arvore-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+}
+
+.arvore-topo .rotulo {
+  margin: 0;
+}
+
+.arvore-status {
+  margin: 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+  color: var(--cor-tinta-3);
+}
+
+.arvore-caminho {
+  margin: 0;
+  padding: 0 0 0 1.1rem;
+  font-family: var(--fonte-ui);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--cor-tinta-2);
+}
+
+.arvore-painel {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.9rem;
+  border-top: 1px solid var(--cor-fio-forte);
+  border-bottom: 1px solid var(--cor-fio);
+  background: var(--cor-lavagem);
+}
+
+.arvore-pergunta {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.arvore-detalhe {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--cor-tinta-2);
+}
+
+.arvore-opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.arvore-resultado {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.arvore-passos {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.arvore-links {
+  margin: 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+}
+
+.phacking {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.phacking-intro {
+  max-width: 36rem;
+}
+
+.phacking-filtros {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.phacking-select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--cor-fio-forte);
+  border-radius: var(--raio);
+  background: var(--cor-papel);
+  color: var(--cor-tinta);
+  font-family: var(--fonte-ui);
+  font-size: 0.82rem;
+}
+
+.phacking-extremos {
+  justify-content: end;
+}
+
+.phacking-extremos .opcao span {
+  min-height: 2.75rem;
+}
+
+.phacking-leitura .leitura-valor {
+  font-variant-numeric: tabular-nums;
+}
+
+.phacking-tabela {
+  margin: 0;
+}
+
+.phacking-contador {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.7rem 0 0;
+  border-top: 1px solid var(--cor-fio);
+}
+
+.phacking-contagem,
+.phacking-menor,
+.phacking-chance {
+  margin: 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+  color: var(--cor-tinta-2);
+}
+
+.phacking-menor {
+  color: var(--cor-tinta);
+  font-variant-numeric: tabular-nums;
+}
+
+.phacking-barra {
+  height: 2px;
+  margin-top: 0.25rem;
+  background: var(--cor-fio);
+}
+
+.phacking-barra span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--cor-acento);
+  transition: width 120ms linear;
+}
+
+.phacking-status {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.phacking-revelacao {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.9rem 1rem;
+  border-left: 2px solid var(--cor-acento);
+  background: var(--cor-lavagem);
+}
+
+.phacking-lista {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ma-conduta {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.ma-conduta-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+}
+
+.ma-conduta-topo .rotulo {
+  margin: 0;
+}
+
+.ma-conduta-cartao {
+  padding: 1rem;
+  border-top: 1px solid var(--cor-fio-forte);
+  border-bottom: 1px solid var(--cor-fio);
+  background: var(--cor-lavagem);
+}
+
+.ma-conduta-texto {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.ma-conduta-feedback {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.ma-conduta-resumo {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--cor-fio-forte);
+}
+
+@media (max-width: 52em) {
+  .phacking-filtros {
+    grid-template-columns: 1fr;
+  }
+
+  .phacking-extremos {
+    justify-content: start;
+  }
+}
+
+@media (max-width: 40em) {
+  .phacking .tabela--widget th:nth-child(2),
+  .phacking .tabela--widget td:nth-child(2),
+  .phacking .tabela--widget th:nth-child(3),
+  .phacking .tabela--widget td:nth-child(3),
+  .phacking .tabela--widget th:nth-child(4),
+  .phacking .tabela--widget td:nth-child(4) {
+    display: table-cell;
+  }
+
+  .marco-etico {
+    width: 9rem;
+  }
+}
