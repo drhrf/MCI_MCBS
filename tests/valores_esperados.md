@@ -10,10 +10,12 @@ Verificação automática:
 node tools/conferir_valores.mjs
 node tools/conferir_valores_fase2.mjs
 node tools/conferir_valores_fase3.mjs
+node tools/conferir_valores_fase4.mjs
+node tools/conferir_valores_fase5.mjs
 python3 tools/check_links.py
 ```
 
-As quatro devem terminar com sucesso antes de publicar.
+As seis devem terminar com sucesso antes de publicar.
 
 ---
 
@@ -244,11 +246,65 @@ esperadas no console webR são calculadas com as mesmas funções de
 
 Quiz da Aula 13: A, B, C, B, A, D.
 
-## 12. Pendências para as próximas fases
+## 12. P-hacking (Aula 2)
 
-- Aula 12: conferir conversão de contagens do SINASC e do SIM em taxas.
-- Aulas 2 e 12: verificar a vigência das normas (Res. CNS 466/2012, 510/2016,
-  Lei 14.874/2024, Lei 11.794/2008, LGPD) em fontes oficiais e citar a data da
-  consulta.
-- Aula 14: montar o banco de questões e o glossário com os mesmos critérios de
-  conferência dos quizzes.
+Dados fictícios de `assets/js/core/phacking.js`, semente `2026`: 80 pacientes,
+40 em cada grupo, sem efeito verdadeiro programado. São 60 análises possíveis
+(6 desfechos × 5 subgrupos × 2 regras de extremos). O teste é o t de Welch; os
+p-valores usam a distribuição t exata.
+
+| Grandeza | Valor |
+|---|---|
+| Pacientes | 80 (40 tratamento, 40 controle) |
+| Análises possíveis | 60 |
+| Análises com p < 0,05 na amostra padrão | 2 |
+| Glicemia, < 60 anos, sem extremos | n 22/24 · médias 88,47707502357876 e 99,34400358666197 · p 0,0070057047745617496 |
+| Pressão sistólica, < 60 anos, sem extremos | n 24/23 · médias 115,53925240717268 e 107,47578265167273 · p 0,019811917350879282 |
+| t(2,086; 20) bilateral | p 0,049996354457400694 |
+| t(2; 10) bilateral | p 0,07338803477070655 |
+| 1 − 0,95³ | 0,142625 |
+
+## 13. Indicadores de saúde (Aula 12)
+
+Fórmula `assets/js/core/indicadores.js`.
+
+| Óbitos < 1 ano | Nascidos vivos | Taxa por 1.000 |
+|---|---|---|
+| 18 | 3.000 | 6,0 |
+| 18 | 6.000 | 3,0 |
+| 0 | 3.000 | 0,0 |
+| 1 | 3 | 333,333333… |
+
+Denominador zero ou negativo devolve `null`.
+
+## 14. Quiz das Aulas 1, 2, 3, 5 e 12
+
+| Aula | Respostas |
+|---|---|
+| 1 | C, B, A, D, C, B |
+| 2 | B, C, A, D, B, C |
+| 3 | B, C, A, D, C, B |
+| 5 | B, D, A, C, B |
+| 12 | A, B, C, D, A, B |
+
+## 15. Banco, glossário e mapa (Aula 14)
+
+| Grandeza | Valor |
+|---|---|
+| Quizzes carregados pelo banco | 13 (Aulas 1 a 13) |
+| Questões no banco | 75 |
+| Termos no glossário | 88 |
+| Ligações do mapa conceitual | 38 |
+| Aulas publicadas no cronograma | 14 |
+
+O banco valida uma correta por questão e usa a mesma semente para repetir a
+seleção. O glossário e o mapa têm todos os links e âncoras conferidos por
+`tools/conferir_valores_fase5.mjs`.
+
+## 16. Pendências e decisões
+
+- Aulas 2 e 12: normas conferidas em fontes oficiais em 01/12/2026; o registro
+  detalhado está em `.claude/VERIFICACAO-AULAS-2-12.md`.
+- Aulas já publicadas; falta apenas a revisão final do professor e a publicação
+  do repositório remoto (GitHub Pages).
+- Aula 5: página editável, com nota da Profa. Dra. Raphaela Pires.

@@ -25,12 +25,12 @@ sem copiar seus trechos.
 | 1 | Aula 4 (população e amostra), página-piloto | concluída (aprovada pelo professor) |
 | 2 | Aulas 6, 7, 8, 9, 10 | concluída |
 | 3 | Aulas 11 e 13 | concluída |
-| 4 | Aulas 1, 2, 3, 5, 12 | pendente |
-| 5 | Aula 14, mapa conceitual, banco de questões, glossário | pendente |
+| 4 | Aulas 1, 2, 3, 5, 12 | concluída |
+| 5 | Aula 14, mapa conceitual, banco de questões, glossário | concluída |
 
-Estão publicadas as Aulas 4, 6, 7, 8, 9, 10, 11 e 13. As demais aparecem como
-“em preparação” no sumário. O cronograma completo, as regras de aprovação e o
-simulador de notas já funcionam.
+As 14 aulas estão publicadas no sumário e no cronograma. A Aula 14 reúne o mapa
+conceitual, o banco de 75 questões (Aulas 1 a 13) e o glossário de 88 termos.
+O cronograma completo, as regras de aprovação e o simulador de notas funcionam.
 
 ## Como abrir localmente
 
@@ -55,14 +55,20 @@ só baixa o webR quando o estudante pede; até lá, a página é leve.
 ├── index.html                  # capa e sumário
 ├── cronograma.html             # calendário, regras e simulador
 ├── aulas/
-│   ├── aula-04.html            # página-piloto (Aula 4)
-│   ├── aula-06.html            # Aulas 6 a 10
-│   ├── aula-07.html
-│   ├── aula-08.html
-│   ├── aula-09.html
-│   ├── aula-10.html
+│   ├── aula-01.html            # conhecimento e método
+│   ├── aula-02.html            # ética em pesquisa
+│   ├── aula-03.html            # pesquisa, IMRaD e busca
+│   ├── aula-04.html            # página-piloto (população e amostra)
+│   ├── aula-05.html            # fontes de dados (Profa. Raphaela Pires)
+│   ├── aula-06.html            # variáveis, confusão e viés
+│   ├── aula-07.html            # tendência central
+│   ├── aula-08.html            # dispersão
+│   ├── aula-09.html            # frequência e associação
+│   ├── aula-10.html            # visualização
 │   ├── aula-11.html            # probabilidade e distribuições
-│   └── aula-13.html            # introdução ao R
+│   ├── aula-12.html            # sistemas do SUS e prontuário
+│   ├── aula-13.html            # introdução ao R
+│   └── aula-14.html            # revisão: mapa, banco e glossário
 ├── assets/
 │   ├── css/base.css            # tokens, tipografia, página, capa, cronograma
 │   ├── css/widgets.css         # controles e gráficos
@@ -76,18 +82,23 @@ só baixa o webR quando o estudante pede; até lá, a página é leve.
 │   ├── js/core/a11y.js         # movimento reduzido, anúncios, foco
 │   ├── js/core/paginas.js      # renderização da capa e do cronograma
 │   ├── js/core/amostra-calc.js # fórmulas puras de tamanho de amostra
+│   ├── js/core/phacking.js     # dados e teste t do simulador de p-hacking
+│   ├── js/core/indicadores.js  # taxas de saúde (mortalidade infantil)
 │   ├── js/widgets/             # um arquivo por widget + helpers internos
 │   ├── fonts/                  # Source Serif 4 (woff2) + OFL
 │   └── img/favicon.svg
 ├── data/
 │   ├── cronograma.json         # datas, aulas, avaliações, bibliografia
 │   ├── livro.json              # aula → seções do MCBS
-│   └── quizzes/                # aulas publicadas
+│   ├── glossario.json          # 88 termos da revisão
+│   └── quizzes/                # 13 quizzes (Aulas 1 a 13)
 ├── tools/
 │   ├── check_links.py          # confere as âncoras do livro ao vivo
 │   ├── conferir_valores.mjs    # confere os números da Aula 4
 │   ├── conferir_valores_fase2.mjs # conferência das Aulas 6 a 10
-│   └── conferir_valores_fase3.mjs # conferência das Aulas 11 e 13
+│   ├── conferir_valores_fase3.mjs # conferência das Aulas 11 e 13
+│   ├── conferir_valores_fase4.mjs # p-hacking e taxa de mortalidade infantil
+│   └── conferir_valores_fase5.mjs # banco, glossário, mapa e cronograma
 ├── tests/valores_esperados.md
 ├── DESIGN.md
 ├── LICENSE
@@ -165,6 +176,15 @@ Deve haver **exatamente uma** alternativa correta por questão; o site recusa
 um quiz inválido e mostra uma mensagem de erro. O melhor resultado de cada aula
 fica no `localStorage` do estudante, sem envio para servidor.
 
+### Glossário da revisão
+
+`data/glossario.json` tem a chave `fonte` (link para o glossário do MCBS) e
+`termos`, uma lista com `termo`, `definicao`, `aula` e `href` (link relativo
+para a seção). Para acrescentar um verbete, insira o objeto e rode
+`node tools/conferir_valores_fase5.mjs`; o script confere termos duplicados,
+links e âncoras. O banco da Aula 14 é montado automaticamente a partir de
+`data/quizzes/aula-XX.json`; não há lista de questões para manter à mão.
+
 ### Remissões ao livro
 
 `data/livro.json` tem uma chave por aula (`aula-04`), com `capitulo`,
@@ -220,6 +240,12 @@ Widgets por aula:
 | 10 | `mesmos-dados-graficos.js` (10.1), `anscombe.js` (10.2), `graficos-enganosos.js` (10.3), `quadro-tabela-grafico.js` (10.4), `escolha-do-grafico.js` (10.5) |
 | 11 | `galton.js` (11.1), `binomial.js` (11.2), `normal.js` (11.3), `tcl.js` (11.4), `bayes.js` (11.5) |
 | 13 | `logica-programacao.js` (13.1), `console-r.js` (13.2) |
+| 1 | `classificador-concepcoes.js` (1.1), `ciclo-hipotetico-dedutivo.js` (1.2), `jogo-2-4-6.js` (1.3), `inducao-deducao-abducao.js` (1.4) |
+| 2 | `linha-tempo-etica.js` (2.1), `arvore-cep.js` (2.2), `cartoes-ma-conduta.js` (2.3), `phacking.js` (2.4) |
+| 3 | `da-pergunta-ao-desenho.js` (3.1), `montador-imrad.js` (3.2), `busca-booleana.js` (3.3), `construtor-pico.js` (3.4) |
+| 5 | `classificador-fontes.js` (5.1), `dimensoes-qualidade.js` (5.2), `caca-erros.js` (5.3) |
+| 12 | `jornada-paciente.js` (12.1), `registro-indicador.js` (12.2), `anonimizacao.js` (12.3) |
+| 14 | `mapa-conceitual.js` (14.1), `banco-questoes.js` (14.2), `glossario.js` (14.3) |
 | cronograma | `simulador-notas.js` |
 
 Os arquivos `_comum.js`, `_populacao.js` e `_dados-fase2.js` são helpers
@@ -249,6 +275,11 @@ depende dele.
   exibida abaixo e renovável pelo botão “refazer simulação”.
 - Mudar `n` ou a semente zera o histograma da Figura 4.2, porque médias de
   tamanhos diferentes não devem ser misturadas.
+- O simulador de p-hacking (Aula 2) usa a semente `2026` por padrão. Mudar a
+  semente gera outra amostra e zera o conjunto de análises exploradas. Os
+  valores de referência estão em `tests/valores_esperados.md`.
+- O banco de questões (Aula 14) usa uma semente visível. A mesma semente, o
+  mesmo filtro e a mesma quantidade produzem a mesma seleção de questões.
 
 ## Verificação
 
@@ -260,16 +291,19 @@ python3 tools/check_links.py
 node tools/conferir_valores.mjs
 node tools/conferir_valores_fase2.mjs
 node tools/conferir_valores_fase3.mjs
+node tools/conferir_valores_fase4.mjs
+node tools/conferir_valores_fase5.mjs
 ```
 
 Antes de publicar, faça também a checagem manual:
 
-- abrir capa, cronograma e Aulas 4, 6–11 e 13 em 360 px e no desktop;
+- abrir capa, cronograma e todas as Aulas 1–14 em 360 px e no desktop;
 - console sem erros;
 - navegação completa por teclado em pelo menos uma página;
 - modo escuro e claro;
 - `prefers-reduced-motion` ligado;
 - na Aula 13, iniciar o webR, rodar os cinco exercícios e conferir as respostas;
+- na Aula 14, testar o simulado e os flashcards do banco, a busca do glossário e as ligações do mapa;
 - revisar a lista de proibições do §4.1 do prompt em `DESIGN.md`.
 
 Os valores de referência estão em `tests/valores_esperados.md`.
@@ -295,16 +329,21 @@ com acentos e as pastas como estão.
   código MIT), a confirmar com o professor.
 - **Datas de aula** de 2026.1 são um calendário-base; ver acima.
 - **Segunda época**: datas e peso **[A CONFIRMAR]**.
-- **Conteúdo normativo** (Aula 2: CEP/CONEP, Lei 14.874/2024, Lei
-  11.794/2008; Aula 12: SUS e LGPD) precisa ser conferido em fontes oficiais
-  e datado antes da publicação dessas páginas.
-- **Aula 5** será ajustável pela Profa. Dra. Raphaela Pires; a página ainda não
-  existe.
+- **Conteúdo normativo**: as Aulas 2 e 12 foram conferidas em fontes oficiais
+  em 01/12/2026 (Lei 14.874/2024, Decreto 12.651/2025, Res. CNS 466/2012 e
+  510/2016, Lei 11.794/2008, LGPD, Lei 13.787/2018 e sistemas do DATASUS). O
+  registro detalhado está em `.claude/VERIFICACAO-AULAS-2-12.md`. Como a
+  regulamentação está em transição, reconfira antes de cada semestre.
+- **Aula 5** é editável pela Profa. Dra. Raphaela Pires; a página traz uma nota
+  visível com essa orientação e o texto foi mantido mais enxuto.
+- **Aula 14**: o banco carrega 13 quizzes (75 questões) e mostra o resultado da
+  sessão sem gravar em `localStorage`; o glossário tem 88 termos em
+  `data/glossario.json`.
 - **webR**: versão 0.6.1 fixada na URL e carregada sob demanda apenas na Aula
   13. O R roda em Web Worker; nada é enviado a servidor. Não há SRI possível
   para os assets auxiliares (worker e binários) que o próprio módulo baixa.
-- **Fase 4** (Aulas 1, 2, 3, 5 e 12) e **Fase 5** (Aula 14, mapa conceitual,
-  banco de questões e glossário) seguem pendentes.
+- **Publicação**: o repositório remoto ainda não foi criado; falta a revisão
+  final do professor e o push para o GitHub Pages.
 - **Fontes**: Source Serif 4, cópia local autorizada pela SIL OFL; ver
   `assets/fonts/OFL.txt`.
 - **Dados**: toda a população é fictícia. Nenhum dado de paciente é usado.
