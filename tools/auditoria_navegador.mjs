@@ -11,6 +11,10 @@
  *   - referências ARIA (aria-labelledby, -describedby, -controls) resolvidas;
  *   - todas as figuras iniciadas, nenhuma com erro ou presa em "carregando";
  *   - com movimento reduzido, nenhuma animação CSS rodando;
+ *   - no celular (toque emulado): alvos de toque com 44 px e campos com fonte
+ *     de 16 px, para o iOS não ampliar a página ao focar;
+ *   - nas aulas: índice "Nesta aula" na margem a 1440 px e dentro do Sumário
+ *     no celular;
  *   - capa e cronograma sem bibliotecas externas.
  * Imprime o tempo de cada página e, na primeira configuração (sem cache), o
  * número de pedidos e o peso transferido. Depois, roda cenários de interação:
@@ -197,8 +201,39 @@ function inspecionar() {
     .filter((el) => el.dataset.carregando !== 'sim')
     .map((el) => el.dataset.widget);
 
+  /* Em tela de toque: alvos com menos de 44 px e campos com fonte abaixo de
+   * 16 px (o iOS amplia a página ao focar um campo assim). */
+  const toque = matchMedia('(pointer: coarse)').matches;
+  const descrever = (el) => `${el.tagName.toLowerCase()}.${[...el.classList].slice(0, 2).join('.')}`
+    + `${el.closest('[data-widget]') ? `@${el.closest('[data-widget]').dataset.widget}` : ''}`;
+  const tiposDeTexto = 'input:not([type="hidden"]):not([type="radio"]):not([type="checkbox"]):not([type="range"])';
+  const alvosPequenos = toque
+    ? [...new Set([...document.querySelectorAll(`button, summary, select, a.botao, .marca, .nav-site a, [role="tab"], ${tiposDeTexto}`)]
+      .filter((el) => visivel(el) && el.getBoundingClientRect().width > 0 && el.getBoundingClientRect().height < 43.5)
+      .map((el) => `${descrever(el)} (${Math.round(el.getBoundingClientRect().height)} px)`))]
+    : [];
+  const camposPequenos = toque
+    ? [...new Set([...document.querySelectorAll(`${tiposDeTexto}, select, textarea`)]
+      .filter((el) => visivel(el) && parseFloat(getComputedStyle(el).fontSize) < 16)
+      .map((el) => `${descrever(el)} (${getComputedStyle(el).fontSize})`))]
+    : [];
+
+  /* Índice "Nesta aula": na margem em telas largas, dentro do Sumário nas outras. */
+  const indice = document.querySelector('.indice-aula');
+  const linksIndice = indice ? [...indice.querySelectorAll('a')] : [];
+  const infoIndice = indice && {
+    visivel: getComputedStyle(indice).display !== 'none',
+    links: linksIndice.length,
+    alvosOk: linksIndice.every((a) => document.getElementById(a.getAttribute('href').slice(1))),
+    noMenu: document.querySelectorAll('[data-menu-secoes] a').length,
+  };
+
   const raiz = document.documentElement;
   return {
+    toque,
+    alvosPequenos,
+    camposPequenos,
+    indice: infoIndice,
     h1: document.querySelectorAll('h1').length,
     lang: raiz.lang,
     tema: raiz.dataset.tema,
@@ -258,6 +293,19 @@ async function auditarPaginas(navegador, base) {
         conferir(contexto, 'nenhuma figura presa em "carregando"', info.carregando === 0, String(info.carregando));
         if (config.movimento === 'reduce') {
           conferir(contexto, 'sem animação rodando com movimento reduzido', info.animacoes === 0, String(info.animacoes));
+        }
+        if (config.largura < 768) {
+          conferir(contexto, 'a tela se comporta como de toque', info.toque);
+          conferir(contexto, 'alvos de toque com pelo menos 44 px', info.alvosPequenos.length === 0, info.alvosPequenos.slice(0, 6).join(' | '));
+          conferir(contexto, 'campos com fonte de 16 px (sem zoom no iOS)', info.camposPequenos.length === 0, info.camposPequenos.join(' | '));
+        }
+        if (alvo.id.startsWith('aula-')) {
+          const ind = info.indice;
+          if (config.largura >= 1440) {
+            conferir(contexto, 'índice "Nesta aula" na margem', Boolean(ind?.visivel && ind.links >= 2 && ind.alvosOk), JSON.stringify(ind));
+          } else {
+            conferir(contexto, 'índice da aula dentro do Sumário', Boolean(ind && !ind.visivel && ind.links >= 2 && ind.noMenu === ind.links && ind.alvosOk), JSON.stringify(ind));
+          }
         }
         const rede = pagina.resumoRede();
         if (alvo.semBibliotecas) {
@@ -336,6 +384,11 @@ async function cenarioTeclado(navegador, base) {
   const nav = await pagina.avaliar(() => [...document.querySelectorAll('.nav-aula a')].map((a) => a.getAttribute('href')));
   conferir(contexto, 'navegação anterior/próxima aponta para as Aulas 3 e 5',
     nav.length === 2 && nav[0].endsWith('aula-03.html') && nav[1].endsWith('aula-05.html'), nav.join(', '));
+
+  await pagina.avaliar(() => document.getElementById('sec-4-3').scrollIntoView({ block: 'start', behavior: 'instant' }));
+  await esperar(300);
+  const marcada = await pagina.avaliar(() => document.querySelector('.indice-aula a[aria-current="location"]')?.getAttribute('href'));
+  conferir(contexto, 'o índice "Nesta aula" marca a seção em leitura', marcada === '#sec-4-3', String(marcada));
   conferirErros(contexto, pagina);
   await pagina.fechar();
 }

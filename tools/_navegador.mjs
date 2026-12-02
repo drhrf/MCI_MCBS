@@ -352,6 +352,12 @@ export class Pagina {
         { name: 'prefers-reduced-motion', value: movimento },
       ],
     });
+    /* Abaixo de 768 px a página se comporta como num celular: toque ligado,
+     * (pointer: coarse) e (hover: none) verdadeiros. */
+    await this.enviar(
+      'Emulation.setTouchEmulationEnabled',
+      largura < 768 ? { enabled: true, maxTouchPoints: 5 } : { enabled: false },
+    );
   }
 
   /** Zera os registros de erro e de rede (antes de uma navegação). */
