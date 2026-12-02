@@ -47,6 +47,7 @@
         <li>Explicar por que estatísticas iguais não garantem gráficos iguais.</li>
         <li>Identificar truncamento de eixo, pizza e 3D como recursos que distorcem a leitura.</li>
         <li>Decidir entre texto, tabela e gráfico para comunicar o mesmo resultado.</li>
+        <li>Construir um gráfico para uma pergunta, decidindo eixo, ordem, rótulos, título e cor.</li>
       </ol>
     </section>
 
@@ -250,6 +251,36 @@
         unidades e rótulos permitem ler os valores sem adivinhar? A forma escolhida mostra a
         distribuição quando ela importa? Se as três respostas forem sim, a figura provavelmente
         está honesta e útil.
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-10-5">
+      <h2 id="sec-10-5"><span class="num-sec">10.5</span> Construindo um gráfico</h2>
+
+      <p>
+        Escolhida a forma, ainda faltam decisões menores que pesam na leitura: onde o eixo
+        começa, em que ordem as categorias aparecem, se os valores ficam escritos junto às
+        marcas, o que o título diz e onde vai a cor. Nenhuma delas tem uma resposta que valha
+        para todo gráfico. A resposta depende da pergunta e do tipo de dado.
+      </p>
+
+      <figure class="figura" id="fig-10-6">
+        <div data-widget="construtor-grafico" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 10.6</span>
+          Construtor de gráfico. Escolha os dados, o tipo de gráfico e os ajustes; a revisão
+          abaixo da figura avalia cada escolha para a pergunta daquele conjunto. Todos os dados
+          são fictícios.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Ordenar por valor ajuda a comparar bairros, mas desfaz a sequência dos meses. O eixo em
+        zero é obrigatório nas barras e espreme os pontos de uma dispersão. Rótulos ajudam com
+        poucas categorias e poluem uma nuvem de 40 pontos. O mesmo ajuste é certo para uma
+        pergunta e errado para outra.
       </p>
     </section>
 
