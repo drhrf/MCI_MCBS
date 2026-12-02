@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /* auditoria_navegador.mjs — auditoria do site em um Chrome real, sem dependências.
  *
- * Abre cada página do material (a capa comum, e o cronograma e as aulas de
- * Metodologia Científica I e II) em quatro configurações (1440 px e 360 px,
+ * Abre cada página do material (a capa comum e as aulas de Metodologia
+ * Científica I e II) em quatro configurações (1440 px e 360 px,
  * claro e escuro; a de celular claro também pede movimento reduzido), carrega
  * todas as figuras interativas e confere:
  *   - console sem erros e nenhum recurso com falha;
@@ -16,12 +16,13 @@
  *     de 16 px, para o iOS não ampliar a página ao focar;
  *   - nas aulas: índice "Nesta aula" na margem a 1440 px e dentro do Sumário
  *     no celular;
- *   - capa e cronograma sem bibliotecas externas.
+ *   - capa sem bibliotecas externas.
  * Imprime o tempo de cada página e, na primeira configuração (sem cache), o
  * número de pedidos e o peso transferido. Depois, roda cenários de interação:
  * teclado, banco de questões e treino dissertativo da Aula 14, capa comum (e o
- * redirecionamento de mc2/), construtor de gráfico da Aula 10 e figuras de MC II
- * (e, com --webr, os consoles R da Aula 13 de MC I e da Aula 8 de MC II).
+ * redirecionamento de mc2/), construtor de gráfico da Aula 10, figuras de MC II
+ * e a revisão de MC II, na Aula 10 (e, com --webr, os consoles R da Aula 13 de
+ * MC I e da Aula 8 de MC II).
  * Ctrl+C fecha o Chrome e apaga o perfil temporário.
  *
  * Precisa do Node 22+ e do Google Chrome (ou Chromium). As páginas de aula
@@ -52,8 +53,8 @@ const marcado = (nome) => argv.includes(nome);
 if (marcado('--ajuda') || marcado('-h')) {
   console.log(`Uso: node tools/auditoria_navegador.mjs [opções]
 
-  --paginas lista   capa, cronograma, aula-01 … aula-14, mc2-cronograma,
-                    mc2-aula-01 … mc2-aula-09 (separadas por vírgula)
+  --paginas lista   capa, aula-01 … aula-14, mc2-aula-01 … mc2-aula-10
+                    (separadas por vírgula)
   --configs lista   desktop-claro, desktop-escuro, celular-claro, celular-escuro
   --rapido          só desktop-claro e celular-escuro
   --sem-cenarios    pula os testes de interação
@@ -68,13 +69,11 @@ if (marcado('--ajuda') || marcado('-h')) {
 
 const PAGINAS = [
   { id: 'capa', caminho: '/index.html', semBibliotecas: true },
-  { id: 'cronograma', caminho: '/cronograma.html', semBibliotecas: true },
   ...Array.from({ length: 14 }, (_, i) => {
     const n = String(i + 1).padStart(2, '0');
     return { id: `aula-${n}`, caminho: `/aulas/aula-${n}.html` };
   }),
-  { id: 'mc2-cronograma', caminho: '/mc2/cronograma.html', semBibliotecas: true },
-  ...Array.from({ length: 9 }, (_, i) => {
+  ...Array.from({ length: 10 }, (_, i) => {
     const n = String(i + 1).padStart(2, '0');
     return { id: `mc2-aula-${n}`, caminho: `/mc2/aulas/aula-${n}.html` };
   }),
@@ -773,6 +772,106 @@ async function cenarioMc2(navegador, base) {
   await pagina.fechar();
 }
 
+/* Revisão de MC II (Aula 10): mapa, banco, glossário e treino lidos da configuração
+ * da disciplina, com histórico e rascunhos separados dos de MC I. */
+async function cenarioRevisaoMc2(navegador, base) {
+  const contexto = 'revisão de MC II (mc2-aula-10)';
+  console.log(`\n== Cenário: ${contexto} ==`);
+  const pagina = await navegador.novaPagina(CONFIGS[0]);
+  await pagina.navegar(`${base}/mc2/aulas/aula-10.html`);
+  await pagina.avaliar(() => {
+    ['mci.banco.v1', 'mci.dissertativas.v1', 'mci.banco.mc2.v1', 'mci.dissertativas.mc2.v1'].forEach((k) => localStorage.removeItem(k));
+    return true;
+  });
+  await pagina.recarregar();
+
+  const daMc2 = (href) => /^\/mc2\/aulas\/aula-0[1-9]\.html$/.test(new URL(href).pathname) && /^#sec-\d+-\d+$/.test(new URL(href).hash);
+
+  await rolarAteFigura(pagina, 'mapa-conceitual', () => document.querySelectorAll('.mapa-ramo').length > 0);
+  const mapa = await pagina.avaliar(() => ({
+    rotulo: document.querySelector('.mapa-centro .rotulo')?.textContent.trim(),
+    ramos: document.querySelectorAll('.mapa-ramo').length,
+    links: [...document.querySelectorAll('.mapa-lista a')].map((a) => a.href),
+  }));
+  conferir(contexto, 'mapa de MC II com 7 ramos e 45 ligações para as aulas da disciplina',
+    mapa.rotulo === 'Metodologia Científica II' && mapa.ramos === 7 && mapa.links.length === 45 && mapa.links.every(daMc2),
+    JSON.stringify({ rotulo: mapa.rotulo, ramos: mapa.ramos, links: mapa.links.length, fora: mapa.links.filter((h) => !daMc2(h)).slice(0, 3) }));
+
+  const bancoPronto = await rolarAteFigura(
+    pagina,
+    'banco-questoes',
+    () => document.querySelector('.banco-status')?.textContent.startsWith('Neste filtro'),
+  );
+  const banco = await pagina.avaliar(() => ({
+    status: document.querySelector('.banco-status').textContent,
+    aulas: [...document.querySelectorAll('#banco-filtro option')].map((o) => o.textContent),
+  }));
+  conferir(contexto, 'o banco reúne as 54 questões das nove aulas',
+    Boolean(bancoPronto) && banco.status.includes('54 questões') && banco.aulas.length === 10
+      && banco.aulas[1] === 'Aula 1 — Gráficos e tabelas (6)' && banco.aulas[9].startsWith('Aula 9 — Terminologias'),
+    JSON.stringify(banco).slice(0, 240));
+
+  /* Simulado curto: 5 questões, sempre a primeira alternativa. */
+  await pagina.avaliar(bancoDefinir, 'banco-quantidade', '5');
+  await pagina.avaliar(bancoClicar, 'Iniciar');
+  for (let i = 0; i < 5; i += 1) {
+    await pagina.esperarQue(() => document.querySelector('.banco-sessao input[type="radio"]:not(:disabled)'));
+    await pagina.avaliar(() => {
+      document.querySelector('.banco-sessao input[type="radio"]').checked = true;
+      [...document.querySelectorAll('.banco-sessao button')].find((b) => b.textContent === 'Conferir').click();
+      return true;
+    });
+    await pagina.avaliar(bancoClicar, ['Próxima questão', 'Ver resultado']);
+  }
+  await pagina.esperarQue(() => document.querySelector('.banco-resultado')?.innerText);
+  await pagina.avaliar(bancoClicar, ['Novo sorteio', 'Encerrar sessão']);
+  const historico = await pagina.avaliar(() => document.querySelector('.banco-historico-texto').textContent);
+  conferir(contexto, 'o histórico de MC II conta 5 de 54', historico.includes('5 de 54'), historico);
+
+  await rolarAteFigura(pagina, 'glossario', () => document.querySelectorAll('.glossario-item').length > 0);
+  const glossario = await pagina.avaliar(() => ({
+    termos: document.querySelectorAll('.glossario-item').length,
+    exemplo: document.getElementById('glossario-busca').placeholder,
+    links: [...document.querySelectorAll('.glossario-fonte a')].map((a) => a.href),
+  }));
+  conferir(contexto, 'glossário de MC II com 90 termos e links para as aulas da disciplina',
+    glossario.termos === 90 && glossario.exemplo === 'Ex.: kappa, poder, LOINC' && glossario.links.length === 90 && glossario.links.every(daMc2),
+    JSON.stringify({ termos: glossario.termos, exemplo: glossario.exemplo, links: glossario.links.length, fora: glossario.links.filter((h) => !daMc2(h)).slice(0, 3) }));
+  await pagina.avaliar(() => document.getElementById('glossario-busca').focus());
+  await pagina.digitar('kappa');
+  await esperar(400);
+  const busca = await pagina.avaliar(() => [...document.querySelectorAll('.glossario-termo')].map((t) => t.textContent));
+  conferir(contexto, 'a busca por "kappa" filtra o glossário', busca.length > 0 && busca.length < 90, busca.join(', ').slice(0, 120));
+
+  await rolarAteFigura(pagina, 'treino-dissertativo', () => document.querySelectorAll('#diss-questao option').length > 0);
+  const treino = await pagina.avaliar(() => ({
+    questoes: document.querySelectorAll('#diss-questao option').length,
+    filtros: [...document.querySelectorAll('#diss-filtro option')].map((o) => o.textContent),
+  }));
+  conferir(contexto, 'o treino tem 22 questões e 11 filtros (todas, nove aulas e integração)',
+    treino.questoes === 22 && treino.filtros.length === 11 && treino.filtros[10] === 'Integração entre aulas (4)',
+    JSON.stringify({ questoes: treino.questoes, filtros: treino.filtros.length, ultimo: treino.filtros.at(-1) }));
+  await pagina.avaliar(() => document.getElementById('diss-resposta').focus());
+  await pagina.digitar('A Tabela 1 descreve os grupos no início do estudo.');
+  await esperar(600);
+  await pagina.avaliar(() => [...document.querySelectorAll('.dissertativas button')].find((b) => b.textContent.startsWith('Comparar')).click());
+  const secoes = await pagina.avaliar(() => [...document.querySelectorAll('.dissertativas-secoes a')].map((a) => a.href));
+  conferir(contexto, 'as seções indicadas no treino são de aulas de MC II', secoes.length > 0 && secoes.every(daMc2), secoes.slice(0, 3).join(' '));
+
+  const chaves = await pagina.avaliar(() => ({
+    bancoMc1: localStorage.getItem('mci.banco.v1'),
+    dissertativasMc1: localStorage.getItem('mci.dissertativas.v1'),
+    bancoMc2: Boolean(localStorage.getItem('mci.banco.mc2.v1')),
+    dissertativasMc2: Boolean(localStorage.getItem('mci.dissertativas.mc2.v1')),
+  }));
+  conferir(contexto, 'histórico e rascunhos de MC II ficam separados dos de MC I',
+    chaves.bancoMc1 === null && chaves.dissertativasMc1 === null && chaves.bancoMc2 && chaves.dissertativasMc2,
+    JSON.stringify(chaves));
+
+  conferirErros(contexto, pagina);
+  await pagina.fechar();
+}
+
 /* Capa comum: as duas disciplinas preenchidas e o endereço antigo de MC II levando a ela. */
 async function cenarioCapa(navegador, base) {
   const contexto = 'capa comum';
@@ -785,24 +884,30 @@ async function cenarioCapa(navegador, base) {
       const secao = document.getElementById(id);
       return {
         aulas: secao.querySelectorAll('[data-sumario-aulas] a.sumario-link').length,
-        semestre: secao.querySelector('[data-semestre]')?.textContent.trim(),
-        avaliacoes: secao.querySelectorAll('[data-resumo-avaliacoes] li').length,
+        status: secao.querySelectorAll('[data-sumario-aulas] .sumario-status').length,
+        rotulo: secao.querySelector('.rotulo')?.textContent.trim(),
+        ultima: [...secao.querySelectorAll('[data-sumario-aulas] .sumario-titulo')].pop()?.textContent.trim(),
       };
     };
     const mc1 = parte('mc1');
     const mc2 = parte('mc2');
     if (!mc1.aulas || !mc2.aulas) return null;
-    return { mc1, mc2, marca: document.querySelector('.marca-titulo')?.textContent.trim() };
+    return {
+      mc1,
+      mc2,
+      marca: document.querySelector('.marca-titulo')?.textContent.trim(),
+      linksCronograma: document.querySelectorAll('a[href*="cronograma"]').length,
+      termos: (document.body.innerText.match(/cronograma|semestre|feriado|avaliaç(ão|ões)/gi) || []).join(', '),
+    };
   });
-  conferir(contexto, 'MC I com 14 aulas na capa', capa?.mc1.aulas === 14, JSON.stringify(capa?.mc1));
-  conferir(contexto, 'MC II com 9 aulas na capa', capa?.mc2.aulas === 9, JSON.stringify(capa?.mc2));
-  conferir(
-    contexto,
-    'semestre de cada disciplina vindo do seu cronograma',
-    capa?.mc1.semestre === '2026.1' && capa?.mc2.semestre === 'a definir',
-    `${capa?.mc1.semestre} | ${capa?.mc2.semestre}`,
-  );
-  conferir(contexto, 'quatro avaliações de MC I no resumo', capa?.mc1.avaliacoes === 4, String(capa?.mc1.avaliacoes));
+  conferir(contexto, 'MC I com 14 aulas na capa, a última de revisão',
+    capa?.mc1.aulas === 14 && capa?.mc1.status === 14 && capa?.mc1.rotulo === '14 aulas' && capa?.mc1.ultima === 'Revisão',
+    JSON.stringify(capa?.mc1));
+  conferir(contexto, 'MC II com 10 aulas na capa, a última de revisão',
+    capa?.mc2.aulas === 10 && capa?.mc2.status === 10 && capa?.mc2.rotulo === '10 aulas' && capa?.mc2.ultima === 'Revisão',
+    JSON.stringify(capa?.mc2));
+  conferir(contexto, 'a capa não traz cronograma, semestre nem avaliações',
+    capa?.linksCronograma === 0 && capa?.termos === '', `${capa?.linksCronograma} link(s); ${capa?.termos}`);
   conferir(contexto, 'nome do material no cabeçalho', capa?.marca === 'Metodologia Científica', capa?.marca);
   conferirErros(contexto, pagina);
 
@@ -812,7 +917,7 @@ async function cenarioCapa(navegador, base) {
   for (let tentativa = 0; tentativa < 40 && !destino; tentativa += 1) {
     try {
       destino = await pagina.avaliar(() =>
-        document.querySelectorAll('#mc2 a.sumario-link').length === 9 ? location.pathname + location.hash : null,
+        document.querySelectorAll('#mc2 a.sumario-link').length === 10 ? location.pathname + location.hash : null,
       );
     } catch {
       /* a página está trocando de endereço */
@@ -935,6 +1040,7 @@ try {
       await cenarioDissertativas(navegador, servidor.url);
     }
     if (incluir('mc2-aula-07')) await cenarioMc2(navegador, servidor.url);
+    if (incluir('mc2-aula-10')) await cenarioRevisaoMc2(navegador, servidor.url);
     if (marcado('--webr') && incluir('aula-13')) await cenarioWebR(navegador, servidor.url);
     if (marcado('--webr') && incluir('mc2-aula-08')) {
       await cenarioWebR(navegador, servidor.url, { caminho: '/mc2/aulas/aula-08.html', rotulo: 'mc2-aula-08', exercicios: 6 });

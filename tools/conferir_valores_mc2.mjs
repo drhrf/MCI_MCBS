@@ -8,7 +8,9 @@
  *    do site (Tabela 1, RR/RAR/NNT, população-alvo, kappa, randomização,
  *    adesão, poder, intervalos, duas médias e duas proporções);
  *  - os códigos da aula 9 (formato e dígito verificador do SNOMED CT);
- *  - quizzes, remissões ao livro, cronograma e páginas de mc2/.
+ *  - quizzes, remissões ao livro, lista de aulas e páginas de mc2/;
+ *  - a revisão (aula 10): configuração, banco, mapa, glossário, treino
+ *    dissertativo e os números citados nas respostas-modelo.
  *
  * Uso: node tools/conferir_valores_mc2.mjs
  */
@@ -314,26 +316,34 @@ verificar('figuras novas no lugar e renumeradas (aulas 2 e 7)', () => {
   });
 });
 
-verificar('cronograma, páginas, quizzes e remissões ao livro', () => {
-  const crono = lerJson('data/mc2/cronograma.json');
-  const aulas = crono.entradas.filter((e) => e.tipo === 'aula');
-  assert.equal(aulas.length, 9);
-  const livro = lerJson('data/livro.json');
-  const bibIds = new Set(crono.bibliografia.map((b) => b.id));
-  aulas.forEach((aula, i) => {
+/* ---------- Lista de aulas, páginas, quizzes e livro ---------- */
+
+const listaAulas = lerJson('data/mc2/aulas.json');
+const aulasMc2 = listaAulas.aulas;
+const livro = lerJson('data/livro.json');
+
+verificar('lista de aulas, páginas, quizzes e remissões ao livro', () => {
+  assert.equal(aulasMc2.length, 10);
+  const bibIds = new Set(listaAulas.bibliografia.map((b) => b.id));
+  aulasMc2.forEach((aula, i) => {
     const n = String(i + 1).padStart(2, '0');
+    assert.equal(aula.numero, i + 1);
     assert.equal(aula.id, `mc2-aula-${n}`);
     assert.equal(aula.pagina, `mc2/aulas/aula-${n}.html`);
     assert.ok(existsSync(join(RAIZ, aula.pagina)), aula.pagina);
     aula.bibliografia.forEach((id) => assert.ok(bibIds.has(id), `${aula.id}: bibliografia ${id}`));
     const html = ler(aula.pagina);
     assert.ok(html.includes(`data-aula="${aula.id}"`) && html.includes('data-disciplina="mc2"'), `${aula.id}: atributos do body`);
-    assert.ok(html.includes(`data-quiz="${aula.id}"`) && html.includes(`data-livro="${aula.id}"`), `${aula.id}: quiz e livro`);
+    assert.ok(html.includes(`data-livro="${aula.id}"`), `${aula.id}: livro`);
+    assert.ok(!html.includes('data-data-aula'), `${aula.id}: a página não mostra data de aula`);
     [...html.matchAll(/data-widget="([a-z0-9-]+)"/g)].forEach(([, nome]) =>
       assert.ok(existsSync(join(RAIZ, 'assets/js/widgets', `${nome}.js`)), `${aula.id}: widget ${nome}`));
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
     assert.equal(new Set(ids).size, ids.length, `${aula.id}: ids repetidos`);
-    assert.ok(Array.isArray(livro[aula.id]) && livro[aula.id].length >= 3, `${aula.id}: remissões ao livro`);
+    assert.ok(Array.isArray(livro[aula.id]) && livro[aula.id].length >= 1, `${aula.id}: remissões ao livro`);
+    if (aula.numero === 10) return; /* a revisão não tem quiz próprio */
+    assert.ok(livro[aula.id].length >= 3, `${aula.id}: três remissões ao livro`);
+    assert.ok(html.includes(`data-quiz="${aula.id}"`), `${aula.id}: quiz`);
     const quiz = lerJson(`data/quizzes/${aula.id}.json`);
     assert.ok(quiz.questoes.length >= 6, `${aula.id}: seis questões`);
     quiz.questoes.forEach((q, k) => {
@@ -341,6 +351,159 @@ verificar('cronograma, páginas, quizzes e remissões ao livro', () => {
       assert.ok(q.alternativas.every((a) => a.explicacao && a.explicacao.length > 20), `${aula.id} questão ${k + 1}: explicações`);
     });
   });
+});
+
+/* ---------- Aula 10: revisão ---------- */
+
+const { REVISOES } = await import('../assets/js/core/revisao.js');
+const { idQuestao } = await import('../assets/js/core/banco.js');
+const revisao = REVISOES.mc2;
+const regulares = aulasMc2.filter((a) => a.numero <= 9);
+const aulaDoLink = (href) => Number(String(href).match(/^aula-(\d{2})\.html#sec-/)?.[1]);
+const ancoraExiste = (href) => {
+  const [arquivo, ancora] = String(href).split('#');
+  const caminho = join(RAIZ, 'mc2/aulas', arquivo);
+  return existsSync(caminho) && (!ancora || readFileSync(caminho, 'utf8').includes(`id="${ancora}"`));
+};
+
+verificar('aula 10: página da revisão com os quatro widgets e sem quiz próprio', () => {
+  const html = ler('mc2/aulas/aula-10.html');
+  ['mapa-conceitual', 'banco-questoes', 'glossario', 'treino-dissertativo'].forEach((nome, i) => {
+    assert.ok(html.includes(`<figure class="figura" id="fig-10-${i + 1}">\n        <div data-widget="${nome}"`), `figura 10.${i + 1}: ${nome}`);
+    assert.ok(html.includes(`id="sec-10-${i + 1}"`), `seção 10.${i + 1}`);
+  });
+  assert.ok(!html.includes('data-quiz='), 'a revisão não tem quiz próprio');
+  assert.ok(html.includes('O treino abaixo tem 22 questões'), 'contagem do treino no texto');
+});
+
+verificar('aula 10: configuração da revisão de MC II', () => {
+  assert.deepEqual(revisao.quizzes, regulares.map((a) => a.id));
+  regulares.forEach((a) => assert.equal(revisao.nomes[a.numero], a.titulo_curto, `nome da aula ${a.numero} no banco`));
+  [revisao.glossario, revisao.dissertativas].forEach((rel) => assert.ok(existsSync(join(RAIZ, rel)), rel));
+  assert.notEqual(revisao.chaveBanco, REVISOES.mc1.chaveBanco, 'histórico do banco separado do de MC I');
+  assert.notEqual(revisao.chaveDissertativas, REVISOES.mc1.chaveDissertativas, 'rascunhos separados dos de MC I');
+});
+
+verificar('aula 10: o banco reúne 54 questões com identificadores únicos', () => {
+  const ids = revisao.quizzes.flatMap((id) => {
+    const quiz = lerJson(`data/quizzes/${id}.json`);
+    return quiz.questoes.map((q) => idQuestao(quiz.aula, q.enunciado));
+  });
+  assert.equal(ids.length, 54);
+  assert.equal(new Set(ids).size, 54);
+});
+
+verificar('aula 10: mapa com 7 ramos e 45 ligações para seções reais das nove aulas', () => {
+  assert.equal(revisao.mapa.length, 7);
+  const links = revisao.mapa.flatMap((ramo) => ramo.links);
+  assert.equal(links.length, 45);
+  assert.equal(new Set(links.map((l) => l.href)).size, 45, 'ligações repetidas');
+  links.forEach((l) => {
+    assert.ok(ancoraExiste(l.href), `link quebrado no mapa: ${l.href}`);
+    assert.equal(l.aula, `Aula ${aulaDoLink(l.href)}`, `rótulo de aula: ${l.href}`);
+  });
+  for (let n = 1; n <= 9; n += 1) assert.ok(links.some((l) => aulaDoLink(l.href) === n), `Aula ${n} fora do mapa`);
+});
+
+verificar('aula 10: glossário com 90 termos únicos e links para seções reais', () => {
+  const glossario = lerJson(revisao.glossario);
+  assert.equal(glossario.termos.length, 90);
+  const vistos = new Set();
+  glossario.termos.forEach((t) => {
+    assert.ok(t.termo?.trim() && t.definicao?.trim(), `termo incompleto: ${t.termo}`);
+    const chave = t.termo.toLowerCase();
+    assert.ok(!vistos.has(chave), `termo duplicado: ${t.termo}`);
+    vistos.add(chave);
+    assert.ok(ancoraExiste(t.href), `${t.termo}: link quebrado ${t.href}`);
+    assert.equal(t.aula, `Aula ${aulaDoLink(t.href)}`, `${t.termo}: aula divergente`);
+  });
+  assert.ok(glossario.fonte?.url?.startsWith('https://drhrf.github.io/MCBS/'), 'link para o glossário do livro');
+});
+
+const dissertativas = lerJson(revisao.dissertativas).questoes;
+const porId = Object.fromEntries(dissertativas.map((q) => [q.id, q]));
+function citado(id, ...trechos) {
+  const q = porId[id];
+  assert.ok(q, `questão ausente: ${id}`);
+  const texto = [q.enunciado, q.modelo, ...q.pontos].join(' ');
+  trechos.forEach((trecho) => assert.ok(texto.includes(trecho), `${id}: não cita "${trecho}"`));
+}
+
+verificar('aula 10: treino dissertativo com 22 questões, estrutura e seções', () => {
+  assert.equal(dissertativas.length, 22);
+  assert.equal(dissertativas.filter((q) => q.aulas.length > 1).length, 4);
+  for (let aula = 1; aula <= 9; aula += 1) {
+    const proprias = dissertativas.filter((q) => q.aulas.length === 1 && q.aulas[0] === aula);
+    assert.equal(proprias.length, 2, `Aula ${aula}: ${proprias.length} questões próprias`);
+  }
+  const ids = new Set();
+  dissertativas.forEach((q) => {
+    assert.match(q.id, /^[a-z0-9-]+$/, `id inválido: ${q.id}`);
+    assert.ok(!ids.has(q.id), `id repetido: ${q.id}`);
+    ids.add(q.id);
+    assert.ok(q.tema?.trim() && q.enunciado?.trim(), `${q.id}: tema ou enunciado vazio`);
+    assert.ok(q.pontos.length >= 3 && q.pontos.length <= 5, `${q.id}: ${q.pontos.length} pontos`);
+    const palavras = q.modelo.trim().split(/\s+/).length;
+    assert.ok(palavras >= 80 && palavras <= 200, `${q.id}: resposta-modelo com ${palavras} palavras`);
+    q.aulas.forEach((a) => assert.ok(Number.isInteger(a) && a >= 1 && a <= 9, `${q.id}: aula ${a}`));
+    [q.enunciado, q.modelo, ...q.pontos].forEach((texto) =>
+      assert.equal((texto.match(/`/g) || []).length % 2, 0, `${q.id}: crase sem par`));
+    assert.ok(Array.isArray(q.secoes) && q.secoes.length > 0, `${q.id}: sem seções`);
+    q.secoes.forEach((href) => {
+      assert.ok(ancoraExiste(href), `${q.id}: link quebrado ${href}`);
+      assert.ok(q.aulas.includes(aulaDoLink(href)), `${q.id}: ${href} fora das aulas da questão`);
+    });
+    q.aulas.forEach((aula) =>
+      assert.ok(q.secoes.some((href) => aulaDoLink(href) === aula), `${q.id}: nenhuma seção da Aula ${aula}`));
+  });
+});
+
+verificar('aula 10: números das respostas-modelo conferem com os módulos do site', () => {
+  const um = (v) => (Math.round(v * 10) / 10).toFixed(1).replace('.', ',').replace('-', '−');
+  const dois = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').replace('-', '−');
+
+  const ic = inf.icMedia({ media: 148.2, dp: 12.5, n: 120 });
+  citado('m01-dp-ep', `${um(ic.ep)} mmHg`, `${um(ic.li)} a ${um(ic.ls)} mmHg`,
+    `${Math.round(148.2 - 2 * 12.5)} a ${Math.round(148.2 + 2 * 12.5)} mmHg`);
+  citado('m01-tabela1', `${um(4.2 - 2 * 5.1).replace(',0', '')} dias`);
+
+  perto(1 / (0.1 - 0.06), 25, 1e-9, 'NNT com risco de 10%');
+  perto(1 / (0.005 - 0.003), 500, 1e-6, 'NNT com risco de 0,5%');
+  citado('m02-nnt', '1/0,04, é 25', 'sobe para 500', 'vale 0,6');
+
+  assert.equal(Math.round(120 / (1 - 0.2)), 150);
+  citado('m04-recrutamento', '120/(1 − 0,20) = 150');
+
+  const k50 = inf.kappa(montarTabela(50, 90));
+  const k10 = inf.kappa(montarTabela(10, 90));
+  perto(0.1 * 0.1 + 0.9 * 0.9, 0.82, 1e-12, 'concordância esperada com 10% de positivos');
+  citado('m05-kappa', `= ${dois(k50.kappa)}`, `≈ ${dois(k10.kappa)}`, 'em 82% dos exames');
+
+  const ligado = dados.modeloAdesao({ naoAdesao: 0.3, ligadoAoPrognostico: true });
+  citado('m06-itt', `de ${dois(ligado.rrItt)}`, `${dois(ligado.rrProtocolo)}.`, 'verdadeiro é 0,60');
+
+  const poder20 = inf.poderDuasMedias({ delta: 5, sigma: 15, n: 20 });
+  assert.equal(Math.round(poder20 * 100), 18);
+  citado('m07-valor-p', `cerca de ${Math.round(poder20 * 100)}%`,
+    `p = ${vp.formatarP(vp.calcular({ diferenca: 5, n: 20 }).p)}`,
+    `p ≈ ${vp.formatarP(vp.calcular({ diferenca: 5, n: 100 }).p)}`);
+
+  const w = inf.testeTAmostras(CAMINHADA, USUAL);
+  citado('m08-teste-t', `${um(w.grupo1.media)} mmHg`, `${um(w.grupo2.media)} mmHg`, `${um(w.dif)} mmHg`,
+    `de ${um(w.li)} a ${um(w.ls)} mmHg`, `t = ${dois(w.t)} com ${um(w.gl)} graus`);
+
+  const r = inf.duasProporcoes({ x1: 66, n1: 120, x2: 47, n2: 118 });
+  citado('m08-proporcoes', `${um(100 * r.p1)}%`, `${um(100 * r.p2)}%`, `${um(100 * r.dif)} pontos percentuais`,
+    `${um(100 * r.li)} a ${um(100 * r.ls)} pontos`, `${dois(r.rr)} (${dois(r.rrLi)} a ${dois(r.rrLs)})`,
+    `vale ${dois(r.qui2)}, com p = ${vp.formatarP(r.p)}`, `${dois(r.qui2Yates)} e p = ${vp.formatarP(r.pYates)}`,
+    `≈ ${um(1 / r.dif)}`);
+
+  const n = inf.nPorGrupo({ delta: 5, sigma: 15 });
+  citado('int-projeto', `são ${n} participantes por grupo`, `cerca de ${Math.ceil(n / (1 - 0.2))}`);
+
+  assert.ok(verhoeffValido('38341003'), 'Verhoeff 38341003');
+  citado('m09-sistemas', 'I10', '38341003', '8480-6');
+  citado('int-dados-secundarios', '1558-6');
 });
 
 console.log(`\n${passos} verificações concluídas.`);

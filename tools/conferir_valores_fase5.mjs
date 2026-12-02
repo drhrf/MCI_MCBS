@@ -9,7 +9,7 @@
  *    respostas-modelo, recalculados com os módulos do site);
  *  - o glossário (termos únicos, links e âncoras existentes);
  *  - o mapa conceitual (páginas e âncoras existentes);
- *  - o cronograma (todas as aulas publicadas).
+ *  - a lista de aulas (todas publicadas) e a configuração da revisão.
  *
  * Uso: node tools/conferir_valores_fase5.mjs
  */
@@ -33,6 +33,7 @@ import { media, mediana, moda, quartis, medidas2x2 } from '../assets/js/core/est
 import { frequenciasTeste } from '../assets/js/core/probabilidade.js';
 import { taxaMortalidadeInfantil } from '../assets/js/core/indicadores.js';
 import { nProporcao } from '../assets/js/core/amostra-calc.js';
+import { REVISOES } from '../assets/js/core/revisao.js';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const AULAS = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13'];
@@ -343,8 +344,7 @@ teste('todos os links do glossário existem e apontam para âncoras reais', () =
 
 /* ---------- Mapa conceitual ---------- */
 
-const mapaJS = readFileSync(join(RAIZ, 'assets/js/widgets/mapa-conceitual.js'), 'utf8');
-const linksMapa = [...mapaJS.matchAll(/href:\s*'([^']+)'/g)].map((m) => m[1]);
+const linksMapa = REVISOES.mc1.mapa.flatMap((ramo) => ramo.links.map((l) => l.href));
 
 teste('o mapa conceitual tem 38 ligações e todas existem', () => {
   assert.equal(linksMapa.length, 38);
@@ -353,13 +353,21 @@ teste('o mapa conceitual tem 38 ligações e todas existem', () => {
   });
 });
 
-/* ---------- Cronograma ---------- */
+/* ---------- Lista de aulas e configuração da revisão ---------- */
 
-const cronograma = lerJSON('data/cronograma.json');
-const aulas = (cronograma.entradas || []).filter((e) => e.tipo === 'aula');
+const aulas = lerJSON('data/aulas.json').aulas || [];
 const publicadas = aulas.filter((a) => a.pagina);
 
-teste('as 14 aulas estão publicadas no cronograma', () => {
+teste('a revisão de MC I lê os 13 quizzes e usa as próprias chaves e arquivos', () => {
+  const r = REVISOES.mc1;
+  assert.deepEqual(r.quizzes, AULAS.map((n) => `aula-${n}`));
+  assert.equal(r.glossario, 'data/glossario.json');
+  assert.equal(r.dissertativas, 'data/dissertativas.json');
+  assert.equal(r.chaveBanco, 'mci.banco.v1');
+  assert.equal(r.chaveDissertativas, 'mci.dissertativas.v1');
+});
+
+teste('as 14 aulas estão publicadas na lista de aulas', () => {
   assert.equal(aulas.length, 14);
   assert.equal(publicadas.length, 14);
   publicadas.forEach((aula) => {
