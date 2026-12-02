@@ -1,0 +1,658 @@
+#!/usr/bin/env node
+/* auditoria_navegador.mjs — auditoria do site em um Chrome real, sem dependências.
+ *
+ * Abre cada página em quatro configurações (1440 px e 360 px, claro e
+ * escuro; a de celular claro também pede movimento reduzido), carrega todas
+ * as figuras interativas e confere:
+ *   - console sem erros e nenhum recurso com falha;
+ *   - sem rolagem horizontal;
+ *   - um h1, lang pt-BR, IDs únicos, tema aplicado e fonte carregada;
+ *   - controles, botões, links e imagens com nome acessível;
+ *   - referências ARIA (aria-labelledby, -describedby, -controls) resolvidas;
+ *   - todas as figuras iniciadas, nenhuma com erro ou presa em "carregando";
+ *   - com movimento reduzido, nenhuma animação CSS rodando;
+ *   - capa e cronograma sem bibliotecas externas.
+ * Imprime o tempo de cada página e, na primeira configuração (sem cache), o
+ * número de pedidos e o peso transferido. Depois, roda cenários de interação:
+ * teclado, banco de questões e treino dissertativo da Aula 14 (e, com --webr,
+ * o console R da Aula 13). Ctrl+C fecha o Chrome e apaga o perfil temporário.
+ *
+ * Precisa do Node 22+ e do Google Chrome (ou Chromium). As páginas de aula
+ * carregam D3 e KaTeX por CDN, então é preciso internet.
+ *
+ * Uso:
+ *   node tools/auditoria_navegador.mjs
+ *   node tools/auditoria_navegador.mjs --rapido
+ *   node tools/auditoria_navegador.mjs --paginas aula-14,capa --capturas /tmp/mci
+ *   node tools/auditoria_navegador.mjs --so-cenarios
+ *   node tools/auditoria_navegador.mjs --webr
+ *   CHROME=/caminho/do/chrome node tools/auditoria_navegador.mjs
+ */
+
+import { mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { Navegador, iniciarServidor, esperar } from './_navegador.mjs';
+
+/* ---------- Opções ---------- */
+
+const argv = process.argv.slice(2);
+const opcao = (nome) => {
+  const i = argv.indexOf(nome);
+  return i >= 0 ? argv[i + 1] : undefined;
+};
+const marcado = (nome) => argv.includes(nome);
+
+if (marcado('--ajuda') || marcado('-h')) {
+  console.log(`Uso: node tools/auditoria_navegador.mjs [opções]
+
+  --paginas lista   capa, cronograma, aula-01 … aula-14 (separadas por vírgula)
+  --configs lista   desktop-claro, desktop-escuro, celular-claro, celular-escuro
+  --rapido          só desktop-claro e celular-escuro
+  --sem-cenarios    pula os testes de interação
+  --so-cenarios     roda só os testes de interação
+  --webr            inclui o console R da Aula 13 (baixa dezenas de MB)
+  --capturas pasta  salva uma captura do topo de cada página e configuração
+  --chrome caminho  executável do Chrome (ou variável CHROME)
+  --visivel         abre o Chrome com janela, para depurar`);
+  process.exit(0);
+}
+
+const PAGINAS = [
+  { id: 'capa', caminho: '/index.html', semBibliotecas: true },
+  { id: 'cronograma', caminho: '/cronograma.html', semBibliotecas: true },
+  ...Array.from({ length: 14 }, (_, i) => {
+    const n = String(i + 1).padStart(2, '0');
+    return { id: `aula-${n}`, caminho: `/aulas/aula-${n}.html` };
+  }),
+];
+
+const CONFIGS = [
+  { id: 'desktop-claro', largura: 1440, altura: 1000, tema: 'light', movimento: 'no-preference' },
+  { id: 'desktop-escuro', largura: 1440, altura: 1000, tema: 'dark', movimento: 'no-preference' },
+  { id: 'celular-claro', largura: 360, altura: 800, tema: 'light', movimento: 'reduce' },
+  { id: 'celular-escuro', largura: 360, altura: 800, tema: 'dark', movimento: 'no-preference' },
+];
+
+const filtroPaginas = opcao('--paginas')?.split(',').map((s) => s.trim()).filter(Boolean);
+let filtroConfigs = opcao('--configs')?.split(',').map((s) => s.trim()).filter(Boolean);
+if (marcado('--rapido')) filtroConfigs = ['desktop-claro', 'celular-escuro'];
+
+const paginas = filtroPaginas ? PAGINAS.filter((p) => filtroPaginas.includes(p.id)) : PAGINAS;
+const configs = filtroConfigs ? CONFIGS.filter((c) => filtroConfigs.includes(c.id)) : CONFIGS;
+const pastaCapturas = opcao('--capturas');
+if (pastaCapturas) mkdirSync(pastaCapturas, { recursive: true });
+
+if (filtroPaginas && paginas.length === 0) {
+  console.error(`Nenhuma página reconhecida em --paginas ${opcao('--paginas')}.`);
+  process.exit(2);
+}
+
+/* ---------- Registro de resultados ---------- */
+
+let verificacoes = 0;
+const falhas = [];
+
+function conferir(contexto, descricao, condicao, detalhe = '') {
+  verificacoes += 1;
+  if (condicao) return true;
+  falhas.push(`${contexto}: ${descricao}${detalhe ? ` — ${detalhe}` : ''}`);
+  console.log(`  FALHA  ${descricao}${detalhe ? ` — ${detalhe}` : ''}`);
+  return false;
+}
+
+/*
+ * Mensagens de terceiros que não indicam defeito do site. Cada entrada diz de
+ * onde vem e por que é aceitável; qualquer outra mensagem de erro reprova.
+ */
+const ERROS_CONHECIDOS = [
+  {
+    padrao: /Refused to get unsafe header "Content-Encoding".*webr\.r-wasm\.org/,
+    motivo: 'o webR tenta ler um cabeçalho que o servidor dele não expõe; o R funciona normalmente',
+  },
+];
+
+function conferirErros(contexto, pagina) {
+  const erros = pagina.erros.filter((erro) => {
+    const conhecido = ERROS_CONHECIDOS.find((c) => c.padrao.test(erro));
+    if (conhecido) console.log(`  aviso  ${erro.slice(0, 90)}… (${conhecido.motivo})`);
+    return !conhecido;
+  });
+  conferir(contexto, 'console sem erros', erros.length === 0, erros.slice(0, 3).join(' | '));
+  conferir(contexto, 'recursos sem falha de rede', pagina.falhasRede.length === 0, pagina.falhasRede.slice(0, 3).join(' | '));
+}
+
+/* ---------- Funções que rodam dentro da página ---------- */
+
+/**
+ * Rola até cada figura para disparar o carregamento preguiçoso. Uma figura
+ * acima pode crescer ao carregar e empurrar a seguinte para fora da tela;
+ * por isso cada figura é revisitada até iniciar.
+ */
+async function carregarFiguras(pagina) {
+  const total = await pagina.avaliar(() => document.querySelectorAll('[data-widget]').length);
+  for (let i = 0; i < total; i += 1) {
+    for (let tentativa = 0; tentativa < 25; tentativa += 1) {
+      const iniciada = await pagina.avaliar((indice) => {
+        const el = document.querySelectorAll('[data-widget]')[indice];
+        if (!el || el.dataset.carregando === 'sim') return true;
+        el.scrollIntoView({ block: 'center' });
+        return false;
+      }, i);
+      if (iniciada) break;
+      await esperar(100);
+    }
+  }
+  await pagina.esperarQue(
+    () => [...document.querySelectorAll('[data-widget]')].every(
+      (el) => el.dataset.carregando === 'sim' && !el.querySelector('.widget-carregando'),
+    ),
+    { limite: 30000 },
+  );
+  await pagina.redeOciosa();
+  await pagina.avaliar(() => window.scrollTo(0, 0));
+  await esperar(200);
+  return total;
+}
+
+function inspecionar() {
+  const texto = (el) => (el.textContent || '').replace(/\s+/g, ' ').trim();
+  const visivel = (el) => {
+    if (el.closest('[hidden]')) return false;
+    const estilo = getComputedStyle(el);
+    return estilo.display !== 'none' && estilo.visibility !== 'hidden';
+  };
+  const ids = [...document.querySelectorAll('[id]')].map((e) => e.id);
+  const duplicados = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
+
+  const semNomeControle = [...document.querySelectorAll('input, select, textarea')]
+    .filter((el) => el.type !== 'hidden')
+    .filter((el) => !(el.labels && el.labels.length) && !el.getAttribute('aria-label')
+      && !el.getAttribute('aria-labelledby') && !el.title)
+    .map((el) => el.outerHTML.slice(0, 80));
+
+  const semNomeBotao = [...document.querySelectorAll('button, [role="button"]')]
+    .filter((el) => !texto(el) && !el.getAttribute('aria-label') && !el.getAttribute('aria-labelledby') && !el.title)
+    .map((el) => el.outerHTML.slice(0, 80));
+
+  const semNomeLink = [...document.querySelectorAll('a[href]')]
+    .filter((el) => !texto(el) && !el.getAttribute('aria-label') && !el.querySelector('img[alt]:not([alt=""])'))
+    .map((el) => el.outerHTML.slice(0, 80));
+
+  const semAlt = [...document.querySelectorAll('img')].filter((img) => !img.hasAttribute('alt')).length;
+
+  const referenciasQuebradas = [];
+  ['aria-labelledby', 'aria-describedby', 'aria-controls'].forEach((atributo) => {
+    document.querySelectorAll(`[${atributo}]`).forEach((el) => {
+      el.getAttribute(atributo).split(/\s+/).filter(Boolean).forEach((id) => {
+        if (!document.getElementById(id)) referenciasQuebradas.push(`${atributo}=${id}`);
+      });
+    });
+  });
+
+  const errosFigura = [...document.querySelectorAll('.widget-erro, .katex-error')]
+    .filter(visivel)
+    .map((el) => texto(el).slice(0, 100));
+  const carregando = document.querySelectorAll('.widget-carregando').length;
+  const naoIniciadas = [...document.querySelectorAll('[data-widget]')]
+    .filter((el) => el.dataset.carregando !== 'sim')
+    .map((el) => el.dataset.widget);
+
+  const raiz = document.documentElement;
+  return {
+    h1: document.querySelectorAll('h1').length,
+    lang: raiz.lang,
+    tema: raiz.dataset.tema,
+    duplicados,
+    semNomeControle,
+    semNomeBotao,
+    semNomeLink,
+    semAlt,
+    referenciasQuebradas,
+    errosFigura,
+    carregando,
+    naoIniciadas,
+    transbordo: Math.max(raiz.scrollWidth, document.body.scrollWidth) - window.innerWidth,
+    fonte: document.fonts.check('16px "Source Serif 4"'),
+    main: Boolean(document.querySelector('main#conteudo')),
+    animacoes: document.getAnimations().filter((a) => a.playState === 'running').length,
+  };
+}
+
+/* ---------- Auditoria estrutural ---------- */
+
+async function auditarPaginas(navegador, base) {
+  const resumoPeso = [];
+  for (const config of configs) {
+    console.log(`\n== ${config.id} (${config.largura} px, ${config.tema === 'dark' ? 'escuro' : 'claro'}${config.movimento === 'reduce' ? ', movimento reduzido' : ''}) ==`);
+    /* A primeira configuração mede o peso sem cache; as outras reaproveitam
+     * D3, KaTeX e fontes para a auditoria andar mais rápido. */
+    const medirPeso = config.id === configs[0].id;
+    const pagina = await navegador.novaPagina({ ...config, cache: !medirPeso });
+    for (const alvo of paginas) {
+      const contexto = `${alvo.id} @ ${config.id}`;
+      const antes = falhas.length;
+      const inicioPagina = Date.now();
+      try {
+        await pagina.navegar(`${base}${alvo.caminho}`);
+        await pagina.avaliar(() => document.fonts.ready.then(() => true));
+        const figuras = await carregarFiguras(pagina);
+        if (config.movimento === 'reduce') await esperar(300);
+        const info = await pagina.avaliar(inspecionar);
+        const temaEsperado = config.tema === 'dark' ? 'escuro' : 'claro';
+
+        conferirErros(contexto, pagina);
+        conferir(contexto, 'sem rolagem horizontal', info.transbordo <= 1, `${info.transbordo} px a mais`);
+        conferir(contexto, 'um único h1', info.h1 === 1, String(info.h1));
+        conferir(contexto, 'lang pt-BR', info.lang === 'pt-BR', info.lang);
+        conferir(contexto, 'main#conteudo presente (link "pular")', info.main);
+        conferir(contexto, `tema ${temaEsperado}`, info.tema === temaEsperado, info.tema);
+        conferir(contexto, 'Source Serif 4 carregada', info.fonte);
+        conferir(contexto, 'IDs únicos', info.duplicados.length === 0, info.duplicados.join(', '));
+        conferir(contexto, 'controles com nome acessível', info.semNomeControle.length === 0, info.semNomeControle.join(' | '));
+        conferir(contexto, 'botões com nome', info.semNomeBotao.length === 0, info.semNomeBotao.join(' | '));
+        conferir(contexto, 'links com texto', info.semNomeLink.length === 0, info.semNomeLink.join(' | '));
+        conferir(contexto, 'imagens com alt', info.semAlt === 0, String(info.semAlt));
+        conferir(contexto, 'referências ARIA resolvidas', info.referenciasQuebradas.length === 0, info.referenciasQuebradas.join(', '));
+        conferir(contexto, 'figuras sem erro', info.errosFigura.length === 0, info.errosFigura.join(' | '));
+        conferir(contexto, 'todas as figuras iniciaram', info.naoIniciadas.length === 0, info.naoIniciadas.join(', '));
+        conferir(contexto, 'nenhuma figura presa em "carregando"', info.carregando === 0, String(info.carregando));
+        if (config.movimento === 'reduce') {
+          conferir(contexto, 'sem animação rodando com movimento reduzido', info.animacoes === 0, String(info.animacoes));
+        }
+        const rede = pagina.resumoRede();
+        if (alvo.semBibliotecas) {
+          conferir(contexto, 'sem bibliotecas externas', rede.externos.length === 0, rede.externos.join(', '));
+        }
+        if (medirPeso) {
+          resumoPeso.push({ pagina: alvo.id, figuras, pedidos: rede.total, kb: rede.bytes / 1024, externos: rede.externos.length });
+        }
+        if (pastaCapturas) {
+          await pagina.capturar(join(pastaCapturas, `${alvo.id}-${config.id}.png`));
+        }
+      } catch (erro) {
+        conferir(contexto, 'página abriu e foi inspecionada', false, erro.message);
+      }
+      const novas = falhas.length - antes;
+      const segundos = ((Date.now() - inicioPagina) / 1000).toFixed(1);
+      console.log(`  ${novas === 0 ? 'ok   ' : 'FALHA'} ${alvo.id.padEnd(11)} ${segundos.padStart(5)} s${novas ? ` (${novas} falha${novas > 1 ? 's' : ''})` : ''}`);
+    }
+    await pagina.fechar();
+  }
+
+  if (resumoPeso.length) {
+    console.log(`\n== Peso das páginas (${configs[0].id}, cache desligado) ==`);
+    console.log('página        figuras  pedidos      KB  externos');
+    resumoPeso.forEach((r) => {
+      console.log(
+        `${r.pagina.padEnd(13)} ${String(r.figuras).padStart(7)} ${String(r.pedidos).padStart(8)} ${r.kb.toFixed(0).padStart(7)} ${String(r.externos).padStart(9)}`,
+      );
+    });
+  }
+}
+
+/* ---------- Cenários de interação ---------- */
+
+/**
+ * Rola até a figura e repete até ela carregar: figuras acima dela também
+ * carregam no caminho, crescem e a empurram para baixo.
+ */
+async function rolarAteFigura(pagina, nome, pronto) {
+  for (let tentativa = 0; tentativa < 30; tentativa += 1) {
+    await pagina.avaliar((n) => document.querySelector(`[data-widget="${n}"]`)?.scrollIntoView({ block: 'start' }), nome);
+    await esperar(250);
+    if (await pagina.avaliar(pronto)) return true;
+  }
+  return false;
+}
+
+async function cenarioTeclado(navegador, base) {
+  const contexto = 'teclado (aula-04)';
+  console.log(`\n== Cenário: ${contexto} ==`);
+  const pagina = await navegador.novaPagina(CONFIGS[0]);
+  await pagina.navegar(`${base}/aulas/aula-04.html`);
+  await pagina.tecla('Tab');
+  const primeiro = await pagina.avaliar(() => document.activeElement?.className || '');
+  conferir(contexto, 'o primeiro Tab foca o link "Pular para o conteúdo"', primeiro.includes('pular'), primeiro);
+  await pagina.tecla('Enter');
+  await esperar(200);
+  const destino = await pagina.avaliar(() => document.activeElement?.id || document.activeElement?.tagName);
+  conferir(contexto, 'Enter no link leva o foco ao conteúdo', destino === 'conteudo', destino);
+
+  await pagina.avaliar(() => document.querySelector('.menu-sumario summary').focus());
+  await pagina.tecla('Enter');
+  await esperar(150);
+  const aberto = await pagina.avaliar(() => document.querySelector('.menu-sumario').open);
+  conferir(contexto, 'Enter abre o Sumário', aberto === true);
+  const itens = await pagina.avaliar(() => document.querySelectorAll('[data-menu-aulas] a').length);
+  conferir(contexto, 'o Sumário lista as 14 aulas', itens === 14, String(itens));
+  await pagina.tecla('Escape');
+  await esperar(150);
+  const fechado = await pagina.avaliar(() => ({
+    aberto: document.querySelector('.menu-sumario').open,
+    foco: document.activeElement?.tagName,
+  }));
+  conferir(contexto, 'Escape fecha o Sumário e devolve o foco', !fechado.aberto && fechado.foco === 'SUMMARY', JSON.stringify(fechado));
+
+  const nav = await pagina.avaliar(() => [...document.querySelectorAll('.nav-aula a')].map((a) => a.getAttribute('href')));
+  conferir(contexto, 'navegação anterior/próxima aponta para as Aulas 3 e 5',
+    nav.length === 2 && nav[0].endsWith('aula-03.html') && nav[1].endsWith('aula-05.html'), nav.join(', '));
+  conferirErros(contexto, pagina);
+  await pagina.fechar();
+}
+
+/* Funções do banco executadas na página. */
+function bancoClicar(rotulo) {
+  const botao = [...document.querySelectorAll('[data-widget="banco-questoes"] button')]
+    .find((b) => !b.disabled && b.offsetParent !== null && (rotulo instanceof Array ? rotulo : [rotulo]).some((r) => b.textContent.trim().startsWith(r)));
+  if (!botao) return false;
+  botao.click();
+  return true;
+}
+
+function bancoDefinir(id, valor) {
+  const select = document.getElementById(id);
+  select.value = valor;
+  select.dispatchEvent(new Event('change', { bubbles: true }));
+  return select.value;
+}
+
+async function cenarioBanco(navegador, base) {
+  const contexto = 'banco de questões (aula-14)';
+  console.log(`\n== Cenário: ${contexto} ==`);
+  const pagina = await navegador.novaPagina(CONFIGS[0]);
+  await pagina.navegar(`${base}/aulas/aula-14.html`);
+  await pagina.avaliar(() => {
+    localStorage.removeItem('mci.banco.v1');
+    return true;
+  });
+  await pagina.recarregar();
+  const abrirBanco = () => rolarAteFigura(
+    pagina,
+    'banco-questoes',
+    () => document.querySelector('.banco-status')?.textContent.startsWith('Neste filtro'),
+  );
+  conferir(contexto, 'o banco carrega as 75 questões', Boolean(await abrirBanco())
+    && (await pagina.avaliar(() => document.querySelector('.banco-status').textContent)).includes('75 questões'));
+
+  const criterios = await pagina.avaliar(() => [...document.querySelectorAll('#banco-criterio option')].map((o) => ({ t: o.textContent, d: o.disabled })));
+  conferir(contexto, 'sem histórico, "só as que errei" fica desativado', criterios[1]?.d === true && criterios[1].t.includes('(0)'), JSON.stringify(criterios[1]));
+
+  /* Simulado: 5 questões, sempre a alternativa A. */
+  await pagina.avaliar(bancoDefinir, 'banco-quantidade', '5');
+  await pagina.avaliar(bancoClicar, 'Iniciar');
+  let incorretas = 0;
+  for (let i = 0; i < 5; i += 1) {
+    await pagina.esperarQue(() => document.querySelector('.banco-sessao input[type="radio"]:not(:disabled)'));
+    const rotulo = await pagina.avaliar(() => {
+      document.querySelector('.banco-sessao input[type="radio"]').checked = true;
+      [...document.querySelectorAll('.banco-sessao button')].find((b) => b.textContent === 'Conferir').click();
+      return document.querySelector('.banco-sessao .feedback .rotulo')?.textContent;
+    });
+    if (rotulo === 'Incorreto') incorretas += 1;
+    await pagina.avaliar(bancoClicar, ['Próxima questão', 'Ver resultado']);
+  }
+  const resultado = await pagina.esperarQue(() => document.querySelector('.banco-resultado')?.innerText);
+  conferir(contexto, 'o simulado mostra o placar', /de 5 corretas/.test(resultado || ''), resultado?.slice(0, 80));
+  conferir(contexto, 'a lista "Para revisar" mostra enunciado e resposta',
+    incorretas === 0 || (await pagina.avaliar(() => document.querySelectorAll('.banco-erros .banco-erros-resposta').length)) === incorretas);
+  if (incorretas > 0) {
+    conferir(contexto, 'há botão para refazer as não acertadas', await pagina.avaliar(bancoClicar, 'Refazer'));
+    const topo = await pagina.esperarQue(() => document.querySelector('.banco-sessao-topo .rotulo')?.textContent);
+    conferir(contexto, 'a nova rodada tem só as não acertadas', topo === `Questão 1 de ${incorretas}`, topo);
+    await pagina.avaliar(bancoClicar, 'Encerrar sessão');
+  } else {
+    await pagina.avaliar(bancoClicar, 'Novo sorteio');
+  }
+  const historico = await pagina.avaliar(() => document.querySelector('.banco-historico-texto').textContent);
+  conferir(contexto, 'o histórico registra as 5 respostas', historico.includes('5 de 75'), historico);
+
+  /* O histórico sobrevive à recarga. */
+  await pagina.recarregar();
+  await abrirBanco();
+  const depois = await pagina.avaliar(() => ({
+    texto: document.querySelector('.banco-historico-texto').textContent,
+    erradas: document.querySelector('#banco-criterio option[value="erradas"]').textContent,
+    novas: document.querySelector('#banco-criterio option[value="novas"]').textContent,
+  }));
+  conferir(contexto, 'o histórico persiste após recarregar', depois.texto.includes('5 de 75'), depois.texto);
+  conferir(contexto, 'o filtro "só as que errei" conta as erradas', depois.erradas.includes(`(${incorretas})`), depois.erradas);
+  conferir(contexto, 'o filtro "nunca respondi" desconta as respondidas', depois.novas.includes('(70)'), depois.novas);
+
+  /* Prova: 5 questões, só 3 respondidas. */
+  await pagina.avaliar(() => document.querySelector('.banco-modos [data-modo="prova"]').click());
+  await pagina.avaliar(bancoDefinir, 'banco-quantidade', '5');
+  await pagina.avaliar(bancoClicar, 'Iniciar');
+  await pagina.esperarQue(() => document.querySelectorAll('.banco-prova-lista fieldset').length === 5);
+  await pagina.avaliar(() => {
+    [...document.querySelectorAll('.banco-prova-lista fieldset')].slice(0, 3).forEach((f) => {
+      const input = f.querySelector('input[type="radio"]');
+      input.checked = true;
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  });
+  const contagemProva = await pagina.avaliar(() => document.querySelector('.banco-prova-rodape .banco-status').textContent);
+  conferir(contexto, 'a prova conta as respondidas', contagemProva === 'Respondidas: 3 de 5.', contagemProva);
+  const semFeedback = await pagina.avaliar(() => document.querySelectorAll('.banco-prova-lista .feedback').length);
+  conferir(contexto, 'a prova não corrige antes da entrega', semFeedback === 0, String(semFeedback));
+  await pagina.avaliar(bancoClicar, 'Entregar a prova');
+  const aviso = await pagina.avaliar(() => ({
+    visivel: !document.querySelector('.banco-prova-aviso').hidden,
+    atalhos: document.querySelectorAll('.banco-prova-atalhos button').length,
+    botao: [...document.querySelectorAll('.banco-prova-rodape button')].map((b) => b.textContent),
+  }));
+  conferir(contexto, 'entregar com questões em branco pede confirmação', aviso.visivel && aviso.atalhos === 2
+    && aviso.botao.includes('Entregar com questões em branco'), JSON.stringify(aviso));
+  await pagina.avaliar(bancoClicar, 'Entregar com questões em branco');
+  const prova = await pagina.esperarQue(() => {
+    const bloco = document.querySelector('.banco-prova-resultado .banco-resultado');
+    if (!bloco) return null;
+    return {
+      texto: bloco.innerText,
+      feedbacks: document.querySelectorAll('.banco-prova-lista .feedback').length,
+      brancos: document.querySelectorAll('.banco-prova-lista .feedback--branco').length,
+      ativos: document.querySelectorAll('.banco-prova-lista input:not(:disabled)').length,
+    };
+  });
+  conferir(contexto, 'a prova entregue mostra o resultado', /de 5 corretas/.test(prova?.texto || ''), prova?.texto?.slice(0, 80));
+  conferir(contexto, 'a prova corrige as 5 questões e marca 2 em branco', prova?.feedbacks === 5 && prova?.brancos === 2, JSON.stringify(prova && { f: prova.feedbacks, b: prova.brancos }));
+  conferir(contexto, 'depois da entrega as alternativas ficam travadas', prova?.ativos === 0, String(prova?.ativos));
+  await pagina.avaliar(bancoClicar, 'Novo sorteio');
+
+  /* Flashcards: 3 acertos e 2 para revisar. */
+  await pagina.avaliar(() => document.querySelector('.banco-modos [data-modo="flashcards"]').click());
+  await pagina.avaliar(bancoDefinir, 'banco-quantidade', '5');
+  await pagina.avaliar(bancoClicar, 'Iniciar');
+  for (let i = 0; i < 5; i += 1) {
+    await pagina.esperarQue(() => [...document.querySelectorAll('.banco-cartao button')].some((b) => b.textContent === 'Mostrar resposta'));
+    await pagina.avaliar(bancoClicar, 'Mostrar resposta');
+    await pagina.avaliar(bancoClicar, i < 3 ? 'Acertei' : 'Errei');
+  }
+  const cartoes = await pagina.esperarQue(() => document.querySelector('.banco-resultado')?.innerText);
+  conferir(contexto, 'os flashcards registram a autoavaliação', /3 como acertados e 2 para revisar/.test(cartoes || ''), cartoes?.slice(0, 120));
+  await pagina.avaliar(bancoClicar, 'Novo sorteio');
+
+  /* Apagar o histórico exige dois cliques. */
+  await pagina.avaliar(bancoClicar, 'Apagar histórico');
+  const meio = await pagina.avaliar(() => document.querySelector('.banco-historico-texto').textContent);
+  conferir(contexto, 'o primeiro clique não apaga o histórico', !meio.includes('nenhuma questão'), meio);
+  await pagina.avaliar(bancoClicar, 'Confirmar');
+  const fim = await pagina.avaliar(() => document.querySelector('.banco-historico-texto').textContent);
+  conferir(contexto, 'o segundo clique apaga o histórico', fim.includes('nenhuma questão respondida'), fim);
+
+  conferirErros(contexto, pagina);
+  await pagina.fechar();
+}
+
+async function cenarioDissertativas(navegador, base) {
+  const contexto = 'treino dissertativo (aula-14)';
+  console.log(`\n== Cenário: ${contexto} ==`);
+  const pagina = await navegador.novaPagina(CONFIGS[3]);
+  await pagina.navegar(`${base}/aulas/aula-14.html`);
+  await pagina.avaliar(() => {
+    localStorage.removeItem('mci.dissertativas.v1');
+    return true;
+  });
+  await pagina.recarregar();
+  const abrir = () => rolarAteFigura(
+    pagina,
+    'treino-dissertativo',
+    () => document.querySelectorAll('#diss-questao option').length > 0,
+  );
+  conferir(contexto, 'o treino carrega', Boolean(await abrir()));
+  const inicio = await pagina.avaliar(() => ({
+    questoes: document.querySelectorAll('#diss-questao option').length,
+    filtros: document.querySelectorAll('#diss-filtro option').length,
+    cabecalho: document.querySelector('.dissertativas-cabecalho').textContent,
+  }));
+  conferir(contexto, 'há 30 questões e 15 filtros', inicio.questoes === 30 && inicio.filtros === 15, JSON.stringify(inicio));
+
+  await pagina.avaliar(() => [...document.querySelectorAll('.dissertativas button')].find((b) => b.textContent.startsWith('Comparar')).click());
+  const aviso = await pagina.avaliar(() => ({
+    visivel: !document.querySelector('.dissertativas-aviso').hidden,
+    correcao: !document.querySelector('.dissertativas-correcao').hidden,
+  }));
+  conferir(contexto, 'comparar sem escrever mostra um aviso antes', aviso.visivel && !aviso.correcao, JSON.stringify(aviso));
+
+  await pagina.avaliar(() => document.getElementById('diss-resposta').focus());
+  await pagina.digitar('Confirmações mostram compatibilidade, não provam. O teste que pode refutar a hipótese é o mais informativo.');
+  await esperar(600);
+  const contagem = await pagina.avaliar(() => document.querySelector('.dissertativas-contagem').textContent);
+  conferir(contexto, 'a contagem de palavras acompanha o texto', /^16 palavras/.test(contagem), contagem);
+
+  await pagina.avaliar(() => [...document.querySelectorAll('.dissertativas button')].find((b) => b.textContent.startsWith('Comparar')).click());
+  const correcao = await pagina.avaliar(() => ({
+    visivel: !document.querySelector('.dissertativas-correcao').hidden,
+    pontos: document.querySelectorAll('.dissertativas-ponto input').length,
+    links: document.querySelectorAll('.dissertativas-secoes a').length,
+  }));
+  conferir(contexto, 'a comparação mostra os pontos e as seções', correcao.visivel && correcao.pontos >= 3 && correcao.links >= 1, JSON.stringify(correcao));
+  await pagina.avaliar(() => {
+    const caixas = document.querySelectorAll('.dissertativas-ponto input');
+    [0, 2].forEach((i) => caixas[i].click());
+  });
+  const placar = await pagina.avaliar(() => document.querySelector('.dissertativas-placar').textContent);
+  conferir(contexto, 'o placar conta os pontos marcados', placar.startsWith('2 de '), placar);
+  const linkSecao = await pagina.avaliar(() => document.querySelector('.dissertativas-secoes a').getAttribute('href'));
+  conferir(contexto, 'os links de revisão apontam para seções das aulas', /\/aulas\/aula-\d{2}\.html#sec-\d+-\d+$/.test(linkSecao), linkSecao);
+
+  /* Rascunho e marcações persistem. */
+  await pagina.recarregar();
+  await abrir();
+  const persistido = await pagina.avaliar(() => ({
+    texto: document.getElementById('diss-resposta').value,
+    opcao: document.querySelector('#diss-questao option').textContent,
+    progresso: document.querySelector('.dissertativas-progresso').textContent,
+  }));
+  conferir(contexto, 'o rascunho persiste após recarregar', persistido.texto.startsWith('Confirmações mostram'), persistido.texto.slice(0, 40));
+  conferir(contexto, 'a marcação aparece na lista de questões', / · 2\/\d$/.test(persistido.opcao), persistido.opcao);
+  const cabecalhoSalvo = await pagina.avaliar(() => document.querySelector('.dissertativas-cabecalho').textContent);
+  conferir(contexto, 'o cabeçalho lembra a última comparação', /última comparação: 2 de \d pontos$/.test(cabecalhoSalvo), cabecalhoSalvo);
+  conferir(contexto, 'o progresso conta a questão comparada', persistido.progresso.includes('1 de 30'), persistido.progresso);
+
+  /* Filtro por aula inclui as integradoras. */
+  await pagina.avaliar(bancoDefinir, 'diss-filtro', '4');
+  const filtradas = await pagina.avaliar(() => [...document.querySelectorAll('#diss-questao option')].map((o) => o.value));
+  conferir(contexto, 'o filtro da Aula 4 traz 3 questões (uma integradora)', filtradas.length === 3 && filtradas.includes('int-erro-padrao'), filtradas.join(', '));
+  await pagina.avaliar(() => [...document.querySelectorAll('.dissertativas button')].find((b) => b.textContent === 'Próxima').click());
+  await pagina.avaliar(() => [...document.querySelectorAll('.dissertativas button')].find((b) => b.textContent === 'Próxima').click());
+  const fimLista = await pagina.avaliar(() => ({
+    cabecalho: document.querySelector('.dissertativas-cabecalho').textContent,
+    proximaDesativada: [...document.querySelectorAll('.dissertativas button')].find((b) => b.textContent === 'Próxima').disabled,
+  }));
+  conferir(contexto, '"Próxima" percorre a lista e desativa no fim', fimLista.cabecalho.startsWith('Questão 3 de 3') && fimLista.proximaDesativada, JSON.stringify(fimLista));
+
+  const transbordo = await pagina.avaliar(() => document.documentElement.scrollWidth - window.innerWidth);
+  conferir(contexto, 'sem rolagem horizontal em 360 px', transbordo <= 1, `${transbordo} px`);
+  conferirErros(contexto, pagina);
+  await pagina.fechar();
+}
+
+async function cenarioWebR(navegador, base) {
+  const contexto = 'console R (aula-13)';
+  console.log(`\n== Cenário: ${contexto} (pode levar alguns minutos) ==`);
+  const pagina = await navegador.novaPagina(CONFIGS[0]);
+  await pagina.navegar(`${base}/aulas/aula-13.html`);
+  await pagina.avaliar(() => document.querySelector('[data-widget="console-r"]').scrollIntoView());
+  await pagina.esperarQue(() => [...document.querySelectorAll('[data-widget="console-r"] .botao')].some((b) => b.textContent.includes('iniciar R')));
+  await pagina.avaliar(() => [...document.querySelectorAll('[data-widget="console-r"] .botao')].find((b) => b.textContent.includes('iniciar R')).click());
+  const pronto = await pagina.esperarQue(
+    () => document.querySelector('.console-status')?.textContent.includes('R pronto'),
+    { limite: 360000, intervalo: 1000 },
+  );
+  if (!conferir(contexto, 'o webR inicia', Boolean(pronto))) {
+    await pagina.fechar();
+    return;
+  }
+  for (let i = 0; i < 5; i += 1) {
+    await pagina.avaliar((n) => {
+      const entradas = [...document.querySelectorAll('[data-widget="console-r"] .opcao input')];
+      entradas[n].checked = true;
+      entradas[n].dispatchEvent(new Event('change', { bubbles: true }));
+      document.querySelector('.r-feedback')?.setAttribute('hidden', '');
+    }, i);
+    await esperar(300);
+    await pagina.avaliar(() => [...document.querySelectorAll('[data-widget="console-r"] .botao')].find((b) => b.textContent.includes('executar e conferir')).click());
+    const retorno = await pagina.esperarQue(() => {
+      const f = document.querySelector('.r-feedback');
+      return f && !f.hidden && f.textContent.trim();
+    }, { limite: 120000, intervalo: 500 });
+    conferir(contexto, `exercício ${i + 1} dá "Correto"`, /^Correto/.test(retorno || ''), (retorno || 'sem retorno').slice(0, 80));
+  }
+  conferirErros(contexto, pagina);
+  await pagina.fechar();
+}
+
+/* ---------- Execução ---------- */
+
+const inicio = Date.now();
+const servidor = await iniciarServidor();
+let navegador;
+try {
+  navegador = await Navegador.abrir({ executavel: opcao('--chrome'), cabecaVisivel: marcado('--visivel') });
+} catch (erro) {
+  console.error(erro.message);
+  await servidor.fechar();
+  process.exit(2);
+}
+
+/* Ctrl+C fecha o Chrome e apaga o perfil temporário antes de sair. */
+let encerrando = false;
+['SIGINT', 'SIGTERM'].forEach((sinal) => {
+  process.on(sinal, async () => {
+    if (encerrando) return;
+    encerrando = true;
+    console.log('\nInterrompido; fechando o Chrome.');
+    await navegador.fechar();
+    await servidor.fechar();
+    process.exit(130);
+  });
+});
+
+console.log(`Auditoria de navegador — servidor em ${servidor.url}`);
+try {
+  if (!marcado('--so-cenarios')) await auditarPaginas(navegador, servidor.url);
+  if (!marcado('--sem-cenarios')) {
+    const incluir = (id) => !filtroPaginas || filtroPaginas.includes(id);
+    if (incluir('aula-04')) await cenarioTeclado(navegador, servidor.url);
+    if (incluir('aula-14')) {
+      await cenarioBanco(navegador, servidor.url);
+      await cenarioDissertativas(navegador, servidor.url);
+    }
+    if (marcado('--webr') && incluir('aula-13')) await cenarioWebR(navegador, servidor.url);
+  }
+} catch (erro) {
+  conferir('execução', 'auditoria terminou sem exceção', false, erro.stack || erro.message);
+} finally {
+  await navegador.fechar();
+  await servidor.fechar();
+}
+
+const segundos = Math.round((Date.now() - inicio) / 1000);
+console.log(`\n${verificacoes} verificações em ${segundos} s.`);
+if (falhas.length) {
+  console.log(`${falhas.length} falha(s):`);
+  falhas.forEach((f) => console.log(`  - ${f}`));
+  process.exit(1);
+}
+console.log('Nenhuma falha encontrada.');
+process.exit(0);
