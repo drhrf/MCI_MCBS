@@ -13,8 +13,11 @@ const formatoNumero = (casas) =>
     maximumFractionDigits: casas,
   });
 
+/* Negativos com o sinal de menos tipográfico (−), como no texto das aulas; um
+ * valor que arredonda para zero sai sem sinal. */
 export function fmt(valor, casas = 1) {
-  return formatoNumero(casas).format(valor);
+  if (Math.abs(valor) < 0.5 * 10 ** -casas) return formatoNumero(casas).format(0);
+  return formatoNumero(casas).format(valor).replace('-', '−');
 }
 
 export function fmtInt(valor) {
