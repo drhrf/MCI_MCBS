@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aula 7 · Medidas de tendência central · Metodologia Científica I</title>
+  <meta name="description" content="Média, mediana e moda: o centro dos dados, a média como ponto de equilíbrio e o efeito da assimetria e dos valores extremos.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/widgets.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+  <script>
+    (function () {
+      try {
+        var tema = localStorage.getItem('mci.tema');
+        if (tema !== 'claro' && tema !== 'escuro') {
+          tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+        }
+        document.documentElement.dataset.tema = tema;
+      } catch (e) { /* tema claro por padrão */ }
+    })();
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js" integrity="sha384-LxfWGZyh6PaLjBRPf7NWiEYs9Mn0UQ6ZmqbLLZhxlOBBNWF2a2K0Pfc5efkrNnhQ" crossorigin="anonymous"></script>
+</head>
+<body data-aula="aula-07">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="masthead"></header>
+
+  <main id="conteudo" class="pagina pagina--aula" tabindex="-1">
+
+    <header class="cabecalho-aula">
+      <p class="rotulo">Aula 7</p>
+      <h1>Análise exploratória e medidas de tendência central</h1>
+      <p class="meta-aula">
+        <span data-data-aula>15 de abril de 2026</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-estudo-aula>60–90 min de estudo</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-responsavel-aula>Prof. Hércules Rezende Freitas</span>
+      </p>
+    </header>
+
+    <section class="objetivos" aria-labelledby="titulo-objetivos">
+      <h2 id="titulo-objetivos">Objetivos de aprendizagem</h2>
+      <ol>
+        <li>Calcular e interpretar média, mediana e moda de um conjunto pequeno.</li>
+        <li>Explicar por que a média é o ponto de equilíbrio dos desvios.</li>
+        <li>Prever o efeito de um valor extremo sobre a média e sobre a mediana.</li>
+        <li>Relacionar a assimetria de uma distribuição à posição relativa da média e da mediana.</li>
+        <li>Escolher a medida de centro adequada ao tipo de variável e à forma dos dados.</li>
+      </ol>
+    </section>
+
+    <div class="gancho">
+      <p>
+        A média de permanência de uma enfermaria é de 6,6 dias. Um gestor lê o número e imagina
+        que a maioria dos pacientes fica perto disso. A distribuição, porém, tem vários pacientes
+        que saem em dois ou três dias e um que ficou quatro meses. A média não está errada. Ela
+        apenas não conta a história toda sozinha.
+      </p>
+    </div>
+
+    <section class="secao" aria-labelledby="sec-7-1">
+      <h2 id="sec-7-1"><span class="num-sec">7.1</span> O centro de um conjunto de dados</h2>
+
+      <p>
+        A análise exploratória começa olhando os dados antes de resumi-los. Quando os valores se
+        acumulam de forma razoavelmente simétrica, uma única medida de centro pode descrever bem
+        onde a massa está. Quando há caudas longas, valores extremos ou grupos misturados, escolher
+        o resumo errado esconde justamente o que importa.
+      </p>
+
+      <p>
+        A <strong>média</strong> é a soma dos valores dividida pelo número de observações. A
+        <strong>mediana</strong> é o valor que separa a metade menor da metade maior: metade dos
+        dados fica abaixo dela, metade acima. A <strong>moda</strong> é o valor que mais se repete;
+        pode haver mais de uma, e pode não haver nenhuma quando todos os valores são diferentes.
+      </p>
+
+      <div class="formula">
+        $$ \bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i $$
+      </div>
+
+      <p>
+        A reta da figura 7.1 mostra cinco tempos de internação. Arraste os pontos e observe as três
+        medidas mudarem juntas. O botão de outlier acrescenta o paciente que ficou 120 dias; a
+        média sobe muito, a mediana mexe pouco, e a moda geralmente não muda. É a diferença entre
+        uma medida que usa todas as distâncias e uma que usa apenas a posição central.
+      </p>
+
+      <aside class="nota" id="nota-7-1">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 1.</span> Com um número par de observações, a mediana é
+            a média dos dois valores centrais. Esse é o único caso em que a mediana é calculada
+            com uma conta parecida com a da média — e ainda assim não usa os valores das pontas.
+          </p>
+        </div>
+      </aside>
+
+      <figure class="figura" id="fig-7-1">
+        <div data-widget="reta-central" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 7.1</span>
+          Reta numérica com cinco tempos de internação. Arraste os pontos ou use as setas do
+          teclado; média, mediana e moda são recalculadas. O botão acrescenta um paciente com 120
+          dias para mostrar o efeito de um valor extremo.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Mova um ponto para a direita e veja a média acompanhar o movimento; a mediana só muda
+        quando o ponto cruza a posição central. Adicione o paciente de 120 dias: a média dispara, a
+        mediana quase fica, e a moda continua no valor repetido. Não existe uma medida “mais
+        correta” em abstrato; existe a que responde à pergunta sem esconder a forma dos dados.
+      </p>
+
+      <p>
+        Essas medidas descrevem o centro, não a dispersão. Dois conjuntos com a mesma média podem
+        ter distribuições completamente diferentes; a aula 8 trata disso. Antes de escolher um
+        resumo, verifique também o tipo da variável, como visto na aula 6. Média e mediana pedem
+        variáveis quantitativas; a moda é a única que faz sentido para categorias nominais.
+      </p>
+
+      <aside class="nota" id="nota-7-2">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 2.</span> Em variáveis contínuas, a moda exata depende
+            da precisão do registro e quase sempre não existe. Quando a variável é agrupada em
+            faixas, é possível falar em classe modal, mas o número de faixas muda a resposta. Use a
+            moda com cuidado fora de variáveis categóricas ou de contagens.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-7-2">
+      <h2 id="sec-7-2"><span class="num-sec">7.2</span> A média como ponto de equilíbrio</h2>
+
+      <p>
+        A média tem uma interpretação física: é o ponto em que os desvios para a esquerda e para a
+        direita se cancelam. Se cada paciente é um peso colocado na sua posição de tempo de
+        internação, o apoio que equilibra a gangorra fica na média. Essa é a razão de um valor
+        extremo puxar tanto a média: ele está longe do apoio e exerce um torque grande.
+      </p>
+
+      <div class="formula">
+        $$ \sum_{i=1}^{n}\left(x_i-\bar{x}\right)=0 $$
+      </div>
+
+      <p>
+        A propriedade não depende da simetria dos dados. Ela vale para qualquer conjunto, com
+        números positivos ou negativos. A mediana tem outra regra: ela iguala o número de
+        observações dos dois lados, não a soma das distâncias. Por isso é mais estável quando um
+        ponto está muito longe.
+      </p>
+
+      <figure class="figura" id="fig-7-2">
+        <div data-widget="gangorra-media" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 7.2</span>
+          Gangorra com os cinco tempos da figura 7.1. Cada paciente é um peso na posição do seu
+          tempo. O apoio pode ser deslocado; a viga inclina conforme a soma dos desvios. O botão
+          coloca o apoio na média.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Comece com o apoio fora da média e veja para que lado a viga desce. Ao colocar o apoio na
+        média, a soma dos desvios fica zero e a viga se equilibra. Mova o apoio um pouco para a
+        esquerda: o lado direito fica mais pesado. A média não é o valor mais frequente nem o valor
+        do meio por posição; é o centro de massa.
+      </p>
+
+      <p>
+        A gangorra também mostra por que a média é sensível a valores extremos. O torque de um
+        ponto depende da distância ao apoio; um paciente de 120 dias, mesmo sozinho, pode compensar
+        vários pacientes próximos do centro. A mediana não tem esse comportamento porque não
+        incorpora as distâncias, só a ordem.
+      </p>
+
+      <aside class="nota" id="nota-7-3">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 3.</span> Um valor extremo não é automaticamente um
+            erro. Uma internação de 120 dias pode ser um caso real e importante. Retirar esse ponto
+            da análise é uma decisão que precisa ser declarada e justificada; não é “limpeza de
+            dados”.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-7-3">
+      <h2 id="sec-7-3"><span class="num-sec">7.3</span> Assimetria: quando a média e a mediana se separam</h2>
+
+      <p>
+        Quando uma distribuição tem uma cauda longa à direita, os valores altos puxam a média para
+        cima; a mediana, por depender da posição, fica mais perto do miolo. Em distribuições
+        assimétricas à esquerda, o movimento é o contrário. A distância entre média e mediana é um
+        sinal da assimetria, não uma prova dele: amostras pequenas oscilam, e outras formas também
+        podem separar as duas.
+      </p>
+
+      <p>
+        Tempo de internação, custo hospitalar, renda e carga viral costumam ter cauda à direita:
+        poucos casos muito altos. Em situações assim, a mediana descreve melhor o paciente típico,
+        enquanto a média é útil para o total (por exemplo, o custo total do serviço). Use as duas
+        quando a pergunta alcança os dois aspectos, e sempre mostre a distribuição quando ela não
+        for simétrica.
+      </p>
+
+      <figure class="figura" id="fig-7-3">
+        <div data-widget="assimetria" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 7.3</span>
+          Histograma de 240 tempos de internação simulados. O slider aumenta a assimetria à
+          direita, alongando a cauda; a média (linha contínua) se afasta da mediana (linha
+          tracejada). A semente mantém o mesmo conjunto de números enquanto só a assimetria muda.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Aumente a assimetria devagar. No começo, a média e a mediana ficam próximas; depois, a
+        cauda cresce e a média caminha para a direita. A mediana permanece perto da massa central.
+        Troque a semente e repita: a forma se conserva, mas os valores exatos mudam. A escolha
+        entre média e mediana deve ser feita antes de olhar o resultado que se quer mostrar.
+      </p>
+
+      <p>
+        Para uma descrição inicial, reporte o número de observações, a mediana e a média; mostre a
+        distribuição. Para comparar grupos com distribuições assimétricas, prefira a mediana e os
+        quantis; para totais e custos, a média continua sendo a conta correta. O erro não está em
+        calcular uma média, mas em apresentá-la como se descrevesse todos os pacientes.
+      </p>
+    </section>
+
+    <section class="erros-comuns" aria-labelledby="titulo-erros">
+      <h2 id="titulo-erros">Erros comuns</h2>
+      <ol>
+        <li>
+          <strong>“A média é sempre o resumo mais fiel.”</strong> Em distribuições assimétricas, a
+          média é puxada pela cauda. A mediana pode descrever melhor o caso típico.
+        </li>
+        <li>
+          <strong>“A mediana usa todos os valores.”</strong> Ela usa a posição, não as distâncias.
+          Mover o ponto mais extremo não muda a mediana enquanto ele continuar no mesmo lado.
+        </li>
+        <li>
+          <strong>“A moda é o valor do meio.”</strong> A moda é o valor mais frequente. Pode ser
+          múltipla, pode não existir e pode ficar longe do centro da distribuição.
+        </li>
+        <li>
+          <strong>“Um outlier deve ser removido.”</strong> Um valor extremo pode ser erro, mas
+          também pode ser um caso real. A remoção precisa de critério e de justificativa.
+        </li>
+        <li>
+          <strong>“Média e mediana são iguais quando a amostra é grande.”</strong> Amostras grandes
+          reduzem a oscilação, mas não corrigem uma assimetria verdadeira na população.
+        </li>
+      </ol>
+    </section>
+
+    <section class="quiz" data-quiz="aula-07" aria-label="Verifique seu entendimento">
+      <noscript><p class="widget-erro">O quiz precisa de JavaScript.</p></noscript>
+    </section>
+
+    <section class="livro" data-livro="aula-07" aria-label="Aprofunde no livro">
+      <noscript><p class="widget-erro">As remissões ao livro precisam de JavaScript.</p></noscript>
+    </section>
+
+    <section class="bibliografia" data-bibliografia-aula aria-label="Bibliografia básica">
+      <noscript><p class="widget-erro">A bibliografia desta aula é montada a partir do cronograma.</p></noscript>
+    </section>
+
+    <div data-nav-aula></div>
+    <div class="conclusao" data-conclusao></div>
+
+  </main>
+
+  <footer class="rodape"></footer>
+
+  <script type="module" src="../assets/js/core/nav.js"></script>
+</body>
+</html>

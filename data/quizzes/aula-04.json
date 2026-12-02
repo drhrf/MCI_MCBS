@@ -1,0 +1,157 @@
+{
+  "aula": 4,
+  "titulo": "Verifique seu entendimento",
+  "introducao": "Seis situações para conferir se as ideias da aula se sustentam em decisões de pesquisa. Cada alternativa traz uma explicação; o resultado não vale nota.",
+  "questoes": [
+    {
+      "enunciado": "A Secretaria de Saúde de Cabo Frio quer estimar a prevalência de hipertensão entre adultos. Como não há tempo nem equipe para medir todos, cinco agentes comunitários entrevistam pessoas que esperam atendimento em uma UBS do Centro, das 8h às 11h, durante uma semana. O que mais compromete a validade da estimativa?",
+      "alternativas": [
+        {
+          "texto": "A amostra é pequena; com mais entrevistados a estimativa ficaria correta.",
+          "correta": false,
+          "explicacao": "Aumentar o número de entrevistados reduz o erro aleatório, mas não corrige quem entra no estudo. Pessoas que buscam uma UBS não representam a comunidade, e a hipertensão é justamente um motivo de consulta."
+        },
+        {
+          "texto": "Quem procura a UBS difere da população adulta; o viés de seleção não some com mais entrevistas.",
+          "correta": true,
+          "explicacao": "O grupo de onde se sorteia é a fila do serviço de saúde, não a população. Idade, sexo e uso de serviços se distribuem de outro jeito, e pessoas com pressão alta procuram mais atendimento. É viés de seleção."
+        },
+        {
+          "texto": "O erro está em usar prevalência em vez de média de pressão arterial.",
+          "correta": false,
+          "explicacao": "Prevalência é uma proporção adequada para a pergunta. Trocar a medida não resolve o problema de quem foi entrevistado."
+        },
+        {
+          "texto": "O horário da coleta é o único problema; a amostra é probabilística porque todo mundo teve chance de ser entrevistado.",
+          "correta": false,
+          "explicacao": "A amostra não é probabilística: não se conhece nem se controla a chance de cada adulto ser incluído. A escolha do horário apenas muda o tipo de viés."
+        }
+      ]
+    },
+    {
+      "enunciado": "Para compor uma amostra de 400 pessoas a partir de um cadastro de 4.000 adultos, a equipe sorteou um número entre 1 e 10 e, a partir dele, selecionou uma pessoa a cada 10 nomes da lista. Que técnica de amostragem foi usada?",
+      "alternativas": [
+        {
+          "texto": "Amostragem aleatória simples.",
+          "correta": false,
+          "explicacao": "Na aleatória simples, cada pessoa é sorteada de forma independente. Aqui existe um passo fixo entre os selecionados."
+        },
+        {
+          "texto": "Amostragem sistemática.",
+          "correta": true,
+          "explicacao": "Sorteia-se o início e depois se toma uma pessoa a cada k. Se a lista não tiver um padrão periódico que coincida com o passo, a sistemática se aproxima da aleatória simples."
+        },
+        {
+          "texto": "Amostragem estratificada.",
+          "correta": false,
+          "explicacao": "Não houve divisão da população em estratos com sorteio proporcional dentro de cada um."
+        },
+        {
+          "texto": "Amostragem por conglomerados.",
+          "correta": false,
+          "explicacao": "Não se sortearam grupos inteiros, como quarteirões ou equipes de saúde, para depois estudar todos os seus integrantes."
+        }
+      ]
+    },
+    {
+      "enunciado": "Duas equipes estimam a média de pressão arterial sistólica de uma população usando amostras aleatórias simples. A primeira usa n = 100 e a segunda usa n = 400. Supondo o mesmo desvio-padrão populacional, o erro padrão da média na segunda equipe é:",
+      "alternativas": [
+        {
+          "texto": "Metade do erro padrão da primeira.",
+          "correta": true,
+          "explicacao": "O erro padrão é σ/√n. Quadruplicar n multiplica √n por 2, então o erro padrão cai pela metade."
+        },
+        {
+          "texto": "O dobro do erro padrão da primeira.",
+          "correta": false,
+          "explicacao": "O erro padrão diminui quando n aumenta. Ele nunca dobra só porque a amostra ficou maior."
+        },
+        {
+          "texto": "Um quarto do erro padrão da primeira.",
+          "correta": false,
+          "explicacao": "Essa seria a redução se n fosse multiplicado por 16. O erro cai com a raiz da razão entre os tamanhos, não com a razão direta."
+        },
+        {
+          "texto": "Igual, porque o desvio-padrão populacional não mudou.",
+          "correta": false,
+          "explicacao": "O desvio-padrão dos dados é o mesmo, mas o n muda a variabilidade da distribuição das médias amostrais. Desvio-padrão não é erro padrão."
+        }
+      ]
+    },
+    {
+      "enunciado": "Um estudo com 5.000 assinantes de um aplicativo de academia encontra prevalência de sedentarismo de 18%. O censo do município estima 45% na população adulta. Qual leitura é mais defensável?",
+      "alternativas": [
+        {
+          "texto": "O aplicativo reduz o sedentarismo; os números provam o efeito.",
+          "correta": false,
+          "explicacao": "É um estudo observacional de uma amostra de conveniência. Não permite concluir que usar o aplicativo reduziu o sedentarismo."
+        },
+        {
+          "texto": "Com 5.000 pessoas, o número vale para a cidade; o censo deve estar errado.",
+          "correta": false,
+          "explicacao": "Tamanho grande reduz o erro aleatório dentro do grupo estudado, mas não corrige uma diferença sistemática entre esse grupo e a população."
+        },
+        {
+          "texto": "Assinantes de academia não representam a população; o n grande estreita a estimativa em torno do valor errado.",
+          "correta": true,
+          "explicacao": "A amostra é enviesada na seleção. O intervalo de confiança fica estreito em torno de 18%, mas estima a prevalência daquele grupo, não a do município."
+        },
+        {
+          "texto": "Basta sortear quem já usa o aplicativo para corrigir o problema.",
+          "correta": false,
+          "explicacao": "Sortear dentro do aplicativo mantém o problema no quadro de amostragem: continua excluindo quem não usa academia ou aplicativo."
+        }
+      ]
+    },
+    {
+      "enunciado": "Para estimar uma proporção com 95% de confiança e margem de erro de 4 pontos percentuais, sem informação prévia sobre a proporção, usa-se p = 0,5 na fórmula n = z² · p(1 − p) / E², com z ≈ 1,96. Antes de considerar perdas, o n mínimo aproximado é:",
+      "alternativas": [
+        {
+          "texto": "385 pessoas.",
+          "correta": false,
+          "explicacao": "385 corresponde a uma margem de 5 pontos percentuais: 1,96² × 0,25 / 0,05² ≈ 384,2."
+        },
+        {
+          "texto": "601 pessoas.",
+          "correta": true,
+          "explicacao": "Substituindo os valores: n = 1,96² × 0,5 × 0,5 / 0,04² ≈ 600,25. Arredondando para cima, 601 pessoas, antes de repor as perdas previstas."
+        },
+        {
+          "texto": "2.401 pessoas.",
+          "correta": false,
+          "explicacao": "Esse valor aparece se a margem for de 2 pontos percentuais (E = 0,02). Diminuir a margem aumenta muito o n."
+        },
+        {
+          "texto": "96 pessoas.",
+          "correta": false,
+          "explicacao": "96 é insuficiente para essa precisão. A conta com E = 0,04 e p = 0,5 gera mais de 600."
+        }
+      ]
+    },
+    {
+      "enunciado": "Com a mesma confiança e a mesma suposição p = 0,5, o que acontece com o tamanho de amostra necessário quando a margem de erro aceitável cai de 5 para 2,5 pontos percentuais?",
+      "alternativas": [
+        {
+          "texto": "Ele dobra.",
+          "correta": false,
+          "explicacao": "O n é proporcional a 1/E². Reduzir E à metade multiplica n por 4, não por 2."
+        },
+        {
+          "texto": "Ele quadruplica.",
+          "correta": true,
+          "explicacao": "Se E cai de 0,05 para 0,025, E² cai a um quarto do valor e o n necessário quadruplica. É a conta que sustenta o tamanho de muitas pesquisas de opinião."
+        },
+        {
+          "texto": "Ele cai à metade, já que o n é proporcional à margem de erro.",
+          "correta": false,
+          "explicacao": "O n não é proporcional a E, e sim inversamente proporcional a E². Uma margem de erro menor pede mais informação, portanto uma amostra maior."
+        },
+        {
+          "texto": "Ele não muda; o n depende apenas do nível de confiança.",
+          "correta": false,
+          "explicacao": "A confiança entra pelo valor de z, mas a margem de erro E também determina o n. Os dois parâmetros precisam ser escolhidos juntos."
+        }
+      ]
+    }
+  ]
+}

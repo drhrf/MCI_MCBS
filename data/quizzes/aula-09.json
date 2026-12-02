@@ -1,0 +1,157 @@
+{
+  "aula": 9,
+  "titulo": "Verifique seu entendimento",
+  "introducao": "Seis situações sobre estoque, fluxo, tabelas 2×2 e a diferença entre RR e OR. As explicações aparecem depois de cada resposta; o resultado não vale nota.",
+  "questoes": [
+    {
+      "enunciado": "Em uma cidade, o número de pessoas vivendo com insuficiência cardíaca aumentou nos últimos anos. A incidência de novos casos ficou estável. Qual explicação é compatível com esse cenário?",
+      "alternativas": [
+        {
+          "texto": "O aumento da incidência é inevitável e deve ter havido mais casos novos.",
+          "correta": false,
+          "explicacao": "O enunciado diz que a incidência ficou estável. A prevalência pode subir sem que a entrada de casos novos aumente; basta que as pessoas permaneçam mais tempo doentes."
+        },
+        {
+          "texto": "A sobrevida dos pacientes aumentou, prolongando o tempo com a doença; a prevalência cresce mesmo com a incidência estável.",
+          "correta": true,
+          "explicacao": "Prevalência é o estoque. Se mais pacientes sobrevivem e permanecem doentes por mais tempo, o estoque cresce. A incidência mede a entrada de casos novos, não a duração dos casos existentes."
+        },
+        {
+          "texto": "Prevalência e incidência são medidas iguais; o aumento de uma implica necessariamente o aumento da outra.",
+          "correta": false,
+          "explicacao": "São medidas diferentes. A prevalência depende da incidência e da duração da doença. Uma pode mudar sem a outra."
+        },
+        {
+          "texto": "O número de casos existentes não pode aumentar se a incidência estiver estável.",
+          "correta": false,
+          "explicacao": "Pode: os casos existentes se acumulam quando a sobrevida aumenta. A banheira enche mesmo com a torneira constante se os ralos de cura e óbito ficam menores."
+        }
+      ]
+    },
+    {
+      "enunciado": "Um tratamento reduz a mortalidade de uma doença crônica, mas não aumenta a cura. Em um modelo de prevalência em equilíbrio, o que deve acontecer com o nível da doença?",
+      "alternativas": [
+        {
+          "texto": "A prevalência diminui, porque menos pacientes morrem.",
+          "correta": false,
+          "explicacao": "Menos mortes não significam menos pacientes doentes. O tratamento reduz o ralo de óbito e deixa mais pessoas vivendo com a doença, então a prevalência tende a aumentar."
+        },
+        {
+          "texto": "A prevalência aumenta, porque o tempo com a doença se alonga sem aumento da cura.",
+          "correta": true,
+          "explicacao": "A banheira mostra o efeito: a incidência e a cura continuam iguais, mas o ralo de óbito diminui e o estoque de casos sobe. É uma consequência importante de intervenções que prolongam a vida sem curar."
+        },
+        {
+          "texto": "A prevalência não muda, porque a incidência não mudou.",
+          "correta": false,
+          "explicacao": "A incidência é só uma das entradas. A duração da doença também importa; ao reduzir a mortalidade, o tratamento altera a duração e, portanto, a prevalência."
+        },
+        {
+          "texto": "A prevalência vai a zero, porque o tratamento controla a doença.",
+          "correta": false,
+          "explicacao": "Controle não é cura. Se as pessoas continuam doentes, mesmo com menor mortalidade, elas seguem contando para a prevalência."
+        }
+      ]
+    },
+    {
+      "enunciado": "Em um grupo de 100 expostos, 20 apresentaram o desfecho; em um grupo de 100 não expostos, 10 apresentaram. Quais são a razão de riscos (RR) e a razão de chances (OR)?",
+      "alternativas": [
+        {
+          "texto": "RR = 2,00 e OR = 2,25.",
+          "correta": true,
+          "explicacao": "Risco nos expostos 20/100 = 0,20; nos não expostos 10/100 = 0,10; RR = 2,00. Chances nos expostos 20/80 = 0,25; nos não expostos 10/90 = 0,111; OR = 2,25."
+        },
+        {
+          "texto": "RR = 2,00 e OR = 2,00.",
+          "correta": false,
+          "explicacao": "A OR e o RR coincidem apenas em situações especiais, como desfechos muito raros. Aqui o risco é 20% e 10%, e a OR é 2,25."
+        },
+        {
+          "texto": "RR = 2,25 e OR = 2,00.",
+          "correta": false,
+          "explicacao": "Os valores estão trocados. A razão de riscos é 0,20/0,10 = 2,00; a razão de chances é (20/80)/(10/90) = 2,25."
+        },
+        {
+          "texto": "RR = 0,50 e OR = 0,44.",
+          "correta": false,
+          "explicacao": "Esses seriam os valores inversos, comparando o grupo não exposto com o exposto. A pergunta pede a razão do exposto em relação ao não exposto."
+        }
+      ]
+    },
+    {
+      "enunciado": "Um estudo encontra RR = 2,0 e OR = 4,0 para a associação entre uma exposição e um desfecho comum. Qual leitura é mais adequada?",
+      "alternativas": [
+        {
+          "texto": "O desfecho ocorre duas vezes mais no exposto; a OR maior reflete a maior frequência do desfecho, não um risco duas vezes maior.",
+          "correta": true,
+          "explicacao": "O RR de 2 é a comparação direta dos riscos. A OR compara chances e se afasta do RR quando o desfecho é comum; um valor de 4 não significa quatro vezes mais risco."
+        },
+        {
+          "texto": "A OR de 4,0 é o valor correto; o RR de 2,0 está errado.",
+          "correta": false,
+          "explicacao": "As duas contas estão certas; medem coisas diferentes. O RR é a razão de riscos; a OR é a razão de chances. Com desfecho comum, elas divergem."
+        },
+        {
+          "texto": "O risco é quatro vezes maior no exposto.",
+          "correta": false,
+          "explicacao": "Quatro é a razão de chances, não a razão de riscos. Para afirmar risco, use o RR de 2,0 no cenário descrito."
+        },
+        {
+          "texto": "A diferença entre OR e RR é apenas um erro de arredondamento.",
+          "correta": false,
+          "explicacao": "A diferença é estrutural e depende da frequência do desfecho. Não é um arredondamento; é a consequência de comparar chances em vez de riscos."
+        }
+      ]
+    },
+    {
+      "enunciado": "Um estudo seleciona pessoas com e sem um desfecho e investiga a exposição ocorrida no passado. Qual medida de associação é estimada diretamente por esse desenho?",
+      "alternativas": [
+        {
+          "texto": "A razão de chances (OR).",
+          "correta": true,
+          "explicacao": "O caso-controle parte do desfecho e seleciona casos e controles. A incidência na população não é conhecida; a razão de chances é a medida estimável, com suas aproximações para o RR em desfechos raros."
+        },
+        {
+          "texto": "A incidência acumulada na população.",
+          "correta": false,
+          "explicacao": "A seleção pelo desfecho impede estimar a incidência na população. O caso-controle não acompanha os grupos desde a exposição."
+        },
+        {
+          "texto": "A razão de prevalências (RP) do município.",
+          "correta": false,
+          "explicacao": "O desenho não é um transversal da população; a proporção de casos e controles foi escolhida pelo pesquisador, não sorteada. A RP não é estimável diretamente dessa forma."
+        },
+        {
+          "texto": "O risco relativo (RR) direto, sem aproximações.",
+          "correta": false,
+          "explicacao": "O RR direto exigiria conhecer o risco nos grupos da população. No caso-controle, a OR é a medida natural; o RR pode ser aproximado apenas em condições específicas."
+        }
+      ]
+    },
+    {
+      "enunciado": "Um caso-controle com desfecho raro relata OR = 2,5 entre uma exposição e o desfecho. Qual interpretação é mais correta?",
+      "alternativas": [
+        {
+          "texto": "As chances do desfecho são cerca de 2,5 vezes maiores no grupo exposto; como o desfecho é raro, o RR é aproximadamente 2,5.",
+          "correta": true,
+          "explicacao": "A OR compara chances. Em desfechos raros, chances e riscos são próximos, então a OR serve como aproximação do RR. A palavra “aproximadamente” é parte da interpretação."
+        },
+        {
+          "texto": "O risco do desfecho é exatamente 2,5 vezes maior no exposto.",
+          "correta": false,
+          "explicacao": "A OR não é um risco relativo exato. A frase seria aceitável apenas como aproximação, e com a ressalva do desfecho raro."
+        },
+        {
+          "texto": "A prevalência do desfecho é 2,5%.",
+          "correta": false,
+          "explicacao": "A OR é uma razão, não uma prevalência. O valor 2,5 não informa a proporção absoluta de casos."
+        },
+        {
+          "texto": "Não é possível interpretar uma OR de um caso-controle.",
+          "correta": false,
+          "explicacao": "É possível: a OR é justamente a medida que o desenho estima. O cuidado é não traduzi-la automaticamente em razão de riscos, especialmente quando o desfecho é comum."
+        }
+      ]
+    }
+  ]
+}

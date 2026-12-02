@@ -1,0 +1,157 @@
+{
+  "aula": 3,
+  "titulo": "Verifique seu entendimento",
+  "introducao": "Seis situações sobre abordagem, desenho, estrutura do artigo, PICO e busca.",
+  "questoes": [
+    {
+      "enunciado": "Qual pergunta de pesquisa pede, sobretudo, uma abordagem qualitativa?",
+      "alternativas": [
+        {
+          "texto": "Qual é a prevalência de hipertensão em adultos de um bairro?",
+          "correta": false,
+          "explicacao": "Prevalência é uma medida de frequência. A pergunta é respondida com um inquérito quantitativo."
+        },
+        {
+          "texto": "Como pacientes recém-diagnosticados com diabetes descrevem a experiência de mudar a alimentação?",
+          "correta": true,
+          "explicacao": "A pergunta busca compreender experiências e significados. Entrevistas ou grupos focais, com análise qualitativa, são adequados."
+        },
+        {
+          "texto": "Qual é o risco relativo de infarto entre fumantes e não fumantes?",
+          "correta": false,
+          "explicacao": "O risco relativo é uma medida quantitativa de associação, estimada em um estudo com grupos comparados."
+        },
+        {
+          "texto": "Quantos participantes são necessários para detectar uma diferença de 5 mmHg?",
+          "correta": false,
+          "explicacao": "É uma pergunta de tamanho amostral e poder, típica do planejamento quantitativo."
+        }
+      ]
+    },
+    {
+      "enunciado": "Um pesquisador seleciona pessoas expostas e não expostas a um fator de risco e as acompanha por cinco anos para ver quem desenvolve a doença. Que desenho é esse?",
+      "alternativas": [
+        {
+          "texto": "Estudo transversal, porque mede a exposição e o desfecho no mesmo momento.",
+          "correta": false,
+          "explicacao": "O transversal mede exposição e desfecho no mesmo momento, sem acompanhamento. Aqui há seguimento por cinco anos."
+        },
+        {
+          "texto": "Caso-controle, porque parte dos doentes e procura a exposição.",
+          "correta": false,
+          "explicacao": "O caso-controle parte do desfecho. O estudo descrito parte da exposição e espera o desfecho, o que define a coorte."
+        },
+        {
+          "texto": "Coorte, porque parte da exposição e acompanha a ocorrência do desfecho.",
+          "correta": true,
+          "explicacao": "Na coorte, os grupos são definidos pela exposição e seguidos no tempo. Isso permite estimar incidência e risco relativo."
+        },
+        {
+          "texto": "Ensaio clínico randomizado, porque compara dois grupos.",
+          "correta": false,
+          "explicacao": "Comparar grupos não basta. No ensaio randomizado, o pesquisador atribui a exposição e sorteia a alocação; aqui ele apenas observa."
+        }
+      ]
+    },
+    {
+      "enunciado": "Em um artigo no formato IMRaD, em que seção devem aparecer os critérios de inclusão e o teste estatístico usado?",
+      "alternativas": [
+        {
+          "texto": "Métodos.",
+          "correta": true,
+          "explicacao": "Os Métodos descrevem participantes, procedimentos, instrumentos e análise. É a seção que permite ao leitor avaliar e repetir o estudo."
+        },
+        {
+          "texto": "Resultados.",
+          "correta": false,
+          "explicacao": "Os Resultados apresentam o que foi encontrado. Os critérios de inclusão e o teste planejado pertencem aos Métodos."
+        },
+        {
+          "texto": "Introdução.",
+          "correta": false,
+          "explicacao": "A Introdução apresenta o problema, o que se sabe e o objetivo. Não é o lugar dos detalhes operacionais do estudo."
+        },
+        {
+          "texto": "Discussão.",
+          "correta": false,
+          "explicacao": "A Discussão interpreta, compara e reconhece limites. Os procedimentos não devem ser apresentados pela primeira vez ali."
+        }
+      ]
+    },
+    {
+      "enunciado": "Qual string de busca combina corretamente sinônimos de hipertensão e de exercício?",
+      "alternativas": [
+        {
+          "texto": "(\"hipertensão\" AND \"pressão alta\") AND (\"exercício\" AND \"atividade física\")",
+          "correta": false,
+          "explicacao": "AND entre sinônimos exige que todos apareçam no mesmo registro e reduz a busca. Sinônimos do mesmo conceito devem ser unidos por OR."
+        },
+        {
+          "texto": "(\"hipertensão\" NOT \"pressão alta\") OR (\"exercício\" NOT \"atividade física\")",
+          "correta": false,
+          "explicacao": "NOT exclui justamente os sinônimos que deveriam ampliar o conjunto. A string não representa a pergunta."
+        },
+        {
+          "texto": "(\"hipertensão\" OR \"exercício\") AND (\"pressão alta\" OR \"atividade física\")",
+          "correta": false,
+          "explicacao": "Aqui os sinônimos foram cruzados: hipertensão com exercício e pressão alta com atividade física. Os conceitos precisam ficar em blocos separados."
+        },
+        {
+          "texto": "(\"hipertensão\" OR \"pressão alta\") AND (\"exercício\" OR \"atividade física\")",
+          "correta": true,
+          "explicacao": "Cada bloco reúne sinônimos com OR, e os dois conceitos são combinados com AND. É a estrutura usual de uma busca booleana."
+        }
+      ]
+    },
+    {
+      "enunciado": "Na pergunta “em adultos com hipertensão, a atividade física supervisionada reduz a pressão arterial em comparação com a orientação habitual?”, a expressão “orientação habitual” corresponde a qual elemento do PICO?",
+      "alternativas": [
+        {
+          "texto": "P — população.",
+          "correta": false,
+          "explicacao": "A população é “adultos com hipertensão”. A orientação habitual é o contraste usado para avaliar a intervenção."
+        },
+        {
+          "texto": "I — intervenção.",
+          "correta": false,
+          "explicacao": "A intervenção é a “atividade física supervisionada”. A orientação habitual é o que ela está sendo comparada."
+        },
+        {
+          "texto": "C — comparação.",
+          "correta": true,
+          "explicacao": "A comparação é a “orientação habitual”. Sem esse contraste, não haveria um referencial para dizer se a atividade física reduz a pressão."
+        },
+        {
+          "texto": "O — desfecho.",
+          "correta": false,
+          "explicacao": "O desfecho é a “redução da pressão arterial”. A orientação habitual pertence ao elemento de comparação."
+        }
+      ]
+    },
+    {
+      "enunciado": "Qual fonte é mais adequada para localizar um ensaio clínico que foi registrado, mas ainda não foi publicado?",
+      "alternativas": [
+        {
+          "texto": "Uma revisão narrativa de um livro-texto.",
+          "correta": false,
+          "explicacao": "O livro-texto pode explicar o tema, mas não é um registro atualizado de ensaios em andamento."
+        },
+        {
+          "texto": "ClinicalTrials.gov ou ReBEC.",
+          "correta": true,
+          "explicacao": "Os registros de ensaios clínicos publicam protocolos e resultados antes ou independentemente da publicação em periódico."
+        },
+        {
+          "texto": "Google Scholar, porque indexa todos os textos completos.",
+          "correta": false,
+          "explicacao": "O Google Scholar pode não indexar registros de ensaios e não é um registro estruturado de protocolos."
+        },
+        {
+          "texto": "A lista de referências de um artigo de opinião.",
+          "correta": false,
+          "explicacao": "Uma lista de referências pode levar a estudos, mas não substitui a busca em um registro de ensaios."
+        }
+      ]
+    }
+  ]
+}

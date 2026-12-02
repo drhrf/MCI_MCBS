@@ -1,0 +1,132 @@
+{
+  "aula": 5,
+  "titulo": "Verifique seu entendimento",
+  "introducao": "Cinco situações sobre a origem dos dados, qualidade, limpeza e proteção.",
+  "questoes": [
+    {
+      "enunciado": "Qual é um exemplo de fonte primária em uma pesquisa sobre adesão ao tratamento?",
+      "alternativas": [
+        {
+          "texto": "Os registros de dispensação da farmácia municipal.",
+          "correta": false,
+          "explicacao": "A dispensação já foi registrada para a gestão do serviço. Para a pesquisa, é uma fonte secundária."
+        },
+        {
+          "texto": "Uma entrevista realizada pela equipe do estudo com os participantes.",
+          "correta": true,
+          "explicacao": "A entrevista é conduzida para a pesquisa, com roteiro e registro definidos pelo estudo. Os dados são primários."
+        },
+        {
+          "texto": "O prontuário eletrônico preenchido durante as consultas de rotina.",
+          "correta": false,
+          "explicacao": "O prontuário foi produzido para a assistência. Reutilizá-lo na pesquisa o torna uma fonte secundária."
+        },
+        {
+          "texto": "Uma base agregada do DATASUS.",
+          "correta": false,
+          "explicacao": "Bases do DATASUS são administrativas e de vigilância; para a pesquisa, são fontes secundárias."
+        }
+      ]
+    },
+    {
+      "enunciado": "Um registro tem data de alta anterior à data de admissão. Qual dimensão da qualidade é mais diretamente afetada?",
+      "alternativas": [
+        {
+          "texto": "Completude.",
+          "correta": false,
+          "explicacao": "O problema não é um campo ausente: as duas datas estão preenchidas. O que falha é a coerência entre elas."
+        },
+        {
+          "texto": "Oportunidade.",
+          "correta": false,
+          "explicacao": "Oportunidade se refere ao tempo entre o evento e a disponibilidade do dado para a ação. Aqui o problema é a relação interna entre as datas."
+        },
+        {
+          "texto": "Validade.",
+          "correta": false,
+          "explicacao": "Validade pergunta se o valor mede o que deveria medir. Uma data pode ser válida isoladamente e ainda assim contradizer outra data do mesmo registro."
+        },
+        {
+          "texto": "Consistência.",
+          "correta": true,
+          "explicacao": "A alta antes da admissão é uma inconsistência: os campos existem, mas a combinação é impossível. É preciso conferir o registro original."
+        }
+      ]
+    },
+    {
+      "enunciado": "Qual é a principal limitação de usar uma base administrativa do SUS em uma pesquisa?",
+      "alternativas": [
+        {
+          "texto": "O pesquisador não controla como os dados foram coletados, codificados e atualizados.",
+          "correta": true,
+          "explicacao": "A base foi desenhada para gestão, financiamento ou vigilância. A pesquisa herda decisões de coleta e codificação que não pode alterar."
+        },
+        {
+          "texto": "As bases do SUS nunca têm cobertura populacional.",
+          "correta": false,
+          "explicacao": "Algumas bases têm cobertura ampla. O problema não é a ausência de cobertura, mas a adequação e a qualidade dos dados para a pergunta."
+        },
+        {
+          "texto": "Dados administrativos não podem ser analisados estatisticamente.",
+          "correta": false,
+          "explicacao": "Podem, desde que as limitações de coleta e codificação sejam reconhecidas e o desenho seja adequado."
+        },
+        {
+          "texto": "O acesso é sempre mais lento do que uma entrevista presencial.",
+          "correta": false,
+          "explicacao": "O tempo de acesso varia. A limitação principal está no controle sobre o processo de produção do dado."
+        }
+      ]
+    },
+    {
+      "enunciado": "Ao revisar uma planilha, você encontra um peso de 850 kg em um adulto. Qual é a conduta mais adequada?",
+      "alternativas": [
+        {
+          "texto": "Excluir a linha inteira da análise, sem registrar a decisão.",
+          "correta": false,
+          "explicacao": "Excluir sem registrar esconde o problema e altera o conjunto. A decisão precisa ser documentada e justificada."
+        },
+        {
+          "texto": "Manter o valor para não alterar os dados originais.",
+          "correta": false,
+          "explicacao": "Manter um valor impossível contamina médias e gráficos. O valor precisa ser conferido na fonte original."
+        },
+        {
+          "texto": "Conferir a fonte e a unidade, corrigir com registro da alteração e manter a rastreabilidade.",
+          "correta": true,
+          "explicacao": "A limpeza responsável confere o original, corrige ou marca como ausente e registra o que foi feito. O dado original não deve ser apagado sem rastro."
+        },
+        {
+          "texto": "Trocar 850 por 85, porque é o valor mais próximo plausível.",
+          "correta": false,
+          "explicacao": "Inventar uma correção é pior do que reconhecer a incerteza. Sem a fonte, o valor deve ser tratado como ausente ou inválido."
+        }
+      ]
+    },
+    {
+      "enunciado": "Uma equipe quer reutilizar prontuários para uma pesquisa. O que isso implica?",
+      "alternativas": [
+        {
+          "texto": "Nada, porque os dados já foram coletados para o atendimento.",
+          "correta": false,
+          "explicacao": "O dado já existir não dispensa avaliação ética, finalidade e proteção. Prontuários contêm dados pessoais e de saúde."
+        },
+        {
+          "texto": "A pesquisa ainda precisa de avaliação ética e de base legal para tratar dados pessoais sensíveis.",
+          "correta": true,
+          "explicacao": "Reutilizar prontuários é uma pesquisa com seres humanos que envolve dados sensíveis. A análise ética e as exigências da LGPD continuam."
+        },
+        {
+          "texto": "Basta apagar o nome do paciente para que a pesquisa fique fora da LGPD.",
+          "correta": false,
+          "explicacao": "Apagar o nome não elimina necessariamente a possibilidade de reidentificação; dados pseudonimizados continuam pessoais."
+        },
+        {
+          "texto": "A aprovação do CEP só é necessária se houver contato com o paciente.",
+          "correta": false,
+          "explicacao": "A análise ética não depende de contato direto. O uso de dados identificáveis de prontuários também passa pelo sistema de ética em pesquisa."
+        }
+      ]
+    }
+  ]
+}

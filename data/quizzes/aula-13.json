@@ -1,0 +1,157 @@
+{
+  "aula": 13,
+  "titulo": "Verifique seu entendimento",
+  "introducao": "Seis situações sobre objetos, funções e a rotina de testar e corrigir código no R.",
+  "questoes": [
+    {
+      "enunciado": "Qual comando cria um objeto chamado tempos com os valores 2, 4 e 6?",
+      "alternativas": [
+        {
+          "texto": "tempos <- c(2, 4, 6)",
+          "correta": true,
+          "explicacao": "c() combina os valores em um vetor e <- atribui o vetor ao objeto tempos."
+        },
+        {
+          "texto": "tempos <- mean(2, 4, 6)",
+          "correta": false,
+          "explicacao": "mean() calcula uma média; ela não cria o vetor com os três valores. O objeto guardaria o resultado da média."
+        },
+        {
+          "texto": "c <- tempos(2, 4, 6)",
+          "correta": false,
+          "explicacao": "A ordem está invertida e tempos(2, 4, 6) seria lido como uma chamada de função, não como um vetor."
+        },
+        {
+          "texto": "tempos(2, 4, 6) <- c",
+          "correta": false,
+          "explicacao": "A seta precisa apontar para o objeto, à esquerda não exige parênteses, e c é a função que combina os valores."
+        }
+      ]
+    },
+    {
+      "enunciado": "Depois de rodar tempos <- c(2, 4, 6), o que mean(tempos) devolve?",
+      "alternativas": [
+        {
+          "texto": "2",
+          "correta": false,
+          "explicacao": "2 é o menor valor do vetor, não a média."
+        },
+        {
+          "texto": "4",
+          "correta": true,
+          "explicacao": "A média de 2, 4 e 6 é (2 + 4 + 6)/3 = 4."
+        },
+        {
+          "texto": "6",
+          "correta": false,
+          "explicacao": "6 é o maior valor do vetor, não a média."
+        },
+        {
+          "texto": "Um erro, porque tempos não é uma função.",
+          "correta": false,
+          "explicacao": "mean() é a função; tempos é o argumento. O comando é válido e calcula a média do vetor."
+        }
+      ]
+    },
+    {
+      "enunciado": "O comando summary(tempos) apresenta, entre outras informações,",
+      "alternativas": [
+        {
+          "texto": "apenas a média do vetor.",
+          "correta": false,
+          "explicacao": "A média é um dos valores do resumo, mas summary() mostra também mínimo, quartis, mediana e máximo."
+        },
+        {
+          "texto": "apenas o número de elementos.",
+          "correta": false,
+          "explicacao": "O número de elementos é length(tempos); summary() não se limita a isso."
+        },
+        {
+          "texto": "mínimo, quartis, mediana, média e máximo.",
+          "correta": true,
+          "explicacao": "Esses são os resumos básicos que summary() devolve para um vetor numérico."
+        },
+        {
+          "texto": "o código-fonte do objeto tempos.",
+          "correta": false,
+          "explicacao": "summary() descreve os dados; não mostra código-fonte nem a definição do objeto."
+        }
+      ]
+    },
+    {
+      "enunciado": "O que table(tempos > 7) conta?",
+      "alternativas": [
+        {
+          "texto": "A soma dos tempos maiores que 7.",
+          "correta": false,
+          "explicacao": "table() conta ocorrências de categorias; para somar valores seria preciso sum(), não table()."
+        },
+        {
+          "texto": "Quantos valores são maiores que 7 e quantos não são.",
+          "correta": true,
+          "explicacao": "A expressão tempos > 7 gera TRUE/FALSE, e table() conta quantos valores caem em cada categoria."
+        },
+        {
+          "texto": "A média dos tempos acima de 7.",
+          "correta": false,
+          "explicacao": "A média exigiria mean(); table() apenas conta as categorias TRUE e FALSE."
+        },
+        {
+          "texto": "Os valores duplicados do vetor.",
+          "correta": false,
+          "explicacao": "table() conta categorias; duplicatas são outro conceito. A comparação cria apenas duas categorias."
+        }
+      ]
+    },
+    {
+      "enunciado": "Um comando dá erro por falta de parêntese. Qual é a primeira atitude mais útil?",
+      "alternativas": [
+        {
+          "texto": "Conferir parênteses, aspas e vírgulas e rodar o trecho de novo.",
+          "correta": true,
+          "explicacao": "Esses são os erros de sintaxe mais comuns. Ler a mensagem e revisar a linha costuma resolver antes de qualquer mudança maior."
+        },
+        {
+          "texto": "Reinstalar o R imediatamente.",
+          "correta": false,
+          "explicacao": "O erro é de sintaxe no código, não de instalação. Reinstalar não corrige um parêntese que faltou."
+        },
+        {
+          "texto": "Apagar o script e começar de novo sem olhar o código.",
+          "correta": false,
+          "explicacao": "Isso descarta o trabalho sem usar a pista da mensagem de erro. O mais eficiente é localizar o ponto que o R apontou."
+        },
+        {
+          "texto": "Trocar os dados por outros até o erro desaparecer.",
+          "correta": false,
+          "explicacao": "Os dados não causam um erro de parêntese. Trocar dados esconde o problema de sintaxe sem resolver a causa."
+        }
+      ]
+    },
+    {
+      "enunciado": "Qual comando produz um boxplot do vetor tempos?",
+      "alternativas": [
+        {
+          "texto": "mean(tempos)",
+          "correta": false,
+          "explicacao": "mean() calcula a média; não desenha um gráfico."
+        },
+        {
+          "texto": "hist(tempos)",
+          "correta": false,
+          "explicacao": "hist() produz um histograma, que mostra a distribuição em faixas; não é um boxplot."
+        },
+        {
+          "texto": "table(tempos)",
+          "correta": false,
+          "explicacao": "table() conta valores ou categorias e devolve uma tabela, não uma figura."
+        },
+        {
+          "texto": "boxplot(tempos)",
+          "correta": true,
+          "explicacao": "boxplot() desenha a caixa, a mediana, os quartis e os extremos do vetor."
+        }
+      ]
+    }
+  ]
+}

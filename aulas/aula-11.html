@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aula 11 · Variável aleatória e distribuições · Metodologia Científica I</title>
+  <meta name="description" content="Probabilidade, variáveis aleatórias, distribuições binomial e normal, teorema central do limite, testes diagnósticos e valor preditivo positivo.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/widgets.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+  <script>
+    (function () {
+      try {
+        var tema = localStorage.getItem('mci.tema');
+        if (tema !== 'claro' && tema !== 'escuro') {
+          tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+        }
+        document.documentElement.dataset.tema = tema;
+      } catch (e) { /* tema claro por padrão */ }
+    })();
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js" integrity="sha384-LxfWGZyh6PaLjBRPf7NWiEYs9Mn0UQ6ZmqbLLZhxlOBBNWF2a2K0Pfc5efkrNnhQ" crossorigin="anonymous"></script>
+</head>
+<body data-aula="aula-11">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="masthead"></header>
+
+  <main id="conteudo" class="pagina pagina--aula" tabindex="-1">
+
+    <header class="cabecalho-aula">
+      <p class="rotulo">Aula 11</p>
+      <h1>Variável aleatória e distribuições</h1>
+      <p class="meta-aula">
+        <span data-data-aula>27 de maio de 2026</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-estudo-aula>60–90 min de estudo</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-responsavel-aula>Prof. Hércules Rezende Freitas</span>
+      </p>
+    </header>
+
+    <section class="objetivos" aria-labelledby="titulo-objetivos">
+      <h2 id="titulo-objetivos">Objetivos de aprendizagem</h2>
+      <ol>
+        <li>Interpretar probabilidade como modelo de incerteza, não como garantia sobre um caso individual.</li>
+        <li>Distinguir variáveis aleatórias discretas de contínuas e reconhecer seus parâmetros.</li>
+        <li>Usar a distribuição binomial para contar sucessos em tentativas independentes.</li>
+        <li>Ler áreas sob a curva normal e aplicar a regra 68–95–99,7.</li>
+        <li>Explicar o teorema central do limite e o papel do erro padrão.</li>
+        <li>Calcular o valor preditivo positivo e explicar por que a prevalência muda sua leitura.</li>
+      </ol>
+    </section>
+
+    <div class="gancho">
+      <p>
+        Um teste com sensibilidade de 90% e especificidade de 95% parece quase infalível. Se ele
+        for aplicado a uma população em que 1% das pessoas tem a doença, a maioria dos resultados
+        positivos virá de pessoas saudáveis. O número de pessoas doentes é pequeno; o de pessoas
+        saudáveis é grande, e os falsos positivos crescem com ele. Antes de decidir o que fazer com
+        um resultado, é preciso saber de onde ele vem.
+      </p>
+    </div>
+
+    <section class="secao" aria-labelledby="sec-11-1">
+      <h2 id="sec-11-1"><span class="num-sec">11.1</span> Probabilidade e variáveis aleatórias</h2>
+
+      <p>
+        Probabilidade é um número entre 0 e 1 que expressa a chance de um evento. A regra do
+        complemento diz que a chance de algo não acontecer é 1 menos a chance de acontecer. Para
+        eventos mutuamente exclusivos, as probabilidades se somam; para eventos independentes, se
+        multiplicam. Essas três regras aparecem o tempo todo nos modelos de saúde, mesmo quando o
+        cálculo não é feito no papel.
+      </p>
+
+      <p>
+        Uma variável aleatória é uma medida cujo valor depende do resultado de um sorteio. O número
+        de pacientes que respondem a um tratamento em uma amostra de 20 é discreto: assume 0, 1,
+        2, …, 20. Já a pressão arterial de um paciente sorteado é contínua: pode assumir qualquer
+        valor dentro de uma faixa. A esperança é o valor médio de longo prazo, e a variância
+        descreve o quanto os valores se afastam dele.
+      </p>
+
+      <p>
+        O tabuleiro de Galton transforma uma sequência de escolhas em uma distribuição. Cada
+        bolinha desce por fileiras de pinos; em cada pino, vai à direita com probabilidade p ou à
+        esquerda com 1 − p. O número de desvios à direita em n fileiras segue uma distribuição
+        binomial. O histograma das colunas mostra a forma dessa distribuição se construindo.
+      </p>
+
+      <figure class="figura" id="fig-11-1">
+        <div data-widget="galton" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 11.1</span>
+          Tabuleiro de Galton com fileiras e probabilidade de desvio ajustáveis. Cada bolinha
+          acumula desvios à direita; a linha tracejada mostra a proporção esperada pela binomial.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Comece com poucas bolinhas: a forma ainda é irregular. Solte mais e compare as colunas com
+        a linha tracejada. Mude p para 20% ou 80% e veja a distribuição se deslocar para um dos
+        lados. O centro fica perto de n·p e a largura depende de n·p·(1 − p).
+      </p>
+
+      <aside class="nota" id="nota-11-1">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 1.</span> Probabilidade não diz o que acontecerá com
+            uma pessoa específica. Ela descreve o comportamento de muitos casos ou a incerteza
+            sobre um caso, e as duas leituras precisam ser mantidas separadas.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-11-2">
+      <h2 id="sec-11-2"><span class="num-sec">11.2</span> Distribuição binomial</h2>
+
+      <p>
+        A binomial descreve o número de sucessos em n tentativas independentes, todas com a mesma
+        probabilidade p. É o modelo do número de pacientes que respondem a um tratamento, do
+        número de exames positivos em uma bateria ou do número de filhos com uma característica.
+        A probabilidade de exatamente k sucessos é
+      </p>
+
+      <div class="formula">
+        $$
+        \begin{aligned}
+          P(X = k) &= \binom{n}{k} p^k (1-p)^{n-k}, \\
+          E[X] &= n\,p, \\
+          \operatorname{DP}(X) &= \sqrt{n\,p\,(1-p)}.
+        \end{aligned}
+        $$
+      </div>
+
+      <p>
+        O coeficiente binomial conta de quantas ordens os k sucessos podem aparecer. O modelo
+        exige tentativas independentes e a mesma p em todas elas. Se a probabilidade muda de
+        paciente para paciente, a binomial simples deixa de ser adequada.
+      </p>
+
+      <figure class="figura" id="fig-11-2">
+        <div data-widget="binomial" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 11.2</span>
+          Distribuição binomial com n de 5 a 40 e p ajustável. As barras mostram P(X = k); a
+          linha tracejada marca a média n·p.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Com p = 50%, a distribuição é simétrica. Afaste p de 50% e a cauda cresce para um dos
+        lados. Aumente n: o centro muda e a forma fica mais estreita em relação à média. A barra
+        destacada mostra que a probabilidade de um valor isolado pode ser pequena mesmo quando
+        ele é o mais provável.
+      </p>
+
+      <aside class="nota" id="nota-11-2">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 2.</span> Em 20 pacientes com 60% de chance de resposta,
+            o valor mais provável é 12 respostas, mas a probabilidade de exatamente 12 é de apenas
+            cerca de 18%. A média não é o resultado mais frequente por definição; ela é o centro de
+            longo prazo.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-11-3">
+      <h2 id="sec-11-3"><span class="num-sec">11.3</span> Distribuição normal</h2>
+
+      <p>
+        A normal é uma família de curvas em forma de sino, definida por dois parâmetros: a média μ
+        fixa o centro e o desvio σ fixa a largura. A densidade é
+      </p>
+
+      <div class="formula">
+        $$
+          f(x) = \frac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{(x-\mu)^2}{2\sigma^2}}.
+        $$
+      </div>
+
+      <p>
+        A probabilidade de um intervalo é a área sob a curva entre os dois limites. Na normal,
+        aproximadamente 68% dos valores ficam entre μ − σ e μ + σ, 95% entre μ − 2σ e μ + 2σ, e
+        99,7% entre μ − 3σ e μ + 3σ. Essa é a regra 68–95–99,7. Ela vale para qualquer normal,
+        mas os intervalos concretos dependem de μ e σ.
+      </p>
+
+      <figure class="figura" id="fig-11-3">
+        <div data-widget="normal" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 11.3</span>
+          Curva normal com média e desvio ajustáveis. Os limites a e b sombreiam a área e
+          atualizam P(a ≤ X ≤ b); a regra 68–95–99,7 aparece abaixo da figura.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Mude σ sem mudar μ: a curva fica mais larga ou mais estreita, mas o centro permanece.
+        Mude μ: a curva inteira se desloca. Arraste os limites e compare a área com o valor
+        mostrado no painel. A regra 68–95–99,7 não é uma lei de qualquer conjunto de dados; ela
+        descreve a normal.
+      </p>
+
+      <aside class="nota" id="nota-11-3">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 3.</span> &ldquo;Normal&rdquo; em estatística é o nome
+            de um modelo, não um julgamento clínico. Dados de tempo de espera, custo e renda são
+            frequentemente assimétricos e não devem ser descritos por uma normal sem verificação.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-11-4">
+      <h2 id="sec-11-4"><span class="num-sec">11.4</span> O teorema central do limite</h2>
+
+      <p>
+        A média de uma amostra é, ela mesma, uma variável aleatória. Se repetíssemos o sorteio
+        muitas vezes, cada amostra daria uma média diferente. O teorema central do limite diz que,
+        sob condições razoáveis, a distribuição dessas médias se aproxima da normal quando o
+        tamanho da amostra cresce — mesmo que a população original seja assimétrica.
+      </p>
+
+      <p>
+        O centro da distribuição das médias é a média populacional μ. A largura é o erro padrão,
+        $\sigma/\sqrt{n}$. Quatro vezes mais observações reduzem o erro padrão pela metade. O
+        teorema não transforma os dados individuais em normais; ele fala da distribuição das
+        médias.
+      </p>
+
+      <figure class="figura" id="fig-11-4">
+        <div data-widget="tcl" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 11.4</span>
+          População assimétrica e distribuição das médias de amostras de tamanho n. Aumente n e
+          veja as médias se concentrarem em torno de μ, com a curva normal teórica como referência.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Com n pequeno, a distribuição das médias ainda guarda a assimetria da população. Com n
+        maior, ela fica mais estreita e mais simétrica. A média das médias continua perto de μ,
+        e a largura observada se aproxima de σ/√n. O painel da população não muda ao aumentar n.
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-11-5">
+      <h2 id="sec-11-5"><span class="num-sec">11.5</span> Probabilidade aplicada: testes diagnósticos</h2>
+
+      <p>
+        Sensibilidade é a chance de o teste ser positivo em quem tem a doença; especificidade é a
+        chance de ser negativo em quem não tem. Esses números descrevem o teste. O que o paciente
+        e o clínico querem saber é outra coisa: dado um resultado positivo, qual é a chance de a
+        doença estar presente? Essa é o valor preditivo positivo.
+      </p>
+
+      <p>
+        Em frequências naturais, a conta fica transparente. Em 1.000 pessoas com prevalência de
+        1%, 10 têm a doença e 990 não têm. Com sensibilidade de 90%, 9 dos 10 doentes testam
+        positivo. Com especificidade de 95%, 49 dos 990 saudáveis testam positivo por engano.
+        Há, portanto, 58 positivos, e apenas 9 são verdadeiros: o valor preditivo positivo é
+        9/58 ≈ 15,5%.
+      </p>
+
+      <div class="formula">
+        $$
+          VPP = \frac{S \times P}{S \times P + (1 - E) \times (1 - P)},
+        $$
+      </div>
+
+      <p>
+        em que S é a sensibilidade, E é a especificidade e P é a prevalência. A fórmula não é
+        decoração: ela mostra que o VPP depende da prevalência. Quando a doença é rara, os falsos
+        positivos dominam os positivos; quando é comum, o mesmo teste informa muito mais.
+      </p>
+
+      <figure class="figura" id="fig-11-5">
+        <div data-widget="bayes" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 11.5</span>
+          Teste diagnóstico em 1.000 pessoas. Sensibilidade, especificidade e prevalência
+          ajustáveis; os ícones mostram quantos doentes e saudáveis testam positivo, e o painel
+          calcula o valor preditivo positivo.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Comece com prevalência de 1%: o VPP fica baixo mesmo com um teste bom. Aumente a
+        prevalência para 10% e depois 20% sem mexer na sensibilidade ou na especificidade. O VPP
+        sobe muito. A acurácia geral pode permanecer alta, mas ela não responde à pergunta de quem
+        recebeu um positivo.
+      </p>
+
+      <aside class="nota" id="nota-11-4">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 4.</span> Rastrear populações de baixo risco produz
+            muitos falsos positivos e poucos verdadeiros positivos. Um segundo teste, mais
+            específico, ou uma confirmação diagnóstica são formas de lidar com esse cenário; o
+            primeiro resultado não deve ser lido como diagnóstico.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="erros-comuns" aria-labelledby="titulo-erros">
+      <h2 id="titulo-erros">Erros comuns</h2>
+      <ol>
+        <li>
+          <strong>“O teste tem 95% de especificidade, então um positivo tem 95% de chance de ser doença.”</strong>
+          Isso confunde especificidade com valor preditivo positivo. A prevalência entra na conta.
+        </li>
+        <li>
+          <strong>“A média é o resultado mais provável.”</strong> A média é o centro de longo
+          prazo. Em uma binomial, o valor mais provável pode ser outro, e a probabilidade de um
+          valor isolado pode ser pequena.
+        </li>
+        <li>
+          <strong>“A regra 68–95–99,7 vale para qualquer conjunto.”</strong> A regra é da
+          distribuição normal. Dados assimétricos ou com caudas pesadas exigem outra descrição.
+        </li>
+        <li>
+          <strong>“O teorema central do limite normaliza os dados.”</strong> Ele descreve a
+          distribuição das médias amostrais; os valores individuais continuam como são.
+        </li>
+        <li>
+          <strong>“Aumentar n resolve qualquer problema de amostragem.”</strong> O erro padrão
+          encolhe, mas um viés de seleção continua no centro. Precisão não é validade.
+        </li>
+      </ol>
+    </section>
+
+    <section class="quiz" data-quiz="aula-11" aria-label="Verifique seu entendimento">
+      <noscript><p class="widget-erro">O quiz precisa de JavaScript.</p></noscript>
+    </section>
+
+    <section class="livro" data-livro="aula-11" aria-label="Aprofunde no livro">
+      <noscript><p class="widget-erro">As remissões ao livro precisam de JavaScript.</p></noscript>
+    </section>
+
+    <section class="bibliografia" data-bibliografia-aula aria-label="Bibliografia básica">
+      <noscript><p class="widget-erro">A bibliografia desta aula é montada a partir do cronograma.</p></noscript>
+    </section>
+
+    <div data-nav-aula></div>
+    <div class="conclusao" data-conclusao></div>
+
+  </main>
+
+  <footer class="rodape"></footer>
+
+  <script type="module" src="../assets/js/core/nav.js"></script>
+</body>
+</html>

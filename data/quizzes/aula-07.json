@@ -1,0 +1,132 @@
+{
+  "aula": 7,
+  "titulo": "Verifique seu entendimento",
+  "introducao": "Cinco situações sobre centro, valores extremos e assimetria. As explicações aparecem depois de cada resposta; o resultado não vale nota.",
+  "questoes": [
+    {
+      "enunciado": "Os tempos de internação de cinco pacientes são 3, 5, 5, 8 e 12 dias. Qual é a mediana?",
+      "alternativas": [
+        {
+          "texto": "3 dias.",
+          "correta": false,
+          "explicacao": "Três é o menor valor, não o valor central. A mediana exige ordenar e olhar a posição que divide o conjunto em duas metades."
+        },
+        {
+          "texto": "5 dias.",
+          "correta": true,
+          "explicacao": "Com cinco valores ordenados, a mediana é o terceiro: 3, 5, 5, 8, 12. Há dois valores abaixo ou iguais a 5 e dois acima; a presença do 5 repetido não tira a posição central."
+        },
+        {
+          "texto": "6,6 dias.",
+          "correta": false,
+          "explicacao": "6,6 é a média: (3+5+5+8+12)/5. A média usa as distâncias; a mediana usa a posição."
+        },
+        {
+          "texto": "8 dias.",
+          "correta": false,
+          "explicacao": "Oito é o quarto valor na ordem. A mediana de cinco observações é o terceiro."
+        }
+      ]
+    },
+    {
+      "enunciado": "Aos mesmos cinco pacientes acrescenta-se um sexto, que ficou 120 dias internado. O que acontece com a média e com a mediana?",
+      "alternativas": [
+        {
+          "texto": "A média sobe muito; a mediana muda pouco.",
+          "correta": true,
+          "explicacao": "A média passa a ser (3+5+5+8+12+120)/6 = 25,5 dias. A mediana fica entre o terceiro e o quarto valores (5 e 8), ou seja, 6,5 dias. O valor extremo puxa a média por causa da distância; a mediana só se desloca uma posição."
+        },
+        {
+          "texto": "As duas sobem na mesma proporção.",
+          "correta": false,
+          "explicacao": "A média incorpora a distância de 120 dias ao centro; a mediana depende apenas da ordem. As duas reagem de formas diferentes."
+        },
+        {
+          "texto": "A mediana sobe mais que a média.",
+          "correta": false,
+          "explicacao": "É o contrário: a mediana é uma medida robusta a extremos; a média é sensível a eles."
+        },
+        {
+          "texto": "Nenhuma das duas se altera, porque o paciente é apenas um.",
+          "correta": false,
+          "explicacao": "A média usa todos os valores e muda; a mediana também pode mudar de posição, embora de forma pequena. Um único valor muito distante tem efeito grande na média."
+        }
+      ]
+    },
+    {
+      "enunciado": "Em uma distribuição com cauda longa à direita, como o custo de internações de uma cidade, qual é a relação esperada entre média e mediana?",
+      "alternativas": [
+        {
+          "texto": "A média tende a ser maior que a mediana.",
+          "correta": true,
+          "explicacao": "Os valores altos da cauda puxam a média para a direita. A mediana fica mais perto do caso típico. Em custos e tempos de permanência, isso é frequente."
+        },
+        {
+          "texto": "A média tende a ser menor que a mediana.",
+          "correta": false,
+          "explicacao": "Isso aconteceria tipicamente em uma cauda longa à esquerda. Com cauda à direita, a média é puxada para cima."
+        },
+        {
+          "texto": "As duas são sempre iguais em amostras grandes.",
+          "correta": false,
+          "explicacao": "Uma amostra grande reduz a oscilação, mas não elimina uma assimetria real da população. Média e mediana continuam diferentes."
+        },
+        {
+          "texto": "A mediana é sempre maior que a média, independentemente da forma.",
+          "correta": false,
+          "explicacao": "A posição relativa depende da forma da distribuição. Não há uma ordem universal."
+        }
+      ]
+    },
+    {
+      "enunciado": "Um colega afirma que a mediana é melhor que a média porque “usa todos os valores”. A afirmação está:",
+      "alternativas": [
+        {
+          "texto": "Certa: a mediana é a soma de todos os valores dividida por n.",
+          "correta": false,
+          "explicacao": "Essa é a definição da média, não da mediana. A mediana trabalha com posições."
+        },
+        {
+          "texto": "Errada: a mediana usa a posição dos valores, não as distâncias; quem usa todos os valores e suas distâncias é a média.",
+          "correta": true,
+          "explicacao": "A mediana depende de quantos valores ficam de cada lado, não de quanto cada valor se afasta do centro. É essa característica que a torna robusta a extremos."
+        },
+        {
+          "texto": "Certa: por isso a mediana é sempre igual à média em distribuições assimétricas.",
+          "correta": false,
+          "explicacao": "Em distribuições assimétricas, média e mediana tendem a se separar justamente porque usam informações diferentes."
+        },
+        {
+          "texto": "Errada: a mediana só existe para variáveis nominais.",
+          "correta": false,
+          "explicacao": "A mediana é usada em variáveis quantitativas e, com cautela, em ordinais. Para nominais, a moda e as proporções são os resumos adequados."
+        }
+      ]
+    },
+    {
+      "enunciado": "Na noção de média como ponto de equilíbrio, o que a soma dos desvios em relação à média deve valer?",
+      "alternativas": [
+        {
+          "texto": "Zero, porque os desvios positivos e negativos se cancelam.",
+          "correta": true,
+          "explicacao": "A média é o ponto que iguala o torque dos dois lados. A soma de (xᵢ − x̄) é zero para qualquer conjunto de dados; é essa propriedade que equilibra a gangorra."
+        },
+        {
+          "texto": "Sempre o número de observações.",
+          "correta": false,
+          "explicacao": "O número de observações aparece na conta da média, mas a soma dos desvios em relação a ela é nula."
+        },
+        {
+          "texto": "Sempre positiva, porque os desvios são elevados ao quadrado.",
+          "correta": false,
+          "explicacao": "A soma dos desvios ao quadrado é positiva, mas a soma dos desvios simples é zero. São grandezas diferentes; a variância usa a primeira."
+        },
+        {
+          "texto": "Depende da moda da distribuição.",
+          "correta": false,
+          "explicacao": "A propriedade vale para a média de qualquer conjunto; não depende da moda."
+        }
+      ]
+    }
+  ]
+}

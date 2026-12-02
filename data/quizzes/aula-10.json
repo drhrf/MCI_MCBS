@@ -1,0 +1,132 @@
+{
+  "aula": 10,
+  "titulo": "Verifique seu entendimento",
+  "introducao": "Cinco situações sobre escolhas de gráfico, resumos e distorções visuais. As explicações aparecem depois de cada resposta; o resultado não vale nota.",
+  "questoes": [
+    {
+      "enunciado": "Duas unidades têm a mesma média de pressão arterial, mas na unidade A os pacientes se dividem em dois grupos: pressões perto de 118 e perto de 152. Qual forma de mostrar os dados revela essa bimodalidade?",
+      "alternativas": [
+        {
+          "texto": "Duas barras de médias, uma para cada unidade.",
+          "correta": false,
+          "explicacao": "As barras de médias teriam a mesma altura e mostrariam apenas o centro. A divisão em dois grupos ficaria invisível."
+        },
+        {
+          "texto": "Pontos individuais, histograma ou violino.",
+          "correta": true,
+          "explicacao": "Essas formas mostram a distribuição completa. Os pontos e o histograma revelam as duas concentrações; o violino pode mostrar os dois bojos."
+        },
+        {
+          "texto": "Apenas o valor da média, escrito no texto.",
+          "correta": false,
+          "explicacao": "A média é um único número e não mostra a forma. Duas distribuições muito diferentes podem compartilhar a mesma média."
+        },
+        {
+          "texto": "Um gráfico de pizza com as duas unidades.",
+          "correta": false,
+          "explicacao": "As unidades não são partes de um mesmo todo, e a pizza não mostra a distribuição dos pacientes dentro de cada unidade."
+        }
+      ]
+    },
+    {
+      "enunciado": "O quarteto de Anscombe apresenta quatro conjuntos com médias, variâncias e correlação praticamente iguais, mas gráficos muito diferentes. Qual é a principal lição?",
+      "alternativas": [
+        {
+          "texto": "Estatísticas-resumo não descrevem a forma dos dados; é preciso olhar o gráfico.",
+          "correta": true,
+          "explicacao": "Os quatro conjuntos parecem iguais nos números, mas um é linear, outro é curvo, outro tem um ponto extremo e outro tem todos os pontos numa coluna. O gráfico revela o que o resumo esconde."
+        },
+        {
+          "texto": "A correlação é sempre igual à média.",
+          "correta": false,
+          "explicacao": "Correlação e média são medidas diferentes. O quarteto usa a coincidência das estatísticas para mostrar os limites dos resumos, não uma regra entre elas."
+        },
+        {
+          "texto": "Se as médias são iguais, os gráficos devem ser iguais.",
+          "correta": false,
+          "explicacao": "O quarteto é um contraexemplo: médias iguais e gráficos diferentes. A forma dos dados importa."
+        },
+        {
+          "texto": "O quarteto prova que a correlação não deve ser usada.",
+          "correta": false,
+          "explicacao": "A correlação continua útil, mas precisa ser acompanhada do gráfico. O problema é resumir sem olhar os dados, não a medida em si."
+        }
+      ]
+    },
+    {
+      "enunciado": "Um gráfico de barras mostra adesão de 42% e 35%, mas começa o eixo em 30%. A barra da intervenção parece quatro vezes maior que a do controle. Qual leitura é adequada?",
+      "alternativas": [
+        {
+          "texto": "A diferença real é de 7 pontos; o eixo truncado exagera a impressão visual.",
+          "correta": true,
+          "explicacao": "Em barras, o comprimento deve representar o valor desde zero. Começando em 30%, as alturas mostradas são 12 e 5 unidades, embora os valores reais sejam 42% e 35%."
+        },
+        {
+          "texto": "A intervenção tem quatro vezes a adesão do controle.",
+          "correta": false,
+          "explicacao": "42/35 = 1,2, não 4. A impressão de quatro vezes vem do eixo truncado, não dos dados."
+        },
+        {
+          "texto": "O gráfico é inofensivo porque os números estão escritos nas barras.",
+          "correta": false,
+          "explicacao": "O número escrito ajuda, mas a primeira leitura é visual. Uma figura que distorce a percepção continua enganosa, mesmo com rótulos corretos."
+        },
+        {
+          "texto": "Todo gráfico de barras deve ter o eixo truncado.",
+          "correta": false,
+          "explicacao": "É o contrário: barras representam magnitude a partir de zero. O truncamento é o problema, não a solução."
+        }
+      ]
+    },
+    {
+      "enunciado": "Por que uma pizza não é uma boa escolha para comparar a adesão de dois grupos separados?",
+      "alternativas": [
+        {
+          "texto": "Porque a pizza transforma grupos separados em fatias de um mesmo todo, inventando uma relação que não existe.",
+          "correta": true,
+          "explicacao": "A pizza é uma representação de partes de um todo. Dois grupos independentes não formam um único total; usar fatias para compará-los distorce a mensagem."
+        },
+        {
+          "texto": "Porque a pizza não consegue mostrar proporções.",
+          "correta": false,
+          "explicacao": "Ela mostra proporções de um todo. O problema é justamente tratar dois grupos separados como se fossem partes de um todo."
+        },
+        {
+          "texto": "Porque a pizza não tem cores.",
+          "correta": false,
+          "explicacao": "Cores não resolvem o problema conceitual. A pizza pode ser colorida e continuar inadequada para grupos independentes."
+        },
+        {
+          "texto": "Porque a pizza sempre soma 100% e os grupos não.",
+          "correta": false,
+          "explicacao": "A soma a 100% é uma consequência da normalização, não a causa do problema. A questão é semântica: os grupos não são partes de um mesmo todo."
+        }
+      ]
+    },
+    {
+      "enunciado": "Você precisa descrever a distribuição do tempo de espera em uma fila de pronto-socorro. Qual escolha é mais informativa?",
+      "alternativas": [
+        {
+          "texto": "Um histograma ou boxplot do tempo de espera.",
+          "correta": true,
+          "explicacao": "O tempo de espera é uma variável quantitativa; histograma, boxplot ou violino mostram centro, dispersão e assimetria. Para uma variável contínua, a distribuição é parte da resposta."
+        },
+        {
+          "texto": "Uma pizza com as categorias de tempo.",
+          "correta": false,
+          "explicacao": "Categorizar o tempo em fatias perde a informação contínua e ainda trata os grupos como partes de um todo. Um histograma preserva a escala."
+        },
+        {
+          "texto": "Uma tabela com apenas a média e o desvio-padrão.",
+          "correta": false,
+          "explicacao": "A média e o desvio-padrão são úteis, mas não mostram a forma. Se a distribuição é assimétrica, a média pode não representar o paciente típico."
+        },
+        {
+          "texto": "Um gráfico de barras com a média de cada mês.",
+          "correta": false,
+          "explicacao": "Barras de médias mensais mostram a evolução dos centros, não a distribuição dos tempos dos pacientes. Para a distribuição, use um gráfico da variável."
+        }
+      ]
+    }
+  ]
+}
