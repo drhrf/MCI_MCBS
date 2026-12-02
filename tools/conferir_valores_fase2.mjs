@@ -309,6 +309,72 @@ teste('KDE de valores constantes devolve zero', () => {
   assert.deepEqual(densidade, [0, 0, 0]);
 });
 
+/* ---------- Construtor de gráfico (Aula 10, figura 10.6) ---------- */
+
+/* O módulo da figura importa a11y.js, que consulta window ao carregar. */
+globalThis.window ??= { matchMedia: () => ({ matches: false, addEventListener() {} }) };
+const cg = await import('../assets/js/widgets/construtor-grafico.js');
+const conjunto = (id) => cg.CONJUNTOS.find((c) => c.id === id);
+
+teste('construtor: dengue sobe de fevereiro a abril e cai de maio a setembro', () => {
+  const v = conjunto('dengue').itens.map((i) => i.valor);
+  for (let i = 1; i <= 3; i++) assert.ok(v[i] > v[i - 1], `mês ${i + 1}`);
+  for (let i = 4; i <= 8; i++) assert.ok(v[i] < v[i - 1], `mês ${i + 1}`);
+  assert.equal(v.indexOf(Math.max(...v)), 3);
+});
+
+teste('construtor: três bairros abaixo da meta de 95%; com base 70%, Sítio Novo parece um décimo de Vila Nova', () => {
+  const c = conjunto('vacinacao');
+  assert.equal(c.itens.filter((i) => i.valor < cg.META_COBERTURA).length, 3);
+  const valor = (nome) => c.itens.find((i) => i.rotulo === nome).valor;
+  assert.equal(c.baseTruncada('barras'), 70);
+  perto((valor('Sítio Novo') - 70) / (valor('Vila Nova') - 70), 0.1, 0.01, 'razão aparente');
+});
+
+teste('construtor: internações somam 100%, as duas maiores 48% e “Outras” fica no fim', () => {
+  const c = conjunto('internacoes');
+  assert.equal(c.itens.reduce((soma, i) => soma + i.valor, 0), 100);
+  const ordem = cg.itensOrdenados(c, true);
+  assert.equal(ordem[ordem.length - 1].rotulo, 'Outras');
+  assert.equal(ordem[0].valor + ordem[1].valor, 48);
+  perto((8 - 5) / (27 - 5), 1 / 7, 0.01, 'um sétimo com base 5%');
+  perto(8 / 27, 0.3, 0.01, 'quase um terço');
+});
+
+teste('construtor: a unidade C tem a maior média e as três unidades se sobrepõem', () => {
+  const [a, b, c] = conjunto('unidades').itens;
+  assert.ok([a, b, c].every((g) => g.valores.length === 20));
+  assert.ok(c.valor > a.valor && c.valor > b.valor);
+  assert.ok(Math.min(...c.valores) < Math.max(...a.valores) && Math.min(...c.valores) < Math.max(...b.valores));
+});
+
+teste('construtor: +5 mmHg a cada 10 anos; com base 100, a barra dos mais velhos parece quase o triplo', () => {
+  const reta = cg.tendenciaIdade();
+  assert.equal(Math.round(reta.inclinacao * 10), 5);
+  const c = conjunto('idade');
+  assert.equal(c.baseTruncada('barras'), 100);
+  const v = c.itens.map((i) => i.valor);
+  const aparente = (v[2] - 100) / (v[0] - 100);
+  assert.ok(aparente > 2.6 && aparente < 3, `aparente ${aparente}`);
+  perto(v[2] / v[0], 1.2, 0.03, 'cerca de 20% maior');
+});
+
+teste('construtor: 640 combinações avaliadas; cada conjunto tem uma configuração toda adequada', () => {
+  for (const c of cg.CONJUNTOS) {
+    let adequada = false;
+    for (const tipo of cg.TIPOS) {
+      for (let k = 0; k < 32; k++) {
+        const ajustes = Object.fromEntries(cg.AJUSTES.map((a, i) => [a.id, Boolean(k & (1 << i))]));
+        const itens = cg.avaliar(c, tipo.id, ajustes);
+        assert.equal(itens.length, 6);
+        assert.ok(itens.every((i) => i.texto && i.estado in cg.ESTADOS));
+        if (cg.resumir(itens).startsWith('Tudo')) adequada = true;
+      }
+    }
+    assert.ok(adequada, c.id);
+  }
+});
+
 /* ---------- Resumo ---------- */
 
 console.log(`\n${passos} verificações passaram.`);

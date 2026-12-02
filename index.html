@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Metodologia Científica I · FCM/UERJ — Cabo Frio</title>
-  <meta name="description" content="Material de estudo interativo da disciplina Metodologia Científica I, do curso de Medicina da FCM/UERJ, Campus Cabo Frio.">
+  <title>Metodologia Científica · FCM/UERJ — Cabo Frio</title>
+  <meta name="description" content="Material de estudo interativo de Metodologia Científica I e II, do curso de Medicina da FCM/UERJ, Campus Cabo Frio.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/base.css">
   <script>
@@ -26,18 +26,18 @@
   <main id="conteudo" class="pagina" tabindex="-1">
     <div class="capa">
 
-      <section class="capa-folha" aria-labelledby="titulo-disciplina">
+      <section class="capa-folha" aria-labelledby="titulo-material">
         <div>
           <p class="capa-instituicao">
             Universidade do Estado do Rio de Janeiro<br>
             Faculdade de Ciências Médicas · Campus Cabo Frio
           </p>
-          <h1 class="capa-titulo" id="titulo-disciplina">Metodologia<br>Científica I</h1>
-          <p class="capa-subtitulo">Material de estudo interativo · Medicina, 1º período</p>
+          <h1 class="capa-titulo" id="titulo-material">Metodologia<br>Científica</h1>
+          <p class="capa-subtitulo">Material de estudo interativo</p>
           <p class="capa-meta">
             <span>
-              <span class="capa-meta-rotulo">Semestre</span>
-              <strong data-semestre>2026.1</strong>
+              <span class="capa-meta-rotulo">Curso</span>
+              <strong>Medicina, 1º e 2º períodos</strong>
             </span>
             <span>
               <span class="capa-meta-rotulo">Coordenação</span>
@@ -67,52 +67,96 @@
       </section>
 
       <p class="capa-intro">
-        Este é o material de estudo da disciplina. Cada aula tem uma página com explicações
-        curtas, figuras que você pode manipular e um quiz para conferir o que ficou. No fim de
-        cada página, os links levam ao trecho correspondente do livro
+        Este é o material de estudo das disciplinas de Metodologia Científica do curso de
+        Medicina. A primeira, no 1º período, vai da construção do conhecimento científico à
+        análise de dados no R. A segunda, no 2º período, trata do planejamento de uma pesquisa
+        clínica e da leitura crítica dos números de um artigo. Cada aula tem uma página com
+        explicações curtas, figuras que você pode manipular e um quiz para conferir o que
+        ficou. No fim de cada página, os links levam ao trecho correspondente do livro
         <em>Metodologia Científica e Bioestatística</em>, do mesmo professor.
       </p>
 
-      <section class="capa-secao" id="sumario" aria-labelledby="titulo-sumario">
-        <h2 id="titulo-sumario">Sumário</h2>
-        <ol class="sumario-lista" data-sumario-aulas>
-          <li class="sumario-item">
-            <div class="sumario-estatico">
-              <span class="sumario-numero">—</span>
-              <span class="sumario-titulo">Carregando as aulas…</span>
-              <span class="sumario-data"></span>
-              <span class="sumario-desc">A lista é montada a partir de <code>data/cronograma.json</code>.</span>
-            </div>
-          </li>
-        </ol>
-        <p class="nota-tecnica">
-          Cada linha traz a data e uma descrição curta. As aulas ainda não publicadas aparecem
-          como “em preparação”; o restante entra no ar ao longo do semestre.
-        </p>
-      </section>
+      <nav class="capa-partes" aria-label="Disciplinas">
+        <a href="#mc1">
+          <span class="capa-partes-titulo">Metodologia Científica I</span>
+          <span class="capa-partes-meta">1º período · 14 aulas</span>
+        </a>
+        <a href="#mc2">
+          <span class="capa-partes-titulo">Metodologia Científica II</span>
+          <span class="capa-partes-meta">2º período · 9 aulas</span>
+        </a>
+      </nav>
 
-      <section class="capa-secao" aria-labelledby="titulo-avaliacoes">
-        <h2 id="titulo-avaliacoes">Avaliações</h2>
-        <ul class="resumo-avaliacoes" data-resumo-avaliacoes></ul>
-        <p>
-          Regras de aprovação, calendário completo e simulador de notas em
-          <a href="cronograma.html">Cronograma e avaliações</a>.
-        </p>
-      </section>
+      <div id="sumario">
+        <section class="capa-secao" id="mc1" data-parte="mc1" aria-labelledby="titulo-mc1">
+          <p class="rotulo">1º período · Semestre <span data-semestre>2026.1</span></p>
+          <h2 id="titulo-mc1">Metodologia Científica I</h2>
+          <p class="capa-parte-desc">
+            Ética, tipos de pesquisa e busca bibliográfica, amostragem, variáveis, medidas
+            descritivas e de associação, visualização de dados, distribuições, sistemas de
+            informação do SUS e uma introdução ao R.
+          </p>
+          <ol class="sumario-lista" data-sumario-aulas>
+            <li class="sumario-item">
+              <div class="sumario-estatico">
+                <span class="sumario-numero">—</span>
+                <span class="sumario-titulo">Carregando as aulas…</span>
+                <span class="sumario-data"></span>
+                <span class="sumario-desc">A lista é montada a partir de <code>data/cronograma.json</code>.</span>
+              </div>
+            </li>
+          </ol>
+          <h3 class="capa-subtitulo-secao">Avaliações</h3>
+          <ul class="resumo-avaliacoes" data-resumo-avaliacoes></ul>
+          <p>
+            Regras de aprovação, calendário completo, bibliografia e simulador de notas em
+            <a href="cronograma.html">Cronograma e avaliações</a>.
+          </p>
+        </section>
+
+        <section class="capa-secao" id="mc2" data-parte="mc2" aria-labelledby="titulo-mc2">
+          <p class="rotulo">2º período · Semestre <span data-semestre>a definir</span></p>
+          <h2 id="titulo-mc2">Metodologia Científica II</h2>
+          <p class="capa-parte-desc">
+            Leitura de gráficos e tabelas, análise crítica de artigos, pergunta de pesquisa,
+            escolha dos participantes, aferições, ensaio clínico randomizado, testes de
+            hipóteses e intervalos de confiança, comparação de dois grupos e sistemas
+            terminológicos. Quando uma aula depende de um conceito visto no 1º período, o
+            texto indica onde revisar.
+          </p>
+          <ol class="sumario-lista" data-sumario-aulas>
+            <li class="sumario-item">
+              <div class="sumario-estatico">
+                <span class="sumario-numero">—</span>
+                <span class="sumario-titulo">Carregando as aulas…</span>
+                <span class="sumario-data"></span>
+                <span class="sumario-desc">A lista é montada a partir de <code>data/mc2/cronograma.json</code>.</span>
+              </div>
+            </li>
+          </ol>
+          <p class="nota-tecnica">
+            As datas das aulas e das avaliações entram aqui quando o calendário da turma for
+            fechado. Até lá, as aulas seguem a ordem da ementa.
+          </p>
+          <p>
+            Bibliografia e calendário em
+            <a href="mc2/cronograma.html">Cronograma e avaliações</a>.
+          </p>
+        </section>
+      </div>
 
       <section class="capa-como-usar" aria-labelledby="titulo-como-usar">
         <h2 id="titulo-como-usar">Como usar</h2>
         <p>
           As figuras são o centro de cada aula. Antes de ler a definição, mexa nos controles:
-          mude o tamanho da amostra, troque a técnica de sorteio, deixe a simulação rodar. O
-          texto abaixo da figura diz o que observar. Tudo funciona com o dedo no celular e
-          com o teclado no computador.
+          mude o tamanho da amostra, troque a técnica de sorteio, refaça a alocação de um
+          ensaio. O texto abaixo da figura diz o que observar. Tudo funciona com o dedo no
+          celular e com o teclado no computador.
         </p>
         <p>
           Cada simulação tem uma semente, o número que aparece junto aos controles. Com a
-          mesma semente, a mesma técnica e o mesmo tamanho de amostra, o sorteio se repete
-          igual. É isso que permite ao professor reproduzir em sala a figura que você abriu
-          em casa.
+          mesma semente e os mesmos ajustes, o resultado se repete igual. É isso que permite
+          ao professor reproduzir em sala a figura que você abriu em casa.
         </p>
         <p>
           O progresso, incluindo as aulas marcadas como concluídas e o melhor resultado em
@@ -120,23 +164,13 @@
         </p>
       </section>
 
-      <section class="capa-secao" aria-labelledby="titulo-mc2">
-        <h2 id="titulo-mc2">Metodologia Científica II</h2>
-        <p>
-          A continuação, no 2º período, trata da pergunta de pesquisa, da escolha dos
-          participantes, das aferições, do ensaio clínico randomizado, dos testes de hipóteses
-          e da comparação de dois grupos. As nove aulas estão em
-          <a href="mc2/index.html">Metodologia Científica II</a>.
-        </p>
-      </section>
-
       <footer class="capa-rodape">
         <p>
           Professores e monitores podem editar o conteúdo diretamente nos arquivos HTML e nos
           arquivos JSON de <code>data/</code>. O site não usa etapa de build; as instruções
-          estão no README do repositório.
+          estão no arquivo <code>MANUTENCAO.md</code> do repositório.
         </p>
-        <p>Metodologia Científica I · FCM/UERJ — Campus Cabo Frio · <span data-semestre>2026.1</span></p>
+        <p>Metodologia Científica · FCM/UERJ — Campus Cabo Frio</p>
       </footer>
 
     </div>

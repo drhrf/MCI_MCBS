@@ -1,5 +1,5 @@
 /* ==========================================================================
-   base.css — Metodologia Científica I (FCM/UERJ, Cabo Frio)
+   base.css — Metodologia Científica (FCM/UERJ, Cabo Frio)
    Tokens, tipografia, página, navegação, capa, cronograma.
    A direção visual está documentada em DESIGN.md.
    ========================================================================== */
@@ -1584,6 +1584,55 @@ figcaption {
 
 .capa-secao > .rotulo {
   color: var(--cor-acento);
+}
+
+/* Capa comum: atalhos para as duas disciplinas e uma seção para cada uma. */
+.capa-partes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0 2rem;
+  margin: 0 0 1rem;
+  border-top: 1px solid var(--cor-fio-forte);
+}
+
+.capa-partes a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.1rem;
+  min-height: 3.4rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--cor-fio);
+  color: var(--cor-tinta);
+  text-decoration: none;
+}
+
+.capa-partes-titulo {
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+.capa-partes-meta {
+  font-family: var(--fonte-ui);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: var(--cor-tinta-3);
+}
+
+.capa-partes a:hover .capa-partes-titulo {
+  color: var(--cor-acento);
+}
+
+.capa-parte-desc {
+  max-width: 36rem;
+  margin: 0 0 1.1rem;
+  font-size: 0.95rem;
+  color: var(--cor-tinta-2);
+}
+
+.capa-subtitulo-secao {
+  margin: 1.8rem 0 0.4rem;
+  font-size: 1.02rem;
 }
 
 .sumario-lista {

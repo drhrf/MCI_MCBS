@@ -1,4 +1,4 @@
-/* cobertura-ic.js — Figura 7.2 de Metodologia Científica II.
+/* cobertura-ic.js — Figura 7.3 de Metodologia Científica II.
  *
  * Cem amostras da pressão sistólica de uma população com μ = 120 mmHg e
  * σ = 15 mmHg. Para cada amostra, o intervalo de confiança da média pela t.

@@ -1,4 +1,4 @@
-/* poder-estatistico.js — Figura 7.1 de Metodologia Científica II.
+/* poder-estatistico.js — Figura 7.2 de Metodologia Científica II.
  *
  * Distribuição da diferença observada entre duas médias sob a hipótese nula
  * (centro em 0) e sob a alternativa (centro em δ), com erro-padrão σ√(2/n).

@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /* auditoria_navegador.mjs — auditoria do site em um Chrome real, sem dependências.
  *
- * Abre cada página das duas disciplinas (capa, cronograma e aulas de
- * Metodologia Científica I e II) em quatro configurações (1440 px e 360 px, claro e
- * escuro; a de celular claro também pede movimento reduzido), carrega todas
- * as figuras interativas e confere:
+ * Abre cada página do material (a capa comum, e o cronograma e as aulas de
+ * Metodologia Científica I e II) em quatro configurações (1440 px e 360 px,
+ * claro e escuro; a de celular claro também pede movimento reduzido), carrega
+ * todas as figuras interativas e confere:
  *   - console sem erros e nenhum recurso com falha;
  *   - sem rolagem horizontal;
  *   - um h1, lang pt-BR, IDs únicos, tema aplicado e fonte carregada;
@@ -19,7 +19,8 @@
  *   - capa e cronograma sem bibliotecas externas.
  * Imprime o tempo de cada página e, na primeira configuração (sem cache), o
  * número de pedidos e o peso transferido. Depois, roda cenários de interação:
- * teclado, banco de questões e treino dissertativo da Aula 14, figuras de MC II
+ * teclado, banco de questões e treino dissertativo da Aula 14, capa comum (e o
+ * redirecionamento de mc2/), construtor de gráfico da Aula 10 e figuras de MC II
  * (e, com --webr, os consoles R da Aula 13 de MC I e da Aula 8 de MC II).
  * Ctrl+C fecha o Chrome e apaga o perfil temporário.
  *
@@ -51,7 +52,7 @@ const marcado = (nome) => argv.includes(nome);
 if (marcado('--ajuda') || marcado('-h')) {
   console.log(`Uso: node tools/auditoria_navegador.mjs [opções]
 
-  --paginas lista   capa, cronograma, aula-01 … aula-14, mc2-capa, mc2-cronograma,
+  --paginas lista   capa, cronograma, aula-01 … aula-14, mc2-cronograma,
                     mc2-aula-01 … mc2-aula-09 (separadas por vírgula)
   --configs lista   desktop-claro, desktop-escuro, celular-claro, celular-escuro
   --rapido          só desktop-claro e celular-escuro
@@ -72,7 +73,6 @@ const PAGINAS = [
     const n = String(i + 1).padStart(2, '0');
     return { id: `aula-${n}`, caminho: `/aulas/aula-${n}.html` };
   }),
-  { id: 'mc2-capa', caminho: '/mc2/index.html', semBibliotecas: true },
   { id: 'mc2-cronograma', caminho: '/mc2/cronograma.html', semBibliotecas: true },
   ...Array.from({ length: 9 }, (_, i) => {
     const n = String(i + 1).padStart(2, '0');
@@ -693,6 +693,22 @@ async function cenarioMc2(navegador, base) {
   console.log(`\n== Cenário: ${contexto} ==`);
   const pagina = await navegador.novaPagina(CONFIGS[0]);
 
+  await abrirFigura(pagina, base, '/mc2/aulas/aula-02.html', 'risco-absoluto');
+  const nnt = await pagina.avaliar(() => {
+    const raiz = document.querySelector('[data-widget="risco-absoluto"]');
+    const botao = (texto) => [...raiz.querySelectorAll('.nnt-atalhos button')].find((b) => b.textContent.trim() === texto);
+    const ler = () =>
+      [...raiz.querySelectorAll('.leitura-item')]
+        .find((i) => i.querySelector('.leitura-rotulo')?.textContent.trim() === 'NNT')
+        ?.querySelector('.leitura-valor').textContent.trim();
+    botao('0,5% → 0,3%').click();
+    const baixo = ler();
+    botao('10% → 6%').click();
+    return { alto: ler(), baixo, evitados: raiz.querySelectorAll('.nnt-grafico circle.nnt-evitado').length };
+  });
+  conferir(contexto, 'NNT: 25 partindo de 10% e 500 partindo de 0,5%', nnt?.alto === '25' && nnt?.baixo === '500', JSON.stringify(nnt));
+  conferir(contexto, 'NNT: 40 eventos evitados marcados em 1.000 pessoas', nnt?.evitados === 40, JSON.stringify(nnt));
+
   await abrirFigura(pagina, base, '/mc2/aulas/aula-02.html', 'leitura-critica');
   const placar = await pagina.avaliar(() => {
     document.querySelectorAll('[data-widget="leitura-critica"] input[value="problema"]').forEach((i) => { i.checked = true; });
@@ -714,6 +730,14 @@ async function cenarioMc2(navegador, base) {
   await pagina.avaliar(mudarSlider, 'kappa-prevalencia', 10);
   const kappa = await pagina.avaliar(leituraDe, 'concordancia-kappa', 'Kappa');
   conferir(contexto, 'kappa cai para 0,44 com 10% de positivos', kappa === '0,44', kappa);
+
+  await abrirFigura(pagina, base, '/mc2/aulas/aula-07.html', 'valor-p');
+  const p20 = await pagina.avaliar(leituraDe, 'valor-p', 'Valor p');
+  await pagina.avaliar(mudarSlider, 'valor-p-n', 100);
+  const p100 = await pagina.avaliar(leituraDe, 'valor-p', 'Valor p');
+  const decisao = await pagina.avaliar(leituraDe, 'valor-p', 'Decisão com alfa de 0,05');
+  conferir(contexto, 'valor p: 0,29 com 20 por grupo e 0,018 com 100', p20 === '0,29' && p100 === '0,018', `${p20} | ${p100}`);
+  conferir(contexto, 'valor p: com 100 por grupo, H₀ é rejeitada', decisao === 'rejeita H₀', decisao);
 
   await abrirFigura(pagina, base, '/mc2/aulas/aula-07.html', 'poder-estatistico');
   await pagina.avaliar(mudarSlider, 'poder-n', 140);
@@ -744,6 +768,129 @@ async function cenarioMc2(navegador, base) {
     return document.querySelector('.terminologias-tabela tbody').textContent;
   });
   conferir(contexto, 'terminologias: glicemia de jejum mostra o LOINC 1558-6', /1558-6/.test(loinc || ''), (loinc || '').slice(0, 80));
+
+  conferirErros(contexto, pagina);
+  await pagina.fechar();
+}
+
+/* Capa comum: as duas disciplinas preenchidas e o endereço antigo de MC II levando a ela. */
+async function cenarioCapa(navegador, base) {
+  const contexto = 'capa comum';
+  console.log(`\n== Cenário: ${contexto} ==`);
+  const pagina = await navegador.novaPagina(CONFIGS[0]);
+
+  await pagina.navegar(`${base}/index.html`);
+  const capa = await pagina.esperarQue(() => {
+    const parte = (id) => {
+      const secao = document.getElementById(id);
+      return {
+        aulas: secao.querySelectorAll('[data-sumario-aulas] a.sumario-link').length,
+        semestre: secao.querySelector('[data-semestre]')?.textContent.trim(),
+        avaliacoes: secao.querySelectorAll('[data-resumo-avaliacoes] li').length,
+      };
+    };
+    const mc1 = parte('mc1');
+    const mc2 = parte('mc2');
+    if (!mc1.aulas || !mc2.aulas) return null;
+    return { mc1, mc2, marca: document.querySelector('.marca-titulo')?.textContent.trim() };
+  });
+  conferir(contexto, 'MC I com 14 aulas na capa', capa?.mc1.aulas === 14, JSON.stringify(capa?.mc1));
+  conferir(contexto, 'MC II com 9 aulas na capa', capa?.mc2.aulas === 9, JSON.stringify(capa?.mc2));
+  conferir(
+    contexto,
+    'semestre de cada disciplina vindo do seu cronograma',
+    capa?.mc1.semestre === '2026.1' && capa?.mc2.semestre === 'a definir',
+    `${capa?.mc1.semestre} | ${capa?.mc2.semestre}`,
+  );
+  conferir(contexto, 'quatro avaliações de MC I no resumo', capa?.mc1.avaliacoes === 4, String(capa?.mc1.avaliacoes));
+  conferir(contexto, 'nome do material no cabeçalho', capa?.marca === 'Metodologia Científica', capa?.marca);
+  conferirErros(contexto, pagina);
+
+  /* O endereço antigo da capa de MC II leva à seção dela na capa comum. */
+  await pagina.navegar(`${base}/mc2/index.html`);
+  let destino = null;
+  for (let tentativa = 0; tentativa < 40 && !destino; tentativa += 1) {
+    try {
+      destino = await pagina.avaliar(() =>
+        document.querySelectorAll('#mc2 a.sumario-link').length === 9 ? location.pathname + location.hash : null,
+      );
+    } catch {
+      /* a página está trocando de endereço */
+    }
+    if (!destino) await esperar(250);
+  }
+  conferir(contexto, 'mc2/ leva à seção de MC II na capa comum', destino === '/index.html#mc2', destino || 'sem redirecionamento');
+
+  /* Nas aulas, o cabeçalho traz o nome do material; o menu e o rótulo, a disciplina. */
+  await pagina.navegar(`${base}/mc2/aulas/aula-01.html`);
+  const nomes = await pagina.esperarQue(() => {
+    const marca = document.querySelector('.marca-titulo')?.textContent.trim();
+    const menu = document.querySelector('.menu-painel-titulo:not(.menu-secoes-titulo)')?.textContent.trim();
+    const rotulo = document.querySelector('.cabecalho-aula .rotulo')?.textContent.trim();
+    return marca && menu ? { marca, menu, rotulo } : null;
+  });
+  conferir(
+    contexto,
+    'aula de MC II: material no cabeçalho, disciplina no menu e no rótulo',
+    nomes?.marca === 'Metodologia Científica' && nomes?.menu === 'Metodologia Científica II' && nomes?.rotulo === 'Metodologia Científica II · Aula 1',
+    JSON.stringify(nomes),
+  );
+  conferirErros(contexto, pagina);
+  await pagina.fechar();
+}
+
+/* Construtor de gráfico (Aula 10): a revisão acompanha os dados, o tipo e os ajustes. */
+function construtorClicar(texto) {
+  const raiz = document.querySelector('[data-widget="construtor-grafico"]');
+  const rotulo = [...raiz.querySelectorAll('label')].find((l) => l.textContent.trim() === texto);
+  rotulo.querySelector('input').click();
+  return true;
+}
+
+function construtorRevisao() {
+  const raiz = document.querySelector('[data-widget="construtor-grafico"]');
+  const estados = {};
+  raiz.querySelectorAll('.cg-item').forEach((li) => {
+    estados[li.querySelector('.cg-texto strong').textContent.trim().replace(/\.$/, '')] = li.dataset.estado;
+  });
+  return {
+    resumo: raiz.querySelector('.cg-resumo').textContent.replace(/^Revisão\.\s*/, '').trim(),
+    titulo: raiz.querySelector('.cg-titulo').textContent.trim(),
+    estados,
+  };
+}
+
+async function cenarioConstrutor(navegador, base) {
+  const contexto = 'construtor de gráfico';
+  console.log(`\n== Cenário: ${contexto} ==`);
+  const pagina = await navegador.novaPagina(CONFIGS[0]);
+  await abrirFigura(pagina, base, '/aulas/aula-10.html', 'construtor-grafico');
+
+  let revisao = await pagina.avaliar(construtorRevisao);
+  conferir(contexto, 'começa com quatro itens a melhorar', revisao.resumo === '4 itens podem melhorar.', revisao.resumo);
+
+  for (const ajuste of ['Ordenar por valor', 'Rótulos nos dados', 'Título que responde à pergunta', 'Cor de destaque']) {
+    await pagina.avaliar(construtorClicar, ajuste);
+  }
+  revisao = await pagina.avaliar(construtorRevisao);
+  conferir(
+    contexto,
+    'vacinação com todos os ajustes: tudo adequado e título que responde',
+    revisao.resumo === 'Tudo adequado para esta pergunta.' && revisao.titulo === 'Três bairros estão abaixo da meta de 95%',
+    `${revisao.resumo} | ${revisao.titulo}`,
+  );
+
+  await pagina.avaliar(construtorClicar, 'Dengue por mês');
+  revisao = await pagina.avaliar(construtorRevisao);
+  conferir(contexto, 'dengue ordenada por valor: a ordem pede revisão', revisao.estados.Ordem === 'revisar', JSON.stringify(revisao.estados));
+
+  await pagina.avaliar(construtorClicar, 'Ordenar por valor');
+  revisao = await pagina.avaliar(construtorRevisao);
+  conferir(contexto, 'dengue na ordem do calendário: tudo adequado', revisao.resumo === 'Tudo adequado para esta pergunta.', revisao.resumo);
+
+  await pagina.avaliar(construtorClicar, 'Pizza');
+  revisao = await pagina.avaliar(construtorRevisao);
+  conferir(contexto, 'dengue em pizza: a forma pede revisão', revisao.estados.Forma === 'revisar', JSON.stringify(revisao.estados));
 
   conferirErros(contexto, pagina);
   await pagina.fechar();
@@ -781,6 +928,8 @@ try {
   if (!marcado('--sem-cenarios')) {
     const incluir = (id) => !filtroPaginas || filtroPaginas.includes(id);
     if (incluir('aula-04')) await cenarioTeclado(navegador, servidor.url);
+    if (incluir('capa')) await cenarioCapa(navegador, servidor.url);
+    if (incluir('aula-10')) await cenarioConstrutor(navegador, servidor.url);
     if (incluir('aula-14')) {
       await cenarioBanco(navegador, servidor.url);
       await cenarioDissertativas(navegador, servidor.url);

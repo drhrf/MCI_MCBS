@@ -5114,3 +5114,268 @@ input[type="range"]:disabled {
     padding-right: 0.3rem;
   }
 }
+
+/* ==========================================================================
+   Construtor de gráfico (Metodologia Científica I, figura 10.6)
+   ========================================================================== */
+
+.cg-pergunta {
+  margin: 0.1rem 0 0.2rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.cg-pergunta .rotulo {
+  margin-right: 0.55em;
+  color: var(--cor-acento);
+}
+
+.cg-ajustes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.3rem;
+}
+
+.cg-cabecalho {
+  margin: 1.1rem 0 0;
+}
+
+.cg-titulo {
+  margin: 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--cor-tinta);
+}
+
+.cg-subtitulo {
+  margin: 0.15rem 0 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.75rem;
+  color: var(--cor-tinta-3);
+}
+
+.cg-serie { fill: var(--fig-azul); }
+.cg-destaque { fill: var(--fig-destaque); }
+
+/* Cinza das marcas sem destaque: contraste de pelo menos 3:1 com o papel. */
+.cg-neutro {
+  fill: var(--cor-tinta-3);
+  fill-opacity: 0.7;
+}
+
+.cg-ponto {
+  stroke: var(--cor-papel);
+  stroke-width: 0.8;
+}
+
+.cg-linha {
+  fill: none;
+  stroke: var(--fig-azul);
+  stroke-width: 2;
+}
+
+.cg-linha--neutra {
+  stroke: var(--cor-tinta-3);
+  stroke-opacity: 0.7;
+}
+
+.cg-media {
+  stroke: var(--cor-tinta);
+  stroke-width: 2.5;
+}
+
+.cg-tendencia {
+  fill: none;
+  stroke: var(--fig-destaque);
+  stroke-width: 2.4;
+}
+
+.cg-guia {
+  stroke: var(--cor-fio);
+  stroke-width: 1;
+}
+
+.cg-rotulo-destaque {
+  font-family: var(--fonte-ui);
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--fig-destaque);
+}
+
+.cg-rotulo-pequeno {
+  font-family: var(--fonte-ui);
+  font-size: 9.5px;
+  fill: var(--cor-tinta-2);
+}
+
+.cg-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--fonte-ui);
+  font-size: 0.75rem;
+  color: var(--cor-tinta-2);
+}
+
+.cg-legenda[hidden] {
+  display: none;
+}
+
+.cg-legenda li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cg-amostra {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 1px;
+}
+
+.cg-amostra--destaque { background: var(--fig-destaque); }
+
+.cg-amostra--neutra {
+  background: var(--cor-tinta-3);
+  opacity: 0.7;
+}
+
+.cg-revisao {
+  margin: 1.1rem 0 0;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--cor-fio);
+}
+
+.cg-resumo {
+  margin: 0 0 0.45rem;
+  font-family: var(--fonte-ui);
+  font-size: 0.85rem;
+  color: var(--cor-tinta);
+}
+
+.cg-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cg-item {
+  display: grid;
+  grid-template-columns: 7.4rem minmax(0, 1fr);
+  gap: 0.1rem 0.8rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--cor-fio);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.cg-estado {
+  padding-top: 0.2rem;
+  font-family: var(--fonte-ui);
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cg-item[data-estado="ok"] .cg-estado { color: var(--cor-acento); }
+.cg-item[data-estado="atencao"] .cg-estado { color: var(--cor-tinta-2); }
+.cg-item[data-estado="revisar"] .cg-estado { color: var(--fig-destaque); }
+.cg-item[data-estado="na"] .cg-estado,
+.cg-item[data-estado="na"] .cg-texto { color: var(--cor-tinta-3); }
+
+@media (max-width: 40em) {
+  .cg-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cg-estado {
+    padding-top: 0;
+  }
+}
+
+/* ==========================================================================
+   Metodologia Científica II — risco absoluto e NNT (2.2) e valor p (7.1)
+   ========================================================================== */
+
+.nnt-atalhos .controle-rotulo {
+  margin-right: 0.2rem;
+}
+
+.nnt-titulo {
+  margin: 1rem 0 0.4rem;
+  font-family: var(--fonte-ui);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cor-tinta);
+}
+
+.nnt-grafico svg {
+  margin: 0;
+}
+
+.nnt-com-evento { fill: var(--fig-azul); }
+.nnt-evitado { fill: var(--fig-destaque); }
+.nnt-sem-evento { fill: var(--cor-fio-forte); }
+
+.nnt-legenda {
+  margin: 0.55rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--fonte-ui);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--cor-tinta-2);
+}
+
+.nnt-legenda li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.nnt-legenda strong {
+  color: var(--cor-tinta);
+  font-variant-numeric: tabular-nums;
+}
+
+.nnt-amostra {
+  flex: 0 0 auto;
+  width: 0.7rem;
+  height: 0.7rem;
+  align-self: center;
+}
+
+.vp-cauda {
+  fill: var(--fig-destaque);
+  fill-opacity: 0.5;
+}
+
+.vp-curva {
+  fill: none;
+  stroke: var(--cor-tinta);
+  stroke-width: 1.6;
+}
+
+.vp-observado {
+  stroke: var(--fig-destaque);
+  stroke-width: 1.8;
+}
+
+.vp-observado--espelho {
+  stroke-dasharray: 4 3;
+  stroke-opacity: 0.8;
+}
+
+.vp-rotulo-observado {
+  font-family: var(--fonte-ui);
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--fig-destaque);
+}

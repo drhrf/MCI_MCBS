@@ -9,7 +9,7 @@
  */
 
 import { anunciar } from './a11y.js';
-import { disciplinaAtual, outrasDisciplinas } from './disciplinas.js';
+import { MATERIAL, DISCIPLINAS, disciplinaAtual, outrasDisciplinas } from './disciplinas.js';
 import { iniciarCapa, iniciarCronograma, criarItemBibliografia, dataLonga } from './paginas.js';
 import { iniciarQuizzes } from './quiz.js';
 import { iniciarLivro } from './livro.js';
@@ -21,7 +21,6 @@ import {
 
 const RAIZ = new URL('../../../', import.meta.url);
 const DISCIPLINA = disciplinaAtual();
-const URL_CRONOGRAMA = new URL(DISCIPLINA.dados, RAIZ);
 const CHAVE_TEMA = 'mci.tema';
 
 let preferenciaDeTemaSalva = false;
@@ -104,7 +103,7 @@ function montarMasthead() {
   const host = document.querySelector('.masthead');
   if (!host) return;
 
-  const urlIndex = new URL(DISCIPLINA.capa, RAIZ).href;
+  const urlIndex = new URL(MATERIAL.capa, RAIZ).href;
   const urlCronograma = new URL(DISCIPLINA.cronograma, RAIZ).href;
   const naCronograma = document.body.dataset.pagina === 'cronograma';
   const outras = outrasDisciplinas(DISCIPLINA)
@@ -114,14 +113,14 @@ function montarMasthead() {
   host.innerHTML = `
     <div class="masthead-conteudo">
       <a class="marca" href="${urlIndex}">
-        <span class="marca-titulo">${DISCIPLINA.titulo}</span>
+        <span class="marca-titulo">${MATERIAL.titulo}</span>
         <span class="marca-local">FCM/UERJ — Cabo Frio</span>
       </a>
       <nav class="nav-site" aria-label="Navegação do site">
         <details class="menu-sumario">
           <summary>Sumário</summary>
           <div class="menu-painel">
-            <p class="menu-painel-titulo">Aulas</p>
+            <p class="menu-painel-titulo">${DISCIPLINA.titulo}</p>
             <ol data-menu-aulas><li><span class="menu-item-estatico">Carregando…</span></li></ol>
             <p class="menu-rodape"><a href="${urlCronograma}">Cronograma e avaliações</a></p>
             ${outras}
@@ -361,10 +360,10 @@ function montarRodape() {
   const urlLicenca = new URL('LICENSE', RAIZ).href;
   host.innerHTML = `
     <div class="rodape-conteudo">
-      <p class="rodape-assinatura">${DISCIPLINA.titulo} · ${DISCIPLINA.periodo}<br>
+      <p class="rodape-assinatura">${MATERIAL.titulo} · ${MATERIAL.curso}<br>
         FCM/UERJ — Campus Cabo Frio<br>
         Coordenação: Prof. Hércules Rezende Freitas</p>
-      <p>Material de estudo produzido para a disciplina. Não substitui a aula nem o livro-texto.
+      <p>Material de apoio ao estudo. Não substitui a aula nem o livro-texto.
         Livro de referência: <a href="${urlMcbs}" target="_blank" rel="noopener noreferrer">Metodologia Científica e Bioestatística</a>.</p>
       <p>Conteúdo original licenciado em CC BY 4.0; código em MIT (licença provisória, a confirmar).
         <a href="${urlLicenca}">Licença</a>.</p>
@@ -569,7 +568,7 @@ function montarNavAula(dados, entradaAtual) {
   if (!anterior && !proxima) {
     const voltar = document.createElement('a');
     voltar.className = 'nav-simples';
-    voltar.href = new URL(`${DISCIPLINA.capa}#sumario`, RAIZ).href;
+    voltar.href = new URL(DISCIPLINA.capa, RAIZ).href;
     voltar.textContent = 'Voltar ao sumário das aulas';
     nav.appendChild(voltar);
   }
@@ -628,28 +627,59 @@ function iniciarAula(dados, idAula) {
 
 /* ---------- Dados da página ---------- */
 
+async function carregarCronograma(disciplina) {
+  const resposta = await fetch(new URL(disciplina.dados, RAIZ));
+  if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
+  return resposta.json();
+}
+
+/* A capa é comum às duas disciplinas: cada <section data-parte> recebe o
+ * sumário, o semestre e as avaliações do próprio cronograma. */
+async function iniciarPartesDaCapa(dadosDaAtual) {
+  const secoes = [...document.querySelectorAll('[data-parte]')];
+  await Promise.all(
+    secoes.map(async (secao) => {
+      const parte = DISCIPLINAS[secao.dataset.parte];
+      if (!parte) return;
+      try {
+        const dados = parte.id === DISCIPLINA.id && dadosDaAtual ? dadosDaAtual : await carregarCronograma(parte);
+        iniciarCapa(dados, RAIZ, secao);
+      } catch (erro) {
+        console.error(`Falha ao montar ${parte.titulo} na capa:`, erro);
+        const lista = secao.querySelector('[data-sumario-aulas]');
+        if (lista) {
+          lista.innerHTML =
+            '<li class="sumario-item"><div class="sumario-estatico"><span class="sumario-numero">—</span>' +
+            '<span class="sumario-titulo">Não foi possível carregar a lista de aulas.</span></div></li>';
+        }
+      }
+    }),
+  );
+}
+
 async function iniciarDadosPagina() {
   let dados = null;
   try {
-    const resposta = await fetch(URL_CRONOGRAMA);
-    if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
-    dados = await resposta.json();
+    dados = await carregarCronograma(DISCIPLINA);
   } catch (erro) {
-    console.error('Falha ao carregar data/cronograma.json:', erro);
+    console.error(`Falha ao carregar ${DISCIPLINA.dados}:`, erro);
     erroMenu();
   }
 
   const pagina = document.body.dataset.pagina;
   const aulaAtual = document.body.dataset.aula;
 
+  if (dados) preencherMenu(dados, aulaAtual);
+
+  if (pagina === 'capa') {
+    await iniciarPartesDaCapa(dados);
+    return;
+  }
+
   if (!dados) return;
 
-  preencherMenu(dados, aulaAtual);
-
   try {
-    if (pagina === 'capa') {
-      iniciarCapa(dados, RAIZ);
-    } else if (pagina === 'cronograma') {
+    if (pagina === 'cronograma') {
       iniciarCronograma(dados, RAIZ);
     }
 

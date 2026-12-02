@@ -1,4 +1,4 @@
-/* leitura-critica.js — Figura 2.3 de Metodologia Científica II.
+/* leitura-critica.js — Figura 2.4 de Metodologia Científica II.
  *
  * Um resumo fictício de ensaio clínico com problemas típicos. O estudante
  * classifica cada item da lista de checagem como adequado, problema ou não
