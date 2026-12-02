@@ -1,10 +1,11 @@
-/* banco-questoes.js — Figura 14.2.
+/* banco-questoes.js — Figura 14.2 (MC I) e Figura 10.2 (MC II).
  *
- * Banco de questões que reúne os quizzes das aulas publicadas. Três modos:
+ * Banco de questões que reúne os quizzes das aulas da disciplina. Três modos:
  * simulado (correção a cada questão), prova (correção só na entrega) e
  * flashcards (resposta revelada e autoavaliação). A seleção usa semente
  * visível. O histórico de acertos fica no navegador e permite sortear só as
- * questões erradas ou as que ainda não foram respondidas.
+ * questões erradas ou as que ainda não foram respondidas. A lista de quizzes,
+ * os nomes das aulas e a chave do histórico vêm de core/revisao.js.
  */
 
 import {
@@ -27,28 +28,7 @@ import {
   apagarHistorico,
   resumirHistorico,
 } from '../core/banco.js';
-
-const AULAS = [
-  'aula-01', 'aula-02', 'aula-03', 'aula-04', 'aula-05', 'aula-06',
-  'aula-07', 'aula-08', 'aula-09', 'aula-10', 'aula-11', 'aula-12',
-  'aula-13',
-];
-
-const NOMES = {
-  1: 'Conhecimento e método',
-  2: 'Ética em pesquisa',
-  3: 'Pesquisa e busca',
-  4: 'População e amostra',
-  5: 'Fontes de dados',
-  6: 'Variáveis e viés',
-  7: 'Tendência central',
-  8: 'Dispersão',
-  9: 'Frequência e associação',
-  10: 'Visualização de dados',
-  11: 'Probabilidade e distribuições',
-  12: 'Sistemas de saúde e prontuário',
-  13: 'Introdução ao R',
-};
+import { revisaoAtual } from '../core/revisao.js';
 
 const MODOS = [
   {
@@ -59,7 +39,7 @@ const MODOS = [
   {
     id: 'prova',
     rotulo: 'Prova',
-    descricao: 'Você responde todas as questões e só vê a correção depois de entregar, como em uma avaliação.',
+    descricao: 'Você responde a todas as questões e só vê a correção depois de entregar.',
   },
   {
     id: 'flashcards',
@@ -215,6 +195,9 @@ function blocoFeedback(questao, escolhida, corretaIdx) {
 
 export function init(raiz) {
   raiz.innerHTML = '';
+  const revisao = revisaoAtual();
+  const NOMES = revisao.nomes;
+  const CHAVE = revisao.chaveBanco;
 
   let pool = [];
   let modo = 'simulado';
@@ -222,13 +205,13 @@ export function init(raiz) {
   let semente = 2026;
   let carregando = true;
   const podeSalvar = armazenamentoDisponivel();
-  let historico = lerHistorico();
+  let historico = lerHistorico(CHAVE);
 
   const wrap = criar('div', 'banco');
 
   const intro = criar('p', 'banco-intro');
   intro.textContent =
-    'As questões vêm dos quizzes das aulas publicadas. Escolha um modo, filtre por aula ou pelo seu histórico e sorteie. A semente permite repetir a mesma seleção.';
+    'As questões vêm dos quizzes das aulas da disciplina. Escolha um modo, filtre por aula ou pelo seu histórico e sorteie. A semente permite repetir a mesma seleção.';
 
   const modos = criar('div', 'banco-modos');
   modos.setAttribute('role', 'group');
@@ -338,7 +321,7 @@ export function init(raiz) {
   async function fetchQuestoes() {
     status.textContent = 'Carregando questões…';
     const resultados = await Promise.all(
-      AULAS.map(async (id) => {
+      revisao.quizzes.map(async (id) => {
         try {
           const url = new URL(`../../../data/quizzes/${id}.json`, import.meta.url);
           const resposta = await fetch(url);
@@ -452,8 +435,8 @@ export function init(raiz) {
       return;
     }
     cancelarApagar();
-    if (apagarHistorico()) {
-      historico = lerHistorico();
+    if (apagarHistorico(CHAVE)) {
+      historico = lerHistorico(CHAVE);
       atualizarFiltros();
       anunciar('Histórico do banco apagado.');
       focar(selectAula);
@@ -474,13 +457,13 @@ export function init(raiz) {
 
   function registrar(respostas) {
     if (!podeSalvar || respostas.length === 0) return;
-    const novo = salvarRespostas(respostas);
+    const novo = salvarRespostas(respostas, CHAVE);
     if (novo) historico = novo;
   }
 
   function registrarSessao(resumo) {
     if (!podeSalvar) return;
-    const novo = salvarSessao(resumo);
+    const novo = salvarSessao(resumo, CHAVE);
     if (novo) historico = novo;
   }
 
