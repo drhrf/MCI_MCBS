@@ -375,8 +375,12 @@ teste('a Aula 14 existe e tem os quatro widgets da revisão', () => {
   });
 });
 
-teste('a pasta data/quizzes tem exatamente os 13 quizzes esperados', () => {
-  const arquivos = readdirSync(join(RAIZ, 'data/quizzes')).filter((f) => f.endsWith('.json')).sort();
+teste('a pasta data/quizzes tem exatamente os 13 quizzes esperados de MC I', () => {
+  /* Os quizzes de Metodologia Científica II (mc2-aula-XX.json) ficam na mesma
+   * pasta e são conferidos por tools/conferir_valores_mc2.mjs. */
+  const arquivos = readdirSync(join(RAIZ, 'data/quizzes'))
+    .filter((f) => f.endsWith('.json') && !f.startsWith('mc2-'))
+    .sort();
   const esperados = AULAS.map((n) => `aula-${n}.json`);
   assert.deepEqual(arquivos, esperados);
 });

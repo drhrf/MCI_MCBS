@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /* auditoria_navegador.mjs — auditoria do site em um Chrome real, sem dependências.
  *
- * Abre cada página em quatro configurações (1440 px e 360 px, claro e
+ * Abre cada página das duas disciplinas (capa, cronograma e aulas de
+ * Metodologia Científica I e II) em quatro configurações (1440 px e 360 px, claro e
  * escuro; a de celular claro também pede movimento reduzido), carrega todas
  * as figuras interativas e confere:
  *   - console sem erros e nenhum recurso com falha;
@@ -18,8 +19,9 @@
  *   - capa e cronograma sem bibliotecas externas.
  * Imprime o tempo de cada página e, na primeira configuração (sem cache), o
  * número de pedidos e o peso transferido. Depois, roda cenários de interação:
- * teclado, banco de questões e treino dissertativo da Aula 14 (e, com --webr,
- * o console R da Aula 13). Ctrl+C fecha o Chrome e apaga o perfil temporário.
+ * teclado, banco de questões e treino dissertativo da Aula 14, figuras de MC II
+ * (e, com --webr, os consoles R da Aula 13 de MC I e da Aula 8 de MC II).
+ * Ctrl+C fecha o Chrome e apaga o perfil temporário.
  *
  * Precisa do Node 22+ e do Google Chrome (ou Chromium). As páginas de aula
  * carregam D3 e KaTeX por CDN, então é preciso internet.
@@ -49,12 +51,14 @@ const marcado = (nome) => argv.includes(nome);
 if (marcado('--ajuda') || marcado('-h')) {
   console.log(`Uso: node tools/auditoria_navegador.mjs [opções]
 
-  --paginas lista   capa, cronograma, aula-01 … aula-14 (separadas por vírgula)
+  --paginas lista   capa, cronograma, aula-01 … aula-14, mc2-capa, mc2-cronograma,
+                    mc2-aula-01 … mc2-aula-09 (separadas por vírgula)
   --configs lista   desktop-claro, desktop-escuro, celular-claro, celular-escuro
   --rapido          só desktop-claro e celular-escuro
   --sem-cenarios    pula os testes de interação
   --so-cenarios     roda só os testes de interação
-  --webr            inclui o console R da Aula 13 (baixa dezenas de MB)
+  --webr            inclui os consoles R (Aula 13 de MC I e Aula 8 de MC II;
+                    baixa dezenas de MB)
   --capturas pasta  salva uma captura do topo de cada página e configuração
   --chrome caminho  executável do Chrome (ou variável CHROME)
   --visivel         abre o Chrome com janela, para depurar`);
@@ -67,6 +71,12 @@ const PAGINAS = [
   ...Array.from({ length: 14 }, (_, i) => {
     const n = String(i + 1).padStart(2, '0');
     return { id: `aula-${n}`, caminho: `/aulas/aula-${n}.html` };
+  }),
+  { id: 'mc2-capa', caminho: '/mc2/index.html', semBibliotecas: true },
+  { id: 'mc2-cronograma', caminho: '/mc2/cronograma.html', semBibliotecas: true },
+  ...Array.from({ length: 9 }, (_, i) => {
+    const n = String(i + 1).padStart(2, '0');
+    return { id: `mc2-aula-${n}`, caminho: `/mc2/aulas/aula-${n}.html` };
   }),
 ];
 
@@ -299,7 +309,7 @@ async function auditarPaginas(navegador, base) {
           conferir(contexto, 'alvos de toque com pelo menos 44 px', info.alvosPequenos.length === 0, info.alvosPequenos.slice(0, 6).join(' | '));
           conferir(contexto, 'campos com fonte de 16 px (sem zoom no iOS)', info.camposPequenos.length === 0, info.camposPequenos.join(' | '));
         }
-        if (alvo.id.startsWith('aula-')) {
+        if (/aula-\d{2}$/.test(alvo.id)) {
           const ind = info.indice;
           if (config.largura >= 1440) {
             conferir(contexto, 'índice "Nesta aula" na margem', Boolean(ind?.visivel && ind.links >= 2 && ind.alvosOk), JSON.stringify(ind));
@@ -322,7 +332,7 @@ async function auditarPaginas(navegador, base) {
       }
       const novas = falhas.length - antes;
       const segundos = ((Date.now() - inicioPagina) / 1000).toFixed(1);
-      console.log(`  ${novas === 0 ? 'ok   ' : 'FALHA'} ${alvo.id.padEnd(11)} ${segundos.padStart(5)} s${novas ? ` (${novas} falha${novas > 1 ? 's' : ''})` : ''}`);
+      console.log(`  ${novas === 0 ? 'ok   ' : 'FALHA'} ${alvo.id.padEnd(14)} ${segundos.padStart(5)} s${novas ? ` (${novas} falha${novas > 1 ? 's' : ''})` : ''}`);
     }
     await pagina.fechar();
   }
@@ -620,11 +630,11 @@ async function cenarioDissertativas(navegador, base) {
   await pagina.fechar();
 }
 
-async function cenarioWebR(navegador, base) {
-  const contexto = 'console R (aula-13)';
+async function cenarioWebR(navegador, base, { caminho = '/aulas/aula-13.html', rotulo = 'aula-13', exercicios = 5 } = {}) {
+  const contexto = `console R (${rotulo})`;
   console.log(`\n== Cenário: ${contexto} (pode levar alguns minutos) ==`);
   const pagina = await navegador.novaPagina(CONFIGS[0]);
-  await pagina.navegar(`${base}/aulas/aula-13.html`);
+  await pagina.navegar(`${base}${caminho}`);
   await pagina.avaliar(() => document.querySelector('[data-widget="console-r"]').scrollIntoView());
   await pagina.esperarQue(() => [...document.querySelectorAll('[data-widget="console-r"] .botao')].some((b) => b.textContent.includes('iniciar R')));
   await pagina.avaliar(() => [...document.querySelectorAll('[data-widget="console-r"] .botao')].find((b) => b.textContent.includes('iniciar R')).click());
@@ -636,7 +646,7 @@ async function cenarioWebR(navegador, base) {
     await pagina.fechar();
     return;
   }
-  for (let i = 0; i < 5; i += 1) {
+  for (let i = 0; i < exercicios; i += 1) {
     await pagina.avaliar((n) => {
       const entradas = [...document.querySelectorAll('[data-widget="console-r"] .opcao input')];
       entradas[n].checked = true;
@@ -651,6 +661,90 @@ async function cenarioWebR(navegador, base) {
     }, { limite: 120000, intervalo: 500 });
     conferir(contexto, `exercício ${i + 1} dá "Correto"`, /^Correto/.test(retorno || ''), (retorno || 'sem retorno').slice(0, 80));
   }
+  conferirErros(contexto, pagina);
+  await pagina.fechar();
+}
+
+/* Figuras de Metodologia Científica II: uma interação em cada figura nova. */
+async function abrirFigura(pagina, base, caminho, nome) {
+  await pagina.navegar(`${base}${caminho}`);
+  return rolarAteFigura(pagina, nome, (n) => {
+    const el = document.querySelector(`[data-widget="${n}"]`);
+    return el && el.dataset.carregando === 'sim' && !el.querySelector('.widget-carregando') && el.children.length > 0;
+  });
+}
+
+function mudarSlider(id, valor) {
+  const input = document.getElementById(id);
+  input.value = String(valor);
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+  input.dispatchEvent(new Event('change', { bubbles: true }));
+  return true;
+}
+
+function leituraDe(figura, rotulo) {
+  const itens = [...document.querySelectorAll(`[data-widget="${figura}"] .leitura-item`)];
+  const item = itens.find((i) => i.querySelector('.leitura-rotulo')?.textContent.trim() === rotulo);
+  return item ? item.querySelector('.leitura-valor').textContent.trim() : null;
+}
+
+async function cenarioMc2(navegador, base) {
+  const contexto = 'figuras de MC II';
+  console.log(`\n== Cenário: ${contexto} ==`);
+  const pagina = await navegador.novaPagina(CONFIGS[0]);
+
+  await abrirFigura(pagina, base, '/mc2/aulas/aula-02.html', 'leitura-critica');
+  const placar = await pagina.avaliar(() => {
+    document.querySelectorAll('[data-widget="leitura-critica"] input[value="problema"]').forEach((i) => { i.checked = true; });
+    [...document.querySelectorAll('[data-widget="leitura-critica"] .botao')].find((b) => b.textContent.includes('Conferir')).click();
+    return document.querySelector('.leitura-placar')?.textContent;
+  });
+  conferir(contexto, 'leitura crítica: “problema” em tudo acerta 8 de 11', /8 de 11 itens/.test(placar || ''), placar);
+
+  await abrirFigura(pagina, base, '/mc2/aulas/aula-03.html', 'criterios-finer');
+  const finer = await pagina.avaliar(() => {
+    const primeira = document.querySelector('[data-widget="criterios-finer"] .questao');
+    [...primeira.querySelectorAll('.alternativa')].find((a) => a.textContent.includes('Factível')).querySelector('input').checked = true;
+    [...primeira.querySelectorAll('.botao')].find((b) => b.textContent.includes('Conferir')).click();
+    return primeira.querySelector('.feedback .rotulo')?.textContent;
+  });
+  conferir(contexto, 'FINER: a primeira pergunta falha em “Factível”', finer === 'Correto', finer);
+
+  await abrirFigura(pagina, base, '/mc2/aulas/aula-05.html', 'concordancia-kappa');
+  await pagina.avaliar(mudarSlider, 'kappa-prevalencia', 10);
+  const kappa = await pagina.avaliar(leituraDe, 'concordancia-kappa', 'Kappa');
+  conferir(contexto, 'kappa cai para 0,44 com 10% de positivos', kappa === '0,44', kappa);
+
+  await abrirFigura(pagina, base, '/mc2/aulas/aula-07.html', 'poder-estatistico');
+  await pagina.avaliar(mudarSlider, 'poder-n', 140);
+  const poder = await pagina.avaliar(leituraDe, 'poder-estatistico', 'Poder');
+  conferir(contexto, 'poder perto de 80% com 140 por grupo', /^79,|^80,/.test(poder || ''), poder);
+
+  await abrirFigura(pagina, base, '/mc2/aulas/aula-07.html', 'cobertura-ic');
+  await pagina.avaliar(() => [...document.querySelectorAll('[data-widget="cobertura-ic"] .botao')].find((b) => b.textContent.includes('Sortear mais')).click());
+  const acumulado = await pagina.avaliar(leituraDe, 'cobertura-ic', 'Acumulado');
+  conferir(contexto, 'cobertura acumula dois lotes (200 intervalos)', / de 200$/.test(acumulado || ''), acumulado);
+
+  await abrirFigura(pagina, base, '/mc2/aulas/aula-08.html', 'comparar-proporcoes');
+  const aviso = await pagina.avaliar(() => {
+    const campos = [...document.querySelectorAll('[data-widget="comparar-proporcoes"] input[type="number"]')];
+    [6, 12, 2, 12].forEach((v, i) => {
+      campos[i].value = String(v);
+      campos[i].dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    return document.querySelector('[data-widget="comparar-proporcoes"] .controles .nota-controlo')?.textContent;
+  });
+  conferir(contexto, 'proporções: 6/12 × 2/12 pede o teste de Fisher', /Fisher/.test(aviso || ''), aviso);
+
+  await abrirFigura(pagina, base, '/mc2/aulas/aula-09.html', 'terminologias');
+  const loinc = await pagina.avaliar(() => {
+    const entrada = [...document.querySelectorAll('[data-widget="terminologias"] .opcao input')].find((i) => i.value === 'glicemia');
+    entrada.checked = true;
+    entrada.dispatchEvent(new Event('change', { bubbles: true }));
+    return document.querySelector('.terminologias-tabela tbody').textContent;
+  });
+  conferir(contexto, 'terminologias: glicemia de jejum mostra o LOINC 1558-6', /1558-6/.test(loinc || ''), (loinc || '').slice(0, 80));
+
   conferirErros(contexto, pagina);
   await pagina.fechar();
 }
@@ -691,7 +785,11 @@ try {
       await cenarioBanco(navegador, servidor.url);
       await cenarioDissertativas(navegador, servidor.url);
     }
+    if (incluir('mc2-aula-07')) await cenarioMc2(navegador, servidor.url);
     if (marcado('--webr') && incluir('aula-13')) await cenarioWebR(navegador, servidor.url);
+    if (marcado('--webr') && incluir('mc2-aula-08')) {
+      await cenarioWebR(navegador, servidor.url, { caminho: '/mc2/aulas/aula-08.html', rotulo: 'mc2-aula-08', exercicios: 6 });
+    }
   }
 } catch (erro) {
   conferir('execução', 'auditoria terminou sem exceção', false, erro.stack || erro.message);
