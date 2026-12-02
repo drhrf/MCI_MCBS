@@ -9,6 +9,7 @@
  */
 
 import { anunciar } from './a11y.js';
+import { disciplinaAtual, outrasDisciplinas } from './disciplinas.js';
 import { iniciarCapa, iniciarCronograma, criarItemBibliografia, dataLonga } from './paginas.js';
 import { iniciarQuizzes } from './quiz.js';
 import { iniciarLivro } from './livro.js';
@@ -19,7 +20,8 @@ import {
 } from './progress.js';
 
 const RAIZ = new URL('../../../', import.meta.url);
-const URL_CRONOGRAMA = new URL('data/cronograma.json', RAIZ);
+const DISCIPLINA = disciplinaAtual();
+const URL_CRONOGRAMA = new URL(DISCIPLINA.dados, RAIZ);
 const CHAVE_TEMA = 'mci.tema';
 
 let preferenciaDeTemaSalva = false;
@@ -102,14 +104,17 @@ function montarMasthead() {
   const host = document.querySelector('.masthead');
   if (!host) return;
 
-  const urlIndex = new URL('index.html', RAIZ).href;
-  const urlCronograma = new URL('cronograma.html', RAIZ).href;
+  const urlIndex = new URL(DISCIPLINA.capa, RAIZ).href;
+  const urlCronograma = new URL(DISCIPLINA.cronograma, RAIZ).href;
   const naCronograma = document.body.dataset.pagina === 'cronograma';
+  const outras = outrasDisciplinas(DISCIPLINA)
+    .map((d) => `<p class="menu-rodape"><a href="${new URL(d.capa, RAIZ).href}">${d.titulo}</a></p>`)
+    .join('');
 
   host.innerHTML = `
     <div class="masthead-conteudo">
       <a class="marca" href="${urlIndex}">
-        <span class="marca-titulo">Metodologia Científica I</span>
+        <span class="marca-titulo">${DISCIPLINA.titulo}</span>
         <span class="marca-local">FCM/UERJ — Cabo Frio</span>
       </a>
       <nav class="nav-site" aria-label="Navegação do site">
@@ -119,6 +124,7 @@ function montarMasthead() {
             <p class="menu-painel-titulo">Aulas</p>
             <ol data-menu-aulas><li><span class="menu-item-estatico">Carregando…</span></li></ol>
             <p class="menu-rodape"><a href="${urlCronograma}">Cronograma e avaliações</a></p>
+            ${outras}
           </div>
         </details>
         <a class="nav-link-cronograma" href="${urlCronograma}"${naCronograma ? ' aria-current="page"' : ''}>Cronograma</a>
@@ -355,7 +361,7 @@ function montarRodape() {
   const urlLicenca = new URL('LICENSE', RAIZ).href;
   host.innerHTML = `
     <div class="rodape-conteudo">
-      <p class="rodape-assinatura">Metodologia Científica I · Medicina, 1º período<br>
+      <p class="rodape-assinatura">${DISCIPLINA.titulo} · ${DISCIPLINA.periodo}<br>
         FCM/UERJ — Campus Cabo Frio<br>
         Coordenação: Prof. Hércules Rezende Freitas</p>
       <p>Material de estudo produzido para a disciplina. Não substitui a aula nem o livro-texto.
@@ -563,7 +569,7 @@ function montarNavAula(dados, entradaAtual) {
   if (!anterior && !proxima) {
     const voltar = document.createElement('a');
     voltar.className = 'nav-simples';
-    voltar.href = new URL('index.html#sumario', RAIZ).href;
+    voltar.href = new URL(`${DISCIPLINA.capa}#sumario`, RAIZ).href;
     voltar.textContent = 'Voltar ao sumário das aulas';
     nav.appendChild(voltar);
   }
