@@ -1,287 +1,203 @@
 {
-  "semestre": "2026.1",
-  "observacao": "As datas de aula seguem um calendário-base semanal (quartas-feiras) montado a partir das datas de avaliação informadas. Confira o cronograma oficial da turma antes de publicar.",
-  "entradas": [
+  "aulas": [
     {
-      "tipo": "aula",
       "id": "aula-01",
       "numero": 1,
-      "data": "2026-03-04",
       "titulo": "Boas-vindas: metodologia científica e a construção do conhecimento",
       "titulo_curto": "Construção do conhecimento",
       "descricao": "O que é conhecer cientificamente e por que a falseabilidade importa.",
       "topicos": "Concepções racionalista, empirista e construtivista; o método científico.",
-      "local": "FCM/UERJ — Cabo Frio",
       "estudo": "60–90 min",
       "responsavel": "Prof. Hércules Rezende Freitas",
-      "bibliografia": ["popper"],
+      "bibliografia": [
+        "popper"
+      ],
       "pagina": "aulas/aula-01.html"
     },
     {
-      "tipo": "aula",
       "id": "aula-02",
       "numero": 2,
-      "data": "2026-03-11",
       "titulo": "Ética na pesquisa científica",
       "titulo_curto": "Ética em pesquisa",
       "descricao": "Quem aprova um projeto no Brasil: CEP, CEUA, consentimento e integridade.",
       "topicos": "CEP/CONEP, CEUA, registro de ensaios clínicos, ética na publicação.",
-      "local": "FCM/UERJ — Cabo Frio",
       "estudo": "60–90 min",
       "responsavel": "Prof. Hércules Rezende Freitas",
-      "bibliografia": ["popper"],
+      "bibliografia": [
+        "popper"
+      ],
       "pagina": "aulas/aula-02.html"
     },
     {
-      "tipo": "aula",
       "id": "aula-03",
       "numero": 3,
-      "data": "2026-03-18",
       "titulo": "Tipos de pesquisa, estrutura de trabalhos acadêmicos e busca bibliográfica",
       "titulo_curto": "Tipos de pesquisa e busca",
       "descricao": "Do tipo de pergunta ao desenho do estudo; onde e como buscar a literatura.",
       "topicos": "Pesquisa quantitativa e qualitativa; monografias, dissertações, teses e artigos; PubMed, Scopus, Web of Science, ClinicalTrials.gov e Google Scholar.",
-      "local": "FCM/UERJ — Cabo Frio",
       "estudo": "60–90 min",
       "responsavel": "Prof. Hércules Rezende Freitas",
-      "bibliografia": ["guyatt"],
+      "bibliografia": [
+        "guyatt"
+      ],
       "pagina": "aulas/aula-03.html"
     },
     {
-      "tipo": "aula",
       "id": "aula-04",
       "numero": 4,
-      "data": "2026-03-25",
       "titulo": "População e amostra",
       "titulo_curto": "População e amostra",
       "descricao": "Como escolher quem estudar: amostragem, erro amostral, viés e tamanho da amostra.",
       "topicos": "População × amostra, técnicas de amostragem, erros e viés, tamanho amostral, representatividade e generalização.",
-      "local": "FCM/UERJ — Cabo Frio",
       "estudo": "60–90 min",
       "responsavel": "Prof. Hércules Rezende Freitas",
-      "bibliografia": ["zar"],
+      "bibliografia": [
+        "zar"
+      ],
       "pagina": "aulas/aula-04.html"
     },
     {
-      "tipo": "aula",
       "id": "aula-05",
       "numero": 5,
-      "data": "2026-04-01",
       "titulo": "Fontes de dados",
       "titulo_curto": "Fontes de dados",
       "descricao": "Prontuário, questionários, DATASUS: de onde vêm os dados e quanto confiar neles.",
       "topicos": "Fontes primárias e secundárias, qualidade e limitações, aspectos éticos da coleta.",
-      "local": "FCM/UERJ — Cabo Frio",
       "estudo": "60–90 min",
       "responsavel": "Profa. Dra. Raphaela Pires",
-      "bibliografia": ["zar"],
+      "bibliografia": [
+        "zar"
+      ],
       "pagina": "aulas/aula-05.html"
     },
     {
-      "tipo": "aula",
       "id": "aula-06",
       "numero": 6,
-      "data": "2026-04-08",
       "titulo": "Dados e informação: tipos de variáveis e viés",
       "titulo_curto": "Variáveis e viés",
       "descricao": "Nominal, ordinal, discreta ou contínua; e por que confusão não é o mesmo que viés.",
       "topicos": "Dados × informação; variáveis qualitativas e quantitativas; viés × confusão, tipos de viés, controle.",
-      "local": "FCM/UERJ — Cabo Frio",
       "estudo": "60–90 min",
       "responsavel": "Prof. Hércules Rezende Freitas",
-      "bibliografia": ["zar"],
+      "bibliografia": [
+        "zar"
+      ],
       "pagina": "aulas/aula-06.html"
     },
     {
-      "tipo": "aula",
       "id": "aula-07",
       "numero": 7,
-      "data": "2026-04-15",
       "titulo": "Análise exploratória e medidas de tendência central",
       "titulo_curto": "Tendência central",
       "descricao": "Média, mediana e moda: quando cada uma representa o centro.",
       "topicos": "Análise exploratória; média, mediana e moda.",
-      "local": "FCM/UERJ — Cabo Frio",
       "estudo": "60–90 min",
       "responsavel": "Prof. Hércules Rezende Freitas",
-      "bibliografia": ["zar"],
+      "bibliografia": [
+        "zar"
+      ],
       "pagina": "aulas/aula-07.html"
     },
     {
-      "tipo": "feriado",
-      "data": "2026-04-22",
-      "titulo": "Tiradentes e São Jorge",
-      "descricao": "Feriado. Não há aula."
-    },
-    {
-      "tipo": "avaliacao",
-      "id": "av1",
-      "data": "2026-04-29",
-      "titulo": "AV 1",
-      "descricao": "Resumo, introdução e métodos",
-      "formato": "em grupo",
-      "peso": "25% (2,5 pontos)"
-    },
-    {
-      "tipo": "aula",
       "id": "aula-08",
       "numero": 8,
-      "data": "2026-05-06",
       "titulo": "Análise exploratória e medidas de dispersão",
       "titulo_curto": "Dispersão",
       "descricao": "Variância, desvio-padrão, quartis e por que n − 1.",
       "topicos": "Amplitude, quantis, variância, desvio-padrão, coeficiente de variação e forma da distribuição.",
-      "local": "FCM/UERJ — Cabo Frio",
       "estudo": "60–90 min",
       "responsavel": "Prof. Hércules Rezende Freitas",
-      "bibliografia": ["zar"],
+      "bibliografia": [
+        "zar"
+      ],
       "pagina": "aulas/aula-08.html"
     },
     {
-      "tipo": "aula",
       "id": "aula-09",
       "numero": 9,
-      "data": "2026-05-13",
       "titulo": "Medidas de frequência e de associação",
       "titulo_curto": "Frequência e associação",
       "descricao": "Prevalência, incidência, risco relativo e razão de chances.",
       "topicos": "Prevalência × incidência; RR, RC/OR e RP; escolha da medida pelo desenho do estudo.",
-      "local": "FCM/UERJ — Cabo Frio",
       "estudo": "60–90 min",
       "responsavel": "Prof. Hércules Rezende Freitas",
-      "bibliografia": ["zar"],
+      "bibliografia": [
+        "zar"
+      ],
       "pagina": "aulas/aula-09.html"
     },
     {
-      "tipo": "aula",
       "id": "aula-10",
       "numero": 10,
-      "data": "2026-05-20",
       "titulo": "Visualização de dados: quadros, tabelas e gráficos",
       "titulo_curto": "Visualização de dados",
       "descricao": "O mesmo dado em vários gráficos; e como um gráfico engana.",
       "topicos": "Escolha de gráficos; quarteto de Anscombe; gráficos enganosos; boas práticas de figuras.",
-      "local": "FCM/UERJ — Cabo Frio",
       "estudo": "60–90 min",
       "responsavel": "Prof. Hércules Rezende Freitas",
-      "bibliografia": ["zar"],
+      "bibliografia": [
+        "zar"
+      ],
       "pagina": "aulas/aula-10.html"
     },
     {
-      "tipo": "aula",
       "id": "aula-11",
       "numero": 11,
-      "data": "2026-05-27",
       "titulo": "Variável aleatória e distribuições",
       "titulo_curto": "Probabilidade e distribuições",
       "descricao": "Binomial, normal, teorema central do limite e testes diagnósticos.",
       "topicos": "Probabilidade; variáveis aleatórias discretas e contínuas; distribuições binomial e normal; teorema central do limite; Bayes e testes diagnósticos.",
-      "local": "FCM/UERJ — Cabo Frio",
       "estudo": "60–90 min",
       "responsavel": "Prof. Hércules Rezende Freitas",
-      "bibliografia": ["fletcher"],
+      "bibliografia": [
+        "fletcher"
+      ],
       "pagina": "aulas/aula-11.html"
     },
     {
-      "tipo": "aula",
       "id": "aula-12",
       "numero": 12,
-      "data": "2026-06-03",
       "titulo": "Sistemas de informação em saúde do SUS e prontuário médico",
       "titulo_curto": "Sistemas de informação em saúde",
       "descricao": "SINASC, SIM, SINAN, SIH: como o SUS produz informação.",
       "topicos": "SINASC, SIM, SINAN, SIH-SUS, SIA-SUS, SISAB e DATASUS; prontuário: estrutura, sigilo, confidencialidade e legislação.",
-      "local": "FCM/UERJ — Cabo Frio",
       "estudo": "60–90 min",
       "responsavel": "Prof. Hércules Rezende Freitas",
-      "bibliografia": ["fletcher"],
+      "bibliografia": [
+        "fletcher"
+      ],
       "pagina": "aulas/aula-12.html"
     },
     {
-      "tipo": "aula",
       "id": "aula-13",
       "numero": 13,
-      "data": "2026-06-10",
       "titulo": "Introdução ao R para análise de dados",
       "titulo_curto": "R para análise de dados",
       "descricao": "Primeiros passos em R para descrever dados.",
       "topicos": "Lógica de programação; linguagem R; recursos básicos para análise exploratória.",
-      "local": "FCM/UERJ — Cabo Frio",
       "estudo": "60–90 min",
       "responsavel": "Prof. Hércules Rezende Freitas",
-      "bibliografia": ["zar"],
+      "bibliografia": [
+        "zar"
+      ],
       "pagina": "aulas/aula-13.html"
     },
     {
-      "tipo": "avaliacao",
-      "id": "av2",
-      "data": "2026-06-17",
-      "titulo": "AV 2",
-      "descricao": "Resultados e discussão",
-      "formato": "em grupo",
-      "peso": "25% (2,5 pontos)"
-    },
-    {
-      "tipo": "aula",
       "id": "aula-14",
       "numero": 14,
-      "data": "2026-06-24",
-      "titulo": "Revisão para a avaliação individual (AV 3)",
+      "titulo": "Revisão",
       "titulo_curto": "Revisão",
-      "descricao": "Mapa conceitual, banco de questões, glossário e treino dissertativo para a AV 3.",
-      "topicos": "Revisão dos tópicos do semestre e preparação para a AV 3.",
-      "local": "FCM/UERJ — Cabo Frio",
+      "descricao": "Mapa conceitual, banco de questões, glossário e treino de respostas dissertativas.",
+      "topicos": "Os conceitos da disciplina reunidos por tema; questões dos quizzes; vocabulário; respostas dissertativas com definição, exemplo e limite.",
       "estudo": "60–90 min",
       "responsavel": "Prof. Hércules Rezende Freitas",
-      "bibliografia": ["popper", "guyatt", "zar", "fletcher"],
+      "bibliografia": [
+        "popper",
+        "guyatt",
+        "zar",
+        "fletcher"
+      ],
       "pagina": "aulas/aula-14.html"
-    },
-    {
-      "tipo": "avaliacao",
-      "id": "av3",
-      "data": "2026-07-08",
-      "titulo": "AV 3",
-      "descricao": "Prova individual e dissertativa",
-      "formato": "individual",
-      "peso": "50% (5,0 pontos)"
-    },
-    {
-      "tipo": "avaliacao",
-      "id": "avf",
-      "data": "2026-07-15",
-      "titulo": "AV F",
-      "descricao": "Prova final para quem não alcançou NT ≥ 7,0",
-      "peso": "mínimo 5,0 na média final"
-    },
-    {
-      "tipo": "avaliacao",
-      "id": "segunda-epoca",
-      "data": "2026-07-22",
-      "data2": "2026-07-29",
-      "titulo": "Segunda época",
-      "descricao": "Datas a confirmar. Peso 100% e nota mínima 5,0."
-    }
-  ],
-  "regras": [
-    {
-      "rotulo": "Nota do semestre",
-      "texto": "NT = AV 1 + AV 2 + AV 3, com máximo de 10,0 pontos."
-    },
-    {
-      "rotulo": "Aprovação direta",
-      "texto": "NT ≥ 7,0."
-    },
-    {
-      "rotulo": "Avaliação final (AV F)",
-      "texto": "NF = (AV F + 2 × NT) / 3. Aprovação com NF ≥ 5,0."
-    },
-    {
-      "rotulo": "Segunda época",
-      "texto": "Datas de 22/07 e 29/07 de 2026, a confirmar. Peso de 100% e nota mínima de 5,0."
-    },
-    {
-      "rotulo": "Observação",
-      "texto": "Este resumo é de apoio. Prevalecem o cronograma oficial da turma e o regulamento da universidade."
     }
   ],
   "bibliografia": [

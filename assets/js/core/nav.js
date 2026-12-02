@@ -4,13 +4,14 @@
  * progresso de leitura, rodapé, notas laterais expansíveis, carregamento
  * preguiçoso dos widgets e composição das fórmulas com KaTeX.
  *
- * Nas aulas: data e responsável lidos do cronograma, bibliografia, navegação
- * anterior/próxima e marcação de "aula concluída".
+ * Nas aulas: tempo de estudo e responsável lidos da lista de aulas da
+ * disciplina, bibliografia, navegação anterior/próxima e marcação de "aula
+ * concluída".
  */
 
 import { anunciar } from './a11y.js';
 import { MATERIAL, DISCIPLINAS, disciplinaAtual, outrasDisciplinas } from './disciplinas.js';
-import { iniciarCapa, iniciarCronograma, criarItemBibliografia, dataLonga } from './paginas.js';
+import { iniciarCapa, aulasEmOrdem, criarItemBibliografia } from './paginas.js';
 import { iniciarQuizzes } from './quiz.js';
 import { iniciarLivro } from './livro.js';
 import {
@@ -104,8 +105,6 @@ function montarMasthead() {
   if (!host) return;
 
   const urlIndex = new URL(MATERIAL.capa, RAIZ).href;
-  const urlCronograma = new URL(DISCIPLINA.cronograma, RAIZ).href;
-  const naCronograma = document.body.dataset.pagina === 'cronograma';
   const outras = outrasDisciplinas(DISCIPLINA)
     .map((d) => `<p class="menu-rodape"><a href="${new URL(d.capa, RAIZ).href}">${d.titulo}</a></p>`)
     .join('');
@@ -122,11 +121,9 @@ function montarMasthead() {
           <div class="menu-painel">
             <p class="menu-painel-titulo">${DISCIPLINA.titulo}</p>
             <ol data-menu-aulas><li><span class="menu-item-estatico">Carregando…</span></li></ol>
-            <p class="menu-rodape"><a href="${urlCronograma}">Cronograma e avaliações</a></p>
             ${outras}
           </div>
         </details>
-        <a class="nav-link-cronograma" href="${urlCronograma}"${naCronograma ? ' aria-current="page"' : ''}>Cronograma</a>
         <button class="botao-tema" type="button" data-botao-tema></button>
       </nav>
     </div>
@@ -165,11 +162,7 @@ function preencherMenu(dados, aulaAtual) {
   if (!lista) return;
   lista.innerHTML = '';
 
-  const aulas = (dados.entradas || [])
-    .filter((e) => e.tipo === 'aula')
-    .sort((a, b) => (a.numero || 0) - (b.numero || 0));
-
-  aulas.forEach((aula) => {
+  aulasEmOrdem(dados).forEach((aula) => {
     const li = document.createElement('li');
     const numero = document.createElement('span');
     numero.className = 'menu-num';
@@ -498,9 +491,6 @@ function iniciarWidgets() {
 
 function preencherMeta(entrada) {
   if (!entrada) return;
-  const data = document.querySelector('[data-data-aula]');
-  if (data) data.textContent = dataLonga(entrada.data);
-
   const estudo = document.querySelector('[data-estudo-aula]');
   if (estudo && entrada.estudo) estudo.textContent = `${entrada.estudo} de estudo`;
 
@@ -533,9 +523,7 @@ function montarNavAula(dados, entradaAtual) {
   const host = document.querySelector('[data-nav-aula]');
   if (!host) return;
 
-  const aulas = (dados.entradas || [])
-    .filter((e) => e.tipo === 'aula')
-    .sort((a, b) => (a.numero || 0) - (b.numero || 0));
+  const aulas = aulasEmOrdem(dados);
   const indice = aulas.findIndex((a) => a.id === entradaAtual.id);
   const anteriores = indice > 0 ? aulas.slice(0, indice) : [];
   const seguintes = indice >= 0 ? aulas.slice(indice + 1) : [];
@@ -617,7 +605,7 @@ function montarConclusao(idAula) {
 }
 
 function iniciarAula(dados, idAula) {
-  const entrada = (dados.entradas || []).find((e) => e.id === idAula);
+  const entrada = (dados.aulas || []).find((e) => e.id === idAula);
   if (!entrada) return;
   preencherMeta(entrada);
   preencherBibliografiaAula(dados, entrada);
@@ -627,14 +615,14 @@ function iniciarAula(dados, idAula) {
 
 /* ---------- Dados da página ---------- */
 
-async function carregarCronograma(disciplina) {
+async function carregarAulas(disciplina) {
   const resposta = await fetch(new URL(disciplina.dados, RAIZ));
   if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
   return resposta.json();
 }
 
 /* A capa é comum às duas disciplinas: cada <section data-parte> recebe o
- * sumário, o semestre e as avaliações do próprio cronograma. */
+ * sumário montado a partir da própria lista de aulas. */
 async function iniciarPartesDaCapa(dadosDaAtual) {
   const secoes = [...document.querySelectorAll('[data-parte]')];
   await Promise.all(
@@ -642,7 +630,7 @@ async function iniciarPartesDaCapa(dadosDaAtual) {
       const parte = DISCIPLINAS[secao.dataset.parte];
       if (!parte) return;
       try {
-        const dados = parte.id === DISCIPLINA.id && dadosDaAtual ? dadosDaAtual : await carregarCronograma(parte);
+        const dados = parte.id === DISCIPLINA.id && dadosDaAtual ? dadosDaAtual : await carregarAulas(parte);
         iniciarCapa(dados, RAIZ, secao);
       } catch (erro) {
         console.error(`Falha ao montar ${parte.titulo} na capa:`, erro);
@@ -660,7 +648,7 @@ async function iniciarPartesDaCapa(dadosDaAtual) {
 async function iniciarDadosPagina() {
   let dados = null;
   try {
-    dados = await carregarCronograma(DISCIPLINA);
+    dados = await carregarAulas(DISCIPLINA);
   } catch (erro) {
     console.error(`Falha ao carregar ${DISCIPLINA.dados}:`, erro);
     erroMenu();
@@ -676,18 +664,12 @@ async function iniciarDadosPagina() {
     return;
   }
 
-  if (!dados) return;
+  if (!dados || !aulaAtual) return;
 
   try {
-    if (pagina === 'cronograma') {
-      iniciarCronograma(dados, RAIZ);
-    }
-
-    if (aulaAtual) {
-      iniciarAula(dados, aulaAtual);
-    }
+    iniciarAula(dados, aulaAtual);
   } catch (erro) {
-    console.error('Falha ao montar a página a partir do cronograma:', erro);
+    console.error('Falha ao montar a página a partir da lista de aulas:', erro);
   }
 }
 

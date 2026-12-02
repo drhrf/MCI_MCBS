@@ -241,37 +241,6 @@ teste('quantis de confiança: 95% e 99%', () => {
   perto(zConfianca(99), 2.5758293035489004, 1e-7, 'z99');
 });
 
-/* ---------- Simulador de notas ---------- */
-
-function decimo(valor) {
-  return Math.round(valor * 10);
-}
-
-teste('simulador: NT 6,6 → AV F mínima 1,8; NF máxima 7,7', () => {
-  const nt = decimo(1.8) + decimo(1.6) + decimo(3.2);
-  assert.equal(nt, 66);
-  const minimo = 150 - 2 * nt;
-  assert.equal(minimo, 18);
-  perto(minimo / 10, 1.8, TOL, 'mínimo AVF');
-  perto((100 + 2 * nt) / 3 / 10, 7.733333333333333, 1e-9, 'NF máxima');
-});
-
-teste('simulador: NT 5,0 → AV F mínima 5,0; NF com 10 = 6,7', () => {
-  const nt = 50;
-  assert.equal(150 - 2 * nt, 50);
-  perto((100 + 2 * nt) / 3 / 10, 6.666666666666667, 1e-9, 'NF');
-});
-
-teste('simulador: NT 2,0 → AV F exigida 11,0, impossível', () => {
-  const nt = 20;
-  assert.ok(150 - 2 * nt > 100);
-  perto((100 + 2 * nt) / 3 / 10, 4.666666666666667, 1e-9, 'NF máxima');
-});
-
-teste('simulador: NT 7,0 → aprovação direta', () => {
-  assert.ok(70 >= 70);
-});
-
 /* ---------- Resumo ---------- */
 
 console.log(`\n${passos} verificações passaram.`);

@@ -1,6 +1,6 @@
 /* ==========================================================================
    widgets.css — instrumentos de figura (sliders, leituras, gráficos)
-   Complementa base.css. Serve a todos os widgets e ao simulador de notas.
+   Complementa base.css. Serve a todos os widgets.
    ========================================================================== */
 
 [data-widget] {
@@ -16,7 +16,6 @@
 [data-widget="distribuicao-amostral"] { min-height: 520px; }
 [data-widget="vies-selecao"] { min-height: 540px; }
 [data-widget="tamanho-amostral"] { min-height: 600px; }
-[data-widget="simulador-notas"] { min-height: 320px; }
 
 .widget-carregando {
   display: flex;
@@ -608,16 +607,7 @@ input[type="range"]:disabled {
   overflow-wrap: anywhere;
 }
 
-/* ---------- Simulador de notas ---------- */
-
-.simulador .controles {
-  border-top: none;
-  padding-top: 0;
-}
-
-.simulador .leitura {
-  border-bottom: none;
-}
+/* ---------- Frase de situação abaixo do gráfico ---------- */
 
 .situacao {
   margin-top: 0.8rem;

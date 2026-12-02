@@ -2,9 +2,9 @@
 
 Material de estudo interativo das disciplinas de Metodologia Científica do curso
 de Medicina da Faculdade de Ciências Médicas da UERJ, Campus Cabo Frio. A
-primeira, no 1º período, vai da construção do conhecimento científico à análise
-de dados no R. A segunda, no 2º período, trata do planejamento de uma pesquisa
-clínica e da leitura crítica dos números de um artigo.
+primeira vai da construção do conhecimento científico à análise de dados no R.
+A segunda trata do planejamento de uma pesquisa clínica e da leitura crítica dos
+números de um artigo.
 
 Cada aula tem uma página com explicações curtas, figuras que você pode
 manipular e um quiz para conferir o que ficou. No fim de cada página, os links
@@ -16,7 +16,7 @@ Bioestatística*, do mesmo professor.
 
 Coordenação: Prof. Hércules Rezende Freitas.
 
-## Metodologia Científica I · 1º período
+## Metodologia Científica I
 
 1. [Boas-vindas: metodologia científica e a construção do conhecimento](https://drhrf.github.io/MCI_MCBS/aulas/aula-01.html)
 2. [Ética na pesquisa científica](https://drhrf.github.io/MCI_MCBS/aulas/aula-02.html)
@@ -31,11 +31,9 @@ Coordenação: Prof. Hércules Rezende Freitas.
 11. [Variável aleatória e distribuições](https://drhrf.github.io/MCI_MCBS/aulas/aula-11.html)
 12. [Sistemas de informação em saúde do SUS e prontuário médico](https://drhrf.github.io/MCI_MCBS/aulas/aula-12.html)
 13. [Introdução ao R para análise de dados](https://drhrf.github.io/MCI_MCBS/aulas/aula-13.html)
-14. [Revisão para a avaliação individual (AV 3)](https://drhrf.github.io/MCI_MCBS/aulas/aula-14.html)
+14. [Revisão](https://drhrf.github.io/MCI_MCBS/aulas/aula-14.html)
 
-[Cronograma e avaliações](https://drhrf.github.io/MCI_MCBS/cronograma.html)
-
-## Metodologia Científica II · 2º período
+## Metodologia Científica II
 
 1. [Estatística descritiva: interpretação de gráficos e tabelas](https://drhrf.github.io/MCI_MCBS/mc2/aulas/aula-01.html)
 2. [Análise crítica de artigo científico](https://drhrf.github.io/MCI_MCBS/mc2/aulas/aula-02.html)
@@ -46,8 +44,6 @@ Coordenação: Prof. Hércules Rezende Freitas.
 7. [Testes de hipóteses, poder estatístico e intervalo de confiança](https://drhrf.github.io/MCI_MCBS/mc2/aulas/aula-07.html)
 8. [Comparação de médias e proporções entre dois grupos](https://drhrf.github.io/MCI_MCBS/mc2/aulas/aula-08.html)
 9. [Sistemas terminológicos: MeSH, CID, SNOMED CT e LOINC](https://drhrf.github.io/MCI_MCBS/mc2/aulas/aula-09.html)
-
-[Cronograma e bibliografia](https://drhrf.github.io/MCI_MCBS/mc2/cronograma.html)
 
 ---
 
