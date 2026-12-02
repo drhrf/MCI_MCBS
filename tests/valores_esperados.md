@@ -328,7 +328,62 @@ módulos do site:
 | a13-resumos-r | média 8,42; mediana 6,5; Q1 4,75; Q3 9,25; 7 FALSE e 5 TRUE | `media`, `quartis` |
 | int-erro-padrao | 16/√64 = 2; 16/√256 = 1 | conta direta |
 
-## 16. Pendências e decisões
+## 16. Metodologia Científica II
+
+Conferido por `node tools/conferir_valores_mc2.mjs`. As referências da linha
+“R” vêm do R 4.x local (`qt`, `pt`, `pchisq`, `t.test`, `prop.test`,
+`chisq.test`, `fisher.test`, `power.t.test`).
+
+### Módulo de inferência (`assets/js/core/inferencia.js`) × R
+
+| Cálculo | Site | R |
+|---|---|---|
+| `tQuantil(0.975, 10)` · `qt(0.975, 10)` | 2,228139 | 2,228139 |
+| `tAcumulada(-1, 3.5)` · `pt(-1, 3.5)` | 0,1906686 | 0,1906686 |
+| `qui2Acumulada(10, 4)` · `pchisq(10, 4)` | 0,9595723 | 0,9595723 |
+| Welch, caminhada × usual (12 + 12) | t = −4,1646; gl = 21,494; p = 0,0004206; IC −15,486 a −5,181 | idem |
+| Student (`var.equal = TRUE`) | gl = 22; p = 0,0004037; IC −15,479 a −5,188 | idem |
+| 66/120 × 47/118 sem correção | χ² = 5,4903; p = 0,01912; IC 0,0263 a 0,2771 | `prop.test(..., correct = FALSE)` |
+| 66/120 × 47/118 com Yates | χ² = 4,8988; p = 0,02688 | `prop.test(...)` |
+| Fisher na mesma tabela | — | p = 0,0202 |
+| Tamanho de amostra, δ = 5, σ = 15, 80% | 142 por grupo (normal) | 142,25 (`power.t.test`) |
+
+Dados dos exercícios de R da aula 8 (pressão sistólica após 12 semanas):
+caminhada = 128, 135, 122, 140, 131, 126, 138, 129, 133, 124, 136, 130 (média
+131,0); usual = 142, 136, 149, 131, 145, 139, 152, 137, 144, 133, 148, 140
+(média 141,3).
+
+### Números citados nas aulas
+
+| Aula | Número | Origem |
+|---|---|---|
+| 1 | 66/120 = 55,0%; 63/118 = 53,4%; 31/120 = 25,8%; 28/118 = 23,7% | Tabela 1 fictícia |
+| 1 | EP = 12,5/√120 ≈ 1,1 mmHg; IC 95% 145,9 a 150,5 mmHg | `icMedia` |
+| 1 | 4,2 − 2 × 5,1 = −6 dias (assimetria) | conta direta |
+| 2 | 10% → 6%: RR 0,6, RAR 4 pontos, NNT 25; 0,5% → 0,3%: NNT 500 | conta direta |
+| 2 | perdas 30/150 = 20% e 58/150 = 38,7% (resumo fictício) | conta direta |
+| 4 | população-alvo (40–69 anos, PAS ≥ 140): 221 pessoas, PAS 149,1 mmHg, 23,5% com 60+ | `_populacao.js` |
+| 4 | 120/(1 − 0,20) = 150 incluídos | conta direta |
+| 5 | concordância 90%: κ = 0,80 com 50% de positivos; esperada 82% e κ = 0,44 com 10% | `kappa`, `montarTabela` |
+| 6 | N = 40, randomização simples: P(diferença ≥ 4) = 0,636 (binomial) | conta exata |
+| 6 | 1.000 ensaios (semente 2026): diferença média de idosos ≈ 11,2 (simples), 12,0 (blocos), 2,5 (estratificada) pontos | `simularEnsaios` |
+| 6 | 30% de abandono ligado ao prognóstico: RR 0,75 (intenção de tratar), 0,54 (por protocolo), 0,60 (verdadeiro) | `modeloAdesao` |
+| 7 | δ = 5, σ = 15: poder 38% com 50 por grupo; 18% com 20 por grupo; n = 142 (80%), 190 (90%), 566 (δ = 2,5) | `poderDuasMedias`, `nPorGrupo` |
+| 7 | média 128, DP 15, n = 36: EP 2,5; IC 95% 122,9–133,1; IC 99% 121,2–134,8 | `icMedia` |
+| 8 | diferença −10,3 mmHg (IC −15,5 a −5,2), t = −4,16, gl = 21,5 | `testeTAmostras` |
+| 8 | 55,0% × 39,8%: diferença 15,2 pontos (2,6 a 27,7), RR 1,38 (1,05 a 1,82), NNT ≈ 6,6 | `duasProporcoes` |
+
+### Códigos da aula 9 (conferidos em 02/12/2026)
+
+| Sistema | Códigos | Fonte |
+|---|---|---|
+| MeSH | D006973 Hypertension; D003924 Diabetes Mellitus, Type 2; D001786 Blood Glucose; D001794 Blood Pressure | id.nlm.nih.gov |
+| CID-10 | I10 Hipertensão essencial (primária); E11 Diabetes mellitus não-insulino-dependente | DATASUS |
+| CID-11 | BA00 Essential hypertension; 5A11 Type 2 diabetes mellitus | MMS 2026-01, via tx.fhir.org |
+| SNOMED CT | 38341003 Hypertensive disorder (pai: 49601007); 44054006; 271062006; 271649006 | International, via tx.fhir.org; dígito de Verhoeff conferido |
+| LOINC | 1558-6 Fasting glucose; 4548-4 Hemoglobin A1c; 8480-6 Systolic blood pressure | NLM Clinical Tables |
+
+## 17. Pendências e decisões
 
 - Aulas 2 e 12: normas conferidas em fontes oficiais em 01/12/2026; o registro
   detalhado está em `.claude/VERIFICACAO-AULAS-2-12.md`.

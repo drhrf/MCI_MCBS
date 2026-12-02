@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aula 5 · Aferições · Metodologia Científica II</title>
+  <meta name="description" content="Planejamento das aferições: escalas de medida, precisão e acurácia, reprodutibilidade, kappa, validade e estratégias de padronização.">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/widgets.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+  <script>
+    (function () {
+      try {
+        var tema = localStorage.getItem('mci.tema');
+        if (tema !== 'claro' && tema !== 'escuro') {
+          tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+        }
+        document.documentElement.dataset.tema = tema;
+      } catch (e) { /* tema claro por padrão */ }
+    })();
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js" integrity="sha384-LxfWGZyh6PaLjBRPf7NWiEYs9Mn0UQ6ZmqbLLZhxlOBBNWF2a2K0Pfc5efkrNnhQ" crossorigin="anonymous"></script>
+</head>
+<body data-aula="mc2-aula-05" data-disciplina="mc2">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="masthead"></header>
+
+  <main id="conteudo" class="pagina pagina--aula" tabindex="-1">
+
+    <header class="cabecalho-aula">
+      <p class="rotulo">Aula 5</p>
+      <h1>Planejamento das aferições: precisão, acurácia e validade</h1>
+      <p class="meta-aula">
+        <span data-data-aula>data a definir</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-estudo-aula>60–90 min de estudo</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-responsavel-aula>Prof. Hércules Rezende Freitas</span>
+      </p>
+    </header>
+
+    <section class="objetivos" aria-labelledby="titulo-objetivos">
+      <h2 id="titulo-objetivos">Objetivos de aprendizagem</h2>
+      <ol>
+        <li>Classificar variáveis por escala de medida e preferir escalas que preservam informação.</li>
+        <li>Distinguir precisão (erro aleatório) de acurácia (erro sistemático) e reconhecer suas fontes.</li>
+        <li>Avaliar a reprodutibilidade de uma medida com desvio-padrão, coeficiente de variação e kappa.</li>
+        <li>Reconhecer os tipos de validade de um instrumento e o papel do padrão-ouro.</li>
+        <li>Propor estratégias de padronização, treinamento, calibração, repetição e cegamento.</li>
+      </ol>
+    </section>
+
+    <div class="gancho">
+      <p>
+        Um esfigmomanômetro descalibrado que marca 8 mmHg a mais em todo mundo cria, num estudo
+        de prevalência, dezenas de “hipertensos” que não existem. Um aparelho bem calibrado usado
+        com pressa produz números que mudam de uma medida para outra. São erros diferentes, com
+        consequências diferentes e remédios diferentes, e os dois se planejam antes da coleta.
+      </p>
+    </div>
+
+    <section class="secao" aria-labelledby="sec-5-1">
+      <h2 id="sec-5-1"><span class="num-sec">5.1</span> Escalas de medida</h2>
+
+      <p>
+        Toda variável tem uma escala. As <strong>categóricas</strong> podem ser dicotômicas
+        (diabetes sim ou não), nominais (tipo sanguíneo) ou ordinais (estágio de um tumor); as
+        <strong>numéricas</strong> podem ser contínuas (pressão, peso) ou discretas (número de
+        consultas). A escala decide o resumo, o gráfico e o teste estatístico.
+      </p>
+
+      <p>
+        Sempre que possível, meça na escala mais rica. Uma pressão registrada em mmHg pode depois
+        virar “hipertenso ou não”; o caminho inverso é impossível. Dicotomizar uma variável
+        contínua joga fora informação e exige amostras maiores para detectar o mesmo
+        efeito.<sup><a class="nota-ref" href="#nota-5-1" aria-label="Nota 1">1</a></sup>
+      </p>
+
+      <aside class="nota" id="nota-5-1">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 1.</span> Os tipos de variável foram tratados na aula 6
+            de Metodologia Científica I. O capítulo 4 de <em>Delineando a pesquisa clínica</em>,
+            de Hulley e colaboradores, organiza esta aula: escalas, precisão, acurácia, validade e
+            estratégias para melhorar cada uma.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-5-2">
+      <h2 id="sec-5-2"><span class="num-sec">5.2</span> Precisão e acurácia</h2>
+
+      <p>
+        <strong>Precisão</strong> é a reprodutibilidade: medidas repetidas do mesmo objeto dão
+        valores próximos entre si. Ela é prejudicada pelo <strong>erro aleatório</strong>, que vem
+        de três fontes: quem mede (posição do manguito, leitura do ponteiro), quem é medido (a
+        pressão varia de minuto a minuto) e o instrumento (folgas, ruído eletrônico).
+      </p>
+
+      <p>
+        <strong>Acurácia</strong> é a proximidade entre a medida e o valor verdadeiro. Ela é
+        prejudicada pelo <strong>erro sistemático</strong>, o viés, que desloca todas as medidas
+        para o mesmo lado: um aparelho descalibrado, um avaliador que arredonda sempre para cima,
+        um participante que relata menos álcool do que bebe. Uma medida pode ser precisa e pouco
+        acurada, e o contrário também.
+      </p>
+
+      <figure class="figura" id="fig-5-1">
+        <div data-widget="alvo-afericao" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 5.1</span>
+          Trinta registros da pressão sistólica de um mesmo paciente, cujo valor verdadeiro é 120
+          mmHg (linha tracejada). Os controles mudam o erro sistemático, o erro aleatório e quantas
+          leituras são promediadas em cada registro; a linha vertical em destaque marca a média dos
+          registros.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Comece por “Preciso, sem acurácia”: os pontos ficam juntos, longe da linha verdadeira.
+        Troque para a média de 3 leituras: os pontos se aproximam uns dos outros, mas a média
+        continua perto de 8 mmHg acima do valor verdadeiro. Repetir a medida melhora a precisão, não a acurácia; para o viés,
+        o remédio é calibrar o aparelho.
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-5-3">
+      <h2 id="sec-5-3"><span class="num-sec">5.3</span> Reprodutibilidade: como medir a precisão</h2>
+
+      <p>
+        Para variáveis numéricas, a precisão se expressa pelo desvio-padrão de medidas repetidas
+        do mesmo objeto ou pelo <strong>coeficiente de variação</strong>, o desvio-padrão
+        dividido pela média, em porcentagem. Ele permite comparar a precisão de medidas em
+        escalas diferentes. A reprodutibilidade pode ser avaliada entre medidas do mesmo
+        observador (intraobservador) ou de observadores diferentes (interobservador).
+      </p>
+
+      <p>
+        Para variáveis categóricas, a primeira ideia é a concordância observada: em quantos casos
+        os observadores deram a mesma resposta. Mas parte dessa concordância aconteceria por
+        acaso. O <strong>kappa</strong> de Cohen desconta a concordância esperada pelo acaso:
+      </p>
+
+      <div class="formula">$$\kappa = \frac{p_o - p_e}{1 - p_e}$$</div>
+
+      <p>
+        em que <em>p</em><sub>o</sub> é a concordância observada e <em>p</em><sub>e</sub>, a
+        esperada se cada observador marcasse ao acaso, mantendo a sua proporção de positivos.
+        Kappa igual a 1 é concordância perfeita; 0, nada além do acaso.
+      </p>
+
+      <figure class="figura" id="fig-5-2">
+        <div data-widget="concordancia-kappa" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 5.2</span>
+          Dois observadores classificam as mesmas 100 radiografias como com ou sem pneumonia. Os
+          controles mudam a proporção de positivos e a concordância observada; a tabela destaca as
+          células de concordância, e o painel mostra a concordância esperada pelo acaso e o kappa.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Com 90% de concordância e metade de positivos, o kappa é 0,80. Mantenha os 90% e baixe os
+        positivos para 10%: o acaso já explicaria 82% de concordância, e o kappa cai para 0,44.
+        Com uma condição rara, concordar nos negativos é fácil; o kappa mostra quanto os
+        observadores concordam quando a decisão é difícil.
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-5-4">
+      <h2 id="sec-5-4"><span class="num-sec">5.4</span> Validade</h2>
+
+      <p>
+        Quando existe um <strong>padrão-ouro</strong>, a acurácia de um teste se mede contra ele:
+        sensibilidade, especificidade e valores preditivos, vistos na aula 11 de Metodologia
+        Científica I. Muitas vezes não existe padrão-ouro, como na qualidade de vida, na dor ou na
+        depressão. Aí se fala em <strong>validade</strong> do instrumento, avaliada por várias
+        evidências complementares.
+      </p>
+
+      <dl class="definicoes">
+        <dt>Validade de conteúdo</dt>
+        <dd>O instrumento cobre todos os aspectos do que se quer medir, segundo especialistas e a literatura.</dd>
+        <dt>Validade de construto</dt>
+        <dd>As medidas se comportam como a teoria prevê: uma escala de depressão se correlaciona com outras escalas de depressão e distingue grupos que deveriam diferir.</dd>
+        <dt>Validade de critério</dt>
+        <dd>As medidas concordam com um critério externo, no mesmo momento (concorrente) ou no futuro (preditiva).</dd>
+      </dl>
+
+      <p>
+        Antes de criar um questionário, procure um instrumento já validado na língua e na
+        população do estudo. Traduzir um instrumento não basta: a adaptação transcultural e a
+        nova validação fazem parte do trabalho.
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-5-5">
+      <h2 id="sec-5-5"><span class="num-sec">5.5</span> Estratégias para medir melhor</h2>
+
+      <p>
+        As estratégias se planejam no protocolo e se descrevem num manual de operações, para que
+        todos meçam do mesmo jeito do primeiro ao último participante. Algumas melhoram as duas
+        qualidades; outras, só uma delas.
+      </p>
+
+      <div class="tabela-wrap">
+        <table class="tabela tabela--estrategias">
+          <caption>Estratégias de aferição e o que cada uma melhora. Adaptado da lógica do capítulo 4 de Hulley e colaboradores.</caption>
+          <thead>
+            <tr><th>Estratégia</th><th>Precisão</th><th>Acurácia</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Padronizar o método (posição, repouso, manguito adequado)</th><td>sim</td><td>sim</td></tr>
+            <tr><th scope="row">Treinar e certificar quem mede</th><td>sim</td><td>sim</td></tr>
+            <tr><th scope="row">Usar instrumento validado e automatizar a leitura</th><td>sim</td><td>sim</td></tr>
+            <tr><th scope="row">Repetir a medida e usar a média</th><td>sim</td><td>não</td></tr>
+            <tr><th scope="row">Calibrar o instrumento contra um padrão</th><td>não</td><td>sim</td></tr>
+            <tr><th scope="row">Cegar quem mede para o grupo do participante</th><td>não</td><td>sim</td></tr>
+            <tr><th scope="row">Medir sem que o participante altere o comportamento</th><td>não</td><td>sim</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="erros-comuns" aria-labelledby="titulo-erros">
+      <h2 id="titulo-erros">Erros comuns</h2>
+      <ol>
+        <li>
+          <strong>“Preciso e acurado são sinônimos.”</strong> Um aparelho pode repetir o mesmo
+          número errado com perfeição. Precisão é repetir; acurácia é acertar.
+        </li>
+        <li>
+          <strong>“Repetir a medida corrige um aparelho descalibrado.”</strong> A média de várias
+          leituras viesadas continua viesada. Viés se corrige com calibração.
+        </li>
+        <li>
+          <strong>“Concordância de 90% é sempre ótima.”</strong> Com uma condição rara, boa parte
+          dela é acaso. Olhe o kappa.
+        </li>
+        <li>
+          <strong>“Dicotomizar simplifica sem custo.”</strong> Transformar pressão em
+          “alta ou normal” descarta informação e reduz o poder do estudo.
+        </li>
+        <li>
+          <strong>“Traduzir um questionário é o mesmo que validá-lo.”</strong> A adaptação
+          transcultural precisa de nova evidência de validade na população em que será usado.
+        </li>
+      </ol>
+    </section>
+
+    <section class="quiz" data-quiz="mc2-aula-05" aria-label="Verifique seu entendimento">
+      <noscript><p class="widget-erro">O quiz precisa de JavaScript.</p></noscript>
+    </section>
+
+    <section class="livro" data-livro="mc2-aula-05" aria-label="Aprofunde no livro">
+      <noscript><p class="widget-erro">As remissões ao livro precisam de JavaScript.</p></noscript>
+    </section>
+
+    <section class="bibliografia" data-bibliografia-aula aria-label="Bibliografia básica">
+      <noscript><p class="widget-erro">A bibliografia desta aula é montada a partir do cronograma.</p></noscript>
+    </section>
+
+    <div data-nav-aula></div>
+    <div class="conclusao" data-conclusao></div>
+
+  </main>
+
+  <footer class="rodape"></footer>
+
+  <script type="module" src="../../assets/js/core/nav.js"></script>
+</body>
+</html>

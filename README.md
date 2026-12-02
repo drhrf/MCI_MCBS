@@ -35,6 +35,15 @@ flashcards e histórico salvo no navegador), o glossário de 88 termos e o trein
 de 30 questões dissertativas para a AV 3. O cronograma completo, as regras de
 aprovação e o simulador de notas funcionam.
 
+**Metodologia Científica II** (2º período) está em `mc2/`, com capa, cronograma
+e nove aulas, uma para cada item da ementa: estatística descritiva com
+interpretação de gráficos e tabelas, análise crítica de artigo, pergunta de
+pesquisa, escolha dos sujeitos, aferições, ensaio clínico randomizado, testes
+de hipóteses com poder e intervalo de confiança, comparação de dois grupos e
+sistemas terminológicos. A bibliografia é a da ementa (Dawson e Trapp, Hulley e
+colaboradores, Dalgaard). As datas, o semestre e as avaliações de MC II ainda
+estão **[A CONFIRMAR]**: as aulas aparecem com “data a definir”.
+
 ## Como abrir localmente
 
 Na raiz do repositório:
@@ -55,8 +64,12 @@ só baixa o webR quando o estudante pede; até lá, a página é leve.
 
 ```
 /
-├── index.html                  # capa e sumário
+├── index.html                  # capa e sumário (Metodologia Científica I)
 ├── cronograma.html             # calendário, regras e simulador
+├── mc2/                        # Metodologia Científica II
+│   ├── index.html              # capa, sumário e bibliografia
+│   ├── cronograma.html         # aulas e bibliografia (datas a definir)
+│   └── aulas/aula-01…09.html   # as nove aulas da ementa
 ├── aulas/
 │   ├── aula-01.html            # conhecimento e método
 │   ├── aula-02.html            # ética em pesquisa
@@ -88,15 +101,18 @@ só baixa o webR quando o estudante pede; até lá, a página é leve.
 │   ├── js/core/phacking.js     # dados e teste t do simulador de p-hacking
 │   ├── js/core/indicadores.js  # taxas de saúde (mortalidade infantil)
 │   ├── js/core/banco.js        # banco da Aula 14: ids, sorteio, prova, histórico
+│   ├── js/core/inferencia.js   # t, qui-quadrado, testes, poder e kappa (MC II)
+│   ├── js/core/disciplinas.js  # títulos, capas e dados de cada disciplina
 │   ├── js/widgets/             # um arquivo por widget + helpers internos
 │   ├── fonts/                  # Source Serif 4 (woff2) + OFL
 │   └── img/favicon.svg
 ├── data/
 │   ├── cronograma.json         # datas, aulas, avaliações, bibliografia
+│   ├── mc2/cronograma.json     # aulas e bibliografia de Metodologia Científica II
 │   ├── livro.json              # aula → seções do MCBS
 │   ├── glossario.json          # 88 termos da revisão
 │   ├── dissertativas.json      # 30 questões dissertativas de treino (Aula 14)
-│   └── quizzes/                # 13 quizzes (Aulas 1 a 13)
+│   └── quizzes/                # 13 quizzes de MC I e 9 de MC II (mc2-aula-XX)
 ├── tools/
 │   ├── check_links.py          # confere as âncoras do livro ao vivo
 │   ├── check_links_externos.py # confere normas, sistemas do SUS, bases e CDNs
@@ -106,7 +122,8 @@ só baixa o webR quando o estudante pede; até lá, a página é leve.
 │   ├── conferir_valores_fase2.mjs # conferência das Aulas 6 a 10
 │   ├── conferir_valores_fase3.mjs # conferência das Aulas 11 e 13
 │   ├── conferir_valores_fase4.mjs # p-hacking e taxa de mortalidade infantil
-│   └── conferir_valores_fase5.mjs # banco, dissertativas, glossário, mapa e cronograma
+│   ├── conferir_valores_fase5.mjs # banco, dissertativas, glossário, mapa e cronograma
+│   └── conferir_valores_mc2.mjs # Metodologia Científica II (números × R)
 ├── tests/valores_esperados.md
 ├── DESIGN.md
 ├── LICENSE
@@ -137,6 +154,21 @@ aprovação aparecem em `regras` e a bibliografia em `bibliografia`.
 O simulador de notas usa as regras de 2026.1 codificadas em
 `assets/js/widgets/simulador-notas.js`. Se as regras mudarem, atualize o JSON,
 o widget e `tests/valores_esperados.md`.
+
+### Metodologia Científica II
+
+As páginas ficam em `mc2/` e usam os mesmos CSS, JavaScript e figuras de MC I.
+O `<body>` de cada página leva `data-disciplina="mc2"`; com isso, o masthead,
+o rodapé e o Sumário passam a mostrar a disciplina certa, e o cronograma é lido
+de `data/mc2/cronograma.json`. As aulas usam ids `mc2-aula-01` a
+`mc2-aula-09`: os quizzes estão em `data/quizzes/mc2-aula-XX.json` e as
+remissões ao livro, nas chaves `mc2-aula-XX` de `data/livro.json`.
+
+Quando o calendário de MC II sair, preencha `semestre` e o campo `data`
+(`AAAA-MM-DD`) de cada aula em `data/mc2/cronograma.json`; sem `data`, a aula
+aparece como “a definir” e a lista segue o número da aula. Avaliações podem
+entrar como em MC I (`tipo: "avaliacao"`), e a capa de MC II passa a mostrá-las
+se receber um bloco `data-resumo-avaliacoes`.
 
 ### Aulas
 
@@ -285,9 +317,25 @@ Widgets por aula:
 | 14 | `mapa-conceitual.js` (14.1), `banco-questoes.js` (14.2), `glossario.js` (14.3), `treino-dissertativo.js` (14.4) |
 | cronograma | `simulador-notas.js` |
 
-Os arquivos `_comum.js`, `_populacao.js` e `_dados-fase2.js` são helpers
-internos, não widgets. `_populacao.js` e `_dados-fase2.js` são puros (sem DOM)
-e podem ser importados pelo Node nos testes. As fórmulas descritivas ficam em
+Metodologia Científica II (`mc2/aulas/`):
+
+| Aula | Arquivos (novos em negrito) |
+|---|---|
+| 1 | **`tabela-um.js`** (1.1), `assimetria.js` (1.2), `escolha-do-grafico.js` (1.3), `mesmos-dados-graficos.js` (1.4), `graficos-enganosos.js` (1.5) |
+| 2 | `galeria-vieses.js` (2.1), `phacking.js` (2.2), **`leitura-critica.js`** (2.3) |
+| 3 | **`criterios-finer.js`** (3.1), `construtor-pico.js` (3.2), `da-pergunta-ao-desenho.js` (3.3) |
+| 4 | **`funil-recrutamento.js`** (4.1), `populacao-virtual.js` (4.2) |
+| 5 | **`alvo-afericao.js`** (5.1), **`concordancia-kappa.js`** (5.2) |
+| 6 | **`randomizacao.js`** (6.1), **`itt-protocolo.js`** (6.2) |
+| 7 | **`poder-estatistico.js`** (7.1), **`cobertura-ic.js`** (7.2) |
+| 8 | **`comparar-medias.js`** (8.1), **`comparar-proporcoes.js`** (8.2), `console-r.js` com `data-exercicios="mc2-dois-grupos"` (8.3) |
+| 9 | `busca-booleana.js` (9.1), **`terminologias.js`** (9.2) |
+
+Os arquivos `_comum.js`, `_populacao.js`, `_dados-fase2.js`, `_dados-mc2.js` e
+`_pergunta.js` são helpers internos, não widgets. `_populacao.js`,
+`_dados-fase2.js` e `_dados-mc2.js` são puros (sem DOM) e podem ser importados
+pelo Node nos testes; `_pergunta.js` monta as perguntas com correção usadas
+dentro das figuras de MC II. As fórmulas descritivas ficam em
 `core/estatistica.js` e as de probabilidade em `core/probabilidade.js`, também
 sem DOM. O `console-r.js` importa o webR dinamicamente; nenhum outro widget
 depende dele.
@@ -335,6 +383,7 @@ node tools/conferir_valores_fase2.mjs
 node tools/conferir_valores_fase3.mjs
 node tools/conferir_valores_fase4.mjs
 node tools/conferir_valores_fase5.mjs
+node tools/conferir_valores_mc2.mjs
 
 # Auditoria em navegador real (Node 22+ e Google Chrome; precisa de internet)
 node tools/auditoria_navegador.mjs
@@ -347,7 +396,8 @@ falha. Termina com erro só em “desviado” e “falha”.
 
 A `auditoria_navegador.mjs` não instala nada: sobe um servidor estático próprio,
 abre o Chrome sem janela e fala com ele pelo protocolo de depuração. Ela abre
-capa, cronograma e as 14 aulas em 1440 px e 360 px, nos modos claro e escuro
+capa, cronograma e aulas das duas disciplinas (16 páginas de MC I e 11 de
+MC II) em 1440 px e 360 px, nos modos claro e escuro
 (uma das configurações com movimento reduzido), carrega todas as figuras e
 confere console, rede, rolagem horizontal, um h1, IDs únicos, nomes acessíveis,
 referências ARIA, figuras com erro, animações com movimento reduzido e ausência
@@ -358,10 +408,12 @@ o índice “Nesta aula” na margem a 1440 px e dentro do Sumário no celular. 
 roda cenários de teclado (link “pular”, Sumário, Escape e o índice marcando a
 seção em leitura), do banco (simulado, refazer erradas,
 histórico após recarregar, prova com questões em branco, flashcards e apagar
-histórico) e do treino dissertativo. Opções úteis: `--rapido` (duas
-configurações), `--paginas aula-14,capa`, `--so-cenarios`, `--capturas pasta`
-e `--webr`, que inclui os cinco exercícios do console R da Aula 13 (baixa
-dezenas de MB). O Chrome é procurado nos locais comuns; para outro caminho, use
+histórico), do treino dissertativo e uma interação em cada figura nova de
+MC II (lista de checagem, FINER, kappa, poder, cobertura dos intervalos, duas
+proporções e terminologias). Opções úteis: `--rapido` (duas configurações),
+`--paginas aula-14,mc2-aula-07`, `--so-cenarios`, `--capturas pasta` e
+`--webr`, que inclui os consoles R da Aula 13 de MC I (cinco exercícios) e da
+Aula 8 de MC II (seis exercícios), baixando dezenas de MB. O Chrome é procurado nos locais comuns; para outro caminho, use
 `CHROME=/caminho node tools/auditoria_navegador.mjs`.
 
 O que continua manual antes de publicar:
@@ -411,6 +463,15 @@ repositório só muda o endereço do site.
   glossário tem 88 termos em `data/glossario.json`; o treino dissertativo tem
   30 questões em `data/dissertativas.json`, escritas para o site e ainda à
   espera da revisão do professor (as da Aula 5, também da Profa. Raphaela).
+- **Metodologia Científica II** (02/12/2026, a pedido do professor): nove aulas
+  em `mc2/`, uma por item da ementa, com 13 figuras novas e 10 reaproveitadas de
+  MC I, quizzes de seis questões e remissões ao MCBS. Os números das aulas foram
+  recalculados com `assets/js/core/inferencia.js` e conferidos no R
+  (`tools/conferir_valores_mc2.mjs`); os códigos da Aula 9 (MeSH, CID-10,
+  CID-11, SNOMED CT e LOINC) foram conferidos nas fontes oficiais. Pendências:
+  semestre, datas, período e avaliações **[A CONFIRMAR]**; revisão do conteúdo
+  pelo professor; ano e cidade da edição brasileira do Dawson e Trapp, que a
+  referência deixa em branco por não terem sido confirmados.
 - **Paleta e telas** (01/12/2026, a pedido do professor): a interface passou
   do papel creme com vermelho-óxido para cinzas frios com azul-petróleo, e o
   botão da ação principal ficou cheio. Dentro das figuras, o destaque continua

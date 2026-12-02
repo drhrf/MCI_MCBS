@@ -68,6 +68,7 @@ CABECALHOS = {
 def arquivos_do_site() -> list[Path]:
     lista = [RAIZ / "index.html", RAIZ / "cronograma.html"]
     lista += sorted((RAIZ / "aulas").glob("*.html"))
+    lista += sorted((RAIZ / "mc2").rglob("*.html"))
     lista += sorted((RAIZ / "assets" / "js").rglob("*.js"))
     lista += sorted((RAIZ / "data").rglob("*.json"))
     return [p for p in lista if p.is_file()]

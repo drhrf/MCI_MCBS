@@ -1,0 +1,62 @@
+{
+  "aula": 3,
+  "disciplina": "mc2",
+  "titulo": "Verifique seu entendimento",
+  "introducao": "Seis situações sobre perguntas, hipóteses e desenhos. Cada alternativa traz uma explicação; o resultado não vale nota.",
+  "questoes": [
+    {
+      "enunciado": "Qual destas formulações é uma pergunta de pesquisa, e não apenas um tema?",
+      "alternativas": [
+        { "texto": "Em gestantes atendidas no pré-natal do SUS, a suplementação de ferro desde a 12ª semana, comparada à suplementação desde a 20ª, reduz a anemia no terceiro trimestre?", "correta": true, "explicacao": "Diz quem (gestantes do pré-natal do SUS), o quê (ferro desde a 12ª semana), comparado a quê (desde a 20ª) e qual desfecho (anemia no terceiro trimestre)." },
+        { "texto": "Anemia na gestação.", "correta": false, "explicacao": "É um tema: delimita a área, mas não diz o que se quer saber." },
+        { "texto": "A importância do ferro para a saúde da mulher.", "correta": false, "explicacao": "É um assunto amplo, sem população, comparação ou desfecho definidos." },
+        { "texto": "Estudar tudo o que se sabe sobre suplementação na gravidez.", "correta": false, "explicacao": "Descreve uma revisão sem foco, não uma pergunta que um estudo possa responder." }
+      ]
+    },
+    {
+      "enunciado": "Na pergunta “Em idosos com insuficiência cardíaca, um programa de telemonitoramento, comparado ao acompanhamento ambulatorial usual, reduz as internações em 12 meses?”, qual é o C do PICO?",
+      "alternativas": [
+        { "texto": "O acompanhamento ambulatorial usual.", "correta": true, "explicacao": "A comparação é o que o grupo controle recebe; aqui, o cuidado habitual." },
+        { "texto": "O programa de telemonitoramento.", "correta": false, "explicacao": "Essa é a intervenção, o I do PICO." },
+        { "texto": "As internações em 12 meses.", "correta": false, "explicacao": "Esse é o desfecho, o O do PICO." },
+        { "texto": "Os idosos com insuficiência cardíaca.", "correta": false, "explicacao": "Essa é a população, o P do PICO." }
+      ]
+    },
+    {
+      "enunciado": "Para detectar o efeito esperado, um estudo precisaria de 4.000 participantes; o serviço atende 300 pacientes elegíveis por ano e o prazo é de um ano. Qual critério FINER está comprometido?",
+      "alternativas": [
+        { "texto": "Factível", "correta": true, "explicacao": "Não há participantes suficientes no prazo. Saídas possíveis: estudo multicêntrico, desfecho mais frequente ou estudo-piloto." },
+        { "texto": "Ética", "correta": false, "explicacao": "Nada indica risco inaceitável; o problema é de recursos." },
+        { "texto": "Nova", "correta": false, "explicacao": "A novidade da pergunta não está em discussão." },
+        { "texto": "Relevante", "correta": false, "explicacao": "A pergunta pode ser muito relevante e ainda assim não caber no serviço e no prazo." }
+      ]
+    },
+    {
+      "enunciado": "Qual destas é a melhor hipótese de pesquisa para um ensaio sobre lembretes por mensagem e adesão ao anti-hipertensivo?",
+      "alternativas": [
+        { "texto": "Adultos hipertensos que recebem lembretes semanais terão maior proporção de adesão adequada aos seis meses do que os que recebem o cuidado usual.", "correta": true, "explicacao": "É específica: diz a população, a intervenção, a comparação, o desfecho e o momento da medida." },
+        { "texto": "Lembretes podem ter algum efeito na saúde dos pacientes.", "correta": false, "explicacao": "Vaga demais: não diz qual efeito, em quem, nem como seria medido." },
+        { "texto": "Vamos verificar o que acontece com os pacientes que recebem mensagens.", "correta": false, "explicacao": "É um objetivo exploratório, não uma hipótese que se possa testar." },
+        { "texto": "Os lembretes vão funcionar, porque a tecnologia sempre melhora a adesão.", "correta": false, "explicacao": "Afirma o resultado com base numa crença geral; uma hipótese precisa ser testável e pode ser refutada." }
+      ]
+    },
+    {
+      "enunciado": "Pesquisadores querem saber se a exposição ocupacional a agrotóxicos aumenta o risco de um tipo raro de linfoma. Qual desenho responde melhor?",
+      "alternativas": [
+        { "texto": "Caso-controle: comparar a exposição passada de pessoas com o linfoma e de pessoas sem ele.", "correta": true, "explicacao": "A exposição não pode ser sorteada (seria antiético) e o desfecho é raro; o caso-controle parte dos casos e é eficiente nessa situação." },
+        { "texto": "Ensaio randomizado expondo trabalhadores a agrotóxicos.", "correta": false, "explicacao": "Expor pessoas a um possível dano é antiético." },
+        { "texto": "Coorte de 500 trabalhadores acompanhados por dois anos.", "correta": false, "explicacao": "Com um desfecho raro, quase nenhum caso apareceria nesse tamanho e nesse tempo." },
+        { "texto": "Estudo transversal sobre a prevalência do linfoma.", "correta": false, "explicacao": "A prevalência não responde se a exposição aumenta o risco, e o desfecho raro gera poucos casos." }
+      ]
+    },
+    {
+      "enunciado": "Depois de analisar os dados, um grupo encontra efeito apenas em mulheres e reescreve a introdução como se essa sempre tivesse sido a hipótese. Como se chama essa prática?",
+      "alternativas": [
+        { "texto": "HARKing: formular a hipótese depois de conhecer os resultados.", "correta": true, "explicacao": "Apresentar como prévia uma hipótese criada depois dos dados engana o leitor sobre o grau de confirmação. O registro prévio do protocolo protege contra isso." },
+        { "texto": "Análise por intenção de tratar.", "correta": false, "explicacao": "A intenção de tratar é uma forma de analisar ensaios; não tem relação com reescrever hipóteses." },
+        { "texto": "Estratificação.", "correta": false, "explicacao": "Estratificar é planejar ou analisar por subgrupos; o problema aqui é esconder que o subgrupo foi escolhido depois." },
+        { "texto": "Revisão por pares.", "correta": false, "explicacao": "A revisão por pares avalia o manuscrito; ela nem sempre detecta essa prática." }
+      ]
+    }
+  ]
+}

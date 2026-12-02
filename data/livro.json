@@ -781,5 +781,352 @@
       "titulo": "13.2 Glossário de termos",
       "porque": "Reúne as definições curtas de todos os termos usados no semestre."
     }
+  ],
+  "mc2-aula-01": [
+    {
+      "capitulo": 5,
+      "arquivo": "bioestatística-descritiva.html",
+      "ancora": "média-desvio-padrão-em-dados-assimétricos",
+      "titulo": "5.3.3.2 Média ± desvio padrão em dados assimétricos",
+      "porque": "Explica por que média ± DP descreve mal variáveis de cauda longa."
+    },
+    {
+      "capitulo": 5,
+      "arquivo": "bioestatística-descritiva.html",
+      "ancora": "desvio-padrão-não-é-erro-padrão",
+      "titulo": "5.3.3.3 Desvio padrão não é erro padrão",
+      "porque": "Separa a variação entre pessoas da incerteza da média."
+    },
+    {
+      "capitulo": 5,
+      "arquivo": "bioestatística-descritiva.html",
+      "ancora": "representações-gráficas",
+      "titulo": "5.5 Representações gráficas",
+      "porque": "Histogramas, boxplots e gráficos de dispersão, e o que cada um revela."
+    },
+    {
+      "capitulo": 5,
+      "arquivo": "bioestatística-descritiva.html",
+      "ancora": "como-relatar-estatísticas-descritivas",
+      "titulo": "5.6 Como relatar estatísticas descritivas",
+      "porque": "Como escolher e escrever o resumo de cada variável numa tabela."
+    },
+    {
+      "capitulo": 8,
+      "arquivo": "uso-de-softwares-estatísticos.html",
+      "ancora": "mostrar-os-dados",
+      "titulo": "8.4.3 Mostrar os dados",
+      "porque": "Defende gráficos que exibem as observações, e não só as médias."
+    }
+  ],
+  "mc2-aula-02": [
+    {
+      "capitulo": 9,
+      "arquivo": "comunicação-científica.html",
+      "ancora": "a-estrutura-imrad",
+      "titulo": "9.1.1 A estrutura IMRaD",
+      "porque": "Onde cada informação aparece num artigo e o que esperar de cada seção."
+    },
+    {
+      "capitulo": 9,
+      "arquivo": "comunicação-científica.html",
+      "ancora": "métodos",
+      "titulo": "9.1.4 Métodos",
+      "porque": "O que a seção de métodos precisa trazer para o estudo ser avaliado."
+    },
+    {
+      "capitulo": 4,
+      "arquivo": "desenhos-de-pesquisa.html",
+      "ancora": "validade-erro-aleatório-viés-e-confusão",
+      "titulo": "4.3 Validade: erro aleatório, viés e confusão",
+      "porque": "As três ameaças que a leitura crítica procura em cada estudo."
+    },
+    {
+      "capitulo": 6,
+      "arquivo": "bioestatística-inferencial.html",
+      "ancora": "o-que-o-valor-p-não-é",
+      "titulo": "6.5.3 O que o valor p não é",
+      "porque": "Evita as leituras equivocadas do valor p, comuns nos resumos."
+    },
+    {
+      "capitulo": 9,
+      "arquivo": "comunicação-científica.html",
+      "ancora": "periódicos-predatórios",
+      "titulo": "9.4.2 Periódicos predatórios",
+      "porque": "Ajuda a avaliar onde o artigo foi publicado."
+    },
+    {
+      "capitulo": 13,
+      "arquivo": "recursos-adicionais.html",
+      "ancora": "diretrizes-registros-e-integridade",
+      "titulo": "13.4.3 Diretrizes, registros e integridade",
+      "porque": "Reúne as diretrizes de relato e os registros de ensaios citados na aula."
+    }
+  ],
+  "mc2-aula-03": [
+    {
+      "capitulo": 3,
+      "arquivo": "formulação-de-problemas-e-hipóteses.html",
+      "ancora": "do-tema-ao-problema-e-à-pergunta",
+      "titulo": "3.1.1 Do tema ao problema e à pergunta",
+      "porque": "O caminho do assunto amplo até a pergunta respondível."
+    },
+    {
+      "capitulo": 3,
+      "arquivo": "formulação-de-problemas-e-hipóteses.html",
+      "ancora": "critérios-para-uma-boa-pergunta-finer",
+      "titulo": "3.1.3 Critérios para uma boa pergunta: FINER",
+      "porque": "Os cinco critérios usados na figura 3.1."
+    },
+    {
+      "capitulo": 3,
+      "arquivo": "formulação-de-problemas-e-hipóteses.html",
+      "ancora": "estruturando-a-pergunta",
+      "titulo": "3.1.4 Estruturando a pergunta",
+      "porque": "Estruturas como PICO para tornar a pergunta precisa."
+    },
+    {
+      "capitulo": 3,
+      "arquivo": "formulação-de-problemas-e-hipóteses.html",
+      "ancora": "hipótese-de-pesquisa-e-hipótese-estatística",
+      "titulo": "3.4.1 Hipótese de pesquisa e hipótese estatística",
+      "porque": "Da hipótese escrita em palavras às hipóteses nula e alternativa."
+    },
+    {
+      "capitulo": 3,
+      "arquivo": "formulação-de-problemas-e-hipóteses.html",
+      "ancora": "harking-e-registro-prévio",
+      "titulo": "3.4.4 HARKing e registro prévio",
+      "porque": "Por que a hipótese precisa ser escrita antes de olhar os dados."
+    },
+    {
+      "capitulo": 4,
+      "arquivo": "desenhos-de-pesquisa.html",
+      "ancora": "a-pergunta-de-pesquisa",
+      "titulo": "4.1.1 A pergunta de pesquisa",
+      "porque": "Como a pergunta leva à escolha do desenho do estudo."
+    }
+  ],
+  "mc2-aula-04": [
+    {
+      "capitulo": 6,
+      "arquivo": "bioestatística-inferencial.html",
+      "ancora": "população-amostra-e-variabilidade-amostral",
+      "titulo": "6.1 População, amostra e variabilidade amostral",
+      "porque": "Retoma a relação entre população, amostra e estimativa."
+    },
+    {
+      "capitulo": 4,
+      "arquivo": "desenhos-de-pesquisa.html",
+      "ancora": "viés",
+      "titulo": "4.3.2 Viés",
+      "porque": "Viés de seleção e outras distorções que nascem da escolha dos participantes."
+    },
+    {
+      "capitulo": 11,
+      "arquivo": "aplicações-práticas-e-estudos-de-caso.html",
+      "ancora": "tamanho-amostral-em-ensaios-clínicos",
+      "titulo": "11.4.4 Tamanho amostral em ensaios clínicos",
+      "porque": "Liga o recrutamento ao tamanho de amostra planejado."
+    }
+  ],
+  "mc2-aula-05": [
+    {
+      "capitulo": 5,
+      "arquivo": "bioestatística-descritiva.html",
+      "ancora": "desc-tipos",
+      "titulo": "5.1 Tipos de variáveis e escalas de medida",
+      "porque": "As escalas de medida discutidas no início da aula."
+    },
+    {
+      "capitulo": 4,
+      "arquivo": "desenhos-de-pesquisa.html",
+      "ancora": "erro-aleatório",
+      "titulo": "4.3.1 Erro aleatório",
+      "porque": "A face da precisão: variação que se compensa com repetição."
+    },
+    {
+      "capitulo": 4,
+      "arquivo": "desenhos-de-pesquisa.html",
+      "ancora": "viés",
+      "titulo": "4.3.2 Viés",
+      "porque": "A face da acurácia: erro sistemático que a repetição não corrige."
+    },
+    {
+      "capitulo": 5,
+      "arquivo": "bioestatística-descritiva.html",
+      "ancora": "coeficiente-de-variação",
+      "titulo": "5.3.3.4 Coeficiente de variação",
+      "porque": "Medida usada para expressar a precisão de medidas repetidas."
+    },
+    {
+      "capitulo": 11,
+      "arquivo": "aplicações-práticas-e-estudos-de-caso.html",
+      "ancora": "acurácia-de-testes-diagnósticos",
+      "titulo": "11.1.3 Acurácia de testes diagnósticos",
+      "porque": "Sensibilidade e especificidade como validade de um teste."
+    }
+  ],
+  "mc2-aula-06": [
+    {
+      "capitulo": 4,
+      "arquivo": "desenhos-de-pesquisa.html",
+      "ancora": "por-que-randomizar",
+      "titulo": "4.5.1.1 Por que randomizar",
+      "porque": "O argumento central da figura 6.1."
+    },
+    {
+      "capitulo": 4,
+      "arquivo": "desenhos-de-pesquisa.html",
+      "ancora": "como-randomizar",
+      "titulo": "4.5.1.2 Como randomizar",
+      "porque": "Randomização simples, em blocos e estratificada."
+    },
+    {
+      "capitulo": 4,
+      "arquivo": "desenhos-de-pesquisa.html",
+      "ancora": "ocultação-da-alocação",
+      "titulo": "4.5.1.3 Ocultação da alocação",
+      "porque": "Por que quem recruta não pode saber o próximo grupo."
+    },
+    {
+      "capitulo": 4,
+      "arquivo": "desenhos-de-pesquisa.html",
+      "ancora": "análise-por-intenção-de-tratar",
+      "titulo": "4.5.1.4 Análise por intenção de tratar",
+      "porque": "A análise discutida na figura 6.2."
+    },
+    {
+      "capitulo": 4,
+      "arquivo": "desenhos-de-pesquisa.html",
+      "ancora": "estudos-duplo-cegos",
+      "titulo": "4.5.2 Estudos duplo-cegos",
+      "porque": "Cegamento de participantes, equipe e avaliadores."
+    }
+  ],
+  "mc2-aula-07": [
+    {
+      "capitulo": 6,
+      "arquivo": "bioestatística-inferencial.html",
+      "ancora": "a-lógica-do-teste",
+      "titulo": "6.5.1 A lógica do teste",
+      "porque": "Hipótese nula, estatística de teste e valor p."
+    },
+    {
+      "capitulo": 6,
+      "arquivo": "bioestatística-inferencial.html",
+      "ancora": "erros-nível-de-significância-e-poder",
+      "titulo": "6.5.2 Erros, nível de significância e poder",
+      "porque": "Erros tipo I e II e poder, como na figura 7.1."
+    },
+    {
+      "capitulo": 6,
+      "arquivo": "bioestatística-inferencial.html",
+      "ancora": "o-que-o-valor-p-não-é",
+      "titulo": "6.5.3 O que o valor p não é",
+      "porque": "As interpretações erradas mais comuns do valor p."
+    },
+    {
+      "capitulo": 6,
+      "arquivo": "bioestatística-inferencial.html",
+      "ancora": "intervalo-de-confiança-para-a-média",
+      "titulo": "6.4.2 Intervalo de confiança para a média",
+      "porque": "A fórmula usada na figura 7.2."
+    },
+    {
+      "capitulo": 6,
+      "arquivo": "bioestatística-inferencial.html",
+      "ancora": "como-interpretar-e-como-não-interpretar-um-intervalo-de-confiança",
+      "titulo": "6.4.3 Como interpretar (e como não interpretar) um intervalo de confiança",
+      "porque": "O que os 95% querem dizer e o que não querem."
+    },
+    {
+      "capitulo": 3,
+      "arquivo": "formulação-de-problemas-e-hipóteses.html",
+      "ancora": "estimação-ou-teste",
+      "titulo": "3.4.3 Estimação ou teste?",
+      "porque": "Quando responder com um intervalo em vez de um teste."
+    }
+  ],
+  "mc2-aula-08": [
+    {
+      "capitulo": 6,
+      "arquivo": "bioestatística-inferencial.html",
+      "ancora": "teste-t-para-duas-amostras-independentes",
+      "titulo": "6.5.4.2 Teste t para duas amostras independentes",
+      "porque": "O teste da figura 8.1."
+    },
+    {
+      "capitulo": 6,
+      "arquivo": "bioestatística-inferencial.html",
+      "ancora": "teste-t-para-uma-amostra-e-para-amostras-pareadas",
+      "titulo": "6.5.4.1 Teste t para uma amostra e para amostras pareadas",
+      "porque": "O caso pareado, com medidas antes e depois."
+    },
+    {
+      "capitulo": 6,
+      "arquivo": "bioestatística-inferencial.html",
+      "ancora": "teste-qui-quadrado-para-tabelas-de-contingência",
+      "titulo": "6.5.4.3 Teste qui-quadrado para tabelas de contingência",
+      "porque": "O teste da figura 8.2."
+    },
+    {
+      "capitulo": 6,
+      "arquivo": "bioestatística-inferencial.html",
+      "ancora": "teste-de-wilcoxonmannwhitney",
+      "titulo": "6.5.5.1 Teste de Wilcoxon–Mann–Whitney",
+      "porque": "A alternativa sem suposição de normalidade."
+    },
+    {
+      "capitulo": 11,
+      "arquivo": "aplicações-práticas-e-estudos-de-caso.html",
+      "ancora": "intervalos-de-confiança-para-medidas-de-associação",
+      "titulo": "11.1.1 Intervalos de confiança para medidas de associação",
+      "porque": "Intervalos para o risco relativo e outras medidas."
+    },
+    {
+      "capitulo": 8,
+      "arquivo": "uso-de-softwares-estatísticos.html",
+      "ancora": "testes-de-hipóteses-1",
+      "titulo": "8.2.10.2 Testes de hipóteses",
+      "porque": "Os mesmos testes no R."
+    }
+  ],
+  "mc2-aula-09": [
+    {
+      "capitulo": 3,
+      "arquivo": "formulação-de-problemas-e-hipóteses.html",
+      "ancora": "onde-buscar",
+      "titulo": "3.2.2 Onde buscar",
+      "porque": "As bases bibliográficas onde o MeSH e o DeCS são usados."
+    },
+    {
+      "capitulo": 3,
+      "arquivo": "formulação-de-problemas-e-hipóteses.html",
+      "ancora": "como-buscar",
+      "titulo": "3.2.3 Como buscar",
+      "porque": "Descritores, operadores e estratégia de busca."
+    },
+    {
+      "capitulo": 11,
+      "arquivo": "aplicações-práticas-e-estudos-de-caso.html",
+      "ancora": "dados-secundários-em-saúde-pública",
+      "titulo": "11.1.4 Dados secundários em saúde pública",
+      "porque": "Os sistemas do SUS que codificam diagnósticos e causas de morte."
+    },
+    {
+      "capitulo": 13,
+      "arquivo": "recursos-adicionais.html",
+      "ancora": "bases-bibliográficas-e-de-evidências",
+      "titulo": "13.4.2 Bases bibliográficas e de evidências",
+      "porque": "Links para PubMed, BVS e outras bases."
+    },
+    {
+      "capitulo": 13,
+      "arquivo": "recursos-adicionais.html",
+      "ancora": "dados-de-saúde",
+      "titulo": "13.4.4 Dados de saúde",
+      "porque": "Links para as fontes de dados de saúde."
+    }
   ]
 }

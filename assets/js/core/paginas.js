@@ -29,17 +29,21 @@ function criar(tag, classe, texto) {
 }
 
 function dataDe(iso) {
+  if (!iso) return null;
   const d = new Date(`${iso}T12:00:00`);
   return Number.isNaN(d.getTime()) ? null : d;
 }
 
+/* Disciplinas ainda sem calendário publicam as aulas sem o campo "data". */
 export function dataCurta(iso) {
+  if (!iso) return 'a definir';
   const d = dataDe(iso);
   if (!d) return iso;
   return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
 }
 
 export function dataLonga(iso) {
+  if (!iso) return 'data a definir';
   const d = dataDe(iso);
   if (!d) return iso;
   return `${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}`;
@@ -57,8 +61,12 @@ function linkDaPagina(pagina, raiz) {
   return a;
 }
 
+/* Por data; entradas sem data (ou com a mesma data) seguem o número da aula. */
 function ordenarEntradas(dados) {
-  return (dados.entradas || []).slice().sort((a, b) => String(a.data).localeCompare(String(b.data)));
+  return (dados.entradas || []).slice().sort((a, b) => {
+    const porData = String(a.data || '').localeCompare(String(b.data || ''));
+    return porData || (a.numero || 0) - (b.numero || 0);
+  });
 }
 
 function detalheAvaliacao(entrada) {
@@ -78,10 +86,14 @@ export function criarItemBibliografia(ref) {
   em.textContent = ref.titulo;
   li.appendChild(em);
   li.appendChild(document.createTextNode('. '));
-  if (ref.edicao) li.appendChild(document.createTextNode(`${ref.edicao} `));
+  /* Edição, local, editora e ano entram quando existem; sem o ano, a
+   * referência termina na editora. */
+  const partes = [];
+  if (ref.edicao) partes.push(ref.edicao);
   const publicacao = [ref.local, ref.editora].filter(Boolean).join(': ');
-  if (publicacao) li.appendChild(document.createTextNode(`${publicacao}, `));
-  li.appendChild(document.createTextNode(`${ref.ano}.`));
+  const imprenta = [publicacao, ref.ano].filter(Boolean).join(', ');
+  if (imprenta) partes.push(`${imprenta}.`);
+  if (partes.length) li.appendChild(document.createTextNode(partes.join(' ')));
   if (ref.aulas) {
     li.appendChild(criar('span', 'bib-aulas', ` Aulas ${ref.aulas}.`));
   }
@@ -130,6 +142,14 @@ export function iniciarCapa(dados, raiz) {
       frag.appendChild(li);
     });
     hostSumario.appendChild(frag);
+  }
+
+  const bibCapa = document.querySelector('[data-bibliografia-disciplina]');
+  if (bibCapa && Array.isArray(dados.bibliografia)) {
+    bibCapa.innerHTML = '';
+    const ul = criar('ul');
+    dados.bibliografia.forEach((ref) => ul.appendChild(criarItemBibliografia(ref)));
+    bibCapa.appendChild(ul);
   }
 
   const hostAvaliacoes = document.querySelector('[data-resumo-avaliacoes]');

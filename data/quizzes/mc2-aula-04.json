@@ -1,0 +1,62 @@
+{
+  "aula": 4,
+  "disciplina": "mc2",
+  "titulo": "Verifique seu entendimento",
+  "introducao": "Seis decisões sobre quem entra num estudo. Cada alternativa traz uma explicação; o resultado não vale nota.",
+  "questoes": [
+    {
+      "enunciado": "Um estudo quer conclusões para “adultos brasileiros com asma” e recruta pacientes de dois ambulatórios de pneumologia de Niterói em 2026. Qual é a população acessível?",
+      "alternativas": [
+        { "texto": "Os adultos com asma atendidos nesses dois ambulatórios em 2026.", "correta": true, "explicacao": "A população acessível é a parte da população-alvo que o pesquisador alcança, definida por lugar e tempo." },
+        { "texto": "Os adultos brasileiros com asma.", "correta": false, "explicacao": "Essa é a população-alvo, a quem se quer generalizar." },
+        { "texto": "Os pacientes que aceitaram participar.", "correta": false, "explicacao": "Esses formam a amostra efetiva." },
+        { "texto": "Todos os pacientes dos dois ambulatórios, com ou sem asma.", "correta": false, "explicacao": "Quem não tem asma não pertence à população-alvo nem à acessível." }
+      ]
+    },
+    {
+      "enunciado": "Num ensaio sobre um anti-hipertensivo, qual destes é um critério de exclusão bem justificado?",
+      "alternativas": [
+        { "texto": "Gestação, pela possibilidade de dano ao feto com o medicamento.", "correta": true, "explicacao": "Exclusões se justificam por segurança, por impossibilidade de seguimento ou de medida confiável, ou por tratamentos que confundiriam o resultado." },
+        { "texto": "Pressão arterial normal.", "correta": false, "explicacao": "Quem tem pressão normal não cumpre a inclusão; não é preciso excluí-lo." },
+        { "texto": "Idade acima de 60 anos, para a amostra ficar mais homogênea.", "correta": false, "explicacao": "Excluir idosos de um estudo sobre hipertensão tira justamente uma parte grande dos pacientes reais e limita a generalização." },
+        { "texto": "Morar longe do hospital, para facilitar o trabalho da equipe.", "correta": false, "explicacao": "Conveniência da equipe não justifica exclusão; ela pode selecionar participantes com outro perfil socioeconômico." }
+      ]
+    },
+    {
+      "enunciado": "Um ensaio exclui idosos, diabéticos e pessoas com doença renal e mostra que o tratamento reduz a pressão. Qual a principal limitação?",
+      "alternativas": [
+        { "texto": "A validade externa: o resultado pode não se aplicar aos pacientes com esses perfis, que são muitos na prática.", "correta": true, "explicacao": "Critérios restritivos aumentam a validade interna e a segurança, mas restringem a quem o resultado se estende." },
+        { "texto": "A validade interna: a randomização deixa de funcionar.", "correta": false, "explicacao": "A randomização funciona dentro dos critérios escolhidos; o que muda é a quem se pode generalizar." },
+        { "texto": "O poder estatístico cai, porque a amostra fica homogênea.", "correta": false, "explicacao": "Uma amostra mais homogênea costuma aumentar o poder, por reduzir a variabilidade." },
+        { "texto": "Nenhuma, porque critérios restritivos sempre melhoram o estudo.", "correta": false, "explicacao": "Melhoram a comparabilidade e a segurança, mas cobram em generalização." }
+      ]
+    },
+    {
+      "enunciado": "Um pesquisador convida, durante seis meses, todos os pacientes com pneumonia que chegam ao pronto-socorro e cumprem os critérios. Que tipo de amostra é essa?",
+      "alternativas": [
+        { "texto": "Consecutiva.", "correta": true, "explicacao": "Todos os elegíveis que chegam ao serviço num período são convidados. É a forma mais usada na pesquisa clínica e representa bem os pacientes daquele serviço." },
+        { "texto": "Aleatória simples.", "correta": false, "explicacao": "Não houve sorteio a partir de um quadro de amostragem." },
+        { "texto": "De conveniência.", "correta": false, "explicacao": "Conveniência seria convidar quem estiver mais à mão, sem a regra de incluir todos os elegíveis do período." },
+        { "texto": "Estratificada.", "correta": false, "explicacao": "Não houve divisão em estratos com sorteio dentro de cada um." }
+      ]
+    },
+    {
+      "enunciado": "Um inquérito convidou 2.000 pessoas e 500 responderam. Os respondentes eram mais velhos e mais escolarizados que a população. Qual a preocupação principal?",
+      "alternativas": [
+        { "texto": "Viés de não resposta: a estimativa pode refletir o perfil de quem respondeu, não o da população.", "correta": true, "explicacao": "Com 25% de resposta e respondentes diferentes da população, as estimativas podem estar sistematicamente deslocadas, mesmo com 500 pessoas." },
+        { "texto": "Apenas a perda de precisão por ter 500 em vez de 2.000.", "correta": false, "explicacao": "A precisão cai um pouco, mas o problema maior é a diferença sistemática entre quem respondeu e quem não respondeu." },
+        { "texto": "Nenhuma, porque 500 respondentes é um número grande.", "correta": false, "explicacao": "O tamanho não corrige quem escolheu responder." },
+        { "texto": "Erro de digitação nos questionários.", "correta": false, "explicacao": "Nada no enunciado indica problema de digitação." }
+      ]
+    },
+    {
+      "enunciado": "O cálculo de tamanho de amostra pede 200 participantes analisados, e se esperam 20% de perdas de seguimento. Quantos devem ser incluídos?",
+      "alternativas": [
+        { "texto": "250", "correta": true, "explicacao": "n = 200/(1 − 0,20) = 200/0,80 = 250. Somar 20% (240) não basta, porque as perdas incidem sobre o total incluído." },
+        { "texto": "240", "correta": false, "explicacao": "200 × 1,20 = 240; perdendo 20% de 240 restam 192, menos que os 200 necessários." },
+        { "texto": "220", "correta": false, "explicacao": "Esse acréscimo de 10% não cobre 20% de perdas." },
+        { "texto": "200", "correta": false, "explicacao": "Sem compensar as perdas, o estudo terminaria com cerca de 160 participantes." }
+      ]
+    }
+  ]
+}

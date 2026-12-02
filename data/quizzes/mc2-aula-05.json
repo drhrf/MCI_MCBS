@@ -1,0 +1,62 @@
+{
+  "aula": 5,
+  "disciplina": "mc2",
+  "titulo": "Verifique seu entendimento",
+  "introducao": "Seis situações de aferição. Cada alternativa traz uma explicação; o resultado não vale nota.",
+  "questoes": [
+    {
+      "enunciado": "Comparado a um aparelho de referência, o esfigmomanômetro de uma unidade marca sempre cerca de 6 mmHg a mais. Que erro é esse e qual o remédio?",
+      "alternativas": [
+        { "texto": "Erro sistemático, que compromete a acurácia; o remédio é calibrar ou trocar o aparelho.", "correta": true, "explicacao": "Um desvio constante para o mesmo lado é viés. Calibrar contra um padrão o elimina." },
+        { "texto": "Erro aleatório, que compromete a precisão; o remédio é repetir a medida.", "correta": false, "explicacao": "Repetir a medida reduz o erro aleatório, mas a média de leituras viesadas continua 6 mmHg acima." },
+        { "texto": "Variabilidade biológica do paciente; não há o que fazer.", "correta": false, "explicacao": "A variação biológica muda de um momento para outro; um desvio constante em todos os pacientes aponta para o aparelho." },
+        { "texto": "Erro de amostragem; o remédio é aumentar o número de pacientes.", "correta": false, "explicacao": "O problema está na medida, não em quem foi sorteado. Mais pacientes com o mesmo aparelho repetem o mesmo viés." }
+      ]
+    },
+    {
+      "enunciado": "Um protocolo passou a usar a média de três leituras de pressão, em vez de uma só. O que se espera?",
+      "alternativas": [
+        { "texto": "Menos erro aleatório: o desvio-padrão do registro cai, mas um eventual viés do aparelho continua igual.", "correta": true, "explicacao": "A média de k leituras independentes tem desvio-padrão dividido por √k; o deslocamento sistemático não se compensa." },
+        { "texto": "Eliminação de qualquer viés de aferição.", "correta": false, "explicacao": "Repetição não corrige erro sistemático." },
+        { "texto": "Aumento do erro, porque há mais leituras.", "correta": false, "explicacao": "Mais leituras promediadas reduzem a variação do registro." },
+        { "texto": "Nenhuma mudança na precisão.", "correta": false, "explicacao": "A precisão melhora; é exatamente para isso que se repete a medida." }
+      ]
+    },
+    {
+      "enunciado": "Dois dermatologistas classificaram 200 lesões. Concordaram em 85% dos casos; a concordância esperada pelo acaso era de 50%. Qual é o kappa?",
+      "alternativas": [
+        { "texto": "0,70", "correta": true, "explicacao": "κ = (0,85 − 0,50)/(1 − 0,50) = 0,35/0,50 = 0,70: concordância substancial na escala de Landis e Koch." },
+        { "texto": "0,85", "correta": false, "explicacao": "0,85 é a concordância observada, sem descontar o acaso." },
+        { "texto": "0,35", "correta": false, "explicacao": "0,35 é só o numerador; falta dividir por 1 − 0,50." },
+        { "texto": "1,70", "correta": false, "explicacao": "O kappa não passa de 1. Confira a ordem das operações." }
+      ]
+    },
+    {
+      "enunciado": "Num rastreamento, uma alteração rara aparece em 3% dos exames. Dois observadores concordam em 95% dos casos, mas o kappa é baixo. Por quê?",
+      "alternativas": [
+        { "texto": "Com uma condição rara, a concordância esperada pelo acaso já é muito alta; os 95% dizem pouco sobre a concordância nos casos positivos.", "correta": true, "explicacao": "Se quase tudo é negativo, dois observadores que marcassem “negativo” quase sempre concordariam por acaso. O kappa desconta essa parte." },
+        { "texto": "Houve erro de cálculo; concordância alta sempre dá kappa alto.", "correta": false, "explicacao": "O kappa depende das margens. A mesma concordância observada dá kappas diferentes com prevalências diferentes." },
+        { "texto": "O kappa só funciona com variáveis contínuas.", "correta": false, "explicacao": "É o contrário: o kappa é para variáveis categóricas." },
+        { "texto": "Os observadores foram cegados.", "correta": false, "explicacao": "Cegamento protege contra viés; não explica um kappa baixo." }
+      ]
+    },
+    {
+      "enunciado": "Dez dosagens repetidas da mesma amostra de colesterol deram média de 200 mg/dL e desvio-padrão de 10 mg/dL. Qual é o coeficiente de variação?",
+      "alternativas": [
+        { "texto": "5%", "correta": true, "explicacao": "CV = DP/média × 100 = 10/200 × 100 = 5%. Quanto menor o CV de medidas repetidas, mais preciso o método." },
+        { "texto": "20%", "correta": false, "explicacao": "Seria a média dividida pelo DP, invertido." },
+        { "texto": "10 mg/dL", "correta": false, "explicacao": "10 mg/dL é o desvio-padrão; o CV é uma razão sem unidade." },
+        { "texto": "0,5%", "correta": false, "explicacao": "Confira a divisão: 10/200 = 0,05, ou seja, 5%." }
+      ]
+    },
+    {
+      "enunciado": "Uma nova escala de depressão se correlaciona com escalas já estabelecidas e dá escores mais altos em pacientes internados por depressão do que em visitantes do hospital. Que tipo de validade isso sustenta?",
+      "alternativas": [
+        { "texto": "Validade de construto.", "correta": true, "explicacao": "A escala se comporta como a teoria prevê: concorda com medidas do mesmo conceito e distingue grupos que deveriam diferir." },
+        { "texto": "Validade de conteúdo.", "correta": false, "explicacao": "Conteúdo é avaliar se os itens cobrem todos os aspectos do conceito, geralmente por especialistas." },
+        { "texto": "Precisão.", "correta": false, "explicacao": "Precisão seria obter o mesmo escore em aplicações repetidas na mesma pessoa." },
+        { "texto": "Calibração.", "correta": false, "explicacao": "Calibração é ajustar um instrumento contra um padrão de referência." }
+      ]
+    }
+  ]
+}

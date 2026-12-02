@@ -1,0 +1,62 @@
+{
+  "aula": 7,
+  "disciplina": "mc2",
+  "titulo": "Verifique seu entendimento",
+  "introducao": "Seis situações de teste, poder e intervalo. Cada alternativa traz uma explicação; o resultado não vale nota.",
+  "questoes": [
+    {
+      "enunciado": "Um ensaio comparou dois analgésicos e obteve p = 0,03 para a diferença na dor. Qual frase interpreta corretamente o valor p?",
+      "alternativas": [
+        { "texto": "Se não houvesse diferença entre os analgésicos, uma diferença tão grande ou maior que a observada apareceria em cerca de 3% de estudos como este.", "correta": true, "explicacao": "O valor p é calculado supondo a hipótese nula verdadeira e mede quão incomum seria o resultado nessa situação." },
+        { "texto": "Há 3% de probabilidade de a hipótese nula ser verdadeira.", "correta": false, "explicacao": "O p não é a probabilidade da hipótese nula; ele parte do pressuposto de que ela é verdadeira." },
+        { "texto": "Há 97% de probabilidade de o analgésico novo ser melhor.", "correta": false, "explicacao": "O p não dá a probabilidade de a hipótese alternativa ser verdadeira." },
+        { "texto": "A diferença entre os analgésicos é clinicamente importante.", "correta": false, "explicacao": "O p não mede o tamanho nem a importância do efeito." }
+      ]
+    },
+    {
+      "enunciado": "Um estudo não rejeitou a hipótese nula, embora o tratamento tenha de fato um efeito moderado. Que erro ocorreu?",
+      "alternativas": [
+        { "texto": "Erro tipo II, cuja probabilidade é β.", "correta": true, "explicacao": "Não detectar um efeito que existe é um falso negativo, o erro tipo II. O poder, 1 − β, é a chance de evitá-lo." },
+        { "texto": "Erro tipo I, cuja probabilidade é α.", "correta": false, "explicacao": "O erro tipo I é rejeitar a hipótese nula quando ela é verdadeira, um falso positivo." },
+        { "texto": "Nenhum erro, porque p > 0,05.", "correta": false, "explicacao": "A decisão foi errada em relação à realidade: o efeito existe." },
+        { "texto": "Viés de seleção.", "correta": false, "explicacao": "Viés é erro sistemático; o enunciado descreve o erro de decisão do teste." }
+      ]
+    },
+    {
+      "enunciado": "Mantidos α e a variabilidade do desfecho, o que aumenta o poder de um ensaio?",
+      "alternativas": [
+        { "texto": "Aumentar o número de participantes por grupo.", "correta": true, "explicacao": "Com mais participantes, o erro-padrão da diferença diminui, as distribuições sob H₀ e H₁ se separam e a chance de detectar o efeito aumenta." },
+        { "texto": "Procurar uma diferença menor.", "correta": false, "explicacao": "Diferenças menores são mais difíceis de detectar; o poder cai." },
+        { "texto": "Reduzir α de 0,05 para 0,01.", "correta": false, "explicacao": "Um α menor afasta as linhas de corte e reduz o poder." },
+        { "texto": "Trocar o teste bilateral por outro bilateral com o mesmo α.", "correta": false, "explicacao": "Nada mudaria; o poder depende de efeito, variabilidade, n e α." }
+      ]
+    },
+    {
+      "enunciado": "Um cálculo indicou 64 participantes por grupo para detectar uma diferença de 10 mmHg. Se a diferença procurada passar a 5 mmHg, com o resto igual, quantos serão necessários por grupo?",
+      "alternativas": [
+        { "texto": "Cerca de 256", "correta": true, "explicacao": "O n é proporcional a 1/δ². Reduzir δ à metade multiplica o n por quatro: 64 × 4 = 256." },
+        { "texto": "Cerca de 128", "correta": false, "explicacao": "Seria o caso se o n fosse proporcional a 1/δ, mas a diferença entra ao quadrado na fórmula." },
+        { "texto": "Cerca de 32", "correta": false, "explicacao": "Diferenças menores exigem mais participantes, não menos." },
+        { "texto": "Os mesmos 64", "correta": false, "explicacao": "O tamanho da diferença procurada é um dos determinantes principais do n." }
+      ]
+    },
+    {
+      "enunciado": "Um estudo relata que a redução média do LDL foi de 22 mg/dL (IC 95%: 15 a 29 mg/dL). Qual interpretação é adequada?",
+      "alternativas": [
+        { "texto": "Os dados são compatíveis com reduções médias entre 15 e 29 mg/dL; o método gera intervalos que contêm o valor verdadeiro em 95% das repetições.", "correta": true, "explicacao": "O intervalo mostra os valores plausíveis para o efeito médio, e os 95% se referem ao procedimento repetido." },
+        { "texto": "95% dos pacientes tiveram redução entre 15 e 29 mg/dL.", "correta": false, "explicacao": "O intervalo é para a média, não para a variação entre pacientes; muitos pacientes ficam fora dele." },
+        { "texto": "A redução verdadeira é exatamente 22 mg/dL.", "correta": false, "explicacao": "22 é a estimativa pontual; o intervalo expressa a incerteza em torno dela." },
+        { "texto": "O resultado não é significativo, porque o intervalo é largo.", "correta": false, "explicacao": "O intervalo não inclui zero, então a redução é estatisticamente significativa ao nível de 5%." }
+      ]
+    },
+    {
+      "enunciado": "A menor diferença clinicamente importante na pressão sistólica foi fixada em 5 mmHg. Um ensaio pequeno obteve diferença de 4 mmHg (IC 95%: −1 a 9 mmHg). Como concluir?",
+      "alternativas": [
+        { "texto": "É inconclusivo: o intervalo inclui tanto nenhum efeito quanto efeitos clinicamente importantes.", "correta": true, "explicacao": "Os dados não descartam zero nem descartam diferenças acima de 5 mmHg. Faltou precisão, isto é, tamanho de amostra." },
+        { "texto": "Os tratamentos são equivalentes, porque o intervalo inclui zero.", "correta": false, "explicacao": "Incluir zero não prova equivalência; o intervalo também inclui efeitos importantes." },
+        { "texto": "O tratamento é eficaz, porque a estimativa pontual é positiva.", "correta": false, "explicacao": "A estimativa sozinha não basta; o intervalo inclui zero." },
+        { "texto": "O efeito é clinicamente importante, porque o limite superior passa de 5 mmHg.", "correta": false, "explicacao": "O limite superior mostra só que efeitos grandes não foram descartados." }
+      ]
+    }
+  ]
+}

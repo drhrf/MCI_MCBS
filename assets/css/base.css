@@ -2109,3 +2109,12 @@ figcaption {
 [hidden] {
   display: none !important;
 }
+
+/* ---------- Metodologia Científica II ---------- */
+
+/* Bibliografia da disciplina listada na própria capa. */
+.bibliografia--capa {
+  margin: 0 0 1rem;
+  padding-top: 0;
+  border-top: 0;
+}

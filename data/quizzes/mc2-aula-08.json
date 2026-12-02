@@ -1,0 +1,62 @@
+{
+  "aula": 8,
+  "disciplina": "mc2",
+  "titulo": "Verifique seu entendimento",
+  "introducao": "Seis escolhas de teste e de interpretação. Cada alternativa traz uma explicação; o resultado não vale nota.",
+  "questoes": [
+    {
+      "enunciado": "A hemoglobina glicada de 25 pacientes foi medida antes e depois de um programa educativo. Qual teste compara as duas medidas?",
+      "alternativas": [
+        { "texto": "Teste t pareado, aplicado às diferenças de cada paciente.", "correta": true, "explicacao": "As medidas vêm das mesmas pessoas, então não são independentes. O pareado testa se a média das diferenças é zero e tira a variação entre pacientes da conta." },
+        { "texto": "Teste t para grupos independentes.", "correta": false, "explicacao": "Ele trataria antes e depois como pessoas diferentes, ignorando o pareamento e perdendo poder." },
+        { "texto": "Qui-quadrado.", "correta": false, "explicacao": "O desfecho é numérico; o qui-quadrado é para contagens em categorias." },
+        { "texto": "Teste exato de Fisher.", "correta": false, "explicacao": "Fisher é para tabelas de contagens com valores esperados pequenos." }
+      ]
+    },
+    {
+      "enunciado": "Por que o R usa por padrão o teste t de Welch em t.test(x, y)?",
+      "alternativas": [
+        { "texto": "Porque ele não supõe que os dois grupos tenham a mesma variância e funciona bem também quando elas são iguais.", "correta": true, "explicacao": "O Welch ajusta o erro-padrão e os graus de liberdade às variâncias de cada grupo; quando elas são parecidas, o resultado fica muito próximo ao do teste de Student." },
+        { "texto": "Porque ele dispensa a suposição de independência.", "correta": false, "explicacao": "Os dois testes supõem observações independentes; para dados pareados existe o teste pareado." },
+        { "texto": "Porque ele é um teste não paramétrico.", "correta": false, "explicacao": "O Welch continua sendo um teste t, baseado em médias." },
+        { "texto": "Porque ele sempre dá p menor.", "correta": false, "explicacao": "Não há essa regra; em geral o Welch é ligeiramente mais conservador quando as variâncias diferem." }
+      ]
+    },
+    {
+      "enunciado": "Num estudo pequeno, a dor (escala de 0 a 10) foi comparada entre dois grupos de 12 pacientes, com distribuição muito assimétrica. Qual teste é mais adequado?",
+      "alternativas": [
+        { "texto": "Mann-Whitney (Wilcoxon de soma de postos).", "correta": true, "explicacao": "Escalas de dor são ordinais e, com amostras pequenas e assimetria, um teste baseado em postos é mais apropriado que o t." },
+        { "texto": "Teste t pareado.", "correta": false, "explicacao": "Os grupos são independentes, não pareados." },
+        { "texto": "Qui-quadrado com as notas como categorias.", "correta": false, "explicacao": "Tratar 11 notas ordenadas como categorias sem ordem desperdiça a informação de ordem e gera muitas células pequenas." },
+        { "texto": "McNemar.", "correta": false, "explicacao": "McNemar é para proporções em dados pareados." }
+      ]
+    },
+    {
+      "enunciado": "Numa tabela 2 × 2, um dos valores esperados é 3,2. O que fazer?",
+      "alternativas": [
+        { "texto": "Usar o teste exato de Fisher.", "correta": true, "explicacao": "Com valores esperados menores que 5, a aproximação do qui-quadrado deixa de ser confiável; o teste de Fisher calcula a probabilidade exata." },
+        { "texto": "Usar o qui-quadrado normalmente; o tamanho das células não importa.", "correta": false, "explicacao": "A aproximação do qui-quadrado depende de valores esperados suficientes." },
+        { "texto": "Trocar para o teste t.", "correta": false, "explicacao": "O desfecho continua categórico; o teste t é para médias." },
+        { "texto": "Apagar a célula pequena.", "correta": false, "explicacao": "Apagar dados distorce a tabela e o resultado." }
+      ]
+    },
+    {
+      "enunciado": "Num ensaio, 30 de 100 pacientes tratados tiveram infecção, contra 45 de 100 no controle. Qual é o risco relativo de infecção (tratado em relação ao controle)?",
+      "alternativas": [
+        { "texto": "0,67", "correta": true, "explicacao": "RR = 0,30/0,45 = 0,67: o tratamento reduz o risco de infecção em um terço. A diferença absoluta é de 15 pontos percentuais." },
+        { "texto": "1,50", "correta": false, "explicacao": "1,50 é o risco do controle em relação ao tratado, a razão invertida." },
+        { "texto": "0,15", "correta": false, "explicacao": "0,15 é a diferença absoluta entre os riscos, 45% − 30%." },
+        { "texto": "0,30", "correta": false, "explicacao": "0,30 é o risco no grupo tratado." }
+      ]
+    },
+    {
+      "enunciado": "Para a mesma tabela 2 × 2, prop.test() deu X-squared = 4,90 (p = 0,027) e chisq.test(tabela, correct = FALSE) deu 5,49 (p = 0,019). Por que a diferença?",
+      "alternativas": [
+        { "texto": "O prop.test() aplica por padrão a correção de continuidade de Yates, que deixa o teste mais conservador.", "correta": true, "explicacao": "Com correct = FALSE, os dois comandos dão o mesmo qui-quadrado de Pearson. A correção reduz o valor da estatística e aumenta o p." },
+        { "texto": "Um dos dois comandos está errado.", "correta": false, "explicacao": "Os dois estão certos; eles calculam versões diferentes do mesmo teste." },
+        { "texto": "O prop.test() usa o teste exato de Fisher.", "correta": false, "explicacao": "O teste exato é o fisher.test(); o prop.test() usa a aproximação do qui-quadrado." },
+        { "texto": "O chisq.test() compara médias.", "correta": false, "explicacao": "Os dois comparam proporções em tabelas de contagens." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aula 6 · Ensaio randomizado · Metodologia Científica II</title>
+  <meta name="description" content="Ensaio clínico controlado randomizado: por que e como randomizar, ocultação da alocação, cegamento, controles, desfechos, adesão e análise por intenção de tratar.">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/widgets.css">
+  <script>
+    (function () {
+      try {
+        var tema = localStorage.getItem('mci.tema');
+        if (tema !== 'claro' && tema !== 'escuro') {
+          tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+        }
+        document.documentElement.dataset.tema = tema;
+      } catch (e) { /* tema claro por padrão */ }
+    })();
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js" integrity="sha384-LxfWGZyh6PaLjBRPf7NWiEYs9Mn0UQ6ZmqbLLZhxlOBBNWF2a2K0Pfc5efkrNnhQ" crossorigin="anonymous"></script>
+</head>
+<body data-aula="mc2-aula-06" data-disciplina="mc2">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="masthead"></header>
+
+  <main id="conteudo" class="pagina pagina--aula" tabindex="-1">
+
+    <header class="cabecalho-aula">
+      <p class="rotulo">Aula 6</p>
+      <h1>Ensaio clínico controlado randomizado</h1>
+      <p class="meta-aula">
+        <span data-data-aula>data a definir</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-estudo-aula>60–90 min de estudo</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-responsavel-aula>Prof. Hércules Rezende Freitas</span>
+      </p>
+    </header>
+
+    <section class="objetivos" aria-labelledby="titulo-objetivos">
+      <h2 id="titulo-objetivos">Objetivos de aprendizagem</h2>
+      <ol>
+        <li>Explicar por que a randomização equilibra fatores de prognóstico conhecidos e desconhecidos.</li>
+        <li>Comparar randomização simples, em blocos e estratificada em ensaios pequenos.</li>
+        <li>Distinguir ocultação da alocação de cegamento e dizer quem pode ser cegado.</li>
+        <li>Escolher o controle e o desfecho principal de um ensaio.</li>
+        <li>Interpretar as análises por intenção de tratar e por protocolo diante de perdas e não adesão.</li>
+      </ol>
+    </section>
+
+    <div class="gancho">
+      <p>
+        Quem toma vitamina E tem menos infarto? Estudos observacionais sugeriam que sim; ensaios
+        randomizados grandes não mostraram benefício. Quem escolhe tomar suplementos costuma fumar
+        menos, se exercitar mais e cuidar melhor da saúde. Só o sorteio cria dois grupos que, em
+        média, diferem apenas no tratamento.
+      </p>
+    </div>
+
+    <section class="secao" aria-labelledby="sec-6-1">
+      <h2 id="sec-6-1"><span class="num-sec">6.1</span> Por que randomizar</h2>
+
+      <p>
+        Num ensaio, o pesquisador atribui a intervenção. Se ele escolher quem recebe o
+        tratamento, mesmo de boa-fé, tenderá a dar o tratamento novo a quem parece ter mais
+        chance de responder, ou a quem está mais grave. A <strong>randomização</strong> tira essa
+        decisão das mãos de todos: o grupo de cada participante é definido pelo acaso.
+      </p>
+
+      <p>
+        Com isso, os fatores que influenciam o desfecho, como idade, gravidade e hábitos, se
+        distribuem de forma parecida entre os grupos, inclusive os que ninguém mediu ou conhece.
+        Diferenças no desfecho passam a ter duas explicações possíveis: o tratamento ou o acaso,
+        e o acaso pode ser quantificado pelos métodos estatísticos das aulas 7 e
+        8.<sup><a class="nota-ref" href="#nota-6-1" aria-label="Nota 1">1</a></sup>
+      </p>
+
+      <aside class="nota" id="nota-6-1">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 1.</span> O equilíbrio é uma propriedade média. Num
+            ensaio pequeno, o acaso pode deixar um grupo com mais idosos. Por isso a randomização
+            não dispensa a Tabela 1, nem um eventual ajuste planejado para os fatores mais fortes.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-6-2">
+      <h2 id="sec-6-2"><span class="num-sec">6.2</span> Como randomizar</h2>
+
+      <p>
+        Na <strong>randomização simples</strong>, cada participante tem 50% de chance de ir para
+        cada grupo, como num cara ou coroa. Em ensaios pequenos, ela pode produzir grupos de
+        tamanhos bem diferentes. A <strong>randomização em blocos</strong> sorteia a ordem dentro
+        de blocos (por exemplo, de 4 participantes, dois para cada grupo) e garante tamanhos
+        quase iguais ao longo do recrutamento. Blocos de tamanho fixo e conhecido, porém, deixam o
+        último grupo de cada bloco previsível; por isso se usam blocos de tamanhos variáveis.
+      </p>
+
+      <p>
+        A <strong>randomização estratificada</strong> cria uma sequência de blocos separada para
+        cada estrato de um fator de prognóstico forte, como a faixa etária ou o centro do estudo.
+        Ela equilibra esse fator, mas só funciona com poucos estratos: com muitos fatores
+        combinados, os estratos ficam com poucos participantes cada.
+      </p>
+
+      <figure class="figura" id="fig-6-1">
+        <div data-widget="randomizacao" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 6.1</span>
+          Alocação de um ensaio fictício em que 30% dos participantes têm 65 anos ou mais (pontos
+          cheios). O controle escolhe o método de randomização; a tabela resume o equilíbrio de
+          tamanho e de idade em 1.000 ensaios simulados com o mesmo N.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Com 40 participantes e randomização simples, cerca de 6 em cada 10 ensaios terminam com
+        diferença de 4 ou mais participantes entre os braços. Os blocos de 4 eliminam essa
+        diferença, mas a proporção de idosos continua diferindo, em média, cerca de 12 pontos,
+        tanto quanto na randomização simples. Só a estratificada por idade leva essa diferença
+        para perto de 2 pontos. Aumente N e veja todos os métodos melhorarem.
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-6-3">
+      <h2 id="sec-6-3"><span class="num-sec">6.3</span> Ocultação da alocação e cegamento</h2>
+
+      <p>
+        A <strong>ocultação da alocação</strong> impede que quem recruta saiba o grupo do próximo
+        participante antes de incluí-lo. Sem ela, a randomização pode ser contornada: basta
+        adiar a inclusão de um paciente grave até que o próximo envelope seja o do grupo
+        desejado. Sistemas centrais de randomização, por telefone ou internet, são a forma mais
+        segura; envelopes só funcionam se forem opacos, lacrados e numerados em sequência.
+      </p>
+
+      <p>
+        O <strong>cegamento</strong> vem depois da alocação e impede que o conhecimento do grupo
+        mude o comportamento de participantes, profissionais, avaliadores do desfecho e analistas.
+        O placebo permite cegar participantes e equipe. Quando o cegamento é impossível, como na
+        comparação entre cirurgia e fisioterapia, ainda dá para cegar quem avalia o desfecho, e
+        desfechos objetivos, como óbito ou um exame laboratorial, sofrem menos com a falta de
+        cegamento do que dor ou sintomas relatados.<sup><a class="nota-ref" href="#nota-6-2" aria-label="Nota 2">2</a></sup>
+      </p>
+
+      <aside class="nota" id="nota-6-2">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 2.</span> “Duplo-cego” é um rótulo ambíguo, porque não
+            diz quem foi cegado. As diretrizes de relato pedem que o artigo nomeie cada grupo
+            cegado: participantes, profissionais, avaliadores, analistas.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-6-4">
+      <h2 id="sec-6-4"><span class="num-sec">6.4</span> O controle e o desfecho</h2>
+
+      <p>
+        O grupo controle recebe placebo, o tratamento usual ou um tratamento ativo de referência.
+        Placebo só é aceitável quando não existe tratamento eficaz ou quando adiá-lo não expõe o
+        participante a dano sério; nos demais casos, a comparação é com o melhor tratamento
+        disponível, como exigem a Declaração de Helsinque e as normas brasileiras de pesquisa.
+      </p>
+
+      <p>
+        O desfecho principal, definido no protocolo e no registro, responde à pergunta.
+        <strong>Desfechos compostos</strong>, como “infarto, AVC ou morte cardiovascular”, somam
+        eventos para ganhar poder, mas precisam ser lidos componente por componente: um efeito
+        grande no componente menos grave pode carregar o resultado inteiro. Eventos adversos são
+        desfechos tão importantes quanto o benefício.
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-6-5">
+      <h2 id="sec-6-5"><span class="num-sec">6.5</span> Adesão, perdas e intenção de tratar</h2>
+
+      <p>
+        Nem todo participante toma o tratamento como previsto, e alguns abandonam o estudo. A
+        análise por <strong>intenção de tratar</strong> compara os grupos como foram sorteados,
+        incluindo quem não aderiu. Ela preserva o equilíbrio criado pela randomização e estima o
+        efeito de oferecer o tratamento, que é o que acontece na prática. A análise <strong>por
+        protocolo</strong> inclui só quem seguiu o tratamento; ela parece medir o efeito
+        “verdadeiro”, mas compara grupos que podem não ser mais comparáveis.
+      </p>
+
+      <figure class="figura" id="fig-6-2">
+        <div data-widget="itt-protocolo" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 6.2</span>
+          Ensaio fictício em que metade dos participantes tem risco alto (40%) e metade risco
+          baixo (15%) de um evento, e o tratamento multiplica o risco de quem o toma por 0,6. Os
+          pontos mostram o risco relativo verdadeiro, o da análise por intenção de tratar e o da
+          análise por protocolo.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Com 30% de abandono, mais frequente entre os de pior prognóstico, a intenção de tratar
+        estima um risco relativo de 0,75: diluído, porque inclui quem não tomou. A análise por
+        protocolo dá 0,54, um benefício maior que o verdadeiro (0,60), porque o grupo tratado que
+        sobrou é mais saudável que o controle. Desligue a ligação com o prognóstico: o viés da
+        análise por protocolo some, e só a diluição permanece.
+      </p>
+
+      <p>
+        Por isso o CONSORT pede um fluxograma com quantos foram avaliados, randomizados,
+        alocados, perdidos e analisados em cada grupo. A versão de 2025 da diretriz tem 30 itens
+        e uma seção nova de ciência aberta, com registro, protocolo e compartilhamento de dados.
+      </p>
+    </section>
+
+    <section class="erros-comuns" aria-labelledby="titulo-erros">
+      <h2 id="titulo-erros">Erros comuns</h2>
+      <ol>
+        <li>
+          <strong>“Randomizar é escolher sem critério.”</strong> Escolher “ao acaso” na cabeça do
+          pesquisador não é randomizar. É preciso uma sequência gerada por um mecanismo aleatório
+          e oculta de quem recruta.
+        </li>
+        <li>
+          <strong>“Ocultação e cegamento são a mesma coisa.”</strong> A ocultação protege a
+          alocação, antes da inclusão; o cegamento protege a condução e a avaliação, depois dela.
+        </li>
+        <li>
+          <strong>“A análise por protocolo mostra o efeito real.”</strong> Ela compara quem
+          aderiu com todo o controle; se quem adere é diferente, o resultado fica viesado.
+        </li>
+        <li>
+          <strong>“Grupos iguais na Tabela 1 provam que não há confusão.”</strong> A tabela só
+          mostra o que foi medido. A proteção contra o que não foi medido vem do sorteio.
+        </li>
+        <li>
+          <strong>“Ensaio aberto não vale nada.”</strong> Com avaliador cego e desfecho objetivo,
+          um ensaio aberto pode ser muito confiável.
+        </li>
+      </ol>
+    </section>
+
+    <section class="quiz" data-quiz="mc2-aula-06" aria-label="Verifique seu entendimento">
+      <noscript><p class="widget-erro">O quiz precisa de JavaScript.</p></noscript>
+    </section>
+
+    <section class="livro" data-livro="mc2-aula-06" aria-label="Aprofunde no livro">
+      <noscript><p class="widget-erro">As remissões ao livro precisam de JavaScript.</p></noscript>
+    </section>
+
+    <section class="bibliografia" data-bibliografia-aula aria-label="Bibliografia básica">
+      <noscript><p class="widget-erro">A bibliografia desta aula é montada a partir do cronograma.</p></noscript>
+    </section>
+
+    <div data-nav-aula></div>
+    <div class="conclusao" data-conclusao></div>
+
+  </main>
+
+  <footer class="rodape"></footer>
+
+  <script type="module" src="../../assets/js/core/nav.js"></script>
+</body>
+</html>

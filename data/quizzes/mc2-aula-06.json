@@ -1,0 +1,62 @@
+{
+  "aula": 6,
+  "disciplina": "mc2",
+  "titulo": "Verifique seu entendimento",
+  "introducao": "Seis decisões no planejamento e na leitura de um ensaio randomizado. Cada alternativa traz uma explicação; o resultado não vale nota.",
+  "questoes": [
+    {
+      "enunciado": "Qual é a principal vantagem da randomização sobre o ajuste estatístico em um estudo observacional?",
+      "alternativas": [
+        { "texto": "Ela equilibra, em média, também os fatores de prognóstico que não foram medidos ou não são conhecidos.", "correta": true, "explicacao": "O ajuste só controla o que foi medido, e bem medido. O sorteio distribui ao acaso todas as características, conhecidas ou não." },
+        { "texto": "Ela garante grupos idênticos em todas as características.", "correta": false, "explicacao": "O equilíbrio é uma propriedade média; num ensaio pequeno, o acaso pode deixar diferenças." },
+        { "texto": "Ela dispensa o cálculo do tamanho da amostra.", "correta": false, "explicacao": "O tamanho da amostra continua necessário para detectar o efeito com poder adequado." },
+        { "texto": "Ela torna o cegamento desnecessário.", "correta": false, "explicacao": "Randomização e cegamento protegem contra vieses diferentes; um não substitui o outro." }
+      ]
+    },
+    {
+      "enunciado": "Um ensaio com 60 participantes quer garantir que os dois braços tenham quase o mesmo número de pessoas ao longo de todo o recrutamento. Qual método atende a isso?",
+      "alternativas": [
+        { "texto": "Randomização em blocos, de preferência com tamanhos de bloco variáveis.", "correta": true, "explicacao": "Os blocos mantêm os tamanhos equilibrados a cada poucos participantes; variar o tamanho do bloco impede que o próximo grupo seja adivinhado." },
+        { "texto": "Randomização simples.", "correta": false, "explicacao": "Com 60 participantes, a randomização simples pode terminar com braços bem desiguais." },
+        { "texto": "Alternar os participantes entre os grupos pela ordem de chegada.", "correta": false, "explicacao": "Alternância é previsível e deixa de ser randomização." },
+        { "texto": "Deixar o médico escolher o grupo para equilibrar os tamanhos.", "correta": false, "explicacao": "Isso reintroduz o viés de seleção que a randomização deveria eliminar." }
+      ]
+    },
+    {
+      "enunciado": "A sequência de randomização foi guardada em envelopes transparentes na sala de triagem. Qual princípio foi violado?",
+      "alternativas": [
+        { "texto": "A ocultação da alocação: quem recruta pode ver o grupo do próximo participante antes de incluí-lo.", "correta": true, "explicacao": "Com o próximo grupo visível, a inclusão pode ser adiada ou antecipada conforme o paciente. Envelopes precisam ser opacos, lacrados e numerados em sequência." },
+        { "texto": "O cegamento dos avaliadores do desfecho.", "correta": false, "explicacao": "O cegamento atua depois da alocação. O problema aqui está antes da inclusão." },
+        { "texto": "A análise por intenção de tratar.", "correta": false, "explicacao": "A análise ainda não começou; o problema é na alocação." },
+        { "texto": "A estratificação.", "correta": false, "explicacao": "Estratificar é outra decisão do desenho; não tem relação com a visibilidade dos envelopes." }
+      ]
+    },
+    {
+      "enunciado": "Num ensaio que compara cirurgia com fisioterapia para dor no joelho, não dá para cegar os participantes. O que ainda reduz o risco de viés de aferição?",
+      "alternativas": [
+        { "texto": "Cegar quem avalia o desfecho e usar, sempre que possível, medidas objetivas além da dor relatada.", "correta": true, "explicacao": "Um avaliador que não sabe o grupo e desfechos menos subjetivos, como a amplitude de movimento medida, diminuem o espaço para o viés." },
+        { "texto": "Nada; ensaios abertos não têm valor.", "correta": false, "explicacao": "Ensaios abertos com avaliador cego e desfechos objetivos podem ser bastante confiáveis." },
+        { "texto": "Aumentar o número de participantes.", "correta": false, "explicacao": "Mais participantes reduzem o erro aleatório, não o viés de aferição." },
+        { "texto": "Analisar por protocolo.", "correta": false, "explicacao": "A forma de análise não corrige um desfecho medido com viés." }
+      ]
+    },
+    {
+      "enunciado": "No grupo tratado, 25% abandonaram o remédio, sobretudo os pacientes mais graves. A análise por protocolo mostrou benefício maior que a por intenção de tratar. Como interpretar?",
+      "alternativas": [
+        { "texto": "A análise por protocolo provavelmente exagera o benefício, porque compara os tratados que sobraram, mais saudáveis, com todo o controle.", "correta": true, "explicacao": "Quando o abandono está ligado ao prognóstico, excluir quem abandonou deixa no grupo tratado os de melhor prognóstico. A intenção de tratar preserva a comparação sorteada." },
+        { "texto": "A análise por protocolo mostra o efeito verdadeiro, e a por intenção de tratar deve ser descartada.", "correta": false, "explicacao": "A análise por protocolo perde a proteção da randomização e pode estar viesada." },
+        { "texto": "As duas análises são equivalentes; a diferença é acaso.", "correta": false, "explicacao": "A diferença tem uma explicação sistemática: quem abandonou não é igual a quem ficou." },
+        { "texto": "O ensaio deve ser repetido só com pacientes que aderem.", "correta": false, "explicacao": "Isso responderia a outra pergunta, sobre uma população selecionada, e não ao efeito de oferecer o tratamento." }
+      ]
+    },
+    {
+      "enunciado": "Para uma doença que já tem tratamento eficaz, um novo medicamento será testado. Qual controle é eticamente adequado, em regra?",
+      "alternativas": [
+        { "texto": "O tratamento eficaz já existente.", "correta": true, "explicacao": "Quando há tratamento eficaz e privar o participante dele pode causar dano, a comparação deve ser com o melhor tratamento disponível." },
+        { "texto": "Placebo, porque dá a resposta mais clara.", "correta": false, "explicacao": "A clareza metodológica não justifica privar participantes de um tratamento eficaz quando isso pode causar dano." },
+        { "texto": "Nenhum controle; basta medir a melhora no grupo tratado.", "correta": false, "explicacao": "Sem controle, não há como separar o efeito do remédio da evolução natural e da regressão à média." },
+        { "texto": "Um grupo de voluntários saudáveis.", "correta": false, "explicacao": "Pessoas sem a doença não servem de comparação para o efeito do tratamento em doentes." }
+      ]
+    }
+  ]
+}
