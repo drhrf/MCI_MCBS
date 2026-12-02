@@ -1,8 +1,8 @@
 # Metodologia Científica — manutenção do site
 
 Instruções técnicas do site de estudo **Metodologia Científica** (FCM/UERJ,
-Campus Cabo Frio), que reúne as disciplinas Metodologia Científica I (1º
-período) e II (2º período). A apresentação e a lista de aulas estão no
+Campus Cabo Frio), que reúne as disciplinas Metodologia Científica I e II. A
+apresentação e a lista de aulas estão no
 [README](README.md). Cada aula é uma página com explicações curtas, figuras
 manipuláveis e um quiz. O material remete ao livro
 [Metodologia Científica e Bioestatística (MCBS)](https://drhrf.github.io/MCBS/),
@@ -24,32 +24,34 @@ sem copiar seus trechos.
 
 | Fase | Conteúdo | Situação |
 |---|---|---|
-| 0 | Esqueleto, capa, cronograma, dados, ferramentas | concluída |
+| 0 | Esqueleto, capa, dados, ferramentas | concluída |
 | 1 | Aula 4 (população e amostra), página-piloto | concluída (aprovada pelo professor) |
 | 2 | Aulas 6, 7, 8, 9, 10 | concluída |
 | 3 | Aulas 11 e 13 | concluída |
 | 4 | Aulas 1, 2, 3, 5, 12 | concluída |
 | 5 | Aula 14, mapa conceitual, banco de questões, glossário | concluída |
 
-As 14 aulas estão publicadas no sumário e no cronograma. A Aula 14 reúne o mapa
+As 14 aulas estão publicadas no sumário. A Aula 14 é a revisão: reúne o mapa
 conceitual, o banco de 75 questões (Aulas 1 a 13, com simulado, prova e
 flashcards e histórico salvo no navegador), o glossário de 88 termos e o treino
-de 30 questões dissertativas para a AV 3. O cronograma completo, as regras de
-aprovação e o simulador de notas funcionam.
+de 30 questões dissertativas.
 
-**Metodologia Científica II** (2º período) está em `mc2/`, com cronograma e
-nove aulas, uma para cada item da ementa: estatística descritiva com
-interpretação de gráficos e tabelas, análise crítica de artigo, pergunta de
-pesquisa, escolha dos sujeitos, aferições, ensaio clínico randomizado, testes
-de hipóteses com poder e intervalo de confiança, comparação de dois grupos e
-sistemas terminológicos. A bibliografia é a da ementa (Dawson e Trapp, Hulley e
-colaboradores, Dalgaard). As datas, o semestre e as avaliações de MC II ainda
-estão **[A CONFIRMAR]**: as aulas aparecem com “data a definir”.
+**Metodologia Científica II** está em `mc2/`, com dez aulas. As nove primeiras
+cobrem os itens da ementa: estatística descritiva com interpretação de gráficos
+e tabelas, análise crítica de artigo, pergunta de pesquisa, escolha dos
+sujeitos, aferições, ensaio clínico randomizado, testes de hipóteses com poder
+e intervalo de confiança, comparação de dois grupos e sistemas terminológicos.
+A Aula 10 é a revisão, com mapa conceitual, banco de 54 questões (Aulas 1 a 9),
+glossário de 90 termos e treino de 22 questões dissertativas. A bibliografia é
+a da ementa (Dawson e Trapp, Hulley e colaboradores, Dalgaard).
+
+O site não traz cronograma, datas nem avaliações: cada disciplina tem apenas a
+lista de aulas.
 
 O material se chama **Metodologia Científica**. A capa (`index.html`) é comum
 às duas disciplinas e traz uma seção para cada uma; a divisão entre I e II
 aparece no conteúdo: nas seções da capa, no rótulo de cada aula
-(“Metodologia Científica II · Aula 3”), nos cronogramas e no Sumário.
+(“Metodologia Científica II · Aula 3”) e no Sumário.
 
 ## Como abrir localmente
 
@@ -64,7 +66,7 @@ ES e o `fetch` dos JSON precisam de um servidor HTTP.
 
 As páginas de aula carregam D3 e/ou KaTeX pela CDN quando as figuras usam essas
 bibliotecas; é preciso conexão com a internet. Fontes, CSS e JavaScript do site
-são locais. A capa e o cronograma não carregam bibliotecas pesadas. A Aula 13
+são locais. A capa não carrega bibliotecas pesadas. A Aula 13
 só baixa o webR quando o estudante pede; até lá, a página é leve.
 
 ## Estrutura
@@ -72,11 +74,9 @@ só baixa o webR quando o estudante pede; até lá, a página é leve.
 ```
 /
 ├── index.html                  # capa comum: uma seção por disciplina
-├── cronograma.html             # MC I: calendário, regras e simulador
 ├── mc2/                        # Metodologia Científica II
 │   ├── index.html              # só redireciona para a capa (index.html#mc2)
-│   ├── cronograma.html         # aulas e bibliografia (datas a definir)
-│   └── aulas/aula-01…09.html   # as nove aulas da ementa
+│   └── aulas/aula-01…10.html   # as nove aulas da ementa e a revisão
 ├── aulas/
 │   ├── aula-01.html            # conhecimento e método
 │   ├── aula-02.html            # ética em pesquisa
@@ -91,9 +91,9 @@ só baixa o webR quando o estudante pede; até lá, a página é leve.
 │   ├── aula-11.html            # probabilidade e distribuições
 │   ├── aula-12.html            # sistemas do SUS e prontuário
 │   ├── aula-13.html            # introdução ao R
-│   └── aula-14.html            # revisão: mapa, banco e glossário
+│   └── aula-14.html            # revisão: mapa, banco, glossário e treino
 ├── assets/
-│   ├── css/base.css            # tokens, tipografia, página, capa, cronograma
+│   ├── css/base.css            # tokens, tipografia, página, capa e aulas
 │   ├── css/widgets.css         # controles e gráficos
 │   ├── js/core/nav.js          # masthead, tema, notas, widgets, página de aula
 │   ├── js/core/rng.js          # gerador com semente e utilidades estatísticas
@@ -103,22 +103,25 @@ só baixa o webR quando o estudante pede; até lá, a página é leve.
 │   ├── js/core/livro.js        # “Aprofunde no livro”
 │   ├── js/core/progress.js     # progresso em localStorage
 │   ├── js/core/a11y.js         # movimento reduzido, anúncios, foco
-│   ├── js/core/paginas.js      # renderização da capa e do cronograma
+│   ├── js/core/paginas.js      # sumário da capa e bibliografia das aulas
 │   ├── js/core/amostra-calc.js # fórmulas puras de tamanho de amostra
 │   ├── js/core/phacking.js     # dados e teste t do simulador de p-hacking
 │   ├── js/core/indicadores.js  # taxas de saúde (mortalidade infantil)
-│   ├── js/core/banco.js        # banco da Aula 14: ids, sorteio, prova, histórico
+│   ├── js/core/banco.js        # banco das revisões: ids, sorteio, prova, histórico
+│   ├── js/core/revisao.js      # configuração da revisão de cada disciplina
 │   ├── js/core/inferencia.js   # t, qui-quadrado, testes, poder e kappa (MC II)
 │   ├── js/core/disciplinas.js  # nome do material; título e dados de cada disciplina
 │   ├── js/widgets/             # um arquivo por widget + helpers internos
 │   ├── fonts/                  # Source Serif 4 (woff2) + OFL
 │   └── img/favicon.svg
 ├── data/
-│   ├── cronograma.json         # datas, aulas, avaliações, bibliografia
-│   ├── mc2/cronograma.json     # aulas e bibliografia de Metodologia Científica II
+│   ├── aulas.json              # aulas e bibliografia de MC I
+│   ├── mc2/aulas.json          # aulas e bibliografia de MC II
 │   ├── livro.json              # aula → seções do MCBS
-│   ├── glossario.json          # 88 termos da revisão
+│   ├── glossario.json          # 88 termos da revisão de MC I
 │   ├── dissertativas.json      # 30 questões dissertativas de treino (Aula 14)
+│   ├── mc2/glossario.json      # 90 termos da revisão de MC II
+│   ├── mc2/dissertativas.json  # 22 questões dissertativas (Aula 10 de MC II)
 │   └── quizzes/                # 13 quizzes de MC I e 9 de MC II (mc2-aula-XX)
 ├── tools/
 │   ├── check_links.py          # confere as âncoras do livro ao vivo
@@ -129,8 +132,8 @@ só baixa o webR quando o estudante pede; até lá, a página é leve.
 │   ├── conferir_valores_fase2.mjs # conferência das Aulas 6 a 10
 │   ├── conferir_valores_fase3.mjs # conferência das Aulas 11 e 13
 │   ├── conferir_valores_fase4.mjs # p-hacking e taxa de mortalidade infantil
-│   ├── conferir_valores_fase5.mjs # banco, dissertativas, glossário, mapa e cronograma
-│   └── conferir_valores_mc2.mjs # Metodologia Científica II (números × R)
+│   ├── conferir_valores_fase5.mjs # revisão de MC I: banco, dissertativas, glossário e mapa
+│   └── conferir_valores_mc2.mjs # Metodologia Científica II (números × R e revisão)
 ├── tests/valores_esperados.md
 ├── README.md                   # apresentação e lista de aulas
 ├── MANUTENCAO.md               # este arquivo
@@ -141,65 +144,47 @@ só baixa o webR quando o estudante pede; até lá, a página é leve.
 
 ## Como editar o conteúdo
 
-### Calendário e avaliações
+### Lista de aulas
 
-Tudo vem de `data/cronograma.json`. Para o próximo semestre, troque
-`semestre`, as datas e, se necessário, `titulo`, `titulo_curto`, `descricao`,
-`topicos`, `estudo` e `responsavel`. A entrada de cada aula usa `id`
-(`aula-04`), `numero`, `data` no formato `AAAA-MM-DD` e `pagina` (caminho da
-página publicada ou `null`). Apenas aulas com `pagina` preenchida viram links
-no sumário, no menu e na navegação anterior/próxima.
-
-As avaliações usam `tipo: "avaliacao"`, com `id`, `data`, `titulo`,
-`descricao`, `formato` e `peso`. Feriados usam `tipo: "feriado"`. As regras de
-aprovação aparecem em `regras` e a bibliografia em `bibliografia`.
-
-> **Datas do semestre 2026.1.** As datas de aula seguem um calendário-base de
-> quartas-feiras montado a partir das datas de avaliação informadas (AV 1 em
-> 29/04, AV 2 em 17/06, AV 3 em 08/07, AV F em 15/07, segunda época em 22 e
-> 29/07, feriado em 22/04). Confirme com o cronograma oficial antes de
-> publicar. A segunda época está marcada como **[A CONFIRMAR]**.
-
-O simulador de notas usa as regras de 2026.1 codificadas em
-`assets/js/widgets/simulador-notas.js`. Se as regras mudarem, atualize o JSON,
-o widget e `tests/valores_esperados.md`.
+Cada disciplina tem uma lista de aulas: `data/aulas.json` (MC I) e
+`data/mc2/aulas.json` (MC II). Cada entrada de `aulas` usa `id` (`aula-04` ou
+`mc2-aula-04`), `numero`, `titulo`, `titulo_curto`, `descricao`, `topicos`,
+`estudo`, `responsavel`, `bibliografia` (ids da lista `bibliografia` do mesmo
+arquivo) e `pagina` (caminho da página publicada ou `null`). A ordem é a do
+`numero`. Apenas aulas com `pagina` preenchida viram links no sumário, no menu
+e na navegação anterior/próxima; as outras aparecem como “em preparação”.
 
 ### Metodologia Científica II
 
 As páginas ficam em `mc2/` e usam os mesmos CSS, JavaScript e figuras de MC I.
 O `<body>` de cada página leva `data-disciplina="mc2"`; com isso, o Sumário
-mostra as aulas da disciplina certa e o cronograma é lido de
-`data/mc2/cronograma.json`. O masthead e o rodapé mostram só o nome do
+mostra as aulas da disciplina certa e a lista de aulas é lida de
+`data/mc2/aulas.json`. O masthead e o rodapé mostram só o nome do
 material, “Metodologia Científica”, definido em `assets/js/core/disciplinas.js`.
 
 A capa comum tem duas seções, `<section data-parte="mc1">` e
-`<section data-parte="mc2">`. O `nav.js` lê o cronograma de cada disciplina e
-monta, dentro da seção, o sumário (`data-sumario-aulas`), o semestre
-(`data-semestre`) e, quando houver, o resumo das avaliações
-(`data-resumo-avaliacoes`). Links antigos para `mc2/` caem em
-`mc2/index.html`, que redireciona para `index.html#mc2`. As aulas usam ids `mc2-aula-01` a
-`mc2-aula-09`: os quizzes estão em `data/quizzes/mc2-aula-XX.json` e as
-remissões ao livro, nas chaves `mc2-aula-XX` de `data/livro.json`.
-
-Quando o calendário de MC II sair, preencha `semestre` e o campo `data`
-(`AAAA-MM-DD`) de cada aula em `data/mc2/cronograma.json`; sem `data`, a aula
-aparece como “a definir” e a lista segue o número da aula. Avaliações podem
-entrar como em MC I (`tipo: "avaliacao"`), e a seção de MC II na capa passa a
-mostrá-las se receber um bloco `data-resumo-avaliacoes`.
+`<section data-parte="mc2">`. O `nav.js` lê a lista de aulas de cada
+disciplina e monta, dentro da seção, o sumário (`data-sumario-aulas`). Links
+antigos para `mc2/` caem em `mc2/index.html`, que redireciona para
+`index.html#mc2`. As aulas usam ids `mc2-aula-01` a `mc2-aula-10`: os quizzes
+das Aulas 1 a 9 estão em `data/quizzes/mc2-aula-XX.json` e as remissões ao
+livro, nas chaves `mc2-aula-XX` de `data/livro.json`.
 
 ### Aulas
 
 Cada página em `aulas/` segue a estrutura descrita no prompt do projeto:
 cabeçalho, objetivos, pergunta-gancho, seções com figura e formalização,
 erros comuns, quiz, remissões ao livro, bibliografia, navegação e marcação de
-aula concluída. A Aula 14 é a exceção: no lugar de um quiz próprio, usa o banco
-de questões que reúne os quizzes das Aulas 1 a 13.
+aula concluída. As revisões (Aula 14 de MC I e Aula 10 de MC II) são a
+exceção: no lugar de um quiz próprio, usam o banco de questões que reúne os
+quizzes das outras aulas da disciplina.
 
 Para publicar uma aula nova:
 
 1. Copie a estrutura de `aulas/aula-04.html` (e ajuste `data-aula`, título e
    conteúdo).
-2. Preencha `pagina` no `cronograma.json` (ex.: `"aulas/aula-06.html"`).
+2. Preencha `pagina` na lista de aulas (`data/aulas.json`; ex.:
+   `"aulas/aula-06.html"`).
 3. Crie `data/quizzes/aula-06.json` e declare
    `<section class="quiz" data-quiz="aula-06">`.
 4. Preencha as remissões em `data/livro.json` e rode `check_links.py`.
@@ -234,23 +219,36 @@ Deve haver **exatamente uma** alternativa correta por questão; o site recusa
 um quiz inválido e mostra uma mensagem de erro. O melhor resultado de cada aula
 fica no `localStorage` do estudante, sem envio para servidor.
 
+### Revisão de cada disciplina
+
+A Aula 14 de MC I e a Aula 10 de MC II usam os mesmos quatro widgets: mapa
+conceitual, banco de questões, glossário e treino dissertativo. O que muda entre
+as disciplinas fica em `assets/js/core/revisao.js`: os quizzes que o banco
+reúne, o nome curto de cada aula, os ramos e as ligações do mapa, os arquivos
+do glossário e do treino, o exemplo da busca e as chaves do `localStorage`. Os
+widgets escolhem a configuração pelo `data-disciplina` da página. Depois de
+mexer no mapa, rode o validador da disciplina (`conferir_valores_fase5.mjs` para
+MC I, `conferir_valores_mc2.mjs` para MC II), que confere as âncoras.
+
 ### Glossário da revisão
 
-`data/glossario.json` tem a chave `fonte` (link para o glossário do MCBS) e
-`termos`, uma lista com `termo`, `definicao`, `aula` e `href` (link relativo
-para a seção). Para acrescentar um verbete, insira o objeto e rode
-`node tools/conferir_valores_fase5.mjs`; o script confere termos duplicados,
-links e âncoras. O banco da Aula 14 é montado automaticamente a partir de
-`data/quizzes/aula-XX.json`; não há lista de questões para manter à mão.
+`data/glossario.json` (MC I) e `data/mc2/glossario.json` (MC II) têm a chave
+`fonte` (link para o glossário do MCBS) e `termos`, uma lista com `termo`,
+`definicao`, `aula` e `href` (link relativo para a seção). Para acrescentar um
+verbete, insira o objeto e rode o validador da disciplina; o script confere
+termos duplicados, links e âncoras. O banco é montado automaticamente a partir
+dos quizzes listados em `revisao.js`; não há lista de questões para manter à
+mão.
 
-O banco guarda no `localStorage` do estudante (chave `mci.banco.v1`) o
-resultado da última tentativa em cada questão e as últimas 20 sessões. Cada
+O banco guarda no `localStorage` do estudante (chave `mci.banco.v1` em MC I e
+`mci.banco.mc2.v1` em MC II) o resultado da última tentativa em cada questão e as últimas 20 sessões. Cada
 questão é identificada pela aula e por um resumo do enunciado: reordenar um
 quiz não apaga o histórico, mas reescrever um enunciado cria uma questão nova.
 
 ### Questões dissertativas da revisão
 
-`data/dissertativas.json` alimenta o treino da Figura 14.4. Cada questão tem:
+`data/dissertativas.json` alimenta o treino da Figura 14.4 de MC I, e
+`data/mc2/dissertativas.json`, o da Figura 10.4 de MC II. Cada questão tem:
 
 ```json
 {
@@ -265,11 +263,13 @@ quiz não apaga o histórico, mas reescrever um enunciado cria uma questão nova
 ```
 
 O `id` não deve ser reaproveitado, porque o rascunho do estudante fica salvo
-por ele (chave `mci.dissertativas.v1`). Questões com mais de uma aula aparecem
+por ele (chave `mci.dissertativas.v1` em MC I e `mci.dissertativas.mc2.v1` em
+MC II). Questões com mais de uma aula aparecem
 no filtro “Integração entre aulas” e no filtro de cada aula citada. Trechos de
-código vão entre crases (`` `mean(tempos)` ``). O validador da Fase 5 confere
-ids, 3 a 5 pontos, tamanho da resposta-modelo, links das seções e os números
-citados nas respostas-modelo, recalculados com os módulos do site.
+código vão entre crases (`` `mean(tempos)` ``). Os validadores
+(`conferir_valores_fase5.mjs` e `conferir_valores_mc2.mjs`) conferem ids, 3 a 5
+pontos, tamanho da resposta-modelo, links das seções e os números citados nas
+respostas-modelo, recalculados com os módulos do site.
 
 ### Remissões ao livro
 
@@ -332,7 +332,6 @@ Widgets por aula:
 | 5 | `classificador-fontes.js` (5.1), `dimensoes-qualidade.js` (5.2), `caca-erros.js` (5.3) |
 | 12 | `jornada-paciente.js` (12.1), `registro-indicador.js` (12.2), `anonimizacao.js` (12.3) |
 | 14 | `mapa-conceitual.js` (14.1), `banco-questoes.js` (14.2), `glossario.js` (14.3), `treino-dissertativo.js` (14.4) |
-| cronograma | `simulador-notas.js` |
 
 Metodologia Científica II (`mc2/aulas/`):
 
@@ -347,6 +346,7 @@ Metodologia Científica II (`mc2/aulas/`):
 | 7 | **`valor-p.js`** (7.1), **`poder-estatistico.js`** (7.2), **`cobertura-ic.js`** (7.3) |
 | 8 | **`comparar-medias.js`** (8.1), **`comparar-proporcoes.js`** (8.2), `console-r.js` com `data-exercicios="mc2-dois-grupos"` (8.3) |
 | 9 | `busca-booleana.js` (9.1), **`terminologias.js`** (9.2) |
+| 10 | `mapa-conceitual.js` (10.1), `banco-questoes.js` (10.2), `glossario.js` (10.3), `treino-dissertativo.js` (10.4) |
 
 Os arquivos `_comum.js`, `_populacao.js`, `_dados-fase2.js`, `_dados-mc2.js` e
 `_pergunta.js` são helpers internos, não widgets. `_populacao.js`,
@@ -380,7 +380,8 @@ depende dele.
 - O simulador de p-hacking (Aula 2) usa a semente `2026` por padrão. Mudar a
   semente gera outra amostra e zera o conjunto de análises exploradas. Os
   valores de referência estão em `tests/valores_esperados.md`.
-- O banco de questões (Aula 14) usa uma semente visível. A mesma semente, o
+- O banco de questões (Aula 14 de MC I e Aula 10 de MC II) usa uma semente
+  visível. A mesma semente, o
   mesmo filtro e a mesma quantidade produzem a mesma seleção de questões. Os
   filtros “só as que errei por último” e “só as que nunca respondi” dependem do histórico
   de cada navegador; para reproduzir em sala, use “todas as questões”.
@@ -413,22 +414,22 @@ falha. Termina com erro só em “desviado” e “falha”.
 
 A `auditoria_navegador.mjs` não instala nada: sobe um servidor estático próprio,
 abre o Chrome sem janela e fala com ele pelo protocolo de depuração. Ela abre as
-26 páginas (a capa comum e, de cada disciplina, o cronograma e as aulas) em 1440
-px e 360 px, nos modos claro e escuro (uma das configurações com movimento
+25 páginas (a capa comum e as aulas das duas disciplinas) em 1440 px e 360 px, nos modos claro e escuro (uma das configurações com movimento
 reduzido), carrega todas as figuras e confere console, rede, rolagem horizontal,
 um h1, IDs únicos, nomes acessíveis, referências ARIA, figuras com erro,
-animações com movimento reduzido e ausência de bibliotecas externas na capa e no
-cronograma. Em 360 px o toque fica ligado, como num celular: a auditoria exige
+animações com movimento reduzido e ausência de bibliotecas externas na capa. Em
+360 px o toque fica ligado, como num celular: a auditoria exige
 alvos de toque com 44 px e campos com fonte de 16 px (abaixo disso o iOS amplia
 a página ao focar o campo). Nas aulas, confere o índice “Nesta aula” na margem a
 1440 px e dentro do Sumário no celular. Depois roda cenários de teclado (link
 “pular”, Sumário, Escape e o índice marcando a seção em leitura), do banco
 (simulado, refazer erradas, histórico após recarregar, prova com questões em
 branco, flashcards e apagar histórico), do treino dissertativo, da capa comum
-(as duas seções e o redirecionamento de `mc2/`), do construtor de gráfico da
-Aula 10 e uma interação em cada figura nova de MC II (NNT, lista de checagem,
-FINER, kappa, valor p, poder, cobertura dos intervalos, duas proporções e
-terminologias). Opções úteis: `--rapido` (duas configurações), `--paginas
+(as duas seções, sem cronograma nem avaliações, e o redirecionamento de
+`mc2/`), do construtor de gráfico da Aula 10, uma interação em cada figura nova
+de MC II (NNT, lista de checagem, FINER, kappa, valor p, poder, cobertura dos
+intervalos, duas proporções e terminologias) e da revisão de MC II (mapa,
+banco, glossário e treino da disciplina, com histórico separado do de MC I). Opções úteis: `--rapido` (duas configurações), `--paginas
 aula-14,mc2-aula-07`, `--so-cenarios`, `--capturas pasta` e `--webr`, que inclui
 os consoles R da Aula 13 de MC I (cinco exercícios) e da Aula 8 de MC II (seis
 exercícios), baixando dezenas de MB. O Chrome é procurado nos locais comuns;
@@ -460,28 +461,28 @@ repositório só muda o endereço do site.
 
 - **Licença**: `LICENSE` traz uma proposta provisória (conteúdo CC BY 4.0,
   código MIT), a confirmar com o professor.
-- **Datas de aula** de 2026.1 são um calendário-base; ver acima.
-- **Segunda época**: datas e peso **[A CONFIRMAR]**.
 - **Conteúdo normativo**: as Aulas 2 e 12 foram conferidas em fontes oficiais
   em 01/12/2026 (Lei 14.874/2024, Decreto 12.651/2025, Res. CNS 466/2012 e
   510/2016, Lei 11.794/2008, LGPD, Lei 13.787/2018 e sistemas do DATASUS). O
   registro detalhado está em `.claude/VERIFICACAO-AULAS-2-12.md`. Como a
-  regulamentação está em transição, reconfira antes de cada semestre.
+  regulamentação está em transição, reconfira a cada nova turma.
 - **Aula 5** é editável pela Profa. Dra. Raphaela Pires; a página traz uma nota
   visível com essa orientação e o texto foi mantido mais enxuto.
-- **Aula 14**: o banco carrega 13 quizzes (75 questões), tem os modos simulado,
-  prova e flashcards e guarda o histórico no `localStorage` do estudante; o
-  glossário tem 88 termos em `data/glossario.json`; o treino dissertativo tem
-  30 questões em `data/dissertativas.json`, escritas para o site e ainda à
-  espera da revisão do professor (as da Aula 5, também da Profa. Raphaela).
+- **Revisões**: a última aula de cada disciplina é uma revisão. Em MC I (Aula
+  14), o banco carrega 13 quizzes (75 questões), o glossário tem 88 termos e o
+  treino, 30 questões dissertativas; em MC II (Aula 10), 9 quizzes (54
+  questões), 90 termos e 22 questões. O banco tem os modos
+  simulado, prova e flashcards e guarda o histórico no `localStorage` do
+  estudante, separado por disciplina. As questões dissertativas foram escritas
+  para o site e esperam a revisão do professor (as da Aula 5 de MC I, também a
+  da Profa. Raphaela).
 - **Metodologia Científica II** (02/12/2026, a pedido do professor): nove aulas
-  em `mc2/`, uma por item da ementa, com 13 figuras novas e 10 reaproveitadas de
+  em `mc2/`, uma por item da ementa (a Aula 10, de revisão, veio depois), com 13 figuras novas e 10 reaproveitadas de
   MC I, quizzes de seis questões e remissões ao MCBS. Os números das aulas foram
   recalculados com `assets/js/core/inferencia.js` e conferidos no R
   (`tools/conferir_valores_mc2.mjs`); os códigos da Aula 9 (MeSH, CID-10,
   CID-11, SNOMED CT e LOINC) foram conferidos nas fontes oficiais. Pendências:
-  semestre, datas, período e avaliações **[A CONFIRMAR]**; revisão do conteúdo
-  pelo professor; ano e cidade da edição brasileira do Dawson e Trapp, que a
+  revisão do conteúdo pelo professor; ano e cidade da edição brasileira do Dawson e Trapp, que a
   referência deixa em branco por não terem sido confirmados.
 - **Paleta e telas** (01/12/2026, a pedido do professor): a interface passou
   do papel creme com vermelho-óxido para cinzas frios com azul-petróleo, e o
@@ -502,11 +503,16 @@ repositório só muda o endereço do site.
   para os assets auxiliares (worker e binários) que o próprio módulo baixa.
 - **Publicação**: o repositório `drhrf/MCI_MCBS` foi criado pelo professor; MC I
   e MC II entraram por pull request e estão no ar desde 02/12/2026. Falta a
-  revisão final do professor (dissertativas, datas e licença).
+  revisão final do professor (dissertativas e licença).
 - **Nome do material** (02/12/2026, a pedido do professor): o site passou a se
   chamar Metodologia Científica, com capa comum às duas disciplinas. O README
   ficou só com a apresentação e as aulas; as instruções técnicas vieram para
   este arquivo.
+- **Sem cronograma** (02/12/2026, a pedido do professor): o site mostra só a
+  lista de aulas de cada disciplina, sem datas, avaliações, feriados ou
+  período. Saíram `cronograma.html`, `mc2/cronograma.html` e o simulador de
+  notas; os dados foram para `data/aulas.json` e `data/mc2/aulas.json`, e a
+  última aula de cada disciplina passou a ser só uma revisão.
 - **Figuras novas** (02/12/2026): o construtor de gráfico da Aula 10 de MC I
   (figura 10.6), o NNT em 1.000 pessoas da Aula 2 de MC II (figura 2.2) e o
   valor p como área da Aula 7 de MC II (figura 7.1). As figuras seguintes
