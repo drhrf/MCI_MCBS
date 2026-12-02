@@ -110,7 +110,11 @@ export function init(raiz) {
   abas.setAttribute('role', 'tablist');
   abas.setAttribute('aria-label', 'Formas de raciocínio');
 
+  /* Um único painel serve às três abas: o id é fixo, para que o aria-controls
+   * de todas as abas aponte para um elemento que existe. */
   const painel = criar('div', 'raciocinios-painel');
+  painel.id = 'raciocinio-painel';
+  painel.setAttribute('role', 'tabpanel');
   painel.setAttribute('tabindex', '-1');
 
   const botoes = FORMAS.map((forma) => {
@@ -119,7 +123,7 @@ export function init(raiz) {
     botao.id = `raciocinio-aba-${forma.id}`;
     botao.setAttribute('role', 'tab');
     botao.setAttribute('aria-selected', 'false');
-    botao.setAttribute('aria-controls', `raciocinio-painel-${forma.id}`);
+    botao.setAttribute('aria-controls', 'raciocinio-painel');
     botao.innerHTML = `<span class="raciocinio-aba-rotulo">${forma.rotulo}</span><span class="raciocinio-aba-resumo">${forma.resumo}</span>`;
     botao.addEventListener('click', () => mostrar(forma.id, true));
     botao.addEventListener('keydown', (evento) => {
@@ -165,8 +169,6 @@ export function init(raiz) {
       botao.classList.toggle('raciocinio-aba--ativa', selecionado);
     });
 
-    painel.id = `raciocinio-painel-${forma.id}`;
-    painel.setAttribute('role', 'tabpanel');
     painel.setAttribute('aria-labelledby', `raciocinio-aba-${forma.id}`);
     painel.innerHTML = '';
     painel.appendChild(criar('h3', 'raciocinio-titulo', `${forma.rotulo}: ${forma.resumo.toLowerCase()}`));
