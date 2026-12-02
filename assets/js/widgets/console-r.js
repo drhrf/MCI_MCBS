@@ -1,7 +1,9 @@
 /* console-r.js — Figura 13.2.
  *
  * Console de R no navegador com webR, carregado somente quando o estudante
- * pede. Os exercícios usam um conjunto fictício de tempos de internação.
+ * pede. O conjunto de exercícios vem de data-exercicios: o padrão (Aula 13 de
+ * MC I) usa tempos de internação; “mc2-dois-grupos” (Aula 8 de MC II), dois
+ * grupos de pressão sistólica.
  * A carga é pesada e roda localmente: nada é enviado a um servidor.
  */
 
@@ -65,7 +67,82 @@ const EXERCICIOS = [
   },
 ];
 
-export function init(raiz) {
+/* ---------- Metodologia Científica II, aula 8: dois grupos ---------- */
+
+/* Pressão sistólica (mmHg) após 12 semanas, dados fictícios. Valores de
+ * referência conferidos no R 4.x: ver tests/valores_esperados.md. */
+const CAMINHADA = [128, 135, 122, 140, 131, 126, 138, 129, 133, 124, 136, 130];
+const USUAL = [142, 136, 149, 131, 145, 139, 152, 137, 144, 133, 148, 140];
+const VETORES_MC2 = `caminhada <- c(${CAMINHADA.join(', ')})\nusual <- c(${USUAL.join(', ')})`;
+
+const EXERCICIOS_MC2 = [
+  {
+    titulo: 'Os dois grupos',
+    enunciado:
+      'Crie os vetores com a pressão sistólica após 12 semanas em cada grupo e calcule a média e o desvio-padrão de cada um.',
+    codigo: `${VETORES_MC2}\nmean(caminhada); sd(caminhada)\nmean(usual); sd(usual)`,
+    dica: 'c() junta os valores; mean() e sd() resumem cada vetor. O ponto e vírgula separa dois comandos na mesma linha.',
+    verificar: async ({ r }) => {
+      const soma1 = await r.evalRNumber('sum(caminhada)');
+      const soma2 = await r.evalRNumber('sum(usual)');
+      const n1 = await r.evalRNumber('length(caminhada)');
+      const n2 = await r.evalRNumber('length(usual)');
+      return n1 === 12 && n2 === 12 && soma1 === 1572 && soma2 === 1696;
+    },
+  },
+  {
+    titulo: 'Teste t de Welch',
+    enunciado:
+      'Compare as médias com o teste t. Por padrão, o R usa a versão de Welch, que não supõe variâncias iguais.',
+    codigo: 't.test(caminhada, usual)',
+    dica: 'Leia t, df, p-value e o intervalo de confiança da diferença entre as médias (caminhada menos usual).',
+    verificar: async ({ saida }) => /Welch Two Sample t-test/.test(saida) && /t = -4\.16/.test(saida),
+  },
+  {
+    titulo: 'Variâncias iguais',
+    enunciado:
+      'Repita o teste supondo variâncias iguais e compare os graus de liberdade com os do teste de Welch.',
+    codigo: 't.test(caminhada, usual, var.equal = TRUE)',
+    dica: 'Com var.equal = TRUE, os graus de liberdade são n1 + n2 − 2 = 22.',
+    verificar: async ({ saida }) => /Two Sample t-test/.test(saida) && !/Welch/.test(saida) && /df = 22\b/.test(saida),
+  },
+  {
+    titulo: 'Duas proporções',
+    enunciado:
+      'Compare a proporção de pressão controlada: 66 de 120 no grupo caminhada e 47 de 118 no grupo usual.',
+    codigo: 'prop.test(c(66, 47), c(120, 118))',
+    dica: 'O primeiro vetor tem os eventos; o segundo, os totais. Por padrão, o R aplica a correção de continuidade de Yates.',
+    verificar: async ({ saida }) =>
+      /2-sample test for equality of proportions/.test(saida) && /X-squared = 4\.89/.test(saida),
+  },
+  {
+    titulo: 'Qui-quadrado e Fisher',
+    enunciado:
+      'Monte a tabela 2 × 2 e aplique o qui-quadrado sem correção e o teste exato de Fisher.',
+    codigo:
+      'tabela <- matrix(c(66, 54, 47, 71), nrow = 2,\n  dimnames = list(c("controlada", "acima da meta"), c("caminhada", "usual")))\ntabela\nchisq.test(tabela, correct = FALSE)\nfisher.test(tabela)',
+    dica: 'matrix() preenche coluna por coluna. Fisher é o teste indicado quando algum valor esperado é menor que 5.',
+    verificar: async ({ saida }) =>
+      /Pearson's Chi-squared test/.test(saida) && /X-squared = 5\.49/.test(saida) && /Fisher's Exact Test/.test(saida),
+  },
+  {
+    titulo: 'Poder e tamanho de amostra',
+    enunciado:
+      'Calcule quantos participantes por grupo seriam necessários para detectar 5 mmHg de diferença, com desvio-padrão de 15 mmHg e 80% de poder.',
+    codigo: 'power.t.test(delta = 5, sd = 15, power = 0.8)',
+    dica: 'O R usa a distribuição t e devolve n por grupo com decimais; arredonde para cima.',
+    verificar: async ({ saida }) => /n = 142\.2/.test(saida),
+  },
+];
+
+const CONJUNTOS = {
+  padrao: { exercicios: EXERCICIOS, preparo: `tempos <- c(${DADOS.join(', ')})` },
+  'mc2-dois-grupos': { exercicios: EXERCICIOS_MC2, preparo: VETORES_MC2 },
+};
+
+export function init(raiz, opcoes = {}) {
+  const conjunto = CONJUNTOS[opcoes.exercicios] || CONJUNTOS.padrao;
+  const lista = conjunto.exercicios;
   raiz.innerHTML = '';
 
   let webR = null;
@@ -93,7 +170,7 @@ export function init(raiz) {
   const seletor = criarOpcoes({
     nome: 'r-exercicio',
     rotulo: 'Exercício',
-    opcoes: EXERCICIOS.map((ex, i) => ({ valor: String(i), texto: `${i + 1}. ${ex.titulo}` })),
+    opcoes: lista.map((ex, i) => ({ valor: String(i), texto: `${i + 1}. ${ex.titulo}` })),
     valorInicial: '0',
     aoMudar: (valor) => {
       exercicio = Number(valor);
@@ -142,7 +219,7 @@ export function init(raiz) {
   botaoConferir.addEventListener('click', () => executar(true));
 
   function selecionarExercicio() {
-    const ex = EXERCICIOS[exercicio];
+    const ex = lista[exercicio];
     enunciado.textContent = ex.enunciado;
     editor.value = ex.codigo;
     saida.textContent = 'A saída do R aparece aqui.';
@@ -161,7 +238,7 @@ export function init(raiz) {
       const { WebR, ChannelType } = await import(WEBR_URL);
       webR = new WebR({ channelType: ChannelType.PostMessage });
       await webR.init();
-      await webR.evalRVoid(`tempos <- c(${DADOS.join(', ')})`);
+      await webR.evalRVoid(conjunto.preparo);
       status.textContent = 'R pronto. A carga é local: os exercícios não enviam dados a servidores.';
       area.hidden = false;
       tituloAviso.hidden = true;
@@ -215,7 +292,7 @@ export function init(raiz) {
     graficos.innerHTML = '';
     saida.textContent = 'Executando…';
 
-    const ex = EXERCICIOS[exercicio];
+    const ex = lista[exercicio];
     let texto = '';
     let imagens = [];
     let erroR = null;

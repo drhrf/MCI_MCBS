@@ -4583,3 +4583,534 @@ input[type="range"]:disabled {
     min-height: 2.75rem;
   }
 }
+
+/* ==========================================================================
+   Metodologia Científica II — figuras novas
+   ========================================================================== */
+
+/* Pergunta dentro de figura (mesmo visual do quiz) */
+.questao--figura {
+  padding-top: 1rem;
+}
+
+.questao--figura legend {
+  font-size: 0.97rem;
+}
+
+.questao-aviso {
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+  color: var(--cor-tinta-2);
+}
+
+/* Tabela 1 (Aula 1) */
+.tabela-um-estudo {
+  margin: 0 0 0.6rem;
+  font-family: var(--fonte-ui);
+  font-size: 0.8rem;
+  color: var(--cor-tinta-2);
+}
+
+.tabela-um-tabela th[scope="row"] {
+  padding: 0;
+}
+
+.tabela-um-linha {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.55rem;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-family: var(--fonte-ui);
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: var(--cor-tinta);
+  cursor: pointer;
+}
+
+.tabela-um-linha:hover {
+  background: var(--cor-lavagem);
+}
+
+.tabela-um-linha[aria-pressed="true"] {
+  color: var(--cor-acento-forte);
+}
+
+.tabela-um-rotulo {
+  display: block;
+  font-weight: 600;
+}
+
+.tabela-um-resumo {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--cor-tinta-3);
+}
+
+.tabela-um--ativa th,
+.tabela-um--ativa td {
+  background: var(--cor-acento-suave);
+}
+
+.tabela-um-painel {
+  min-height: 7.5rem;
+  margin: 0.4rem 0 1rem;
+  padding: 0.2rem 0 0.2rem 0.95rem;
+  border-left: 2px solid var(--cor-acento);
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+.tabela-um-painel p {
+  margin: 0 0 0.4rem;
+}
+
+.tabela-um-painel .rotulo {
+  color: var(--cor-acento);
+}
+
+.tabela-um-perguntas > .rotulo {
+  margin: 1.2rem 0 0;
+}
+
+/* Leitura crítica (Aula 2) */
+.leitura-resumo {
+  margin: 0 0 1.2rem;
+  padding: 0.85rem 0 0.4rem 1rem;
+  border-left: 2px solid var(--cor-fio-forte);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.leitura-resumo-titulo {
+  margin: 0 0 0.55rem;
+  font-weight: 650;
+}
+
+.leitura-resumo-parte {
+  margin: 0 0 0.6rem;
+}
+
+.leitura-resumo-parte .rotulo {
+  margin-right: 0.4em;
+}
+
+.leitura-titulo-lista {
+  margin: 0 0 0.3rem;
+}
+
+.leitura-lista {
+  margin: 0;
+  padding-left: 1.4rem;
+}
+
+.leitura-item {
+  padding: 0.75rem 0 0.55rem;
+  border-top: 1px solid var(--cor-fio);
+}
+
+.leitura-item::marker {
+  font-family: var(--fonte-ui);
+  font-size: 0.8em;
+  color: var(--cor-acento);
+}
+
+.leitura-item .controle-rotulo {
+  font-family: var(--fonte-texto);
+  font-size: 0.97rem;
+  line-height: 1.45;
+  color: var(--cor-tinta);
+  letter-spacing: 0;
+}
+
+.leitura-retorno .feedback {
+  margin: 0.55rem 0 0.2rem;
+}
+
+.leitura-placar {
+  margin-top: 1rem;
+}
+
+/* Critérios FINER (Aula 3) */
+.finer-legenda {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr);
+  gap: 0.25rem 0.5rem;
+  margin: 0 0 0.6rem;
+  font-family: var(--fonte-ui);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.finer-legenda dt {
+  font-weight: 700;
+  color: var(--cor-acento);
+}
+
+.finer-legenda dd {
+  margin: 0;
+  color: var(--cor-tinta-2);
+}
+
+/* Alternativas em linha, como teclas */
+.finer-pergunta .alternativas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.finer-pergunta .alternativa,
+.finer-pergunta .alternativa:last-child {
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--cor-fio-forte);
+  border-radius: var(--raio);
+  font-family: var(--fonte-ui);
+  font-size: 0.82rem;
+}
+
+.finer-pergunta .alternativa-letra {
+  display: none;
+}
+
+.finer-pergunta .alternativa input {
+  margin: 0;
+}
+
+.finer-pergunta .alternativa--correta {
+  border-color: var(--cor-acento);
+}
+
+.finer-placar {
+  margin-top: 1rem;
+}
+
+/* Funil de recrutamento (Aula 4) */
+.funil-criterio {
+  margin: 0.1rem 0 0.2rem;
+  font-family: var(--fonte-ui);
+  font-size: 0.8rem;
+  color: var(--cor-tinta-2);
+}
+
+.funil-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-family: var(--fonte-ui);
+  font-size: 0.8rem;
+  color: var(--cor-tinta-2);
+  cursor: pointer;
+}
+
+.funil-check input {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--cor-acento);
+}
+
+.funil {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.4rem 0 0.2rem;
+}
+
+.funil-linha {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 11rem) minmax(0, 1fr) 3rem;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--fonte-ui);
+  font-size: 0.8rem;
+}
+
+.funil-rotulo {
+  color: var(--cor-tinta-2);
+}
+
+.funil-trilho {
+  display: block;
+  height: 0.75rem;
+  background: var(--cor-lavagem);
+}
+
+.funil-barra {
+  display: block;
+  height: 100%;
+  background: var(--fig-azul);
+}
+
+.funil-barra--final {
+  background: var(--fig-destaque);
+}
+
+.funil-n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--cor-tinta);
+}
+
+@media (max-width: 40em) {
+  .funil-linha {
+    grid-template-columns: 7rem minmax(0, 1fr) 2.6rem;
+  }
+}
+
+/* Aferições: precisão e acurácia (Aula 5) */
+.afericao-ponto {
+  fill: var(--fig-azul);
+  fill-opacity: 0.75;
+}
+
+.afericao-media {
+  stroke: var(--fig-destaque);
+  stroke-width: 2;
+}
+
+/* Concordância e kappa (Aula 5) */
+.kappa-tabela td.kappa-concorda {
+  background: var(--cor-lavagem);
+  font-weight: 650;
+}
+
+.kappa-tabela tbody tr:last-child th,
+.kappa-tabela tbody tr:last-child td {
+  border-top: 1px solid var(--cor-fio-forte);
+  color: var(--cor-tinta-2);
+}
+
+/* Tabela de estratégias no texto da aula */
+.tabela--estrategias td:nth-child(n + 2) {
+  text-align: center;
+}
+
+/* Randomização (Aula 6) */
+.randomizacao-ponto {
+  fill: var(--cor-papel);
+  stroke: var(--fig-azul);
+  stroke-width: 1.4;
+}
+
+.randomizacao-ponto--idoso {
+  fill: var(--fig-azul);
+}
+
+.randomizacao-lote-titulo {
+  margin: 1rem 0 0;
+}
+
+.randomizacao-tabela tr.randomizacao-atual th,
+.randomizacao-tabela tr.randomizacao-atual td {
+  background: var(--cor-acento-suave);
+}
+
+/* Intenção de tratar × por protocolo (Aula 6) */
+.itt-guia {
+  stroke: var(--cor-fio);
+  stroke-width: 1;
+}
+
+.itt-marca--verdade {
+  fill: var(--cor-papel);
+  stroke: var(--cor-tinta);
+  stroke-width: 2;
+}
+
+.itt-marca--itt {
+  fill: var(--fig-azul);
+}
+
+.itt-marca--pp {
+  fill: var(--fig-vermelho);
+}
+
+/* Poder estatístico (Aula 7) */
+.poder-area--alfa {
+  fill: var(--fig-vermelho);
+  fill-opacity: 0.6;
+}
+
+.poder-area--poder {
+  fill: var(--fig-azul);
+  fill-opacity: 0.28;
+}
+
+.poder-area--beta {
+  fill: var(--cor-tinta-3);
+  fill-opacity: 0.18;
+}
+
+.poder-curva {
+  fill: none;
+  stroke-width: 1.6;
+}
+
+.poder-curva--h0 {
+  stroke: var(--cor-tinta);
+}
+
+.poder-curva--h1 {
+  stroke: var(--fig-azul);
+}
+
+.poder-rotulo-h1 {
+  fill: var(--fig-azul);
+}
+
+/* Cobertura dos intervalos de confiança (Aula 7) */
+.cobertura-ic {
+  stroke: var(--fig-azul);
+  stroke-width: 1.3;
+  stroke-opacity: 0.7;
+}
+
+.cobertura-ic--erra {
+  stroke: var(--fig-destaque);
+  stroke-width: 2.2;
+  stroke-opacity: 1;
+}
+
+.cobertura-ponto--erra {
+  fill: var(--fig-destaque);
+}
+
+/* Duas médias (Aula 8) */
+.medias-ponto--usual {
+  fill: var(--cor-tinta-3);
+  fill-opacity: 0.55;
+}
+
+.medias-ponto--caminhada {
+  fill: var(--fig-azul);
+  fill-opacity: 0.7;
+}
+
+.medias-media {
+  stroke: var(--cor-tinta);
+  stroke-width: 2.5;
+}
+
+.medias-ic {
+  stroke: var(--fig-destaque);
+  stroke-width: 2.5;
+}
+
+.medias-dif {
+  fill: var(--fig-destaque);
+}
+
+.medias-verdade {
+  stroke: var(--cor-tinta-2);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 2;
+}
+
+/* Duas proporções (Aula 8) */
+.proporcoes-contexto {
+  margin: 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.8rem;
+  color: var(--cor-tinta-2);
+}
+
+.proporcoes-grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem 1.2rem;
+  max-width: 34rem;
+}
+
+.proporcoes-campo label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+  color: var(--cor-tinta-2);
+}
+
+.proporcoes-campo input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--cor-fio-forte);
+  border-radius: var(--raio);
+  background: var(--cor-papel);
+  font-family: var(--fonte-ui);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.proporcoes-fundo {
+  fill: var(--cor-lavagem);
+}
+
+.proporcoes-barra {
+  fill: var(--fig-azul);
+}
+
+/* Sistemas terminológicos (Aula 9) */
+.terminologias-tabela th[scope="row"] {
+  min-width: 8.5rem;
+}
+
+.terminologias-sistema {
+  display: block;
+  font-weight: 650;
+}
+
+.terminologias-uso {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.72rem;
+  color: var(--cor-tinta-3);
+}
+
+.terminologias-codigo {
+  display: block;
+  font-family: var(--fonte-mono);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.terminologias-termo {
+  display: block;
+  margin-top: 0.1rem;
+}
+
+.terminologias-na {
+  color: var(--cor-tinta-2);
+  font-style: italic;
+}
+
+.terminologias-perguntas > .rotulo {
+  margin: 1.4rem 0 0;
+}
+
+/* Tabelas das figuras de MC II: cabeçalhos podem quebrar linha no celular. */
+.tabela-um-tabela th,
+.tabela-um-tabela th.num,
+.randomizacao-tabela th,
+.randomizacao-tabela th.num,
+.terminologias-tabela th,
+.kappa-tabela th,
+.kappa-tabela th.num,
+.tabela--estrategias th {
+  white-space: normal;
+}
+
+@media (max-width: 40em) {
+  .randomizacao-tabela th,
+  .randomizacao-tabela td,
+  .tabela-um-tabela td,
+  .kappa-tabela th,
+  .kappa-tabela td {
+    padding-left: 0.3rem;
+    padding-right: 0.3rem;
+  }
+}
