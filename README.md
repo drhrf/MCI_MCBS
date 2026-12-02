@@ -13,8 +13,9 @@ sem copiar seus trechos.
   estudante clica em “iniciar R” na Aula 13. O módulo é fixado pela URL
   versionada; o navegador não aplica SRI aos assets auxiliares (worker e
   binários) carregados pelo próprio webR.
-- Publicação prevista: GitHub Pages, branch `main`, pasta raiz, em
-  `https://drhrf.github.io/MCI/`.
+- Publicação: GitHub Pages do repositório
+  [`drhrf/MCI_MCBS`](https://github.com/drhrf/MCI_MCBS), branch `main`, pasta
+  raiz, em `https://drhrf.github.io/MCI_MCBS/`.
 - Todos os caminhos são relativos.
 
 ## Estado do projeto
@@ -350,8 +351,12 @@ capa, cronograma e as 14 aulas em 1440 px e 360 px, nos modos claro e escuro
 (uma das configurações com movimento reduzido), carrega todas as figuras e
 confere console, rede, rolagem horizontal, um h1, IDs únicos, nomes acessíveis,
 referências ARIA, figuras com erro, animações com movimento reduzido e ausência
-de bibliotecas externas na capa e no cronograma. Depois roda cenários de teclado
-(link “pular”, Sumário e Escape), do banco (simulado, refazer erradas,
+de bibliotecas externas na capa e no cronograma. Em 360 px o toque fica ligado,
+como num celular: a auditoria exige alvos de toque com 44 px e campos com fonte
+de 16 px (abaixo disso o iOS amplia a página ao focar o campo). Nas aulas, confere
+o índice “Nesta aula” na margem a 1440 px e dentro do Sumário no celular. Depois
+roda cenários de teclado (link “pular”, Sumário, Escape e o índice marcando a
+seção em leitura), do banco (simulado, refazer erradas,
 histórico após recarregar, prova com questões em branco, flashcards e apagar
 histórico) e do treino dissertativo. Opções úteis: `--rapido` (duas
 configurações), `--paginas aula-14,capa`, `--so-cenarios`, `--capturas pasta`
@@ -371,18 +376,22 @@ Os valores de referência estão em `tests/valores_esperados.md`.
 
 ## Publicação no GitHub Pages
 
-O repositório remoto ainda **não** foi criado e nenhum `push` foi feito.
+O código está no repositório público
+[`drhrf/MCI_MCBS`](https://github.com/drhrf/MCI_MCBS). O repositório nasceu
+vazio; o `main` recebeu só um commit inicial sem arquivos, e todo o conteúdo
+entrou por um pull request, para ser revisto de uma vez.
 
-1. `git init` e commits locais (já feitos no desenvolvimento).
-2. O professor cria o repositório `drhrf/MCI` (ou autoriza
-   `gh repo create drhrf/MCI --public --source=. --push`).
-3. Em *Settings → Pages*: branch `main`, pasta `/ (root)`.
-4. Conferir `https://drhrf.github.io/MCI/` e rodar `check_links.py` de novo
-   contra o site publicado.
-5. Opcional: incluir no MCBS um link de volta para o site da disciplina.
+1. Revisar e fazer o merge do pull request inicial em `main`.
+2. Em *Settings → Pages*: *Deploy from a branch*, branch `main`, pasta
+   `/ (root)`.
+3. Conferir `https://drhrf.github.io/MCI_MCBS/` (a primeira publicação leva
+   alguns minutos) e rodar `check_links.py` de novo.
+4. Opcional: incluir no MCBS um link de volta para o site da disciplina.
 
-O arquivo `.nojekyll` evita o processamento pelo Jekyll e mantém os caminhos
-com acentos e as pastas como estão.
+Depois disso, cada mudança que chega ao `main` republica o site sozinha. O
+arquivo `.nojekyll` evita o processamento pelo Jekyll e mantém os caminhos com
+acentos e as pastas como estão. Como todos os caminhos são relativos, o nome do
+repositório só muda o endereço do site.
 
 ## Decisões e pendências
 
@@ -402,6 +411,16 @@ com acentos e as pastas como estão.
   glossário tem 88 termos em `data/glossario.json`; o treino dissertativo tem
   30 questões em `data/dissertativas.json`, escritas para o site e ainda à
   espera da revisão do professor (as da Aula 5, também da Profa. Raphaela).
+- **Paleta e telas** (01/12/2026, a pedido do professor): a interface passou
+  do papel creme com vermelho-óxido para cinzas frios com azul-petróleo, e o
+  botão da ação principal ficou cheio. Dentro das figuras, o destaque continua
+  quente (`--fig-destaque`, vermelho-tijolo) para não se confundir com as
+  séries em azul Okabe–Ito. Isso substitui o “off-white quente” do §4.1 do
+  prompt; os valores, contrastes e regras de uso estão em `DESIGN.md`. Para
+  computador, as aulas ganharam o índice “Nesta aula” na margem esquerda a
+  partir de 1440 px, e a página cresce um pouco a partir de 1600 px. Para
+  celular, o mesmo índice entra no Sumário, os campos usam 16 px e os alvos de
+  toque têm 44 px.
 - **Links oficiais**: em 01/12/2026, os PDFs das Resoluções CNS 466/2012 e
   510/2016 passaram para `www.gov.br/conselho-nacional-de-saude/…`; os
   endereços antigos caíam na página inicial do CNS. O
@@ -409,8 +428,9 @@ com acentos e as pastas como estão.
 - **webR**: versão 0.6.1 fixada na URL e carregada sob demanda apenas na Aula
   13. O R roda em Web Worker; nada é enviado a servidor. Não há SRI possível
   para os assets auxiliares (worker e binários) que o próprio módulo baixa.
-- **Publicação**: o repositório remoto ainda não foi criado; falta a revisão
-  final do professor e o push para o GitHub Pages.
+- **Publicação**: o repositório `drhrf/MCI_MCBS` foi criado pelo professor e o
+  conteúdo entrou por pull request em 02/12/2026. Falta o merge, ativar o
+  GitHub Pages e a revisão final do professor (dissertativas, datas e licença).
 - **Fontes**: Source Serif 4, cópia local autorizada pela SIL OFL; ver
   `assets/fonts/OFL.txt`.
 - **Dados**: toda a população é fictícia. Nenhum dado de paciente é usado.

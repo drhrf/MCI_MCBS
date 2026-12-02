@@ -264,4 +264,5 @@ Antes de publicar, conferir cada item:
 - D3 v7.9.2 e KaTeX 0.16.47 via jsDelivr com versão fixa e `integrity`; carregados
   somente nas páginas que usam.
 - Sem etapa de build; CSS e JavaScript editáveis à mão pelo professor.
-- Caminhos relativos; o site funciona em `/MCI/` no GitHub Pages.
+- Caminhos relativos; o site funciona em qualquer subpasta, como `/MCI_MCBS/` no
+  GitHub Pages.
