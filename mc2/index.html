@@ -3,146 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Metodologia Científica II · FCM/UERJ — Cabo Frio</title>
-  <meta name="description" content="Material de estudo interativo da disciplina Metodologia Científica II, do curso de Medicina da FCM/UERJ, Campus Cabo Frio.">
+  <title>Metodologia Científica II · Metodologia Científica</title>
+  <meta name="robots" content="noindex">
+  <!-- As aulas das duas disciplinas ficam na capa comum (index.html). Esta
+       página só existe para que os links antigos para mc2/ continuem valendo. -->
+  <meta http-equiv="refresh" content="0; url=../index.html#mc2">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/base.css">
-  <script>
-    (function () {
-      try {
-        var tema = localStorage.getItem('mci.tema');
-        if (tema !== 'claro' && tema !== 'escuro') {
-          tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
-        }
-        document.documentElement.dataset.tema = tema;
-      } catch (e) { /* tema claro por padrão */ }
-    })();
-  </script>
 </head>
-<body data-pagina="capa" data-disciplina="mc2">
-  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-  <header class="masthead"></header>
-
-  <main id="conteudo" class="pagina" tabindex="-1">
-    <div class="capa">
-      <section class="capa-folha" aria-labelledby="titulo-disciplina">
-        <div>
-          <p class="capa-instituicao">
-            Universidade do Estado do Rio de Janeiro<br>
-            Faculdade de Ciências Médicas · Campus Cabo Frio
-          </p>
-          <h1 class="capa-titulo" id="titulo-disciplina">Metodologia<br>Científica II</h1>
-          <p class="capa-subtitulo">Material de estudo interativo · Medicina, 2º período</p>
-          <p class="capa-meta">
-            <span>
-              <span class="capa-meta-rotulo">Semestre</span>
-              <strong data-semestre>a definir</strong>
-            </span>
-            <span>
-              <span class="capa-meta-rotulo">Coordenação</span>
-              <strong>Prof. Hércules Rezende Freitas</strong>
-            </span>
-          </p>
-        </div>
-        <div class="capa-motivo">
-          <svg viewBox="0 0 180 132" role="img" aria-label="Duas curvas de distribuição amostral sobrepostas, uma sob a hipótese nula e outra sob a alternativa, separadas por uma linha de corte; embaixo, um intervalo de confiança.">
-            <g stroke="currentColor" stroke-width="1" fill="none">
-              <path d="M10 96 H172"></path>
-            </g>
-            <path d="M12 95 C30 95, 38 84, 46 56 C51 37, 57 30, 64 30 C71 30, 77 37, 82 56 C90 84, 98 95, 116 95"
-                  fill="none" stroke="var(--cor-tinta)" stroke-width="1.3"></path>
-            <path d="M58 95 C76 95, 84 84, 92 56 C97 37, 103 30, 110 30 C117 30, 123 37, 128 56 C136 84, 144 95, 162 95"
-                  fill="none" stroke="var(--cor-acento)" stroke-width="1.3"></path>
-            <line x1="86" y1="22" x2="86" y2="96" stroke="var(--cor-fio-forte)" stroke-dasharray="3 3"></line>
-            <g stroke="var(--cor-acento)" stroke-width="1.3">
-              <line x1="84" y1="114" x2="136" y2="114"></line>
-              <line x1="84" y1="110" x2="84" y2="118"></line>
-              <line x1="136" y1="110" x2="136" y2="118"></line>
-            </g>
-            <circle cx="110" cy="114" r="2.3" fill="var(--cor-acento)"></circle>
-            <text x="64" y="20" text-anchor="middle" font-family="Charter, Georgia, serif" font-style="italic" font-size="10" fill="currentColor">H₀</text>
-            <text x="110" y="20" text-anchor="middle" font-family="Charter, Georgia, serif" font-style="italic" font-size="10" fill="currentColor">H₁</text>
-          </svg>
-        </div>
-      </section>
-
-      <p class="capa-intro">
-        Esta disciplina continua Metodologia Científica I. Lá, o foco foi descrever dados e
-        entender os desenhos de estudo; aqui, o foco é planejar uma pesquisa clínica e ler os
-        números de um artigo com critério. Cada aula tem uma página com explicações curtas,
-        figuras que você pode manipular e um quiz. No fim de cada página, os links levam ao
-        trecho correspondente do livro <em>Metodologia Científica e Bioestatística</em>, do
-        mesmo professor.
-      </p>
-
-      <section class="capa-secao" id="sumario" aria-labelledby="titulo-sumario">
-        <h2 id="titulo-sumario">Sumário</h2>
-        <ol class="sumario-lista" data-sumario-aulas>
-          <li class="sumario-item">
-            <div class="sumario-estatico">
-              <span class="sumario-numero">—</span>
-              <span class="sumario-titulo">Carregando as aulas…</span>
-              <span class="sumario-data"></span>
-              <span class="sumario-desc">A lista é montada a partir de <code>data/mc2/cronograma.json</code>.</span>
-            </div>
-          </li>
-        </ol>
-        <p class="nota-tecnica">
-          As datas das aulas e das avaliações entram aqui quando o calendário da turma for
-          fechado. Até lá, as aulas seguem a ordem da ementa.
-        </p>
-      </section>
-
-      <section class="capa-secao" aria-labelledby="titulo-bibliografia">
-        <h2 id="titulo-bibliografia">Bibliografia básica</h2>
-        <div class="bibliografia bibliografia--capa" data-bibliografia-disciplina></div>
-        <p>
-          Cada aula indica os livros que tratam do seu tema. O calendário e as atualizações
-          ficam em <a href="cronograma.html">Cronograma e avaliações</a>.
-        </p>
-      </section>
-
-      <section class="capa-como-usar" aria-labelledby="titulo-como-usar">
-        <h2 id="titulo-como-usar">Como usar</h2>
-        <p>
-          As figuras são o centro de cada aula. Antes de ler a definição, mexa nos controles:
-          sorteie de novo a alocação de um ensaio, aumente o tamanho da amostra, troque o nível
-          de confiança. O texto abaixo da figura diz o que observar. Tudo funciona com o dedo
-          no celular e com o teclado no computador.
-        </p>
-        <p>
-          As simulações usam uma semente, o número que aparece junto aos controles. Com a
-          mesma semente e os mesmos ajustes, o resultado se repete igual, em casa ou em sala.
-        </p>
-        <p>
-          O progresso, incluindo as aulas marcadas como concluídas e o melhor resultado em
-          cada quiz, fica salvo apenas no seu navegador. Nada é enviado para servidor.
-        </p>
-      </section>
-
-      <section class="capa-secao" aria-labelledby="titulo-mc1">
-        <h2 id="titulo-mc1">Metodologia Científica I</h2>
-        <p>
-          Média e desvio-padrão, amostragem, desenhos de estudo, medidas de associação e o
-          começo do R estão nas
-          <a href="../index.html">14 aulas de Metodologia Científica I</a>. Quando uma aula
-          daqui depender de um conceito de lá, o texto indica onde revisar.
-        </p>
-      </section>
-
-      <footer class="capa-rodape">
-        <p>
-          Professores e monitores podem editar o conteúdo diretamente nos arquivos HTML de
-          <code>mc2/</code> e nos arquivos JSON de <code>data/</code>. O site não usa etapa de
-          build; as instruções estão no README do repositório.
-        </p>
-        <p>Metodologia Científica II · FCM/UERJ — Campus Cabo Frio · <span data-semestre>a definir</span></p>
-      </footer>
-    </div>
+<body>
+  <main id="conteudo" class="pagina">
+    <h1>Metodologia Científica II</h1>
+    <p>As aulas estão na <a href="../index.html#mc2">capa do material</a>.</p>
   </main>
-
-  <footer class="rodape"></footer>
-
-  <script type="module" src="../assets/js/core/nav.js"></script>
 </body>
 </html>

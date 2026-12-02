@@ -102,13 +102,14 @@ export function criarItemBibliografia(ref) {
 
 /* ---------- Capa ---------- */
 
-export function iniciarCapa(dados, raiz) {
-  document.querySelectorAll('[data-semestre]').forEach((el) => {
+/* `escopo` é a seção da disciplina na capa comum (ou o documento inteiro). */
+export function iniciarCapa(dados, raiz, escopo = document) {
+  escopo.querySelectorAll('[data-semestre]').forEach((el) => {
     el.textContent = dados.semestre || '';
   });
 
   const concluidas = new Set(aulasConcluidas());
-  const hostSumario = document.querySelector('[data-sumario-aulas]');
+  const hostSumario = escopo.querySelector('[data-sumario-aulas]');
 
   if (hostSumario) {
     hostSumario.innerHTML = '';
@@ -144,7 +145,7 @@ export function iniciarCapa(dados, raiz) {
     hostSumario.appendChild(frag);
   }
 
-  const bibCapa = document.querySelector('[data-bibliografia-disciplina]');
+  const bibCapa = escopo.querySelector('[data-bibliografia-disciplina]');
   if (bibCapa && Array.isArray(dados.bibliografia)) {
     bibCapa.innerHTML = '';
     const ul = criar('ul');
@@ -152,7 +153,7 @@ export function iniciarCapa(dados, raiz) {
     bibCapa.appendChild(ul);
   }
 
-  const hostAvaliacoes = document.querySelector('[data-resumo-avaliacoes]');
+  const hostAvaliacoes = escopo.querySelector('[data-resumo-avaliacoes]');
   if (hostAvaliacoes) {
     hostAvaliacoes.innerHTML = '';
     const avaliacoes = (dados.entradas || []).filter(
