@@ -14,41 +14,66 @@ aparência de instrumento e figuras que só se animam quando a animação ensina
 
 ## 1. Paleta
 
-Uma cor de destaque só: **vermelho-óxido**. O resto é papel, tinta e cinzas quentes.
-As cores categóricas das figuras vêm da paleta **Okabe–Ito**, reservada às figuras
-científicas (nunca a botões, títulos ou caixas de texto).
+A interface usa **cinzas frios e um azul-petróleo** como única cor de acento. O papel
+é quase branco, com um leve tom frio, e a tinta é um quase-preto. As figuras têm
+paleta própria: a **Okabe–Ito** para as séries de dados e um **destaque quente
+(vermelho-tijolo)** para o elemento que a figura quer mostrar. A paleta foi revista
+em 01/12/2026; a anterior era de papel creme e vermelho-óxido.
+
+Regra de uso: **fora das figuras, acento; dentro delas, Okabe–Ito e destaque.** O
+destaque é quente de propósito. As séries principais das figuras estão em azul
+Okabe–Ito, e um destaque azul-petróleo se confundiria com elas, sobretudo para quem
+tem daltonismo. No tema claro, o vermelho-tijolo se separa do azul, do verde e do
+vermelhão Okabe–Ito nas simulações de deuteranopia e protanopia (Machado et al.,
+2009). No escuro, separa-se do celeste e do vermelhão, mas fica perto do verde para
+quem tem deuteranopia, como já acontecia com a paleta anterior; a única figura que
+junta os dois (os boxplots de `mesmos-dados-graficos.js`) marca a mediana também
+pela forma, com um traço.
 
 ### Modo claro
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--cor-papel` | `#f8f4ec` | fundo da página (off-white quente, nunca branco puro) |
-| `--cor-tinta` | `#201c16` | texto principal (contraste 15,5:1) |
-| `--cor-tinta-2` | `#5b5344` | texto secundário, legendas (contraste 6,9:1) |
-| `--cor-tinta-3` | `#6f6655` | rótulos discretos, texto auxiliar (≥ 4,5:1) |
-| `--cor-fio` | `#d8cfbc` | filetes finos, réguas de tabela |
-| `--cor-fio-forte` | `#b1a58e` | eixos de gráfico, filetes estruturais |
-| `--cor-acento` | `#8f3423` | links, numeração de seção, elemento manipulado (contraste 7,1:1) |
-| `--cor-acento-forte` | `#732819` | estado ativo dos links |
-| `--cor-lavagem` | `#efe8da` | preenchimento sutil de controles e linhas destacadas |
-| `--cor-selecao` | `rgba(143, 52, 35, .16)` | seleção de texto |
+| `--cor-papel` | `#f9fbfc` | fundo da página (quase branco, levemente frio) |
+| `--cor-tinta` | `#121b1e` | texto principal (contraste 16,8:1) |
+| `--cor-tinta-2` | `#455155` | texto secundário, legendas (7,9:1) |
+| `--cor-tinta-3` | `#5b676b` | rótulos discretos, texto auxiliar, contorno dos botões secundários (5,6:1; 5,2:1 sobre a lavagem) |
+| `--cor-fio` | `#dde3e5` | filetes finos, réguas de tabela |
+| `--cor-fio-forte` | `#b3bcc0` | eixos de gráfico, filetes estruturais |
+| `--cor-acento` | `#04686b` | links, numeração de seção, botão principal, foco, barra de leitura (6,3:1) |
+| `--cor-acento-forte` | `#044f52` | links ao passar o mouse, botão principal ao passar o mouse |
+| `--cor-acento-suave` | `#dcf3f3` | fundo de opção selecionada, aba ativa, item marcado |
+| `--cor-sobre-acento` | `#ffffff` | texto sobre o botão principal (6,6:1) |
+| `--cor-lavagem` | `#edf2f4` | preenchimento sutil de controles, código, feedback |
+| `--cor-selecao` | `rgba(4, 104, 107, .18)` | seleção de texto |
+| `--fig-destaque` | `#932c25` | elemento destacado nas figuras (7,7:1) |
 
 ### Modo escuro
 
-Papel quente profundo, tinta clara. Os mesmos papéis semânticos, com contraste
-verificado (texto 14,7:1; secundário 8,2:1; acento 7,1:1).
+Fundo quase preto com tom petróleo e tinta clara. Os mesmos papéis semânticos, com
+contraste verificado: texto 14,9:1; secundário 9,7:1; auxiliar 6,9:1; acento 9,8:1;
+destaque 7,5:1.
 
 | Token | Valor |
 |---|---|
-| `--cor-papel` | `#191610` |
-| `--cor-tinta` | `#eee7d7` |
-| `--cor-tinta-2` | `#b9ae99` |
-| `--cor-tinta-3` | `#8b806c` |
-| `--cor-fio` | `#3b352a` |
-| `--cor-fio-forte` | `#5a5142` |
-| `--cor-acento` | `#dd8f72` |
-| `--cor-acento-forte` | `#e8a084` |
-| `--cor-lavagem` | `#231f18` |
+| `--cor-papel` | `#11171a` |
+| `--cor-tinta` | `#e5eaec` |
+| `--cor-tinta-2` | `#b6c0c3` |
+| `--cor-tinta-3` | `#97a2a6` |
+| `--cor-fio` | `#2b3336` |
+| `--cor-fio-forte` | `#4a5458` |
+| `--cor-acento` | `#63cfcb` |
+| `--cor-acento-forte` | `#91e2de` |
+| `--cor-acento-suave` | `#0e3435` |
+| `--cor-sobre-acento` | `#11171a` |
+| `--cor-lavagem` | `#192123` |
+| `--fig-destaque` | `#ef8b7b` |
+
+Os valores saíram de OKLCH (neutros no matiz 222 com croma de até 0,016; acento no
+matiz 198 no claro e 192 no escuro; destaque no matiz 28 no claro e 30 no escuro).
+Para mudar o acento do site inteiro, basta trocar `--cor-acento`,
+`--cor-acento-forte`, `--cor-acento-suave` e `--cor-selecao` nos dois temas de
+`assets/css/base.css`.
 
 ### Cores de figura (Okabe–Ito)
 
@@ -58,10 +83,10 @@ uma forma (círculo, quadrado, traço contínuo/tracejado) e um rótulo direto; 
 
 | Nome | Claro | Observação |
 |---|---|---|
-| azul | `#0072B2` | contraste 4,7:1 sobre o papel claro |
+| azul | `#0072B2` | contraste 5,0:1 sobre o papel claro |
 | laranja | `#E69F00` | usar em preenchimentos com rótulo, não em texto fino |
-| verde | `#009E73` | contraste 3,1:1 (bom para traços grossos) |
-| vermelho | `#D55E00` | contraste 3,5:1 |
+| verde | `#009E73` | contraste 3,3:1 (bom para traços grossos) |
+| vermelho | `#D55E00` | contraste 3,7:1 |
 | celeste | `#56B4E9` | — |
 | rosa | `#CC79A7` | — |
 | amarelo | `#F0E442` | só como preenchimento |
@@ -87,7 +112,7 @@ entrelinha 1,62; h1 `2.1rem`/1,15; h2 `1.45rem`; h3 `1.17rem`; legendas `0,82rem
 Medida de leitura: **36 rem** (≈ 62–68 caracteres). Títulos alinhados à esquerda, sem
 centralização.
 
-Detalhes de livro: número de seção ("4.2") em vermelho-óxido, algarismos romanos
+Detalhes de livro: número de seção ("4.2") na cor de acento, algarismos romanos
 pequenos e maiúsculas espaçadas para rótulos ("FIGURA 4.1", "OBJETIVOS"), algarismos
 **tabulares** em todos os valores numéricos de resultados, versaletes ocasionais para
 remissões ao livro. Sem negrito de enfeite: o negrito fica para os termos definidos e
@@ -106,8 +131,20 @@ para o início de itens de lista.
 - Espaço em branco generoso antes de cada seção (2,6–3,2 rem). Filetes de 1 px
   (0,75 px quando possível) separam blocos estruturais; nada de caixas com cantos
   arredondados.
-- Largura mínima suportada: 360 px. Alvos de toque ≥ 44 px para botões e opções;
-  sliders com trilho de 2 px e polegar de 22 px.
+- Largura mínima suportada: 360 px. Alvos de toque ≥ 44 px para botões, opções e
+  itens do masthead; sliders com trilho de 2 px e polegar de 22 px.
+- **Computador.** A partir de 90 em (1440 px), a margem esquerda das aulas recebe o
+  índice "Nesta aula": seções numeradas, "Erros comuns", quiz e "Aprofunde no
+  livro", com um filete de 2 px na cor de acento marcando a seção em leitura. Ele
+  acompanha a rolagem (`position: sticky`). A partir de 100 em (1600 px) a raiz
+  passa a 17 px e, a partir de 120 em (1920 px), a 18 px: a página inteira cresce
+  como num zoom, e o texto não fica miúdo num monitor de mesa.
+- **Celular e tablet.** Abaixo de 90 em, o mesmo índice aparece dentro do Sumário
+  do masthead, antes da lista de aulas. Em telas de toque (`pointer: coarse`), os
+  campos de texto e as listas de seleção usam fonte de 16 px, para o iOS não
+  ampliar a página ao focar, e os controles menores (letras do glossário, botões em
+  série, células da tabela 2 × 2, links do mapa conceitual) ganham 44 px de altura.
+  A cor da barra do navegador acompanha o papel do tema ativo (`theme-color`).
 
 ---
 
@@ -127,8 +164,10 @@ de abertura.
 
 Faixa fina no topo, fundo papel sólido (sem blur), filete inferior e barra de progresso
 de leitura de 2 px na cor de acento. À esquerda, o nome da disciplina em versaletes;
-à direita, "Sumário" (um `<details>` nativo com a lista das aulas), "Cronograma" e o
-botão de tema ("escuro"/"claro"). Sem ícones de biblioteca.
+à direita, "Sumário" (um `<details>` nativo com a lista das aulas e, nas páginas de
+aula, o índice "Nesta aula"), "Cronograma" e o botão de tema ("escuro"/"claro").
+Cada item tem 44 px de altura. Abaixo de 40 em, "Cronograma" sai do masthead e fica
+no rodapé do Sumário. Sem ícones de biblioteca.
 
 ### Seções e notas
 
@@ -146,8 +185,12 @@ em texto, o bloco "O que observar" — nunca só a cor ou a animação carrega o
 
 Os controles ficam junto da figura, com aparência de instrumento: rótulo pequeno à
 esquerda, valor tabular à direita, slider fino, botões retangulares de 2 px de raio.
-O botão da ação principal usa o vermelho-óxido; ações secundárias, só o filete de
-tinta.
+O botão da ação principal é cheio, na cor de acento, com texto em
+`--cor-sobre-acento`; ações secundárias têm só o contorno em `--cor-tinta-3`.
+Opções escolhidas, abas ativas e itens marcados ganham o fundo
+`--cor-acento-suave`. Dentro do desenho da figura, o
+elemento destacado (a amostra sorteada, a média, a barra escolhida, a curva teórica)
+usa `--fig-destaque`.
 
 ### Tabelas e resultados
 

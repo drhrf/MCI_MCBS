@@ -43,8 +43,22 @@ function temaAtual() {
   return document.documentElement.dataset.tema === 'escuro' ? 'escuro' : 'claro';
 }
 
+/* No celular, a barra do navegador acompanha a cor do papel do tema ativo. */
+function atualizarCorDoNavegador() {
+  const cor = getComputedStyle(document.documentElement).getPropertyValue('--cor-papel').trim();
+  if (!cor) return;
+  let meta = document.querySelector('meta[name="theme-color"]');
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.name = 'theme-color';
+    document.head.appendChild(meta);
+  }
+  meta.content = cor;
+}
+
 function aplicarTema(tema) {
   document.documentElement.dataset.tema = tema;
+  atualizarCorDoNavegador();
   const botao = document.querySelector('[data-botao-tema]');
   if (!botao) return;
   const alvo = tema === 'escuro' ? 'claro' : 'escuro';
@@ -193,6 +207,116 @@ function erroMenu() {
   if (lista) {
     lista.innerHTML = '<li><span class="menu-item-estatico">Não foi possível carregar a lista de aulas.</span></li>';
   }
+}
+
+/* ---------- Índice da aula ("Nesta aula") ---------- */
+
+/* Seções numeradas, "Erros comuns", quiz e "Aprofunde no livro", na ordem da
+ * página. O título é copiado do h2 (sem o número), antes do KaTeX compor as
+ * fórmulas, para que elas apareçam compostas também no índice. */
+function alvosDoIndice(principal) {
+  const alvos = [];
+  principal.querySelectorAll('.secao > h2[id], .erros-comuns > h2[id], section.quiz, section.livro').forEach((el) => {
+    if (el.tagName === 'H2') {
+      const conteudo = [...el.childNodes].filter((no) => !(no.nodeType === 1 && no.classList.contains('num-sec')));
+      alvos.push({
+        id: el.id,
+        numero: el.querySelector('.num-sec')?.textContent.trim() || '',
+        conteudo,
+        elemento: el,
+      });
+      return;
+    }
+    const titulo = el.getAttribute('aria-label');
+    if (!titulo) return;
+    if (!el.id) {
+      const id = el.classList.contains('quiz') ? 'verifique' : 'aprofunde';
+      if (document.getElementById(id)) return;
+      el.id = id;
+    }
+    alvos.push({ id: el.id, numero: '', conteudo: [document.createTextNode(titulo)], elemento: el });
+  });
+  return alvos;
+}
+
+function montarIndiceAula() {
+  const principal = document.querySelector('main.pagina--aula');
+  if (!principal) return;
+  const alvos = alvosDoIndice(principal);
+  if (alvos.length < 2) return;
+
+  const criarLista = (classeNumero) => {
+    const ol = document.createElement('ol');
+    alvos.forEach((alvo) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = `#${alvo.id}`;
+      const numero = document.createElement('span');
+      numero.className = classeNumero;
+      numero.textContent = alvo.numero;
+      const titulo = document.createElement('span');
+      alvo.conteudo.forEach((no) => titulo.appendChild(no.cloneNode(true)));
+      a.append(numero, titulo);
+      li.appendChild(a);
+      ol.appendChild(li);
+    });
+    return ol;
+  };
+
+  /* Margem esquerda, nas telas largas. */
+  const nav = document.createElement('nav');
+  nav.className = 'indice-aula';
+  nav.setAttribute('aria-label', 'Nesta aula');
+  const conteudo = document.createElement('div');
+  conteudo.className = 'indice-aula-conteudo';
+  const rotulo = document.createElement('p');
+  rotulo.className = 'rotulo';
+  rotulo.textContent = 'Nesta aula';
+  conteudo.append(rotulo, criarLista('indice-num'));
+  nav.appendChild(conteudo);
+  principal.prepend(nav);
+
+  /* Dentro do Sumário, para o celular e o tablet. */
+  const painel = document.querySelector('.menu-painel');
+  const tituloAulas = painel?.querySelector('.menu-painel-titulo');
+  if (painel && tituloAulas) {
+    const tituloSecoes = document.createElement('p');
+    tituloSecoes.className = 'menu-painel-titulo menu-secoes-titulo';
+    tituloSecoes.textContent = 'Nesta aula';
+    const lista = criarLista('menu-num');
+    lista.className = 'menu-secoes';
+    lista.setAttribute('data-menu-secoes', '');
+    painel.insertBefore(tituloSecoes, tituloAulas);
+    painel.insertBefore(lista, tituloAulas);
+  }
+
+  /* Marca a seção em leitura nas duas listas. */
+  const links = [...document.querySelectorAll('.indice-aula a, [data-menu-secoes] a')];
+  let atual;
+  let pendente = false;
+  const atualizar = () => {
+    pendente = false;
+    const limite = window.innerHeight * 0.3;
+    let escolhido = null;
+    for (const alvo of alvos) {
+      if (alvo.elemento.getBoundingClientRect().top > limite) break;
+      escolhido = alvo.id;
+    }
+    if (escolhido === atual) return;
+    atual = escolhido;
+    links.forEach((a) => {
+      if (escolhido && a.getAttribute('href') === `#${escolhido}`) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  };
+  const agendar = () => {
+    if (pendente) return;
+    pendente = true;
+    window.requestAnimationFrame(atualizar);
+  };
+  window.addEventListener('scroll', agendar, { passive: true });
+  window.addEventListener('resize', agendar);
+  atualizar();
 }
 
 /* ---------- Barra de progresso de leitura ---------- */
@@ -455,6 +579,7 @@ function montarConclusao(idAula) {
   const status = document.createElement('span');
   const botao = document.createElement('button');
   botao.type = 'button';
+  botao.className = 'botao';
 
   const refletir = () => {
     const concluida = estaConcluida(idAula);
@@ -535,6 +660,7 @@ async function iniciarDadosPagina() {
 function principal() {
   aplicarTema(temaInicial());
   montarMasthead();
+  montarIndiceAula();
   iniciarBarra();
   montarRodape();
   iniciarNotas();

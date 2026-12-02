@@ -195,8 +195,8 @@ input[type="range"]:disabled {
 
 .opcao input:checked + span {
   border-color: var(--cor-acento);
-  background: var(--cor-lavagem);
-  color: var(--cor-tinta);
+  background: var(--cor-acento-suave);
+  color: var(--cor-acento-forte);
 }
 
 .opcao input:focus-visible + span {
@@ -319,7 +319,7 @@ input[type="range"]:disabled {
 
 .leitura-rotulo {
   font-family: var(--fonte-ui);
-  font-size: 0.66rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--cor-tinta-3);
@@ -385,7 +385,7 @@ input[type="range"]:disabled {
 }
 
 .tabuleiro .pessoa--sorteada {
-  fill: var(--cor-acento);
+  fill: var(--fig-destaque);
   stroke: var(--cor-papel);
   stroke-width: 0.6;
 }
@@ -420,8 +420,8 @@ input[type="range"]:disabled {
 }
 
 .amostra-marca--dentro {
-  background: var(--cor-acento);
-  border-color: var(--cor-acento);
+  background: var(--fig-destaque);
+  border-color: var(--fig-destaque);
 }
 
 .tabela--widget {
@@ -430,7 +430,7 @@ input[type="range"]:disabled {
 }
 
 .tabela--widget th {
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   padding: 0.35rem 0.45rem;
 }
 
@@ -439,7 +439,7 @@ input[type="range"]:disabled {
 }
 
 .tabela--widget .linha-ativa td {
-  background: var(--cor-lavagem);
+  background: var(--cor-acento-suave);
 }
 
 /* ---------- Gráficos (D3) ---------- */
@@ -552,8 +552,8 @@ input[type="range"]:disabled {
 .traco-verde { stroke: var(--fig-verde); }
 .traco-tinta { stroke: var(--cor-tinta); }
 
-.acento-cor { fill: var(--cor-acento); }
-.acento-traco { stroke: var(--cor-acento); }
+.acento-cor { fill: var(--fig-destaque); }
+.acento-traco { stroke: var(--fig-destaque); }
 
 /* ---------- Calculadora de tamanho amostral ---------- */
 
@@ -570,7 +570,7 @@ input[type="range"]:disabled {
 
 .calculo-rotulo {
   font-family: var(--fonte-ui);
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--cor-tinta-3);
@@ -664,7 +664,7 @@ input[type="range"]:disabled {
 
   .tabela--widget th {
     padding: 0.35rem 0.3rem;
-    font-size: 0.62rem;
+    font-size: 0.66rem;
     white-space: normal;
     line-height: 1.3;
   }
@@ -684,7 +684,7 @@ input[type="range"]:disabled {
     display: block;
     margin-top: 0.1rem;
     font-family: var(--fonte-ui);
-    font-size: 0.66rem;
+    font-size: 0.7rem;
     color: var(--cor-tinta-3);
     font-variant-numeric: tabular-nums;
   }
@@ -877,7 +877,7 @@ input[type="range"]:disabled {
 .tabela--widget .linha-grupo th {
   background: var(--cor-lavagem);
   font-family: var(--fonte-ui);
-  font-size: 0.66rem;
+  font-size: 0.7rem;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--cor-tinta-2);
@@ -912,7 +912,7 @@ input[type="range"]:disabled {
 }
 
 .dag-seta--associacao {
-  stroke: var(--cor-acento);
+  stroke: var(--fig-destaque);
   stroke-dasharray: 5 4;
 }
 
@@ -929,7 +929,7 @@ input[type="range"]:disabled {
 
 .dag--estratificado .dag-seta--fumo-cafe,
 .dag--estratificado .dag-seta--fumo-infarto {
-  stroke: var(--cor-acento);
+  stroke: var(--fig-destaque);
 }
 
 .rr-escala {
@@ -1084,8 +1084,8 @@ input[type="range"]:disabled {
 
 .ponto-reta.ponto-arrastando .ponto-circulo,
 .ponto-reta.ponto-extra .ponto-circulo {
-  fill: var(--cor-acento);
-  stroke: var(--cor-acento);
+  fill: var(--fig-destaque);
+  stroke: var(--fig-destaque);
 }
 
 .ponto-valor {
@@ -1102,7 +1102,7 @@ input[type="range"]:disabled {
 }
 
 .marcador-media .forma {
-  fill: var(--cor-acento);
+  fill: var(--fig-destaque);
 }
 
 .marcador-mediana .forma {
@@ -1144,7 +1144,7 @@ input[type="range"]:disabled {
 }
 
 .gangorra-apoio {
-  fill: var(--cor-acento);
+  fill: var(--fig-destaque);
 }
 
 .gangorra-base {
@@ -1159,7 +1159,7 @@ input[type="range"]:disabled {
 }
 
 .linha-media {
-  stroke: var(--cor-acento);
+  stroke: var(--fig-destaque);
   stroke-width: 1.5;
 }
 
@@ -1203,7 +1203,7 @@ input[type="range"]:disabled {
 }
 
 .mediana-boxplot {
-  stroke: var(--cor-acento);
+  stroke: var(--fig-destaque);
   stroke-width: 2;
 }
 
@@ -1224,7 +1224,7 @@ input[type="range"]:disabled {
 
 .outlier-boxplot {
   fill: var(--cor-papel);
-  stroke: var(--cor-acento);
+  stroke: var(--fig-destaque);
   stroke-width: 1.8;
 }
 
@@ -1353,7 +1353,7 @@ input[type="range"]:disabled {
 }
 
 .icone-caso {
-  fill: var(--cor-acento);
+  fill: var(--fig-destaque);
 }
 
 .icone-nao {
@@ -1650,13 +1650,13 @@ input[type="range"]:disabled {
 
 .traco-esperado {
   fill: none;
-  stroke: var(--cor-acento);
+  stroke: var(--fig-destaque);
   stroke-width: 1.3;
   stroke-dasharray: 4 3;
 }
 
 .galton-bola {
-  fill: var(--cor-acento);
+  fill: var(--fig-destaque);
 }
 
 .barra-binomial {
@@ -1665,7 +1665,7 @@ input[type="range"]:disabled {
 }
 
 .barra-binomial--destaque {
-  fill: var(--cor-acento);
+  fill: var(--fig-destaque);
   opacity: 1;
 }
 
@@ -1681,7 +1681,7 @@ input[type="range"]:disabled {
 }
 
 .linha-limite-normal {
-  stroke: var(--cor-acento);
+  stroke: var(--fig-destaque);
   stroke-width: 1;
   stroke-dasharray: 3 3;
 }
@@ -1695,7 +1695,7 @@ input[type="range"]:disabled {
 
 .normal-alca {
   fill: var(--cor-papel);
-  stroke: var(--cor-acento);
+  stroke: var(--fig-destaque);
   stroke-width: 2;
 }
 
@@ -1715,7 +1715,7 @@ input[type="range"]:disabled {
 }
 
 .normal-regra dt {
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   letter-spacing: 0.04em;
   color: var(--cor-tinta-3);
 }
@@ -1739,7 +1739,7 @@ input[type="range"]:disabled {
 .leitura--formulas .leitura-rotulo {
   text-transform: none;
   letter-spacing: 0.04em;
-  font-size: 0.68rem;
+  font-size: 0.7rem;
 }
 
 .tcl {
@@ -1771,7 +1771,7 @@ input[type="range"]:disabled {
 
 .curva-tcl {
   fill: none;
-  stroke: var(--cor-acento);
+  stroke: var(--fig-destaque);
   stroke-width: 1.5;
   stroke-dasharray: 5 3;
 }
@@ -1939,7 +1939,7 @@ input[type="range"]:disabled {
 .fluxo--decisao .fluxo-no.ativo,
 .fluxo--decisao .fluxo-terminal-inline.ativo {
   border-color: var(--cor-acento);
-  background: var(--cor-lavagem);
+  background: var(--cor-acento-suave);
   color: var(--cor-tinta);
 }
 
@@ -1972,7 +1972,7 @@ input[type="range"]:disabled {
 
 .logica-paciente.atual {
   border-left: 2px solid var(--cor-acento);
-  background: var(--cor-lavagem);
+  background: var(--cor-acento-suave);
 }
 
 .logica-paciente.concluido {
@@ -2349,7 +2349,7 @@ input[type="range"]:disabled {
 
 .concepcao-cartao--selecionado {
   border-color: var(--cor-acento);
-  background: var(--cor-lavagem);
+  background: var(--cor-acento-suave);
 }
 
 .concepcao-cartao--arrastando {
@@ -2372,7 +2372,7 @@ input[type="range"]:disabled {
   display: block;
   margin-top: 0.35rem;
   font-family: var(--fonte-ui);
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--cor-tinta-3);
@@ -2467,7 +2467,7 @@ input[type="range"]:disabled {
 
 .raciocinio-aba--ativa {
   border-color: var(--cor-acento);
-  background: var(--cor-lavagem);
+  background: var(--cor-acento-suave);
   color: var(--cor-tinta);
 }
 
@@ -2482,7 +2482,7 @@ input[type="range"]:disabled {
 }
 
 .raciocinio-aba-resumo {
-  font-size: 0.66rem;
+  font-size: 0.7rem;
   color: var(--cor-tinta-3);
 }
 
@@ -2507,7 +2507,7 @@ input[type="range"]:disabled {
 .raciocinio-rotulo {
   margin: 0;
   font-family: var(--fonte-ui);
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--cor-tinta-3);
@@ -2591,7 +2591,7 @@ input[type="range"]:disabled {
 
 .marco-etico--ativo {
   border-top-color: var(--cor-acento);
-  background: var(--cor-lavagem);
+  background: var(--cor-acento-suave);
 }
 
 .marco-ano {
@@ -2788,7 +2788,7 @@ input[type="range"]:disabled {
   display: block;
   height: 100%;
   width: 0;
-  background: var(--cor-acento);
+  background: var(--fig-destaque);
   transition: width 120ms linear;
 }
 
@@ -2976,7 +2976,7 @@ input[type="range"]:disabled {
 
 .desenho-cartao--ativo {
   border-top-color: var(--cor-acento);
-  background: var(--cor-lavagem);
+  background: var(--cor-acento-suave);
 }
 
 .desenho-titulo {
@@ -2988,7 +2988,7 @@ input[type="range"]:disabled {
 .desenho-resumo {
   margin: 0;
   font-family: var(--fonte-ui);
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   line-height: 1.4;
   color: var(--cor-tinta-3);
 }
@@ -3047,7 +3047,7 @@ input[type="range"]:disabled {
 
 .imrad-cartao--selecionado {
   border-color: var(--cor-acento);
-  background: var(--cor-lavagem);
+  background: var(--cor-acento-suave);
 }
 
 .imrad-cartao--correto {
@@ -3066,7 +3066,7 @@ input[type="range"]:disabled {
   display: block;
   margin-top: 0.3rem;
   font-family: var(--fonte-ui);
-  font-size: 0.66rem;
+  font-size: 0.7rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--cor-tinta-3);
@@ -3431,7 +3431,7 @@ input[type="range"]:disabled {
 }
 
 .celula-dado--marcada {
-  background: var(--cor-lavagem);
+  background: var(--cor-acento-suave);
 }
 
 .celula-dado--marcada::after {
@@ -3494,7 +3494,7 @@ input[type="range"]:disabled {
 .caca-lista-marca {
   display: block;
   font-family: var(--fonte-ui);
-  font-size: 0.64rem;
+  font-size: 0.7rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--cor-tinta-3);
@@ -3543,7 +3543,7 @@ input[type="range"]:disabled {
 
 .qualidade-aba--ativa {
   border-color: var(--cor-acento);
-  background: var(--cor-lavagem);
+  background: var(--cor-acento-suave);
   color: var(--cor-tinta);
 }
 
@@ -3673,7 +3673,7 @@ input[type="range"]:disabled {
 }
 
 .jornada-evento--ativo {
-  background: var(--cor-lavagem);
+  background: var(--cor-acento-suave);
 }
 
 .jornada-evento--ativo::before {
@@ -3693,7 +3693,7 @@ input[type="range"]:disabled {
 }
 
 .jornada-sistema {
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--cor-tinta-3);
@@ -3792,7 +3792,7 @@ input[type="range"]:disabled {
   display: block;
   height: 100%;
   width: 0;
-  background: var(--cor-acento);
+  background: var(--fig-destaque);
   transition: width 120ms linear;
 }
 
@@ -3992,7 +3992,7 @@ input[type="range"]:disabled {
 
 .mapa-aula {
   font-family: var(--fonte-ui);
-  font-size: 0.64rem;
+  font-size: 0.7rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--cor-tinta-3);
@@ -4474,7 +4474,7 @@ input[type="range"]:disabled {
 
 .glossario-letra--ativa {
   border-color: var(--cor-acento);
-  background: var(--cor-lavagem);
+  background: var(--cor-acento-suave);
   color: var(--cor-tinta);
 }
 
@@ -4549,5 +4549,37 @@ input[type="range"]:disabled {
 
   .banco-sessao-topo {
     display: grid;
+  }
+}
+
+/* ---------- Telas de toque ---------- */
+
+/* Em celular e tablet, os controles menores ganham 44 px de altura. */
+@media (pointer: coarse) {
+  .botoes-serie .botao,
+  .glossario-letra,
+  .campo-celula {
+    min-height: 2.75rem;
+  }
+
+  .glossario-letra {
+    min-width: 2.75rem;
+  }
+
+  .mapa-lista a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .anon-check {
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .jornada-detalhe a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
   }
 }

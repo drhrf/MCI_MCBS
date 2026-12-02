@@ -67,17 +67,22 @@
   --fonte-ui: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --fonte-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
 
-  --cor-papel: #f8f4ec;
-  --cor-tinta: #201c16;
-  --cor-tinta-2: #5b5344;
-  --cor-tinta-3: #6f6655;
-  --cor-fio: #d8cfbc;
-  --cor-fio-forte: #b1a58e;
-  --cor-acento: #8f3423;
-  --cor-acento-forte: #732819;
-  --cor-lavagem: #efe8da;
-  --cor-selecao: rgba(143, 52, 35, 0.16);
+  /* Interface: cinzas frios e azul-petróleo (DESIGN.md, §1). */
+  --cor-papel: #f9fbfc;
+  --cor-tinta: #121b1e;
+  --cor-tinta-2: #455155;
+  --cor-tinta-3: #5b676b;
+  --cor-fio: #dde3e5;
+  --cor-fio-forte: #b3bcc0;
+  --cor-acento: #04686b;
+  --cor-acento-forte: #044f52;
+  --cor-acento-suave: #dcf3f3;
+  --cor-sobre-acento: #ffffff;
+  --cor-lavagem: #edf2f4;
+  --cor-selecao: rgba(4, 104, 107, 0.18);
 
+  /* Figuras: o destaque fica quente para se separar das séries em azul. */
+  --fig-destaque: #932c25;
   --fig-azul: #0072B2;
   --fig-laranja: #E69F00;
   --fig-verde: #009E73;
@@ -98,17 +103,20 @@
 }
 
 [data-tema="escuro"] {
-  --cor-papel: #191610;
-  --cor-tinta: #eee7d7;
-  --cor-tinta-2: #b9ae99;
-  --cor-tinta-3: #8b806c;
-  --cor-fio: #3b352a;
-  --cor-fio-forte: #5a5142;
-  --cor-acento: #dd8f72;
-  --cor-acento-forte: #e8a084;
-  --cor-lavagem: #231f18;
-  --cor-selecao: rgba(221, 143, 114, 0.22);
+  --cor-papel: #11171a;
+  --cor-tinta: #e5eaec;
+  --cor-tinta-2: #b6c0c3;
+  --cor-tinta-3: #97a2a6;
+  --cor-fio: #2b3336;
+  --cor-fio-forte: #4a5458;
+  --cor-acento: #63cfcb;
+  --cor-acento-forte: #91e2de;
+  --cor-acento-suave: #0e3435;
+  --cor-sobre-acento: #11171a;
+  --cor-lavagem: #192123;
+  --cor-selecao: rgba(99, 207, 203, 0.24);
 
+  --fig-destaque: #ef8b7b;
   --fig-azul: #56B4E9;
   --fig-laranja: #E69F00;
   --fig-verde: #009E73;
@@ -349,7 +357,7 @@ figcaption {
   z-index: 200;
   background: var(--cor-tinta);
   color: var(--cor-papel);
-  padding: 0.6rem 1rem;
+  padding: 0.75rem 1rem;
   font-family: var(--fonte-ui);
   font-size: 0.85rem;
   text-decoration: none;
@@ -372,7 +380,7 @@ figcaption {
 .masthead-conteudo {
   max-width: var(--largura-pagina);
   margin: 0 auto;
-  padding: 0.6rem clamp(1.1rem, 4vw, 2.5rem);
+  padding: 0.2rem clamp(1.1rem, 4vw, 2.5rem);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -380,10 +388,13 @@ figcaption {
   min-height: 3.1rem;
 }
 
+/* A marca e os itens do masthead têm 44 px de altura: são alvos de toque. */
 .marca {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 0.1rem;
+  min-height: 2.75rem;
   color: var(--cor-tinta);
   text-decoration: none;
   line-height: 1.25;
@@ -400,7 +411,7 @@ figcaption {
 
 .marca-local {
   font-family: var(--fonte-ui);
-  font-size: 0.64rem;
+  font-size: 0.7rem;
   letter-spacing: 0.05em;
   color: var(--cor-tinta-3);
 }
@@ -424,9 +435,12 @@ figcaption {
 .nav-site a,
 .menu-sumario summary,
 .botao-tema {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   color: var(--cor-tinta-2);
   text-decoration: none;
-  padding: 0.55rem 0;
+  padding: 0 0.1rem;
   cursor: pointer;
 }
 
@@ -496,7 +510,7 @@ figcaption {
 .menu-painel-titulo {
   margin: 0 0 0.4rem;
   font-family: var(--fonte-ui);
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 650;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -520,7 +534,7 @@ figcaption {
   display: flex;
   align-items: baseline;
   gap: 0.6rem;
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   padding: 0.5rem 0;
   color: var(--cor-tinta);
   text-decoration: none;
@@ -546,14 +560,14 @@ figcaption {
   font-family: var(--fonte-ui);
   font-size: 0.7rem;
   color: var(--cor-tinta-3);
-  min-width: 1.2rem;
+  min-width: 2rem;
   font-variant-numeric: tabular-nums;
 }
 
 .menu-status {
   display: block;
   font-family: var(--fonte-ui);
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--cor-tinta-3);
@@ -724,7 +738,7 @@ figcaption {
 
 .nota-ref {
   font-family: var(--fonte-ui);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   color: var(--cor-acento);
   text-decoration: none;
   padding: 0 0.1em;
@@ -869,7 +883,7 @@ figcaption {
   gap: 0.4rem;
   min-height: 2.75rem;
   padding: 0.42rem 0.9rem;
-  border: 1px solid var(--cor-tinta);
+  border: 1px solid var(--cor-tinta-3);
   border-radius: var(--raio);
   background: transparent;
   color: var(--cor-tinta);
@@ -882,17 +896,22 @@ figcaption {
 }
 
 .botao:hover {
+  border-color: var(--cor-tinta);
   background: var(--cor-lavagem);
 }
 
+/* Ação principal: botão cheio na cor de acento. */
 .botao--acento {
   border-color: var(--cor-acento);
-  color: var(--cor-acento);
+  background: var(--cor-acento);
+  color: var(--cor-sobre-acento);
+  font-weight: 600;
 }
 
 .botao--acento:hover {
-  background: var(--cor-lavagem);
-  color: var(--cor-acento-forte);
+  border-color: var(--cor-acento-forte);
+  background: var(--cor-acento-forte);
+  color: var(--cor-sobre-acento);
 }
 
 .botao--texto {
@@ -906,6 +925,7 @@ figcaption {
 }
 
 .botao--texto:hover {
+  border-color: transparent;
   background: none;
   color: var(--cor-tinta);
 }
@@ -1222,7 +1242,7 @@ figcaption {
 
 .feedback-marca {
   font-family: var(--fonte-ui);
-  font-size: 0.67rem;
+  font-size: 0.7rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--cor-tinta-3);
@@ -1294,7 +1314,7 @@ figcaption {
 .item-livro .cap {
   display: block;
   font-family: var(--fonte-ui);
-  font-size: 0.69rem;
+  font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--cor-tinta-3);
@@ -1375,7 +1395,9 @@ figcaption {
 .nav-aula a {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 0.15rem;
+  min-height: 2.75rem;
   max-width: 22rem;
   color: var(--cor-tinta);
   text-decoration: none;
@@ -1526,7 +1548,7 @@ figcaption {
 }
 
 .capa-meta .capa-meta-rotulo {
-  font-size: 0.66rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--cor-tinta-3);
@@ -1621,7 +1643,7 @@ figcaption {
 
 .sumario-status {
   font-family: var(--fonte-ui);
-  font-size: 0.66rem;
+  font-size: 0.7rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--cor-tinta-3);
@@ -1766,7 +1788,7 @@ figcaption {
 .entrada-tipo {
   margin: 0 0 0.12rem;
   font-family: var(--fonte-ui);
-  font-size: 0.66rem;
+  font-size: 0.7rem;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--cor-tinta-3);
@@ -1775,7 +1797,7 @@ figcaption {
 .status-pagina {
   margin: 0.3rem 0 0;
   font-family: var(--fonte-ui);
-  font-size: 0.67rem;
+  font-size: 0.7rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--cor-tinta-3);
@@ -1863,7 +1885,119 @@ figcaption {
   margin-bottom: 1.3rem;
 }
 
+/* ---------- Índice da aula ("Nesta aula") ---------- */
+
+/* Lista das seções da aula, montada por nav.js. No celular e no tablet ela
+ * aparece dentro do Sumário do masthead; a partir de 90 em (1440 px) ocupa a
+ * margem esquerda da página e marca a seção em leitura. */
+.indice-aula {
+  display: none;
+}
+
+.indice-aula ol {
+  list-style: none;
+  margin: 0.55rem 0 0;
+  padding: 0;
+}
+
+.indice-aula li {
+  margin: 0;
+}
+
+.indice-aula a {
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 1fr);
+  gap: 0.3rem;
+  padding: 0.36rem 0 0.36rem 0.75rem;
+  border-left: 2px solid var(--cor-fio);
+  font-family: var(--fonte-ui);
+  font-size: 0.76rem;
+  line-height: 1.38;
+  color: var(--cor-tinta-2);
+  text-decoration: none;
+}
+
+.indice-aula a:hover {
+  color: var(--cor-tinta);
+  border-left-color: var(--cor-fio-forte);
+}
+
+.indice-aula a[aria-current="location"] {
+  color: var(--cor-acento);
+  border-left-color: var(--cor-acento);
+}
+
+.indice-num {
+  color: var(--cor-tinta-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.indice-aula a[aria-current="location"] .indice-num {
+  color: inherit;
+}
+
+.menu-painel .menu-secoes {
+  margin-bottom: 1.1rem;
+}
+
+.menu-painel a[aria-current="location"] {
+  color: var(--cor-acento);
+}
+
+@media (min-width: 90em) {
+  .pagina--aula {
+    position: relative;
+  }
+
+  .indice-aula {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -12rem;
+    width: 11rem;
+    padding-top: 3.2rem;
+  }
+
+  .indice-aula-conteudo {
+    position: sticky;
+    top: 4.75rem;
+    max-height: calc(100vh - 6rem);
+    overflow-y: auto;
+  }
+
+  /* Com o índice na margem, o Sumário volta a listar só as aulas. */
+  .menu-secoes,
+  .menu-secoes-titulo {
+    display: none;
+  }
+}
+
 /* ---------- Responsivo ---------- */
+
+/* Telas grandes: a página inteira cresce um pouco, como um zoom, para o
+ * texto não ficar miúdo num monitor de mesa. */
+@media (min-width: 100em) {
+  html {
+    font-size: 106.25%;
+  }
+}
+
+@media (min-width: 120em) {
+  html {
+    font-size: 112.5%;
+  }
+}
+
+/* Telas de toque: o iOS amplia a página quando um campo com fonte menor que
+ * 16 px recebe foco; com 16 px a página fica parada. */
+@media (pointer: coarse) {
+  input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
 
 @media (max-width: 40em) {
   .masthead-conteudo {
@@ -1876,7 +2010,7 @@ figcaption {
   }
 
   .marca-titulo {
-    font-size: 0.66rem;
+    font-size: 0.7rem;
     letter-spacing: 0.1em;
   }
 
@@ -1919,6 +2053,7 @@ figcaption {
 
   .masthead,
   .barra-progresso,
+  .indice-aula,
   .nav-aula,
   .conclusao,
   .rodape,

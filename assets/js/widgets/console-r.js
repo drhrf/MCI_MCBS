@@ -224,7 +224,7 @@ export function init(raiz) {
       const shelter = await new webR.Shelter();
       const captura = await shelter.captureR(editor.value, {
         withAutoprint: true,
-        captureGraphics: { width: 560, height: 360, pointsize: 14, bg: '#f8f4ec' },
+        captureGraphics: { width: 560, height: 360, pointsize: 14, bg: '#f9fbfc' },
       });
       texto = textoDaSaida(captura.output);
       imagens = captura.images;
