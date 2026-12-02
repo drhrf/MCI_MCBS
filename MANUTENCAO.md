@@ -1,8 +1,10 @@
-# Metodologia Científica I — site de estudo
+# Metodologia Científica — manutenção do site
 
-Site estático de apoio à disciplina **Metodologia Científica I** do curso de
-Medicina da FCM/UERJ, Campus Cabo Frio. Cada aula vira uma página com
-explicações curtas, figuras manipuláveis e um quiz. O material remete ao livro
+Instruções técnicas do site de estudo **Metodologia Científica** (FCM/UERJ,
+Campus Cabo Frio), que reúne as disciplinas Metodologia Científica I (1º
+período) e II (2º período). A apresentação e a lista de aulas estão no
+[README](README.md). Cada aula é uma página com explicações curtas, figuras
+manipuláveis e um quiz. O material remete ao livro
 [Metodologia Científica e Bioestatística (MCBS)](https://drhrf.github.io/MCBS/),
 sem copiar seus trechos.
 
@@ -10,7 +12,7 @@ sem copiar seus trechos.
 - Bibliotecas por CDN, com versão fixa e `integrity`: D3 v7.9.2 e KaTeX
   0.16.47. Fontes servidas localmente (Source Serif 4, licença OFL).
 - **webR** v0.6.1 (R compilado em WebAssembly), carregado apenas quando o
-  estudante clica em “iniciar R” na Aula 13. O módulo é fixado pela URL
+  estudante clica em “iniciar R” na Aula 13 de MC I ou na Aula 8 de MC II. O módulo é fixado pela URL
   versionada; o navegador não aplica SRI aos assets auxiliares (worker e
   binários) carregados pelo próprio webR.
 - Publicação: GitHub Pages do repositório
@@ -35,14 +37,19 @@ flashcards e histórico salvo no navegador), o glossário de 88 termos e o trein
 de 30 questões dissertativas para a AV 3. O cronograma completo, as regras de
 aprovação e o simulador de notas funcionam.
 
-**Metodologia Científica II** (2º período) está em `mc2/`, com capa, cronograma
-e nove aulas, uma para cada item da ementa: estatística descritiva com
+**Metodologia Científica II** (2º período) está em `mc2/`, com cronograma e
+nove aulas, uma para cada item da ementa: estatística descritiva com
 interpretação de gráficos e tabelas, análise crítica de artigo, pergunta de
 pesquisa, escolha dos sujeitos, aferições, ensaio clínico randomizado, testes
 de hipóteses com poder e intervalo de confiança, comparação de dois grupos e
 sistemas terminológicos. A bibliografia é a da ementa (Dawson e Trapp, Hulley e
 colaboradores, Dalgaard). As datas, o semestre e as avaliações de MC II ainda
 estão **[A CONFIRMAR]**: as aulas aparecem com “data a definir”.
+
+O material se chama **Metodologia Científica**. A capa (`index.html`) é comum
+às duas disciplinas e traz uma seção para cada uma; a divisão entre I e II
+aparece no conteúdo: nas seções da capa, no rótulo de cada aula
+(“Metodologia Científica II · Aula 3”), nos cronogramas e no Sumário.
 
 ## Como abrir localmente
 
@@ -64,10 +71,10 @@ só baixa o webR quando o estudante pede; até lá, a página é leve.
 
 ```
 /
-├── index.html                  # capa e sumário (Metodologia Científica I)
-├── cronograma.html             # calendário, regras e simulador
+├── index.html                  # capa comum: uma seção por disciplina
+├── cronograma.html             # MC I: calendário, regras e simulador
 ├── mc2/                        # Metodologia Científica II
-│   ├── index.html              # capa, sumário e bibliografia
+│   ├── index.html              # só redireciona para a capa (index.html#mc2)
 │   ├── cronograma.html         # aulas e bibliografia (datas a definir)
 │   └── aulas/aula-01…09.html   # as nove aulas da ementa
 ├── aulas/
@@ -102,7 +109,7 @@ só baixa o webR quando o estudante pede; até lá, a página é leve.
 │   ├── js/core/indicadores.js  # taxas de saúde (mortalidade infantil)
 │   ├── js/core/banco.js        # banco da Aula 14: ids, sorteio, prova, histórico
 │   ├── js/core/inferencia.js   # t, qui-quadrado, testes, poder e kappa (MC II)
-│   ├── js/core/disciplinas.js  # títulos, capas e dados de cada disciplina
+│   ├── js/core/disciplinas.js  # nome do material; título e dados de cada disciplina
 │   ├── js/widgets/             # um arquivo por widget + helpers internos
 │   ├── fonts/                  # Source Serif 4 (woff2) + OFL
 │   └── img/favicon.svg
@@ -125,6 +132,8 @@ só baixa o webR quando o estudante pede; até lá, a página é leve.
 │   ├── conferir_valores_fase5.mjs # banco, dissertativas, glossário, mapa e cronograma
 │   └── conferir_valores_mc2.mjs # Metodologia Científica II (números × R)
 ├── tests/valores_esperados.md
+├── README.md                   # apresentação e lista de aulas
+├── MANUTENCAO.md               # este arquivo
 ├── DESIGN.md
 ├── LICENSE
 └── .nojekyll
@@ -158,17 +167,25 @@ o widget e `tests/valores_esperados.md`.
 ### Metodologia Científica II
 
 As páginas ficam em `mc2/` e usam os mesmos CSS, JavaScript e figuras de MC I.
-O `<body>` de cada página leva `data-disciplina="mc2"`; com isso, o masthead,
-o rodapé e o Sumário passam a mostrar a disciplina certa, e o cronograma é lido
-de `data/mc2/cronograma.json`. As aulas usam ids `mc2-aula-01` a
+O `<body>` de cada página leva `data-disciplina="mc2"`; com isso, o Sumário
+mostra as aulas da disciplina certa e o cronograma é lido de
+`data/mc2/cronograma.json`. O masthead e o rodapé mostram só o nome do
+material, “Metodologia Científica”, definido em `assets/js/core/disciplinas.js`.
+
+A capa comum tem duas seções, `<section data-parte="mc1">` e
+`<section data-parte="mc2">`. O `nav.js` lê o cronograma de cada disciplina e
+monta, dentro da seção, o sumário (`data-sumario-aulas`), o semestre
+(`data-semestre`) e, quando houver, o resumo das avaliações
+(`data-resumo-avaliacoes`). Links antigos para `mc2/` caem em
+`mc2/index.html`, que redireciona para `index.html#mc2`. As aulas usam ids `mc2-aula-01` a
 `mc2-aula-09`: os quizzes estão em `data/quizzes/mc2-aula-XX.json` e as
 remissões ao livro, nas chaves `mc2-aula-XX` de `data/livro.json`.
 
 Quando o calendário de MC II sair, preencha `semestre` e o campo `data`
 (`AAAA-MM-DD`) de cada aula em `data/mc2/cronograma.json`; sem `data`, a aula
 aparece como “a definir” e a lista segue o número da aula. Avaliações podem
-entrar como em MC I (`tipo: "avaliacao"`), e a capa de MC II passa a mostrá-las
-se receber um bloco `data-resumo-avaliacoes`.
+entrar como em MC I (`tipo: "avaliacao"`), e a seção de MC II na capa passa a
+mostrá-las se receber um bloco `data-resumo-avaliacoes`.
 
 ### Aulas
 
@@ -306,7 +323,7 @@ Widgets por aula:
 | 7 | `reta-central.js` (7.1), `gangorra-media.js` (7.2), `assimetria.js` (7.3) |
 | 8 | `mesma-media-dispersao.js` (8.1), `quadrados-desvios.js` (8.2), `por-que-n-menos-1.js` (8.3), `montar-boxplot.js` (8.4), `coeficiente-variacao.js` (8.5), `dp-versus-ep.js` (8.6) |
 | 9 | `banheira-prevalencia.js` (9.1), `tabela-2x2.js` (9.2), `rc-versus-rr.js` (9.3), `medida-e-desenho.js` (9.4) |
-| 10 | `mesmos-dados-graficos.js` (10.1), `anscombe.js` (10.2), `graficos-enganosos.js` (10.3), `quadro-tabela-grafico.js` (10.4), `escolha-do-grafico.js` (10.5) |
+| 10 | `mesmos-dados-graficos.js` (10.1), `anscombe.js` (10.2), `graficos-enganosos.js` (10.3), `quadro-tabela-grafico.js` (10.4), `escolha-do-grafico.js` (10.5), `construtor-grafico.js` (10.6) |
 | 11 | `galton.js` (11.1), `binomial.js` (11.2), `normal.js` (11.3), `tcl.js` (11.4), `bayes.js` (11.5) |
 | 13 | `logica-programacao.js` (13.1), `console-r.js` (13.2) |
 | 1 | `classificador-concepcoes.js` (1.1), `ciclo-hipotetico-dedutivo.js` (1.2), `jogo-2-4-6.js` (1.3), `inducao-deducao-abducao.js` (1.4) |
@@ -322,12 +339,12 @@ Metodologia Científica II (`mc2/aulas/`):
 | Aula | Arquivos (novos em negrito) |
 |---|---|
 | 1 | **`tabela-um.js`** (1.1), `assimetria.js` (1.2), `escolha-do-grafico.js` (1.3), `mesmos-dados-graficos.js` (1.4), `graficos-enganosos.js` (1.5) |
-| 2 | `galeria-vieses.js` (2.1), `phacking.js` (2.2), **`leitura-critica.js`** (2.3) |
+| 2 | `galeria-vieses.js` (2.1), **`risco-absoluto.js`** (2.2), `phacking.js` (2.3), **`leitura-critica.js`** (2.4) |
 | 3 | **`criterios-finer.js`** (3.1), `construtor-pico.js` (3.2), `da-pergunta-ao-desenho.js` (3.3) |
 | 4 | **`funil-recrutamento.js`** (4.1), `populacao-virtual.js` (4.2) |
 | 5 | **`alvo-afericao.js`** (5.1), **`concordancia-kappa.js`** (5.2) |
 | 6 | **`randomizacao.js`** (6.1), **`itt-protocolo.js`** (6.2) |
-| 7 | **`poder-estatistico.js`** (7.1), **`cobertura-ic.js`** (7.2) |
+| 7 | **`valor-p.js`** (7.1), **`poder-estatistico.js`** (7.2), **`cobertura-ic.js`** (7.3) |
 | 8 | **`comparar-medias.js`** (8.1), **`comparar-proporcoes.js`** (8.2), `console-r.js` com `data-exercicios="mc2-dois-grupos"` (8.3) |
 | 9 | `busca-booleana.js` (9.1), **`terminologias.js`** (9.2) |
 
@@ -395,26 +412,27 @@ portal), bloqueado (o servidor recusa robôs; confira no navegador), instável o
 falha. Termina com erro só em “desviado” e “falha”.
 
 A `auditoria_navegador.mjs` não instala nada: sobe um servidor estático próprio,
-abre o Chrome sem janela e fala com ele pelo protocolo de depuração. Ela abre
-capa, cronograma e aulas das duas disciplinas (16 páginas de MC I e 11 de
-MC II) em 1440 px e 360 px, nos modos claro e escuro
-(uma das configurações com movimento reduzido), carrega todas as figuras e
-confere console, rede, rolagem horizontal, um h1, IDs únicos, nomes acessíveis,
-referências ARIA, figuras com erro, animações com movimento reduzido e ausência
-de bibliotecas externas na capa e no cronograma. Em 360 px o toque fica ligado,
-como num celular: a auditoria exige alvos de toque com 44 px e campos com fonte
-de 16 px (abaixo disso o iOS amplia a página ao focar o campo). Nas aulas, confere
-o índice “Nesta aula” na margem a 1440 px e dentro do Sumário no celular. Depois
-roda cenários de teclado (link “pular”, Sumário, Escape e o índice marcando a
-seção em leitura), do banco (simulado, refazer erradas,
-histórico após recarregar, prova com questões em branco, flashcards e apagar
-histórico), do treino dissertativo e uma interação em cada figura nova de
-MC II (lista de checagem, FINER, kappa, poder, cobertura dos intervalos, duas
-proporções e terminologias). Opções úteis: `--rapido` (duas configurações),
-`--paginas aula-14,mc2-aula-07`, `--so-cenarios`, `--capturas pasta` e
-`--webr`, que inclui os consoles R da Aula 13 de MC I (cinco exercícios) e da
-Aula 8 de MC II (seis exercícios), baixando dezenas de MB. O Chrome é procurado nos locais comuns; para outro caminho, use
-`CHROME=/caminho node tools/auditoria_navegador.mjs`.
+abre o Chrome sem janela e fala com ele pelo protocolo de depuração. Ela abre as
+26 páginas (a capa comum e, de cada disciplina, o cronograma e as aulas) em 1440
+px e 360 px, nos modos claro e escuro (uma das configurações com movimento
+reduzido), carrega todas as figuras e confere console, rede, rolagem horizontal,
+um h1, IDs únicos, nomes acessíveis, referências ARIA, figuras com erro,
+animações com movimento reduzido e ausência de bibliotecas externas na capa e no
+cronograma. Em 360 px o toque fica ligado, como num celular: a auditoria exige
+alvos de toque com 44 px e campos com fonte de 16 px (abaixo disso o iOS amplia
+a página ao focar o campo). Nas aulas, confere o índice “Nesta aula” na margem a
+1440 px e dentro do Sumário no celular. Depois roda cenários de teclado (link
+“pular”, Sumário, Escape e o índice marcando a seção em leitura), do banco
+(simulado, refazer erradas, histórico após recarregar, prova com questões em
+branco, flashcards e apagar histórico), do treino dissertativo, da capa comum
+(as duas seções e o redirecionamento de `mc2/`), do construtor de gráfico da
+Aula 10 e uma interação em cada figura nova de MC II (NNT, lista de checagem,
+FINER, kappa, valor p, poder, cobertura dos intervalos, duas proporções e
+terminologias). Opções úteis: `--rapido` (duas configurações), `--paginas
+aula-14,mc2-aula-07`, `--so-cenarios`, `--capturas pasta` e `--webr`, que inclui
+os consoles R da Aula 13 de MC I (cinco exercícios) e da Aula 8 de MC II (seis
+exercícios), baixando dezenas de MB. O Chrome é procurado nos locais comuns;
+para outro caminho, use `CHROME=/caminho node tools/auditoria_navegador.mjs`.
 
 O que continua manual antes de publicar:
 
@@ -428,20 +446,13 @@ Os valores de referência estão em `tests/valores_esperados.md`.
 
 ## Publicação no GitHub Pages
 
-O código está no repositório público
-[`drhrf/MCI_MCBS`](https://github.com/drhrf/MCI_MCBS). O repositório nasceu
-vazio; o `main` recebeu só um commit inicial sem arquivos, e todo o conteúdo
-entrou por um pull request, para ser revisto de uma vez.
+O site é publicado pelo GitHub Pages a partir do branch `main` do repositório
+[`drhrf/MCI_MCBS`](https://github.com/drhrf/MCI_MCBS), pasta raiz, em
+<https://drhrf.github.io/MCI_MCBS/>. Cada mudança entra por pull request; depois
+do merge em `main`, o site se republica sozinho em alguns minutos. Confira então
+o endereço publicado e rode `check_links.py` de novo.
 
-1. Revisar e fazer o merge do pull request inicial em `main`.
-2. Em *Settings → Pages*: *Deploy from a branch*, branch `main`, pasta
-   `/ (root)`.
-3. Conferir `https://drhrf.github.io/MCI_MCBS/` (a primeira publicação leva
-   alguns minutos) e rodar `check_links.py` de novo.
-4. Opcional: incluir no MCBS um link de volta para o site da disciplina.
-
-Depois disso, cada mudança que chega ao `main` republica o site sozinha. O
-arquivo `.nojekyll` evita o processamento pelo Jekyll e mantém os caminhos com
+O arquivo `.nojekyll` evita o processamento pelo Jekyll e mantém os caminhos com
 acentos e as pastas como estão. Como todos os caminhos são relativos, o nome do
 repositório só muda o endereço do site.
 
@@ -489,9 +500,17 @@ repositório só muda o endereço do site.
 - **webR**: versão 0.6.1 fixada na URL e carregada sob demanda apenas na Aula
   13. O R roda em Web Worker; nada é enviado a servidor. Não há SRI possível
   para os assets auxiliares (worker e binários) que o próprio módulo baixa.
-- **Publicação**: o repositório `drhrf/MCI_MCBS` foi criado pelo professor e o
-  conteúdo entrou por pull request em 02/12/2026. Falta o merge, ativar o
-  GitHub Pages e a revisão final do professor (dissertativas, datas e licença).
+- **Publicação**: o repositório `drhrf/MCI_MCBS` foi criado pelo professor; MC I
+  e MC II entraram por pull request e estão no ar desde 02/12/2026. Falta a
+  revisão final do professor (dissertativas, datas e licença).
+- **Nome do material** (02/12/2026, a pedido do professor): o site passou a se
+  chamar Metodologia Científica, com capa comum às duas disciplinas. O README
+  ficou só com a apresentação e as aulas; as instruções técnicas vieram para
+  este arquivo.
+- **Figuras novas** (02/12/2026): o construtor de gráfico da Aula 10 de MC I
+  (figura 10.6), o NNT em 1.000 pessoas da Aula 2 de MC II (figura 2.2) e o
+  valor p como área da Aula 7 de MC II (figura 7.1). As figuras seguintes
+  dessas duas aulas foram renumeradas. Os dados do construtor são fictícios.
 - **Fontes**: Source Serif 4, cópia local autorizada pela SIL OFL; ver
   `assets/fonts/OFL.txt`.
 - **Dados**: toda a população é fictícia. Nenhum dado de paciente é usado.
