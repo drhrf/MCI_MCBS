@@ -28,6 +28,8 @@ const dados = await import('../assets/js/widgets/_dados-mc2.js');
 const { populacaoAlvo, perfil } = await import('../assets/js/widgets/funil-recrutamento.js');
 const { montarTabela } = await import('../assets/js/widgets/concordancia-kappa.js');
 const { simularEnsaios } = await import('../assets/js/widgets/randomizacao.js');
+const nnt = await import('../assets/js/widgets/risco-absoluto.js');
+const vp = await import('../assets/js/widgets/valor-p.js');
 
 let passos = 0;
 function verificar(nome, fn) {
@@ -120,6 +122,28 @@ verificar('aula 2: RR, redução absoluta e NNT', () => {
   assert.equal(Math.round((1000 * 58) / 150) / 10, 38.7);
 });
 
+verificar('aula 2: figura 2.2 (NNT em 1.000 pessoas) repete os exemplos do texto', () => {
+  const a = nnt.calcular(0.1, 0.6);
+  perto(a.rt, 0.06, 1e-12, 'risco com tratamento');
+  perto(a.rar, 0.04, 1e-12, 'redução absoluta');
+  assert.equal(a.nntArredondado, 25);
+  assert.deepEqual([a.comEvento, a.evitados, a.semEvento], [60, 40, 900]);
+  const b = nnt.calcular(0.005, 0.6);
+  perto(b.rt, 0.003, 1e-12, 'risco com tratamento');
+  assert.equal(b.nntArredondado, 500);
+  assert.deepEqual([b.comEvento, b.evitados, b.semEvento], [3, 2, 995]);
+  /* NNT não inteiro sobe para o próximo inteiro: 1/0,06 = 16,7 → 17. */
+  assert.equal(nnt.calcular(0.15, 0.6).nntArredondado, 17);
+  assert.equal(nnt.calcular(0.1, 1).nntArredondado, Infinity);
+  /* Em todo o alcance dos controles, as três categorias somam 1.000 pessoas. */
+  for (let rc = 0.5; rc <= 40; rc += 0.5) {
+    for (let rr = 0.2; rr <= 1.0001; rr += 0.05) {
+      const r = nnt.calcular(rc / 100, rr);
+      assert.ok(r.comEvento >= 0 && r.evitados >= 0 && r.comEvento + r.evitados + r.semEvento === 1000, `${rc} ${rr}`);
+    }
+  }
+});
+
 /* ---------- Aula 4 ---------- */
 
 verificar('aula 4: população-alvo e ajuste para perdas', () => {
@@ -191,6 +215,26 @@ verificar('aula 7: poder, tamanho de amostra e intervalos', () => {
   assert.equal(64 * 4, 256);
 });
 
+verificar('aula 7: figura 7.1 (valor p como área) confere com pnorm() do R', () => {
+  /* Referências do R: 2*pnorm(-5/(15*sqrt(2/n))) e qnorm(0.975)*15*sqrt(2/n). */
+  const n20 = vp.calcular({ diferenca: 5, n: 20 });
+  perto(n20.p, 0.2918405451, 1e-6, 'p bilateral, n = 20');
+  perto(n20.z, 1.054092553, 1e-6, 'z, n = 20');
+  perto(n20.corte, 9.296925485, 1e-5, 'corte, n = 20');
+  assert.equal(vp.formatarP(n20.p), '0,29');
+  const n100 = vp.calcular({ diferenca: 5, n: 100 });
+  perto(n100.p, 0.01842212545, 1e-6, 'p bilateral, n = 100');
+  perto(n100.corte, 4.157711473, 1e-5, 'corte, n = 100');
+  assert.equal(vp.formatarP(n100.p), '0,018');
+  assert.ok(!n20.rejeita && n100.rejeita);
+  const unilateral = vp.calcular({ diferenca: 5, n: 20, bilateral: false });
+  perto(unilateral.p, 0.1459202726, 1e-6, 'p unilateral, n = 20');
+  perto(unilateral.p, n20.p / 2, 1e-12, 'metade do bilateral');
+  perto(vp.calcular({ diferenca: 0, n: 20 }).p, 1, 1e-12, 'p com diferença zero');
+  perto(vp.calcular({ diferenca: 0, n: 20, bilateral: false }).p, 0.5, 1e-12, 'p unilateral com diferença zero');
+  assert.equal(vp.formatarP(0.0004), '< 0,001');
+});
+
 /* ---------- Aula 8 ---------- */
 
 verificar('aula 8: números do texto e dos exercícios', () => {
@@ -254,6 +298,20 @@ verificar('figuras: gabaritos das listas usam opções existentes', () => {
   const criterios = dados.CRITERIOS_FINER.map((c) => c.valor);
   assert.ok(dados.PERGUNTAS_FINER.every((p) => criterios.includes(p.esperado)));
   dados.TABELA_UM.perguntas.forEach((p) => assert.equal(p.alternativas.filter((a) => a.correta).length, 1));
+});
+
+verificar('figuras novas no lugar e renumeradas (aulas 2 e 7)', () => {
+  const ordem = (html) => [...html.matchAll(/<figure class="figura" id="fig-(\d+-\d+)">\s*<div data-widget="([a-z0-9-]+)"/g)].map((m) => `${m[1]}:${m[2]}`);
+  const aula2 = ler('mc2/aulas/aula-02.html');
+  assert.deepEqual(ordem(aula2), ['2-1:galeria-vieses', '2-2:risco-absoluto', '2-3:phacking', '2-4:leitura-critica']);
+  assert.ok(aula2.includes('O resumo da figura 2.4'));
+  const aula7 = ler('mc2/aulas/aula-07.html');
+  assert.deepEqual(ordem(aula7), ['7-1:valor-p', '7-2:poder-estatistico', '7-3:cobertura-ic']);
+  assert.ok(aula7.includes('A figura 7.2 mostra a distribuição'));
+  [aula2, aula7].forEach((html) => {
+    const etiquetas = [...html.matchAll(/<span class="fig-etiqueta">Figura (\d+)\.(\d+)<\/span>/g)].map((m) => Number(m[2]));
+    assert.deepEqual(etiquetas, etiquetas.map((_, i) => i + 1), 'etiquetas em sequência');
+  });
 });
 
 verificar('cronograma, páginas, quizzes e remissões ao livro', () => {

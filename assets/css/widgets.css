@@ -5299,3 +5299,83 @@ input[type="range"]:disabled {
     padding-top: 0;
   }
 }
+
+/* ==========================================================================
+   Metodologia Científica II — risco absoluto e NNT (2.2) e valor p (7.1)
+   ========================================================================== */
+
+.nnt-atalhos .controle-rotulo {
+  margin-right: 0.2rem;
+}
+
+.nnt-titulo {
+  margin: 1rem 0 0.4rem;
+  font-family: var(--fonte-ui);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cor-tinta);
+}
+
+.nnt-grafico svg {
+  margin: 0;
+}
+
+.nnt-com-evento { fill: var(--fig-azul); }
+.nnt-evitado { fill: var(--fig-destaque); }
+.nnt-sem-evento { fill: var(--cor-fio-forte); }
+
+.nnt-legenda {
+  margin: 0.55rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--fonte-ui);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--cor-tinta-2);
+}
+
+.nnt-legenda li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.nnt-legenda strong {
+  color: var(--cor-tinta);
+  font-variant-numeric: tabular-nums;
+}
+
+.nnt-amostra {
+  flex: 0 0 auto;
+  width: 0.7rem;
+  height: 0.7rem;
+  align-self: center;
+}
+
+.vp-cauda {
+  fill: var(--fig-destaque);
+  fill-opacity: 0.5;
+}
+
+.vp-curva {
+  fill: none;
+  stroke: var(--cor-tinta);
+  stroke-width: 1.6;
+}
+
+.vp-observado {
+  stroke: var(--fig-destaque);
+  stroke-width: 1.8;
+}
+
+.vp-observado--espelho {
+  stroke-dasharray: 4 3;
+  stroke-opacity: 0.8;
+}
+
+.vp-rotulo-observado {
+  font-family: var(--fonte-ui);
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--fig-destaque);
+}
