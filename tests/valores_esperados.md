@@ -12,10 +12,11 @@ node tools/conferir_valores_fase2.mjs
 node tools/conferir_valores_fase3.mjs
 node tools/conferir_valores_fase4.mjs
 node tools/conferir_valores_fase5.mjs
+node tools/conferir_valores_mc2.mjs
 python3 tools/check_links.py
 ```
 
-As seis devem terminar com sucesso antes de publicar.
+As sete devem terminar com sucesso antes de publicar.
 
 ---
 
@@ -189,6 +190,25 @@ Dados de assimetria da Aula 7 (240 valores, semente `assimetria`, sigma 0,60):
 média 11,7592 e mediana 10,1414. Com sigma 1,20, média 19,5329 e mediana
 10,2849 — a cauda cresce e a média se afasta da mediana. A densidade estimada
 por núcleo (KDE gaussiano) integra aproximadamente 1 na grade usada no teste.
+
+### Construtor de gráfico (Figura 10.6)
+
+Dados fictícios de `assets/js/widgets/construtor-grafico.js`, conferidos por
+`conferir_valores_fase2.mjs`:
+
+| Conjunto | Dados | O que a revisão e os títulos afirmam |
+|---|---|---|
+| Dengue por mês | 180, 340, 560, 640, 410, 170, 70, 40, 30, 35, 60, 120 casos (jan a dez) | sobe de fevereiro a abril (pico de 640) e cai de maio a setembro |
+| Vacinação por bairro | Areal 96, Beira-Mar 98, Centro 97, Jardim Alto 86, Morro Azul 79, Porto Velho 95, Sítio Novo 73, Vila Nova 99 (%; meta 95) | três bairros abaixo da meta; com o eixo a partir de 70, a barra de Sítio Novo fica com um décimo da de Vila Nova (3/29) |
+| Pressão por unidade | semente `construtor-grafico-unidades`, 20 por unidade; médias 129,95 (104 a 154), 124,40 (105 a 151) e 142,25 mmHg (128 a 156) | a unidade C tem a maior média, mas os valores das três se sobrepõem |
+| Idade e pressão | semente `construtor-grafico-idade`, 40 adultos; reta 99,89 + 0,527 × idade (r = 0,64); médias por faixa 112,5, 127,3 e 136,2 mmHg | cerca de +5 mmHg por década; com a base em 100, a barra dos mais velhos parece 2,9 vezes a dos mais jovens, mas a média é só 21% maior |
+| Causas de internação | gravidez e parto 27, respiratórias 21, circulatórias 18, causas externas 14, digestivas 8, outras 12 (%) | soma 100; as duas maiores somam 48, quase metade; “Outras” fica sempre no fim |
+
+São 640 combinações (5 conjuntos × 4 tipos × 32 ajustes); todas produzem a
+revisão sem erro, e cada conjunto tem ao menos uma combinação sem item a
+revisar. O ponto de partida (vacinação, barras, só “eixo a partir de zero”)
+mostra quatro itens que podem melhorar; com os cinco ajustes, tudo fica
+adequado.
 
 ## 9. Quiz das Aulas 6 a 10
 
@@ -372,6 +392,30 @@ caminhada = 128, 135, 122, 140, 131, 126, 138, 129, 133, 124, 136, 130 (média
 | 7 | média 128, DP 15, n = 36: EP 2,5; IC 95% 122,9–133,1; IC 99% 121,2–134,8 | `icMedia` |
 | 8 | diferença −10,3 mmHg (IC −15,5 a −5,2), t = −4,16, gl = 21,5 | `testeTAmostras` |
 | 8 | 55,0% × 39,8%: diferença 15,2 pontos (2,6 a 27,7), RR 1,38 (1,05 a 1,82), NNT ≈ 6,6 | `duasProporcoes` |
+
+### Figuras 2.2 e 7.1
+
+Figura 2.2 (`risco-absoluto.js`), 1.000 pessoas tratadas, risco relativo 0,6.
+Pela convenção, o NNT é arredondado para cima.
+
+| Risco no controle | Com evento | Evitados | Sem evento | Redução absoluta | NNT |
+|---|---|---|---|---|---|
+| 10% | 60 | 40 | 900 | 4 pontos | 25 |
+| 15% | 90 | 60 | 850 | 6 pontos | 16,7 → 17 |
+| 0,5% | 3 | 2 | 995 | 0,2 ponto | 500 |
+
+Com risco relativo 1, não há evento evitado e o NNT não existe.
+
+Figura 7.1 (`valor-p.js`): σ = 15 mmHg, diferença observada de 5 mmHg,
+aproximação normal. Referência no R: `ep <- 15 * sqrt(2 / n)`,
+`2 * pnorm(-5 / ep)` e `qnorm(0.975) * ep`.
+
+| n por grupo | EP | z | p bilateral | p unilateral | Corte bilateral (α = 0,05) | Na tela |
+|---|---|---|---|---|---|---|
+| 20 | 4,7434 | 1,0541 | 0,29184 | 0,14592 | 9,2969 | p 0,29, não rejeita H₀ |
+| 100 | 2,1213 | 2,3570 | 0,018422 | 0,0092111 | 4,1577 | p 0,018, rejeita H₀ |
+
+Com diferença zero, p = 1 no teste bilateral e 0,5 no unilateral.
 
 ### Códigos da aula 9 (conferidos em 02/12/2026)
 
