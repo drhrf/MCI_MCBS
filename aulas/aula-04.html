@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aula 4 · População e amostra · Metodologia Científica I</title>
+  <meta name="description" content="População, amostra, amostragem probabilística, erro amostral, viés de seleção e tamanho de amostra, com figuras interativas.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/widgets.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+  <script>
+    (function () {
+      try {
+        var tema = localStorage.getItem('mci.tema');
+        if (tema !== 'claro' && tema !== 'escuro') {
+          tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+        }
+        document.documentElement.dataset.tema = tema;
+      } catch (e) { /* tema claro por padrão */ }
+    })();
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js" integrity="sha384-LxfWGZyh6PaLjBRPf7NWiEYs9Mn0UQ6ZmqbLLZhxlOBBNWF2a2K0Pfc5efkrNnhQ" crossorigin="anonymous"></script>
+</head>
+<body data-aula="aula-04">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="masthead"></header>
+
+  <main id="conteudo" class="pagina pagina--aula" tabindex="-1">
+
+    <header class="cabecalho-aula">
+      <p class="rotulo">Aula 4</p>
+      <h1>População e amostra</h1>
+      <p class="meta-aula">
+        <span data-data-aula>25 de março de 2026</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-estudo-aula>60–90 min de estudo</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-responsavel-aula>Prof. Hércules Rezende Freitas</span>
+      </p>
+    </header>
+
+    <section class="objetivos" aria-labelledby="titulo-objetivos">
+      <h2 id="titulo-objetivos">Objetivos de aprendizagem</h2>
+      <ol>
+        <li>Distinguir população, população-alvo, quadro de amostragem e amostra em um estudo concreto.</li>
+        <li>Comparar as quatro técnicas de amostragem probabilística e reconhecer quando cada uma é viável.</li>
+        <li>Explicar por que a média muda entre amostras e prever como o erro padrão varia com <em>n</em>.</li>
+        <li>Diferenciar erro aleatório de viés de seleção e dizer o que o aumento de <em>n</em> faz em cada caso.</li>
+        <li>Calcular o tamanho de amostra para estimar uma proporção ou comparar duas médias.</li>
+      </ol>
+    </section>
+
+    <div class="gancho">
+      <p>
+        A Secretaria de Saúde de um município precisa estimar a proporção de adultos com
+        hipertensão. Medir a pressão de todos os moradores levaria meses; medir algumas centenas
+        levaria uma semana. A decisão que mais altera o resultado não é o tamanho da amostra. É
+        quem entra nela e como cada pessoa foi escolhida.
+      </p>
+    </div>
+
+    <section class="secao" aria-labelledby="sec-4-1">
+      <h2 id="sec-4-1"><span class="num-sec">4.1</span> A população, a amostra e o quadro de amostragem</h2>
+
+      <p>
+        Toda pesquisa começa definindo sobre quem se quer concluir. No exemplo, são os adultos
+        residentes no município. Um censo mediria todas as pessoas e obteria o valor exato; o
+        estudo mede uma amostra e trabalha com uma estimativa. População é o conjunto completo;
+        amostra é a parte efetivamente observada.
+      </p>
+
+      <p>
+        Para sortear uma amostra, é preciso ter de onde sortear. A lista de pessoas elegíveis é o
+        <strong>quadro de amostragem</strong>: um censo, o cadastro da atenção básica, a lista de
+        usuários de um serviço. Sem quadro, não existe sorteio probabilístico; existe convite a
+        quem aparece.<sup><a class="nota-ref" href="#nota-4-1" aria-label="Nota 1">1</a></sup>
+      </p>
+
+      <aside class="nota" id="nota-4-1">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 1.</span> A <em>população-alvo</em> é aquela sobre a
+            qual a conclusão deve valer. A <em>população de estudo</em> é a que o quadro consegue
+            alcançar. Quem não tem acesso ao serviço não entra na lista e fica fora da conclusão,
+            mesmo que pertença à população-alvo.
+          </p>
+        </div>
+      </aside>
+
+      <p>
+        A figura 4.1 mostra uma população fictícia de 1.024 adultos, cada linha um quarteirão de
+        32 moradores. A média verdadeira da pressão sistólica é μ = 130,8 mmHg. Nenhuma amostra
+        entrega exatamente esse número. O objetivo de uma boa amostragem não é acertar na mosca;
+        é errar por pouco e saber quanto se está errando.
+      </p>
+
+      <figure class="figura" id="fig-4-1">
+        <div data-widget="populacao-virtual" data-n="60" data-semente="2026" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 4.1</span>
+          População fictícia de 1.024 adultos, desenhada como 32 quarteirões de 32 pessoas. Cada
+          ícone é um adulto com idade, sexo, bairro e pressão sistólica gerados por simulação; a
+          amostra sorteada aparece em destaque. O painel compara a média da amostra (x̄) com a
+          média da população (μ = 130,8 mmHg).
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Compare a média da amostra com a média da população e repita o sorteio. Troque a técnica
+        sem mudar <em>n</em>: as quatro são probabilísticas, mas não se comportam do mesmo jeito.
+        A estratificada por idade deve oscilar menos, porque a idade é uma das variáveis mais
+        ligadas à pressão. Em conglomerados, o <em>n</em> sorteado raramente é o alvo, pois
+        quarteirões inteiros entram juntos. A tabela guarda o último resultado de cada técnica
+        para facilitar a comparação.
+      </p>
+
+      <p>
+        As quatro técnicas disponíveis na figura são probabilísticas: a chance de cada pessoa
+        entrar é definida pelo desenho, não pela conveniência de quem coleta. Elas diferem no
+        caminho até a amostra.
+      </p>
+
+      <dl class="definicoes">
+        <dt>Amostragem aleatória simples</dt>
+        <dd>
+          Sorteio direto no quadro, sem reposição. Toda combinação de <em>n</em> pessoas tem a
+          mesma chance. É a referência quando existe uma lista completa.
+        </dd>
+        <dt>Amostragem sistemática</dt>
+        <dd>
+          A lista é percorrida com um passo fixo <em>k</em>, a partir de um início sorteado. Se a
+          ordem da lista tiver um padrão periódico que coincida com <em>k</em>, a amostra herda o
+          padrão; embaralhar a lista antes evita esse problema.
+        </dd>
+        <dt>Amostragem estratificada</dt>
+        <dd>
+          A população é dividida em estratos, como faixas de idade, e se sorteia dentro de cada
+          um. Com alocação proporcional, cada estrato entra na amostra na mesma proporção da
+          população. Estratificar por uma variável ligada ao desfecho reduz a variabilidade das
+          estimativas.
+        </dd>
+        <dt>Amostragem por conglomerados</dt>
+        <dd>
+          Sorteiam-se grupos, não pessoas: quarteirões, equipes de saúde, escolas. Em seguida,
+          estudam-se os integrantes dos grupos sorteados. É prática comum quando não há lista de
+          indivíduos ou quando visitar cada pessoa dispersa custa caro. Em troca, como vizinhos se
+          parecem mais entre si, a estimativa costuma variar mais para um mesmo <em>n</em>.
+        </dd>
+      </dl>
+
+      <p>
+        Com a amostra em mãos, resume-se a pressão sistólica pela média amostral. A notação
+        importa: parâmetros populacionais usam letras gregas; estatísticas calculadas na amostra
+        usam letras latinas.
+      </p>
+
+      <div class="formula">
+        $$ \bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i $$
+      </div>
+
+      <p>
+        Aqui, <em>x</em><sub><em>i</em></sub> é a pressão da <em>i</em>-ésima pessoa e
+        <em>n</em> é o número de pessoas medidas. A estimativa x̄ ocupa o lugar do parâmetro μ. O
+        restante da aula trata de saber quanto esse lugar pode se afastar do verdadeiro valor, e
+        por quais motivos.
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-4-2">
+      <h2 id="sec-4-2"><span class="num-sec">4.2</span> Cada amostra produz outra estimativa</h2>
+
+      <p>
+        Se a secretaria repetisse o estudo várias vezes com o mesmo tamanho de amostra, as médias
+        não seriam idênticas. A coleção dessas médias tem uma distribuição própria, chamada
+        distribuição amostral da média. Ela tem um centro e uma largura que podem ser previstos
+        antes de qualquer coleta.
+      </p>
+
+      <p>
+        A figura 4.2 constrói essa distribuição aos poucos. Comece com uma amostra, depois
+        acrescente dez, cem, mil. O histograma das médias vai tomando forma. Troque <em>n</em> e o
+        histograma zera: médias de amostras de tamanhos diferentes não devem ser misturadas no
+        mesmo desenho.
+      </p>
+
+      <figure class="figura" id="fig-4-2">
+        <div data-widget="distribuicao-amostral" data-n="40" data-semente="2026" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 4.2</span>
+          Distribuição das médias de amostras aleatórias simples da população fictícia. Cada
+          clique acrescenta 1, 10, 100 ou 1.000 amostras de tamanho <em>n</em>. A linha central
+          marca a média da população; a curva tracejada é a normal com média μ e o erro padrão
+          esperado para a população finita. Mudar <em>n</em> ou a semente reinicia o histograma.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        As barras se concentram em torno de μ. Com mais amostras, a forma fica mais nítida; com
+        <em>n</em> maior, a largura encolhe. Compare o desvio observado das médias com o erro
+        padrão teórico exibido ao lado da figura. A distribuição das médias lembra uma normal
+        mesmo que a pressão arterial individual não seja normal, o que é o teorema central do
+        limite em ação.
+      </p>
+
+      <p>
+        A largura da distribuição amostral recebe um nome próprio: <strong>erro padrão</strong>.
+        Ele não descreve os pacientes; descreve a média. Quando o desvio-padrão populacional é σ,
+        o erro padrão da média é:
+      </p>
+
+      <div class="formula">
+        $$ \mathrm{EP}(\bar{x}) = \frac{\sigma}{\sqrt{n}} $$
+      </div>
+
+      <p>
+        Com σ = 15,3 mmHg, uma amostra de 40 pessoas tem erro padrão de aproximadamente 2,4 mmHg;
+        uma de 160 pessoas, cerca de 1,1 mmHg. Para reduzir o erro à metade, é preciso
+        quadruplicar <em>n</em>. Essa raiz quadrada explica por que pesquisas de opinião usam
+        cerca de 1.000 entrevistas para uma margem em torno de 3 pontos percentuais e precisam
+        de 4.000 para chegar a cerca de 1,5.
+      </p>
+
+      <p>
+        A fórmula acima trata a população como grande. Na população virtual de 1.024 pessoas, o
+        sorteio é sem reposição e o erro padrão exibido na figura inclui a correção de população
+        finita, o fator √((<em>N</em> − <em>n</em>)/(<em>N</em> − 1)): ele vale 0,98 para
+        <em>n</em> = 40 e 0,90 para <em>n</em> = 200. Em populações grandes, o fator fica próximo
+        de 1 e a fórmula simples basta.
+      </p>
+
+      <aside class="nota" id="nota-4-2">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 2.</span> Desvio-padrão e erro padrão não são a mesma
+            coisa. O desvio-padrão descreve quanto os indivíduos variam em torno da média. O erro
+            padrão descreve quanto a média da amostra varia de um sorteio para outro. Um responde
+            “os pacientes são parecidos?”; o outro, “a estimativa é precisa?”.
+          </p>
+        </div>
+      </aside>
+
+      <p>
+        Na prática, o pesquisador tem uma única amostra. O erro padrão é estimado substituindo σ
+        pelo desvio-padrão observado na amostra, <em>s</em>. A lógica permanece: quanto maior
+        <em>n</em>, menor a incerteza em torno da estimativa. O intervalo de confiança, assunto de
+        outra aula, é construído exatamente com essa peça.
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-4-3">
+      <h2 id="sec-4-3"><span class="num-sec">4.3</span> Aumentar n não corrige todo erro</h2>
+
+      <p>
+        Considere outra decisão. Em vez de sortear na população inteira, a equipe sorteia entre as
+        pessoas que passaram por um hospital no último ano. A logística fica mais fácil: todas
+        já têm contato com o serviço. A estimativa, no entanto, muda de significado.
+      </p>
+
+      <figure class="figura" id="fig-4-3">
+        <div data-widget="vies-selecao" data-n="60" data-semente="2026" data-quadro="populacao" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 4.3</span>
+          Cada ponto é a média de uma amostra, com 120 repetições para cada <em>n</em>. Os
+          círculos azuis vêm de sorteios da população inteira; os quadrados vermelhos, de sorteios
+          de um quadro hospitalar. As linhas horizontais de referência marcam a média da população
+          (130,8 mmHg) e a média das pessoas que passaram pelo hospital (139,7 mmHg). O marcador
+          em destaque mostra o sorteio atual.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Escolha o hospital e sorteie com <em>n</em> pequeno e grande. O centro da nuvem vermelha
+        não se move em direção a μ; só a largura diminui. Um erro sistemático, que desloca o
+        centro, é <strong>viés</strong>. Um erro que encolhe com <em>n</em> é <strong>erro
+        aleatório</strong>. As duas coisas podem coexistir.
+      </p>
+
+      <p>
+        O quadro hospitalar reúne quem teve motivo e acesso para procurar o serviço. Pessoas mais
+        velhas e com pressão mais alta têm chance maior de consulta ou internação, como o próprio
+        modelo da população estabelece. Por isso a média de lá é 139,7 mmHg, quase 9 mmHg acima da
+        média geral. Um estudo com 5.000 usuários do hospital produziria um intervalo estreito em
+        torno de 140 e continuaria respondendo à pergunta errada.
+      </p>
+
+      <p>
+        O exemplo é de <strong>viés de seleção</strong>, mas não é o único. A não resposta é prima
+        dele: quem não responde costuma diferir de quem responde, e a perda pode ser grande em
+        perguntas sensíveis ou em populações nômades. O viés de cobertura aparece quando o quadro
+        não alcança parte da população. Há também vieses de informação, quando a variável é medida
+        ou lembrada de forma diferente entre os grupos. A lista completa fica para a aula 6.
+      </p>
+
+      <aside class="nota" id="nota-4-3">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 3.</span> A conclusão de um estudo vale para a
+            população da qual a amostra foi realmente sorteada. Um sorteio impecável de usuários
+            do hospital informa sobre usuários do hospital. A generalização para a cidade exige
+            uma ponte adicional e explícita.
+          </p>
+        </div>
+      </aside>
+
+      <p>
+        Se aumentar <em>n</em> não resolve, o que resolve? Mudar o quadro de amostragem, incluir
+        quem ficou de fora, acompanhar os não respondedores e comparar a amostra com a população
+        em variáveis conhecidas, como idade e sexo. Nenhuma dessas medidas garante ausência de
+        viés. Todas tornam o problema visível e permitem tratá-lo no relatório, o que é muito
+        melhor do que chamar um viés de “erro amostral”.
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-4-4">
+      <h2 id="sec-4-4"><span class="num-sec">4.4</span> Quantas pessoas preciso medir?</h2>
+
+      <p>
+        Para estimar uma proporção, o pesquisador escolhe a margem de erro que aceita e o nível de
+        confiança. Para comparar duas médias, escolhe a menor diferença que considera relevante e
+        o poder de detectá-la. O tamanho da amostra é consequência dessas escolhas, não uma
+        decisão tomada antes delas.
+      </p>
+
+      <figure class="figura" id="fig-4-4">
+        <div data-widget="tamanho-amostral" data-modo="proporcao" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 4.4</span>
+          Calculadora de tamanho de amostra para estimar uma proporção ou comparar duas médias.
+          Os controles mudam confiança, margem de erro ou diferença, poder e perdas previstas. O
+          gráfico mostra como o n necessário cresce quando se exige mais precisão, antes de
+          repor as perdas. As fórmulas usadas estão no texto abaixo da figura.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Diminua a margem de erro pela metade e veja o n quadruplicar. Aumente a confiança de 95%
+        para 99% e o n crescer. A suposição p = 50% é a que exige mais pessoas. No modo de médias,
+        reduza a diferença mínima Δ ou aumente o poder: o n sobe nos dois casos. Repor perdas
+        sempre aumenta o total.
+      </p>
+
+      <p>
+        A estimativa de uma proporção usa o pior caso para a variabilidade. O n inicial é:
+      </p>
+
+      <div class="formula">
+        $$ n_0 = \frac{z^2\,p(1-p)}{E^2} $$
+      </div>
+
+      <p>
+        O valor <em>z</em> vem do nível de confiança: 1,96 para 95%, 2,58 para 99%. <em>E</em> é a
+        margem de erro, em proporção, e <em>p</em> é a proporção esperada. Quando não há
+        informação, usa-se <em>p</em> = 0,5, que maximiza <em>p</em>(1 − <em>p</em>) e, portanto,
+        o n necessário. Com <em>p</em> = 0,5, confiança de 95% e margem de 5 pontos percentuais,
+        chega-se a aproximadamente 384 pessoas antes das perdas (385 arredondando para cima).
+      </p>
+
+      <p>
+        Para comparar duas médias com grupos iguais, entra o desvio-padrão esperado σ e a diferença
+        mínima que se quer detectar, Δ. O poder, 1 − β, é a chance de encontrar a diferença se ela
+        existir. A fórmula por grupo é:
+      </p>
+
+      <div class="formula">
+        $$ n_{\text{por grupo}} = \frac{2\,\left(z_{1-\alpha/2}+z_{1-\beta}\right)^2\,\sigma^2}{\Delta^2} $$
+      </div>
+
+      <p>
+        Com σ = 15 mmHg, Δ = 5 mmHg, confiança de 95% e poder de 80%, são necessárias cerca de 141
+        pessoas por grupo. Nas duas fórmulas, as perdas previstas entram no fim: o n final é o n
+        inicial dividido por 1 − <em>L</em>, em que <em>L</em> é a proporção de perdas. Com 10% de
+        perdas, os 141 viram 157 por grupo, 314 no total.
+      </p>
+
+      <div class="formula">
+        $$ n_{\text{final}} = \left\lceil \frac{n_0}{1-L} \right\rceil $$
+      </div>
+
+      <aside class="nota" id="nota-4-4">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 4.</span> Poder é a probabilidade de o estudo detectar
+            a diferença Δ caso ela exista. Um poder de 80% significa que, em 100 estudos iguais,
+            cerca de 80 encontrariam a diferença. É uma convenção de trabalho, não uma lei da
+            natureza.
+          </p>
+        </div>
+      </aside>
+
+      <p>
+        As fórmulas supõem amostragem aleatória, população grande e, no caso das médias, grupos do
+        mesmo tamanho. Amostragens complexas, comparações de várias proporções e desfechos raros
+        pedem correções. Para o primeiro período, o essencial é saber de onde vem cada ingrediente
+        e por que um n pequeno demais não é apenas “menos preciso”: ele desperdiça pessoas,
+        dinheiro e a chance de responder à pergunta.
+      </p>
+    </section>
+
+    <section class="erros-comuns" aria-labelledby="titulo-erros">
+      <h2 id="titulo-erros">Erros comuns</h2>
+      <ol>
+        <li>
+          <strong>“Aumentar n corrige viés.”</strong> A figura 4.3 mostra o contrário. n grande
+          compra precisão, não validade. Um viés de 9 mmHg não vira zero com 5.000 pessoas.
+        </li>
+        <li>
+          <strong>“Amostra aleatória é qualquer amostra.”</strong> Sorteio probabilístico exige um
+          quadro de amostragem e um mecanismo com chances conhecidas. Entrevistar quem passa na
+          praça não é aleatório, mesmo que a escolha de cada pessoa pareça imprevisível.
+        </li>
+        <li>
+          <strong>“Erro padrão e desvio-padrão são a mesma coisa.”</strong> Um mede a variação
+          entre pessoas; o outro, a variação entre médias de amostras. Confundir os dois infla ou
+          encolhe a incerteza relatada.
+        </li>
+        <li>
+          <strong>“A margem de erro vale para qualquer número da pesquisa.”</strong> A margem de
+          ±2 pontos, com p = 0,5, não vale automaticamente para um subgrupo pequeno nem para o
+          efeito de uma exposição. Cada estimativa tem o seu intervalo.
+        </li>
+        <li>
+          <strong>“Amostra representativa é a que tem o tamanho da população.”</strong>
+          Representatividade vem do desenho de seleção e da taxa de resposta, não do tamanho. Uma
+          amostra enorme de voluntários de academia pode representar muito mal a cidade.
+        </li>
+      </ol>
+    </section>
+
+    <section class="quiz" data-quiz="aula-04" aria-label="Verifique seu entendimento">
+      <noscript><p class="widget-erro">O quiz precisa de JavaScript.</p></noscript>
+    </section>
+
+    <section class="livro" data-livro="aula-04" aria-label="Aprofunde no livro">
+      <noscript><p class="widget-erro">As remissões ao livro precisam de JavaScript.</p></noscript>
+    </section>
+
+    <section class="bibliografia" data-bibliografia-aula aria-label="Bibliografia básica">
+      <noscript><p class="widget-erro">A bibliografia desta aula é montada a partir do cronograma.</p></noscript>
+    </section>
+
+    <div data-nav-aula></div>
+    <div class="conclusao" data-conclusao></div>
+
+  </main>
+
+  <footer class="rodape"></footer>
+
+  <script type="module" src="../assets/js/core/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aula 12 · Sistemas de informação em saúde do SUS e prontuário médico · Metodologia Científica I</title>
+  <meta name="description" content="SINASC, SIM, SINAN, SIH, SIA e SISAB; DATASUS; do registro à taxa; prontuário, sigilo, LGPD e anonimização.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/widgets.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+  <script>
+    (function () {
+      try {
+        var tema = localStorage.getItem('mci.tema');
+        if (tema !== 'claro' && tema !== 'escuro') {
+          tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+        }
+        document.documentElement.dataset.tema = tema;
+      } catch (e) { /* tema claro por padrão */ }
+    })();
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+</head>
+<body data-aula="aula-12">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="masthead"></header>
+
+  <main id="conteudo" class="pagina pagina--aula" tabindex="-1">
+
+    <header class="cabecalho-aula">
+      <p class="rotulo">Aula 12</p>
+      <h1>Sistemas de informação em saúde do SUS e prontuário médico</h1>
+      <p class="meta-aula">
+        <span data-data-aula>3 de junho de 2026</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-estudo-aula>60–90 min de estudo</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-responsavel-aula>Prof. Hércules Rezende Freitas</span>
+      </p>
+    </header>
+
+    <section class="objetivos" aria-labelledby="titulo-objetivos">
+      <h2 id="titulo-objetivos">Objetivos de aprendizagem</h2>
+      <ol>
+        <li>Associar cada sistema do SUS ao evento ou serviço que ele registra.</li>
+        <li>Explicar como contagens do SIM e do SINASC se transformam em taxas.</li>
+        <li>Descrever a estrutura do prontuário e a diferença entre registro clínico e dado administrativo.</li>
+        <li>Reconhecer as regras de sigilo, guarda e proteção de dados aplicáveis ao prontuário.</li>
+        <li>Avaliar o efeito de remoção, generalização e pseudonimização na redução do risco de identificação.</li>
+      </ol>
+    </section>
+
+    <div class="gancho">
+      <p>
+        Uma pessoa nasce, consulta na atenção básica, adoece por dengue, é internada,
+        faz um procedimento ambulatorial e morre. Em cada etapa, um documento diferente
+        registra o evento em um sistema diferente. Nenhum desses sistemas contém a
+        história completa: o prontuário guarda a clínica, e os sistemas guardam o que
+        cada programa precisa saber. Entender essa separação é o primeiro passo para
+        usar os dados do SUS sem pedir a eles o que não podem dar.
+      </p>
+    </div>
+
+    <section class="secao" aria-labelledby="sec-12-1">
+      <h2 id="sec-12-1"><span class="num-sec">12.1</span> Um SUS que produz informação</h2>
+
+      <p>
+        O SUS organiza o atendimento em redes, da atenção básica à alta complexidade,
+        com os princípios de universalidade, integralidade e equidade. Para financiar,
+        regular e avaliar essa rede, o Ministério da Saúde mantém sistemas de informação
+        nacionais. O DATASUS é o departamento responsável por boa parte desses sistemas
+        e pelo acesso aos dados, inclusive pelo TabNet e pela transferência de arquivos.
+      </p>
+
+      <p>
+        Cada sistema nasceu de uma necessidade administrativa. O SINASC registra
+        nascidos vivos para acompanhar a saúde materna e infantil. O SIM registra óbitos
+        para produzir estatísticas de mortalidade. O SINAN registra agravos de
+        notificação compulsória para a vigilância. O SIH e o SIA registram,
+        respectivamente, internações e produção ambulatorial para financiamento e
+        monitoramento. O SISAB reúne a produção da atenção básica. A lógica comum é a
+        mesma: um documento padronizado alimenta uma base nacional.
+      </p>
+
+      <aside class="nota" id="nota-12-1">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 1.</span> O nome do sistema indica o evento,
+            não a pessoa inteira. O SINASC não é o “sistema da criança”; é o sistema dos
+            nascimentos. O SIM não é o “sistema do idoso”; é o sistema dos óbitos. Cada
+            base tem uma unidade de observação própria.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-12-2">
+      <h2 id="sec-12-2"><span class="num-sec">12.2</span> A jornada do paciente</h2>
+
+      <p>
+        A linha da vida abaixo percorre os eventos de uma pessoa fictícia. Em cada
+        parada, veja qual sistema registra o evento, qual documento alimenta a base e
+        quais variáveis ficam disponíveis. Repare que o prontuário aparece em todas as
+        etapas, mas a base nacional recebe apenas uma parte padronizada do que foi
+        registrado.
+      </p>
+
+      <figure class="figura" id="fig-12-1">
+        <div data-widget="jornada-paciente" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 12.1</span>
+          Jornada fictícia do nascimento ao óbito, com o sistema do SUS que registra
+          cada evento, o documento correspondente e as principais variáveis.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        O prontuário é o registro clínico local; os sistemas são bases nacionais com
+        finalidades administrativas e epidemiológicas. Um diagnóstico que aparece no
+        prontuário pode não estar na AIH ou na ficha de notificação. Por isso, a base
+        escolhida responde apenas a uma parte das perguntas clínicas.
+      </p>
+
+      <aside class="nota" id="nota-12-2">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 2.</span> O vínculo entre bases diferentes é
+            possível, mas exige cuidado. Ligar SINASC, SIM e SIH pelo nome ou pelo cartão
+            SUS pode enriquecer a análise e, ao mesmo tempo, aumentar o risco de
+            reidentificação. A finalidade e a proteção precisam ser justificadas.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-12-3">
+      <h2 id="sec-12-3"><span class="num-sec">12.3</span> Do registro ao indicador</h2>
+
+      <p>
+        Uma contagem isolada diz pouco. O número de óbitos infantis depende do tamanho
+        da população e do número de nascimentos. Para comparar lugares e períodos,
+        transforma-se a contagem em taxa. A taxa de mortalidade infantil usa os óbitos
+        de menores de 1 ano como numerador e os nascidos vivos como denominador:
+      </p>
+
+      <div class="formula">
+        $$TMI = \frac{\text{óbitos de menores de 1 ano}}{\text{nascidos vivos}} \times 1.000$$
+      </div>
+
+      <p>
+        O numerador vem do SIM e o denominador, do SINASC. Os dois precisam se referir
+        ao mesmo município e ao mesmo período. Usar a população geral como denominador
+        produz outro indicador, que não é a taxa de mortalidade infantil. A unidade
+        “por 1.000 nascidos vivos” é uma convenção; o valor não é uma porcentagem.
+      </p>
+
+      <figure class="figura" id="fig-12-2">
+        <div data-widget="registro-indicador" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 12.2</span>
+          Duas contagens viram uma taxa: óbitos de menores de 1 ano (SIM) e nascidos
+          vivos (SINASC). Ajuste os sliders e veja o indicador.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Dobrar o numerador dobra a taxa; dobrar o denominador a reduz à metade. A taxa
+        responde à pergunta “quantos óbitos por mil nascidos vivos”, não “qual a
+        probabilidade de uma criança morrer”. Para interpretar, é preciso saber como os
+        dois sistemas registram os eventos e qual a qualidade da cobertura local.
+      </p>
+
+      <aside class="nota" id="nota-12-3">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 3.</span> Indicadores têm numerador e
+            denominador definidos. Trocar um dos dois muda o significado. A proporção de
+            baixo peso ao nascer, por exemplo, usa nascidos vivos no denominador; a
+            mortalidade materna usa nascidos vivos e óbitos maternos. O nome do
+            indicador deve deixar claro o que está em cima e embaixo da fração.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-12-4">
+      <h2 id="sec-12-4"><span class="num-sec">12.4</span> O prontuário e o sigilo</h2>
+
+      <p>
+        O prontuário é o conjunto de documentos padronizados com as informações de
+        saúde de uma pessoa. Ele sustenta a continuidade do cuidado, serve de registro
+        legal do atendimento e pode ser usado em pesquisa, sempre com proteção. A
+        estrutura varia entre serviços, mas costuma incluir identificação, anamnese,
+        exame físico, hipóteses diagnósticas, exames, prescrições, evolução, resumo de
+        alta e registros de consentimento.
+      </p>
+
+      <div class="tabela-wrap">
+        <table class="tabela">
+          <caption>Componentes frequentes de um prontuário. O formato exato depende do serviço e das normas profissionais.</caption>
+          <thead>
+            <tr><th>Bloco</th><th>O que registra</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Identificação</th><td>Nome, data de nascimento, documentos, contato e responsável.</td></tr>
+            <tr><th scope="row">Anamnese e exame</th><td>Queixa, história, antecedentes, sinais vitais e exame físico.</td></tr>
+            <tr><th scope="row">Diagnóstico e exames</th><td>Hipóteses, diagnósticos confirmados, resultados e imagens.</td></tr>
+            <tr><th scope="row">Conduta e evolução</th><td>Prescrições, procedimentos, evolução diária e intercorrências.</td></tr>
+            <tr><th scope="row">Encerramento</th><td>Resumo de alta, orientações, óbito e documentação de consentimento.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        O acesso é restrito à equipe que atende, ao próprio paciente e às situações
+        previstas em lei. O sigilo profissional e a LGPD protegem os dados de saúde, que
+        são classificados como sensíveis. A pesquisa com prontuários exige análise ética
+        e base legal; a divulgação de resultados não pode revelar a identidade. A Lei
+        13.787/2018 fixa prazo mínimo de guarda de 20 anos a partir do último registro e
+        trata da digitalização; as resoluções do CFM detalham o prontuário eletrônico,
+        a assinatura digital e a certificação dos sistemas.
+      </p>
+
+      <aside class="nota" id="nota-12-4">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 4.</span> Prontuário não é o mesmo que base
+            de dados. O prontuário é o registro clínico, com texto livre, anexos e
+            detalhes que não cabem em um formulário. A base nacional é um recorte
+            padronizado, feito para outra finalidade. Confundir os dois leva a supor que
+            a base contém tudo o que o prontuário contém.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-12-5">
+      <h2 id="sec-12-5"><span class="num-sec">12.5</span> Anonimização</h2>
+
+      <p>
+        Remover o nome é o começo, não o fim. Um registro com idade, sexo, bairro e data
+        de atendimento pode ser único em uma comunidade pequena. Identificadores
+        diretos apontam para a pessoa; quase-identificadores estreitam o grupo;
+        dados sensíveis, como diagnóstico, exigem proteção mesmo quando a identidade não
+        é revelada. Remover, generalizar e pseudonimizar têm efeitos diferentes sobre a
+        utilidade e o risco do conjunto.
+      </p>
+
+      <figure class="figura" id="fig-12-3">
+        <div data-widget="anonimizacao" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 12.3</span>
+          Registro fictício de prontuário. Marque os campos que identificam a pessoa e
+          aplique remoção, generalização ou pseudonimização. O painel mostra o que resta.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Depois de remover os identificadores diretos, o registro pode continuar
+        rastreável pela combinação de quase-identificadores. Generalizar reduz a
+        precisão e também pode reduzir o que a pesquisa consegue analisar.
+        Pseudonimizar mantém um vínculo por código; a chave precisa ficar separada e
+        protegida. A escolha depende da finalidade e do risco.
+      </p>
+
+      <aside class="nota" id="nota-12-5">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 5.</span> Anonimização plena não é um
+            carimbo. A LGPD considera dados anonimizados fora do escopo quando não há
+            possibilidade razoável de reidentificação. O julgamento depende do contexto,
+            das outras bases disponíveis e dos meios que alguém poderia empregar.
+          </p>
+        </div>
+      </aside>
+
+      <p class="nota-tecnica">
+        Fontes oficiais consultadas em 01/12/2026:
+        <a href="https://datasus.saude.gov.br/" target="_blank" rel="noopener noreferrer">DATASUS</a> ·
+        <a href="https://datasus.saude.gov.br/informacoes-de-saude-tabnet/" target="_blank" rel="noopener noreferrer">TabNet</a> ·
+        <a href="https://portalsinan.saude.gov.br/" target="_blank" rel="noopener noreferrer">SINAN</a> ·
+        <a href="https://sisab.saude.gov.br/" target="_blank" rel="noopener noreferrer">SISAB</a> ·
+        <a href="https://www.planalto.gov.br/ccivil_03/leis/l8080.htm" target="_blank" rel="noopener noreferrer">Lei 8.080/1990</a> ·
+        <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13787.htm" target="_blank" rel="noopener noreferrer">Lei 13.787/2018</a> ·
+        <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">LGPD</a> ·
+        <a href="https://portal.cfm.org.br/buscar-normas-cfm-e-crm/" target="_blank" rel="noopener noreferrer">Resoluções CFM 1.821/2007 e 2.299/2021</a>.
+      </p>
+    </section>
+
+    <section class="erros-comuns" aria-labelledby="titulo-erros">
+      <h2 id="titulo-erros">Erros comuns</h2>
+      <ol>
+        <li>
+          <strong>“SINASC, SIM e SINAN são a mesma base com nomes diferentes.”</strong>
+          Cada um registra um tipo de evento: nascimento, óbito e agravo de notificação.
+          As unidades de análise e as variáveis são diferentes.
+        </li>
+        <li>
+          <strong>“A taxa de mortalidade infantil usa a população geral como denominador.”</strong>
+          O denominador é o número de nascidos vivos no mesmo lugar e período. A
+          população geral serve a outros indicadores.
+        </li>
+        <li>
+          <strong>“O prontuário é a base que o DATASUS disponibiliza.”</strong>
+          O prontuário é o registro clínico local. O DATASUS disponibiliza recortes
+          padronizados de sistemas administrativos e de vigilância.
+        </li>
+        <li>
+          <strong>“Apagar o nome torna o registro anônimo.”</strong>
+          Quase-identificadores podem reidentificar. A avaliação do risco faz parte da
+          proteção de dados.
+        </li>
+        <li>
+          <strong>“Se o dado é público, pode ser usado sem qualquer cuidado.”</strong>
+          Acesso público não elimina as obrigações de finalidade, ética e proteção. Dados
+          agregados e dados individuais têm riscos diferentes.
+        </li>
+      </ol>
+    </section>
+
+    <section class="quiz" data-quiz="aula-12" aria-label="Verifique seu entendimento">
+      <noscript><p class="widget-erro">O quiz precisa de JavaScript.</p></noscript>
+    </section>
+
+    <section class="livro" data-livro="aula-12" aria-label="Aprofunde no livro">
+      <noscript><p class="widget-erro">As remissões ao livro precisam de JavaScript.</p></noscript>
+    </section>
+
+    <section class="bibliografia" data-bibliografia-aula aria-label="Bibliografia básica">
+      <noscript><p class="widget-erro">A bibliografia desta aula é montada a partir do cronograma.</p></noscript>
+    </section>
+
+    <div data-nav-aula></div>
+    <div class="conclusao" data-conclusao></div>
+
+  </main>
+
+  <footer class="rodape"></footer>
+
+  <script type="module" src="../assets/js/core/nav.js"></script>
+</body>
+</html>

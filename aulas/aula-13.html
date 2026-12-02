@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aula 13 · Introdução ao R para análise de dados · Metodologia Científica I</title>
+  <meta name="description" content="Lógica de programação, objetos e vetores, medidas descritivas, tabelas e gráficos no R, com um console que roda no navegador.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/widgets.css">
+  <script>
+    (function () {
+      try {
+        var tema = localStorage.getItem('mci.tema');
+        if (tema !== 'claro' && tema !== 'escuro') {
+          tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+        }
+        document.documentElement.dataset.tema = tema;
+      } catch (e) { /* tema claro por padrão */ }
+    })();
+  </script>
+</head>
+<body data-aula="aula-13">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="masthead"></header>
+
+  <main id="conteudo" class="pagina pagina--aula" tabindex="-1">
+
+    <header class="cabecalho-aula">
+      <p class="rotulo">Aula 13</p>
+      <h1>Introdução ao R para análise de dados</h1>
+      <p class="meta-aula">
+        <span data-data-aula>10 de junho de 2026</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-estudo-aula>60–90 min de estudo</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-responsavel-aula>Prof. Hércules Rezende Freitas</span>
+      </p>
+    </header>
+
+    <section class="objetivos" aria-labelledby="titulo-objetivos">
+      <h2 id="titulo-objetivos">Objetivos de aprendizagem</h2>
+      <ol>
+        <li>Reconhecer sequência, decisão e repetição em um algoritmo simples.</li>
+        <li>Criar objetos e vetores no R e distinguir nomes de objetos de chamadas de função.</li>
+        <li>Calcular média, mediana e desvio-padrão com <code>mean()</code>, <code>median()</code> e <code>sd()</code>.</li>
+        <li>Usar <code>summary()</code>, <code>table()</code>, <code>hist()</code> e <code>boxplot()</code> para descrever um conjunto de dados.</li>
+        <li>Ler uma mensagem de erro e localizar o problema no código.</li>
+        <li>Reconhecer a frustração como parte normal do aprendizado de programação e adotar um método de tentativa e verificação.</li>
+      </ol>
+    </section>
+
+    <div class="gancho">
+      <p>
+        A primeira linha de R quase nunca funciona na primeira tentativa. Quase sempre é uma
+        vírgula, um parêntese que não fechou ou um nome de objeto escrito de outro jeito. A
+        mensagem de erro não é um veredito sobre quem está programando; é uma pista sobre onde o
+        computador parou de entender. Aprender R é menos decorar comandos e mais construir um
+        jeito de conversar com o ambiente até o resultado fazer sentido.
+      </p>
+    </div>
+
+    <section class="secao" aria-labelledby="sec-13-1">
+      <h2 id="sec-13-1"><span class="num-sec">13.1</span> Lógica antes da sintaxe</h2>
+
+      <p>
+        Programar é escrever uma sequência de instruções que o computador possa executar. Três
+        estruturas aparecem em praticamente todo programa. Na sequência, os passos acontecem um
+        após o outro. Na decisão, o caminho depende de uma condição. Na repetição, o mesmo bloco
+        é executado para cada item de uma lista ou até que uma condição mude.
+      </p>
+
+      <p>
+        O exemplo abaixo classifica uma pressão sistólica simplificada. A classificação usa apenas
+        a PAS para mostrar o caminho da lógica. Na prática, o diagnóstico de hipertensão considera
+        a média de várias medidas e outros critérios; o objetivo aqui é ver a estrutura, não
+        substituir o critério clínico.
+      </p>
+
+      <figure class="figura" id="fig-13-1">
+        <div data-widget="logica-programacao" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 13.1</span>
+          Sequência, decisão e repetição aplicadas a uma classificação simplificada da pressão
+          sistólica. Troque a estrutura, ajuste a PAS ou percorra a lista de pacientes.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Na sequência, a ordem importa: medir antes de registrar. Na decisão, a condição abre dois
+        caminhos; o computador não decide o que é justo, apenas segue a regra. Na repetição, o
+        bloco é o mesmo, mas o dado muda a cada volta. Trocar um número na condição altera todos
+        os resultados, não só o primeiro.
+      </p>
+
+      <aside class="nota" id="nota-13-1">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 1.</span> Um algoritmo não precisa de computador. A
+            lógica de uma classificação, de um critério de inclusão ou de uma rotina de limpeza
+            de dados pode ser descrita em português antes de ser escrita em código. Escrever a
+            lógica primeiro costuma economizar tempo depois.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-13-2">
+      <h2 id="sec-13-2"><span class="num-sec">13.2</span> Objetos, vetores e funções</h2>
+
+      <p>
+        No R, um objeto guarda um valor com um nome. A atribuição usa a seta <code>&lt;-</code>,
+        embora o sinal de igual também funcione em muitos contextos. O comando <code>c()</code>
+        combina valores em um vetor, a estrutura básica para variáveis de um conjunto de dados.
+      </p>
+
+      <pre class="bloco-codigo"><code>tempos &lt;- c(2, 3, 4, 5, 5, 6, 7, 8, 9, 10, 12, 30)
+tempos
+length(tempos)
+tempos * 2</code></pre>
+
+      <p>
+        Escrever <code>tempos</code> mostra o vetor. <code>length(tempos)</code> devolve o número
+        de elementos. <code>tempos * 2</code> multiplica cada elemento por 2, sem precisar de um
+        laço: o R aplica a operação ao vetor inteiro. Essa propriedade se chama vetorização e
+        aparece nas estatísticas descritivas também.
+      </p>
+
+      <p>
+        Uma função é uma chamada com nome e parênteses: <code>mean(tempos)</code> pede a média.
+        Deixar os parênteses de fora muda o significado. <code>mean</code> sozinho é o código da
+        função; <code>mean(tempos)</code> é o resultado da média do objeto. O R diferencia
+        maiúsculas de minúsculas.
+      </p>
+
+      <aside class="nota" id="nota-13-2">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 2.</span> Objetos ficam no ambiente da sessão. Se o R
+            for reiniciado, eles desaparecem, a menos que o script seja rodado de novo. Em um
+            trabalho de análise, o script — não o objeto na memória — é o registro reproduzível do
+            que foi feito.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-13-3">
+      <h2 id="sec-13-3"><span class="num-sec">13.3</span> Descrevendo os dados</h2>
+
+      <p>
+        As funções de resumo recebem um vetor e devolvem um número ou uma tabela.
+        <code>mean()</code> calcula a média, <code>median()</code> a mediana e <code>sd()</code> o
+        desvio-padrão amostral. <code>summary()</code> reúne mínimo, quartis, mediana, média e
+        máximo em um único comando. Antes de interpretar, confira se o objeto existe e se os
+        valores são os que você esperava.
+      </p>
+
+      <p>
+        O console abaixo roda o R no seu navegador. O download inicial é grande e acontece uma
+        única vez; depois disso, os comandos são executados localmente. Os dados são fictícios.
+        Os cinco exercícios usam o mesmo objeto, <code>tempos</code>; o botão
+        &ldquo;executar e conferir&rdquo; compara o resultado com o esperado e mostra uma dica
+        quando algo não bate.
+      </p>
+
+      <figure class="figura" id="fig-13-2">
+        <div data-widget="console-r" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 13.2</span>
+          Console de R carregado sob demanda. Os exercícios cobrem objetos e vetores, medidas
+          descritivas, <code>summary()</code>, <code>table()</code>, histograma e boxplot sobre
+          doze tempos de internação fictícios.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Rode um comando por vez e leia a saída antes de correr para o próximo. A média dos tempos
+        é 8,42 dias e a mediana é 6,5: a média é maior porque o paciente de 30 dias puxa o centro.
+        O <code>sd()</code> devolve 7,40 dias. No resumo, os quartis mostram que metade dos
+        pacientes ficou entre 4,75 e 9,25 dias. A tabela e os gráficos contam a mesma história de
+        outro jeito.
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-13-4">
+      <h2 id="sec-13-4"><span class="num-sec">13.4</span> Tabelas e gráficos</h2>
+
+      <p>
+        <code>table()</code> conta quantas vezes cada categoria aparece. A expressão
+        <code>tempos &gt; 7</code> transforma o vetor em <code>TRUE</code> e <code>FALSE</code>;
+        <code>table()</code> conta quantos valores há em cada grupo. Para variáveis contínuas, o
+        histograma agrupa os valores em faixas; o boxplot resume quartis, mediana e extremos.
+      </p>
+
+      <p>
+        Os gráficos do R aparecem na última etapa do console. Um histograma responde à forma e à
+        dispersão; um boxplot facilita a comparação entre grupos. Nenhum dos dois substitui a
+        inspeção dos valores e do contexto. Um gráfico bem feito tem eixos rotulados, unidade e um
+        título que diz o que está sendo mostrado.
+      </p>
+
+      <p>
+        No R instalado no computador, os gráficos abrem em uma janela separada ou são salvos em
+        arquivo. No console deste site, as figuras aparecem abaixo da saída de texto. O código é o
+        mesmo em qualquer ambiente; o que muda é o dispositivo gráfico.
+      </p>
+
+      <aside class="nota" id="nota-13-3">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 3.</span> Um erro de código não apaga os dados. Ele
+            interrompe a execução. Corrija uma parte, rode de novo e compare a saída com o que você
+            esperava; esse ciclo curto de tentativa, leitura e correção é o trabalho normal de
+            quem programa.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-13-5">
+      <h2 id="sec-13-5"><span class="num-sec">13.5</span> Erros e frustração</h2>
+
+      <p>
+        A sensação de travar na primeira semana é tão comum que o livro da disciplina tem uma
+        seção sobre ela:
+        <a href="https://drhrf.github.io/MCBS/uso-de-softwares-estat%C3%ADsticos.html#a-import%C3%A2ncia-de-lidar-com-a-frustra%C3%A7%C3%A3o" target="_blank" rel="noopener noreferrer">A importância de lidar com a frustração</a>.
+        O erro não é sinal de que a pessoa não serve para pesquisa. Ele é parte do método: alguém
+        escreve, testa, lê o que voltou e corrige.
+      </p>
+
+      <p>
+        Uma rotina útil diante de um erro: leia a mensagem de baixo para cima, ela costuma indicar
+        o objeto ou o símbolo que faltou; confira parênteses, aspas e vírgulas; rode uma linha de
+        cada vez; verifique se o objeto existe com <code>ls()</code> ou com um comando simples; e
+        compare o resultado com um cálculo feito à mão ou com a saída do enunciado. Se ainda não
+        funcionar, descreva o que tentou e o que apareceu — para você mesmo ou para alguém que
+        possa ajudar.
+      </p>
+
+      <aside class="nota" id="nota-13-4">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 4.</span> Não copie um script inteiro de uma vez em um
+            projeto novo. Rode pequenos trechos, veja o que cada objeto contém e só então junte as
+            partes. O tempo gasto nesse passo volta quando algo quebra.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="erros-comuns" aria-labelledby="titulo-erros">
+      <h2 id="titulo-erros">Erros comuns</h2>
+      <ol>
+        <li>
+          <strong>“<code>mean</code> sem parênteses é a média.”</strong> Sem parênteses, o nome
+          aponta para a função, não para o resultado. Para calcular, é preciso chamar
+          <code>mean(tempos)</code>.
+        </li>
+        <li>
+          <strong>“<code>=</code> e <code>&lt;-</code> são sempre intercambiáveis.”</strong> Em
+          muitos contextos, <code>=</code> atribui, mas <code>&lt;-</code> é a forma canônica no R
+          e evita ambiguidades: dentro de uma chamada de função, <code>=</code> costuma nomear um
+          argumento, não criar um objeto.
+        </li>
+        <li>
+          <strong>“O R ignora maiúsculas e minúsculas.”</strong> Ele diferencia:
+          <code>tempos</code> e <code>Tempos</code> são objetos diferentes. Nomes consistentes
+          poupam erros silenciosos do tipo &ldquo;object not found&rdquo;.
+        </li>
+        <li>
+          <strong>“<code>summary()</code> e <code>sd()</code> dão o mesmo que a média.”</strong>
+          Cada função descreve uma coisa diferente: centro, dispersão ou o conjunto completo de
+          posições. Escolha a que responde à pergunta.
+        </li>
+        <li>
+          <strong>“Apagar a mensagem de erro é resolver o problema.”</strong> A mensagem é a
+          evidência de onde a execução parou. Ignorá-la costuma esconder um problema maior depois.
+        </li>
+      </ol>
+    </section>
+
+    <section class="quiz" data-quiz="aula-13" aria-label="Verifique seu entendimento">
+      <noscript><p class="widget-erro">O quiz precisa de JavaScript.</p></noscript>
+    </section>
+
+    <section class="livro" data-livro="aula-13" aria-label="Aprofunde no livro">
+      <noscript><p class="widget-erro">As remissões ao livro precisam de JavaScript.</p></noscript>
+    </section>
+
+    <section class="bibliografia" data-bibliografia-aula aria-label="Bibliografia básica">
+      <noscript><p class="widget-erro">A bibliografia desta aula é montada a partir do cronograma.</p></noscript>
+    </section>
+
+    <div data-nav-aula></div>
+    <div class="conclusao" data-conclusao></div>
+
+  </main>
+
+  <footer class="rodape"></footer>
+
+  <script type="module" src="../assets/js/core/nav.js"></script>
+</body>
+</html>

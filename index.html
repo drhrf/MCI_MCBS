@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Metodologia Científica I · FCM/UERJ — Cabo Frio</title>
+  <meta name="description" content="Material de estudo interativo da disciplina Metodologia Científica I, do curso de Medicina da FCM/UERJ, Campus Cabo Frio.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <script>
+    (function () {
+      try {
+        var tema = localStorage.getItem('mci.tema');
+        if (tema !== 'claro' && tema !== 'escuro') {
+          tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+        }
+        document.documentElement.dataset.tema = tema;
+      } catch (e) { /* tema claro por padrão */ }
+    })();
+  </script>
+</head>
+<body data-pagina="capa">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="masthead"></header>
+
+  <main id="conteudo" class="pagina" tabindex="-1">
+    <div class="capa">
+
+      <section class="capa-folha" aria-labelledby="titulo-disciplina">
+        <div>
+          <p class="capa-instituicao">
+            Universidade do Estado do Rio de Janeiro<br>
+            Faculdade de Ciências Médicas · Campus Cabo Frio
+          </p>
+          <h1 class="capa-titulo" id="titulo-disciplina">Metodologia<br>Científica I</h1>
+          <p class="capa-subtitulo">Material de estudo interativo · Medicina, 1º período</p>
+          <p class="capa-meta">
+            <span>
+              <span class="capa-meta-rotulo">Semestre</span>
+              <strong data-semestre>2026.1</strong>
+            </span>
+            <span>
+              <span class="capa-meta-rotulo">Coordenação</span>
+              <strong>Prof. Hércules Rezende Freitas</strong>
+            </span>
+          </p>
+        </div>
+        <div class="capa-motivo">
+          <svg viewBox="0 0 180 132" role="img" aria-label="Curva de uma distribuição amostral sobre um eixo, com cinco estimativas marcadas embaixo.">
+            <g stroke="currentColor" stroke-width="1" fill="none">
+              <path d="M14 108 H170"></path>
+              <path d="M14 108 V16"></path>
+            </g>
+            <path d="M18 106 C38 106, 48 94, 57 56 C63 31, 73 24, 87 24 C102 24, 111 35, 117 58 C125 89, 136 104, 166 106"
+                  fill="none" stroke="var(--cor-tinta)" stroke-width="1.4"></path>
+            <line x1="87" y1="24" x2="87" y2="108" stroke="var(--cor-fio-forte)" stroke-dasharray="3 3"></line>
+            <g fill="var(--cor-acento)">
+              <circle cx="57" cy="108" r="2.1"></circle>
+              <circle cx="72" cy="108" r="2.1"></circle>
+              <circle cx="87" cy="108" r="2.1"></circle>
+              <circle cx="102" cy="108" r="2.1"></circle>
+              <circle cx="117" cy="108" r="2.1"></circle>
+            </g>
+            <text x="87" y="123" text-anchor="middle" font-family="Charter, Georgia, serif" font-style="italic" font-size="11" fill="currentColor">μ</text>
+          </svg>
+        </div>
+      </section>
+
+      <p class="capa-intro">
+        Este é o material de estudo da disciplina. Cada aula tem uma página com explicações
+        curtas, figuras que você pode manipular e um quiz para conferir o que ficou. No fim de
+        cada página, os links levam ao trecho correspondente do livro
+        <em>Metodologia Científica e Bioestatística</em>, do mesmo professor.
+      </p>
+
+      <section class="capa-secao" id="sumario" aria-labelledby="titulo-sumario">
+        <h2 id="titulo-sumario">Sumário</h2>
+        <ol class="sumario-lista" data-sumario-aulas>
+          <li class="sumario-item">
+            <div class="sumario-estatico">
+              <span class="sumario-numero">—</span>
+              <span class="sumario-titulo">Carregando as aulas…</span>
+              <span class="sumario-data"></span>
+              <span class="sumario-desc">A lista é montada a partir de <code>data/cronograma.json</code>.</span>
+            </div>
+          </li>
+        </ol>
+        <p class="nota-tecnica">
+          Cada linha traz a data e uma descrição curta. As aulas ainda não publicadas aparecem
+          como “em preparação”; o restante entra no ar ao longo do semestre.
+        </p>
+      </section>
+
+      <section class="capa-secao" aria-labelledby="titulo-avaliacoes">
+        <h2 id="titulo-avaliacoes">Avaliações</h2>
+        <ul class="resumo-avaliacoes" data-resumo-avaliacoes></ul>
+        <p>
+          Regras de aprovação, calendário completo e simulador de notas em
+          <a href="cronograma.html">Cronograma e avaliações</a>.
+        </p>
+      </section>
+
+      <section class="capa-como-usar" aria-labelledby="titulo-como-usar">
+        <h2 id="titulo-como-usar">Como usar</h2>
+        <p>
+          As figuras são o centro de cada aula. Antes de ler a definição, mexa nos controles:
+          mude o tamanho da amostra, troque a técnica de sorteio, deixe a simulação rodar. O
+          texto abaixo da figura diz o que observar. Tudo funciona com o dedo no celular e
+          com o teclado no computador.
+        </p>
+        <p>
+          Cada simulação tem uma semente, o número que aparece junto aos controles. Com a
+          mesma semente, a mesma técnica e o mesmo tamanho de amostra, o sorteio se repete
+          igual. É isso que permite ao professor reproduzir em sala a figura que você abriu
+          em casa.
+        </p>
+        <p>
+          O progresso, incluindo as aulas marcadas como concluídas e o melhor resultado em
+          cada quiz, fica salvo apenas no seu navegador. Nada é enviado para servidor.
+        </p>
+      </section>
+
+      <footer class="capa-rodape">
+        <p>
+          Professores e monitores podem editar o conteúdo diretamente nos arquivos HTML e nos
+          arquivos JSON de <code>data/</code>. O site não usa etapa de build; as instruções
+          estão no README do repositório.
+        </p>
+        <p>Metodologia Científica I · FCM/UERJ — Campus Cabo Frio · <span data-semestre>2026.1</span></p>
+      </footer>
+
+    </div>
+  </main>
+
+  <footer class="rodape"></footer>
+
+  <script type="module" src="assets/js/core/nav.js"></script>
+</body>
+</html>

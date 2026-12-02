@@ -1,0 +1,433 @@
+{
+  "versao": 1,
+  "nota": "Questões de treino escritas para este site. Não reproduzem nem antecipam a AV 3; servem para praticar a resposta dissertativa com definição, exemplo e limite.",
+  "questoes": [
+    {
+      "id": "a01-falseabilidade",
+      "aulas": [1],
+      "tema": "Falseabilidade e confirmação",
+      "enunciado": "Um residente afirma que um novo protocolo de analgesia funciona porque os dez pacientes em que o testou relataram melhora. Com base na falseabilidade e no jogo 2-4-6, explique por que essas confirmações não bastam e que teste seria mais informativo.",
+      "pontos": [
+        "Confirmações mostram que os casos são compatíveis com a hipótese, mas não a demonstram: eram casos que a própria hipótese já previa.",
+        "Outras explicações competem com o protocolo, como a história natural da dor e o efeito placebo.",
+        "Uma hipótese científica é falseável quando diz que resultado a contrariaria.",
+        "O teste mais informativo é o que poderia refutar a hipótese, como comparar pacientes semelhantes com e sem o protocolo, com desfecho definido antes.",
+        "Um resultado favorável corrobora a hipótese com certa força de evidência, mas não a prova para sempre."
+      ],
+      "modelo": "Dez melhoras seguidas são compatíveis com a hipótese, mas também com a história natural da dor, com o efeito placebo e com a escolha de quem recebeu o protocolo. No jogo 2-4-6, quem só testa sequências que já acredita corretas recebe sempre “segue a regra” e nunca descobre que sua hipótese é estreita. O mesmo acontece aqui: os casos observados eram os que a hipótese previa. Para Popper, uma hipótese científica precisa dizer que resultado a contrariaria. O teste mais informativo compara pacientes semelhantes com e sem o protocolo, de preferência com alocação aleatória, e define antes o desfecho e a diferença esperada. Se a diferença aparecer, a hipótese sai corroborada; ainda assim, não fica provada para sempre.",
+      "secoes": ["aula-01.html#sec-1-3", "aula-01.html#sec-1-2"]
+    },
+    {
+      "id": "a01-raciocinios",
+      "aulas": [1],
+      "tema": "Indução, dedução e abdução",
+      "enunciado": "Em uma creche, oito crianças tiveram diarreia na mesma semana, e todas beberam água do mesmo bebedouro. Mostre como a indução, a dedução e a abdução aparecem na investigação desse surto e o que cada uma deixa em aberto.",
+      "pontos": [
+        "Indução: dos casos particulares chega-se a uma generalização provisória (a água pode ser a fonte), que amplia o conhecimento com risco.",
+        "Abdução: entre as explicações possíveis, propõe-se a mais plausível para o achado; ela gera a hipótese, mas pode escolher a errada.",
+        "Dedução: da hipótese sai uma previsão testável, como risco maior entre as crianças que beberam do bebedouro.",
+        "Nenhuma das três entrega a resposta sozinha; a previsão precisa ser testada, por exemplo comparando quem bebeu com quem não bebeu e analisando a água."
+      ],
+      "modelo": "Ao notar que as crianças doentes beberam do mesmo bebedouro, a equipe faz uma indução: dos casos observados, chega à ideia geral de que a água pode ser a fonte. A abdução aparece quando se escolhe, entre as explicações possíveis, a mais plausível para um surto tão concentrado: contaminação do bebedouro. Ela gera a hipótese, mas pode escolher a errada, porque um alimento comum ou a transmissão entre as crianças também explicariam o quadro. A dedução transforma a hipótese em previsão: se a água está contaminada, as crianças que beberam dela devem ter adoecido mais do que as que não beberam, e a análise da água deve encontrar o agente. Só o teste dessa previsão corrobora ou enfraquece a hipótese.",
+      "secoes": ["aula-01.html#sec-1-4"]
+    },
+    {
+      "id": "a02-caminho-etico",
+      "aulas": [2],
+      "tema": "CEP, consentimento e LGPD",
+      "enunciado": "Uma estudante quer entrevistar pacientes hipertensos de um ambulatório sobre faltas às consultas e cruzar as respostas com dados do prontuário. Descreva o caminho ético do projeto antes da primeira entrevista e os cuidados com os dados.",
+      "pontos": [
+        "O projeto envolve pessoas e dados de saúde identificáveis: precisa de análise do CEP antes da coleta, independentemente do tamanho.",
+        "O consentimento é um processo: objetivo, procedimentos, riscos, benefícios, proteção dos dados e direito de recusar ou sair sem prejuízo do atendimento.",
+        "Dados de saúde são sensíveis pela LGPD: coletar só o necessário, restringir o acesso e descrever no protocolo como serão protegidos.",
+        "Substituir nomes por códigos (pseudonimização) reduz o risco, mas os dados continuam pessoais.",
+        "A aprovação do CEP não transfere a responsabilidade: a equipe responde pela execução."
+      ],
+      "modelo": "O projeto envolve pessoas, entrevistas e consulta a prontuários; por isso precisa ser submetido ao CEP antes da primeira entrevista, mesmo sendo pequeno. No protocolo, a estudante descreve o objetivo, quem será convidado, o que será perguntado, quais campos do prontuário serão consultados e como os dados serão guardados. O consentimento deve ser um processo: o paciente precisa entender a pesquisa, os riscos e o direito de recusar ou desistir sem prejuízo do atendimento, e a assinatura apenas registra essa decisão. Como dados de saúde são sensíveis pela LGPD, a coleta deve se limitar ao necessário, com acesso restrito e nomes substituídos por códigos guardados à parte; mesmo assim, os dados continuam pessoais. Com o parecer aprovado, a responsabilidade pelo que acontecer com os participantes continua sendo da equipe.",
+      "secoes": ["aula-02.html#sec-2-2", "aula-02.html#sec-2-3"]
+    },
+    {
+      "id": "a02-p-hacking",
+      "aulas": [2],
+      "tema": "p-hacking, HARKing e registro prévio",
+      "enunciado": "Um grupo testou um suplemento sem efeito real. Depois de trocar o desfecho, analisar subgrupos e excluir valores extremos, encontrou p = 0,03 em mulheres acima de 60 anos e publicou esse resultado como a hipótese principal. Explique o que aconteceu e como o registro prévio protegeria o estudo.",
+      "pontos": [
+        "Sem efeito real, cada nova análise é mais uma chance de p < 0,05 por acaso; com k testes independentes, a chance de ao menos um é 1 − 0,95^k (cerca de 40% com dez testes).",
+        "Testar muitas versões e relatar a que deu significativa é p-hacking, o jardim dos caminhos que se bifurcam; não exige má-fé.",
+        "Apresentar a hipótese do subgrupo como se tivesse sido planejada é HARKing.",
+        "O registro prévio fixa pergunta, desfecho principal e plano de análise antes de ver os dados, e permite separar análises confirmatórias de exploratórias."
+      ],
+      "modelo": "Como o suplemento não tinha efeito, cada nova análise funcionava como mais um sorteio com cerca de 5% de chance de dar p < 0,05. Se fossem dez análises independentes, a chance de ao menos uma significativa seria 1 − 0,95¹⁰, perto de 40%. O p = 0,03 no subgrupo é, portanto, um resultado escolhido depois de muitas tentativas, e não uma descoberta. Isso é p-hacking, e pode acontecer sem má-fé. Apresentar o subgrupo como hipótese principal é HARKing: a hipótese nasceu depois do resultado. O registro prévio do protocolo, com desfecho principal e plano de análise definidos antes da coleta, mostraria ao leitor que a análise publicada não era a planejada. Explorar os dados continua permitido, desde que o relato diga que se trata de exploração.",
+      "secoes": ["aula-02.html#sec-2-5", "aula-02.html#sec-2-4"]
+    },
+    {
+      "id": "a03-coorte-caso-controle",
+      "aulas": [3],
+      "tema": "Coorte e caso-controle",
+      "enunciado": "Pesquisadores querem saber se o tabagismo na gestação se associa ao baixo peso ao nascer. Descreva como seria um estudo de coorte e um estudo caso-controle para essa pergunta, com uma vantagem e uma limitação de cada um.",
+      "pontos": [
+        "Os dois desenhos são observacionais: o pesquisador não atribui a exposição, o que seria antiético.",
+        "Coorte: parte da exposição, acompanhando gestantes fumantes e não fumantes até o parto e comparando a ocorrência de baixo peso.",
+        "Caso-controle: parte do desfecho, reunindo recém-nascidos com baixo peso (casos) e com peso adequado (controles), e investiga o tabagismo na gestação.",
+        "A coorte garante a ordem temporal e permite estimar o risco, mas é longa e cara.",
+        "O caso-controle é rápido e eficiente para desfechos raros, mas depende da memória e da escolha dos controles."
+      ],
+      "modelo": "Nos dois desenhos a exposição não é atribuída pelo pesquisador, o que seria antiético; os estudos são observacionais. Na coorte, parte-se da exposição: gestantes fumantes e não fumantes são identificadas no pré-natal e acompanhadas até o parto, e compara-se a proporção de recém-nascidos com baixo peso nos dois grupos. A vantagem é a ordem temporal clara, já que o tabagismo é medido antes do desfecho; a limitação é o tempo e o custo do acompanhamento. No caso-controle, parte-se do desfecho: recém-nascidos com baixo peso são os casos, outros com peso adequado são os controles, e investiga-se o tabagismo das mães durante a gestação. O estudo é mais rápido, mas depende da lembrança das mães e de controles comparáveis.",
+      "secoes": ["aula-03.html#sec-3-2"]
+    },
+    {
+      "id": "a03-pico-busca",
+      "aulas": [3],
+      "tema": "PICO e busca booleana",
+      "enunciado": "Transforme a pergunta “Café faz bem ao coração?” em uma pergunta PICO e proponha uma estratégia de busca com operadores booleanos para o PubMed, justificando o uso de AND e OR.",
+      "pontos": [
+        "PICO completo: população, intervenção ou exposição, comparação e desfecho definidos de forma concreta.",
+        "Sinônimos do mesmo conceito vão no mesmo bloco, ligados por OR, que amplia a busca.",
+        "Blocos de conceitos diferentes se ligam por AND, que restringe a busca aos registros que tratam dos dois.",
+        "Combinar termos livres com vocabulário controlado (MeSH no PubMed, DeCS na BVS) e registrar base, data e string usada."
+      ],
+      "modelo": "Uma versão pesquisável seria: em adultos sem doença cardiovascular conhecida (P), o consumo de três ou mais xícaras de café por dia (I), comparado ao consumo baixo ou nulo (C), se associa a menor incidência de infarto do miocárdio (O)? Para a busca, cada conceito vira um bloco. Sinônimos do mesmo conceito vão com OR, porque basta um deles aparecer: (coffee OR caffeine). Os blocos se ligam com AND, porque o artigo precisa tratar dos dois temas: (coffee OR caffeine) AND (“myocardial infarction” OR “coronary heart disease”). Ligar sinônimos com AND reduziria os resultados sem motivo. No PubMed, vale combinar termos livres com descritores MeSH e anotar a base, a data e a string usada, para que a busca possa ser repetida.",
+      "secoes": ["aula-03.html#sec-3-6", "aula-03.html#sec-3-5"]
+    },
+    {
+      "id": "a04-vies-selecao",
+      "aulas": [4],
+      "tema": "Viés de seleção e erro aleatório",
+      "enunciado": "Para estimar a prevalência de hipertensão em Cabo Frio, uma equipe mediu a pressão de 5.000 usuários de um hospital. Um colega argumenta que, com tanta gente, o resultado só pode ser confiável. Responda ao argumento distinguindo erro aleatório de viés.",
+      "pontos": [
+        "Erro aleatório é a variação de amostra para amostra; diminui quando n aumenta, porque o erro padrão cai com √n.",
+        "Viés de seleção é um erro sistemático que desloca o centro da estimativa e não diminui com n maior.",
+        "Usuários do hospital diferem da população: são mais velhos e mais doentes, e a hipertensão é motivo de procura; a prevalência fica superestimada.",
+        "O quadro de amostragem precisa alcançar a população-alvo, com sorteio probabilístico; a conclusão vale para a população de onde se sorteou."
+      ],
+      "modelo": "O tamanho da amostra controla o erro aleatório, isto é, a variação da estimativa de um sorteio para outro: com 5.000 pessoas, o erro padrão é pequeno e a estimativa fica precisa. O problema aqui é outro. Usuários de hospital são, em média, mais velhos e mais doentes do que os moradores da cidade, e a hipertensão é justamente um motivo de procura pelo serviço. Trata-se de viés de seleção: um erro sistemático que desloca o centro da estimativa e não diminui com mais participantes. O estudo mediria com precisão a prevalência entre usuários do hospital, não na cidade. Para a pergunta original, seria preciso sortear a partir de um quadro que alcance a população, como um cadastro de domicílios, e comparar a amostra com a população em idade e sexo.",
+      "secoes": ["aula-04.html#sec-4-3", "aula-04.html#sec-4-1"]
+    },
+    {
+      "id": "a04-tamanho-amostra",
+      "aulas": [4],
+      "tema": "Tamanho de amostra para uma proporção",
+      "enunciado": "Explique de que depende o tamanho de amostra para estimar uma proporção e por que, sem informação prévia, usa-se p = 0,5. Calcule o n para 95% de confiança e margem de erro de 5 pontos percentuais e diga o que muda se as perdas previstas forem de 10%.",
+      "pontos": [
+        "O n depende do nível de confiança (z), da margem de erro aceita (E) e da proporção esperada (p): n₀ = z²·p(1 − p)/E².",
+        "p = 0,5 torna p(1 − p) máximo; é o pior caso e garante uma amostra suficiente sem estimativa prévia.",
+        "Com z = 1,96 e E = 0,05: n₀ ≈ 384,1, ou seja, 385 pessoas.",
+        "Com 10% de perdas, divide-se por 0,9: cerca de 427 pessoas.",
+        "Como E está ao quadrado, reduzir a margem pela metade quadruplica o n."
+      ],
+      "modelo": "O tamanho da amostra para estimar uma proporção depende de três escolhas: o nível de confiança, que define o valor z; a margem de erro aceita, E; e a proporção esperada, p. A fórmula é n₀ = z²·p(1 − p)/E². Quando não há estimativa prévia, usa-se p = 0,5, porque esse valor torna p(1 − p) máximo e garante uma amostra suficiente no pior caso. Com 95% de confiança (z = 1,96) e margem de 0,05, n₀ = 3,84 × 0,25 / 0,0025 ≈ 384,1, ou seja, 385 pessoas. Se 10% das pessoas podem não responder, divide-se por 0,9: são necessárias cerca de 427. Como E entra ao quadrado, reduzir a margem pela metade quadruplica o n.",
+      "secoes": ["aula-04.html#sec-4-4"]
+    },
+    {
+      "id": "a05-fontes",
+      "aulas": [5],
+      "tema": "Fontes primárias e secundárias",
+      "enunciado": "Uma equipe quer estudar quedas em pessoas idosas e pode entrevistar os pacientes ou usar uma base administrativa do SUS. Compare as duas fontes quanto à classificação, às vantagens e às limitações.",
+      "pontos": [
+        "A entrevista produz dados primários, coletados para a pergunta do estudo; a base do SUS fornece dados secundários, registrados para outra finalidade.",
+        "A fonte primária dá controle sobre o que e quando medir, mas custa tempo e depende da memória e da resposta dos idosos.",
+        "A fonte secundária é rápida e ampla, mas herda as decisões de outra equipe: campos que faltam, códigos que mudam e eventos que o sistema não registra.",
+        "Nenhuma é melhor em abstrato: a pergunta decide; nas duas, os dados de saúde exigem análise ética e proteção pela LGPD."
+      ],
+      "modelo": "A entrevista gera dados primários: são produzidos para responder à pergunta do estudo, com instrumento e critérios definidos pela equipe. A base do SUS fornece dados secundários, registrados para outra finalidade, como faturamento ou vigilância, e reutilizados na pesquisa. A entrevista permite perguntar exatamente o que interessa, como o local e as circunstâncias da queda, mas é lenta e depende da memória dos idosos. A base administrativa é rápida e cobre muitos municípios e anos, porém só registra o que interessava ao sistema: quedas que não geraram atendimento ficam de fora, e campos podem faltar ou mudar de código. A escolha depende da pergunta. Nas duas fontes, os dados são de saúde e exigem análise ética e proteção pela LGPD.",
+      "secoes": ["aula-05.html#sec-5-1", "aula-05.html#sec-5-4"]
+    },
+    {
+      "id": "a05-qualidade",
+      "aulas": [5],
+      "tema": "Qualidade e limpeza de dados",
+      "enunciado": "Ao revisar uma planilha de pesquisa, você encontra uma idade de 210 anos, um paciente registrado duas vezes, uma alta anterior à admissão e campos de peso vazios. Classifique esses problemas pelas dimensões de qualidade e diga como tratá-los antes da análise.",
+      "pontos": [
+        "A idade de 210 anos é um problema de validade: valor fora da faixa plausível.",
+        "A alta anterior à admissão é uma inconsistência entre campos; o registro duplicado também compromete a consistência e infla as contagens.",
+        "Os pesos vazios são um problema de completude; ausente não é zero, e tratá-lo como zero distorce médias e proporções.",
+        "Corrigir com rastreabilidade: conferir a fonte e registrar o valor original, a correção e o motivo, com um dicionário de dados."
+      ],
+      "modelo": "A idade de 210 anos é um problema de validade: o valor está fora de qualquer faixa plausível e provavelmente vem de erro de digitação. A alta registrada antes da admissão é uma inconsistência entre campos que deveriam concordar, e o paciente duplicado também compromete a consistência do conjunto e infla as contagens. Os pesos em branco são um problema de completude; ausência não é zero, e tratá-la como zero puxaria a média para baixo. Antes de analisar, cada problema deve ser conferido na fonte original, quando possível, e corrigido com registro: valor encontrado, correção feita e motivo. O que não puder ser corrigido fica marcado como ausente. Um dicionário de dados, com faixas esperadas e códigos de ausência, permite repetir a mesma inspeção depois.",
+      "secoes": ["aula-05.html#sec-5-2", "aula-05.html#sec-5-3"]
+    },
+    {
+      "id": "a06-confusao",
+      "aulas": [6],
+      "tema": "Confusão e paradoxo de Simpson",
+      "enunciado": "Um estudo observacional encontrou que quem toma café tem mais infarto. Ao separar fumantes e não fumantes, a associação desapareceu. Explique o que aconteceu usando o conceito de confundidor e cite formas de controlar esse problema.",
+      "pontos": [
+        "O tabagismo é um confundidor: está associado ao café, aumenta o risco de infarto e não é consequência do café.",
+        "A tabela bruta mistura fumantes e não fumantes; dentro de cada estrato, a razão de riscos fica perto de 1, e a associação bruta vinha do tabagismo.",
+        "No desenho, a confusão se controla por randomização, restrição ou pareamento; na análise, por estratificação ou ajuste.",
+        "O ajuste não corrige confundidores que não foram medidos, e aumentar a amostra não corrige a confusão."
+      ],
+      "modelo": "O tabagismo é um confundidor: as pessoas que tomam mais café também fumam mais, e o fumo aumenta o risco de infarto sem ser consequência do café. Na tabela bruta, fumantes e não fumantes ficam misturados, e o excesso de infartos dos fumantes aparece como se fosse efeito do café. Na análise estratificada, cada grupo é comparado com pessoas de mesmo hábito de fumar, e a razão de riscos fica próxima de 1: a associação bruta era produzida pelo tabagismo. Quando a direção chega a se inverter entre a leitura agregada e a estratificada, fala-se em paradoxo de Simpson. A confusão pode ser controlada no desenho, por randomização, restrição ou pareamento, ou na análise, por estratificação ou ajuste. O ajuste não resolve confundidores que ninguém mediu, e aumentar a amostra não corrige a confusão.",
+      "secoes": ["aula-06.html#sec-6-3"]
+    },
+    {
+      "id": "a06-variaveis",
+      "aulas": [6],
+      "tema": "Tipos de variáveis",
+      "enunciado": "Em um banco de dados, o estágio do câncer foi codificado como 1, 2, 3 e 4, e um colega calculou a média do estágio dos pacientes: 2,4. Classifique a variável, explique o problema dessa média e indique resumos adequados.",
+      "pontos": [
+        "O estágio é uma variável qualitativa ordinal: tem ordem, mas sem distâncias iguais garantidas entre as categorias.",
+        "Os números são códigos de armazenamento; a média supõe distâncias iguais que não existem e produz um valor sem significado clínico.",
+        "Resumos adequados: frequências e proporções por estágio, mediana e percentis, em tabela ou gráfico de barras.",
+        "Média e desvio-padrão ficam para variáveis quantitativas; tratar uma ordinal como contínua exige justificativa explícita."
+      ],
+      "modelo": "O estágio do câncer é uma variável qualitativa ordinal: as categorias têm ordem, mas a distância entre elas não é conhecida nem igual. Passar do estágio I ao II não representa a mesma piora que passar do III ao IV. Os números 1 a 4 são apenas códigos de armazenamento; calcular a média trata esses códigos como quantidades e produz um 2,4 que não corresponde a nenhum estágio e esconde a distribuição dos pacientes. Os resumos adequados são as frequências e proporções de cada estágio, a mediana e os percentis, apresentados em tabela ou gráfico de barras. Média e desvio-padrão ficam para variáveis quantitativas, como a idade ou o número de internações; usar a média em uma ordinal só é aceitável com justificativa explícita.",
+      "secoes": ["aula-06.html#sec-6-2"]
+    },
+    {
+      "id": "a07-outlier",
+      "aulas": [7],
+      "tema": "Média, mediana e valor extremo",
+      "enunciado": "Os tempos de internação de cinco pacientes foram 3, 5, 5, 8 e 12 dias. Um sexto paciente ficou 120 dias. Calcule a média, a mediana e a moda antes e depois desse paciente e explique qual medida descreve melhor o paciente típico.",
+      "pontos": [
+        "Antes: média 6,6 dias, mediana 5 dias e moda 5 dias.",
+        "Depois: média 25,5 dias, mediana 6,5 dias (média dos dois valores centrais) e moda 5 dias.",
+        "A média é o ponto de equilíbrio e usa todas as distâncias, por isso é puxada pelo valor extremo; a mediana depende da posição e quase não muda.",
+        "Para o paciente típico, a mediana; a média continua útil para totais, como leitos-dia; o valor extremo não deve ser excluído sem justificativa."
+      ],
+      "modelo": "Com os cinco pacientes, a média é 33/5 = 6,6 dias, a mediana é 5 (o valor central) e a moda é 5 (o mais repetido). Com o paciente de 120 dias, a soma passa a 153 e a média sobe para 25,5 dias; a mediana passa a ser a média dos dois valores centrais, (5 + 8)/2 = 6,5 dias; a moda continua 5. A média é o ponto de equilíbrio dos desvios e usa todas as distâncias, por isso um único valor muito afastado a desloca tanto. A mediana depende apenas da posição e quase não muda. Para descrever o paciente típico, a mediana é mais fiel; a média continua útil para totais, como os leitos-dia ocupados. O paciente de 120 dias não deve ser excluído sem justificativa, porque pode ser um caso real e importante.",
+      "secoes": ["aula-07.html#sec-7-1", "aula-07.html#sec-7-2"]
+    },
+    {
+      "id": "a07-assimetria",
+      "aulas": [7],
+      "tema": "Assimetria e escolha do resumo",
+      "enunciado": "Um relatório informa que o custo médio de uma internação em um hospital foi de R$ 9.800, enquanto a mediana foi de R$ 4.100. O que essa diferença sugere sobre a distribuição dos custos? Qual medida usar para orçar o gasto total e qual para descrever a internação típica?",
+      "pontos": [
+        "Média bem maior que a mediana sugere assimetria à direita: poucas internações muito caras formam uma cauda longa.",
+        "A cauda puxa a média; a mediana, que depende da posição, fica perto da massa central.",
+        "Para o gasto total, a média (média × número de internações); para a internação típica, a mediana com os quartis.",
+        "A distância entre as medidas é um indício, não uma prova; convém mostrar a distribuição em histograma ou boxplot."
+      ],
+      "modelo": "Uma média mais de duas vezes maior que a mediana sugere uma distribuição assimétrica à direita: a maioria das internações custa perto de R$ 4.100, mas algumas poucas, muito caras, formam uma cauda longa que puxa a média para cima. A mediana, que depende da posição, permanece perto da massa central. Para orçar o gasto total, a média é a medida correta, porque, multiplicada pelo número de internações, reproduz o total. Para descrever a internação típica, a mediana, acompanhada dos quartis, é mais fiel. A distância entre as duas medidas é um indício de assimetria, não uma prova; o ideal é mostrar a distribuição em um histograma ou boxplot.",
+      "secoes": ["aula-07.html#sec-7-3"]
+    },
+    {
+      "id": "a08-dp-ep",
+      "aulas": [8],
+      "tema": "Desvio-padrão e erro-padrão",
+      "enunciado": "Um artigo apresenta a pressão sistólica de 100 pacientes como “140 ± 1,5 mmHg”. Outro, sobre a mesma amostra, informa “140 ± 15 mmHg”. Explique como os dois números podem ser compatíveis e qual deles descreve a variação entre os pacientes.",
+      "pontos": [
+        "O desvio-padrão descreve a variação entre os indivíduos; o erro-padrão descreve a precisão da média, isto é, sua variação entre amostras.",
+        "EP = DP/√n = 15/√100 = 1,5 mmHg: o primeiro número é o erro-padrão e o segundo, o desvio-padrão.",
+        "A variação entre pacientes é dada pelo DP; aumentar n reduz o EP, não o DP.",
+        "O relato deve dizer qual medida foi usada: média ± DP descreve a amostra; EP ou intervalo de confiança descreve a precisão."
+      ],
+      "modelo": "Os dois números são compatíveis se o primeiro for o erro-padrão e o segundo, o desvio-padrão. O desvio-padrão de 15 mmHg descreve quanto os pacientes variam em torno da média. O erro-padrão descreve quanto a média de uma amostra de 100 pessoas variaria de um sorteio para outro e vale DP/√n = 15/√100 = 1,5 mmHg. A variação entre os pacientes é dada pelo DP: muitos estão a 15 mmHg ou mais da média. Se o leitor tomar 1,5 como DP, imaginará um grupo muito mais homogêneo do que é. Por isso, o relato deve dizer qual medida foi usada: média ± DP para descrever a amostra; erro-padrão ou intervalo de confiança para a precisão da média. Aumentar n reduz o EP, mas não o DP.",
+      "secoes": ["aula-08.html#sec-8-4"]
+    },
+    {
+      "id": "a08-variancia-cv",
+      "aulas": [8],
+      "tema": "Variância, n − 1 e coeficiente de variação",
+      "enunciado": "Explique por que a variância amostral divide a soma dos desvios ao quadrado por n − 1 e não por n, e por que o coeficiente de variação ajuda a comparar a variabilidade do peso de recém-nascidos com a de adultos.",
+      "pontos": [
+        "Os desvios são elevados ao quadrado porque sua soma simples é zero; o desvio-padrão é a raiz da variância e volta à unidade original.",
+        "Na amostra, a média também é estimada dos próprios dados; dividir por n subestima, em média, a variância da população, e n − 1 corrige esse viés.",
+        "Com a população inteira, usa-se n.",
+        "CV = DP/média × 100% compara a variabilidade relativa de grandezas em escalas diferentes (por exemplo, 0,5/3,2 ≈ 15,6% e 10/70 ≈ 14,3%)."
+      ],
+      "modelo": "Para medir dispersão, os desvios em relação à média são elevados ao quadrado, porque sua soma simples é sempre zero; a média desses quadrados é a variância, e sua raiz é o desvio-padrão, na unidade original. Quando os dados são uma amostra, a média também foi estimada a partir deles, e os desvios em relação a ela ficam, em média, menores do que seriam em relação à média verdadeira. Dividir por n subestima a variância da população; dividir por n − 1 corrige esse viés. Com a população inteira, usa-se n. O coeficiente de variação divide o desvio-padrão pela média e permite comparar escalas diferentes: um DP de 0,5 kg em recém-nascidos com média de 3,2 kg corresponde a 15,6%, e um DP de 10 kg em adultos com média de 70 kg, a 14,3%. Em termos relativos, as variabilidades são parecidas.",
+      "secoes": ["aula-08.html#sec-8-2", "aula-08.html#sec-8-3"]
+    },
+    {
+      "id": "a09-prevalencia",
+      "aulas": [9],
+      "tema": "Prevalência, incidência e duração",
+      "enunciado": "Depois da introdução de um novo tratamento para uma doença crônica, a prevalência da doença no município aumentou. Um vereador concluiu que o tratamento piorou a situação. Explique, usando incidência, prevalência e duração, por que essa conclusão pode estar errada.",
+      "pontos": [
+        "Prevalência é o estoque de casos existentes em um momento; incidência é a entrada de casos novos por período.",
+        "As duas se ligam pela duração: prevalência ≈ incidência × duração (na banheira, torneira = incidência; ralos = cura e óbito).",
+        "Um tratamento que prolonga a vida sem curar reduz a saída por óbito, aumenta a duração e eleva a prevalência mesmo com incidência estável.",
+        "Para julgar o tratamento, é preciso olhar a incidência, a mortalidade e a sobrevida, não a prevalência isolada."
+      ],
+      "modelo": "A prevalência mede o estoque de casos existentes em um momento; a incidência mede a entrada de casos novos ao longo do tempo. As duas se ligam pela duração da doença: de forma aproximada, prevalência ≈ incidência × duração. Na imagem da banheira, a torneira é a incidência, os ralos são a cura e o óbito, e o nível da água é a prevalência. Se o tratamento prolonga a vida sem curar, o ralo do óbito fica mais estreito, as pessoas permanecem mais tempo doentes e o nível sobe, mesmo que a torneira não tenha mudado. O aumento da prevalência pode, portanto, ser um sinal de sucesso do tratamento. Para julgar o efeito, é preciso olhar a incidência, a mortalidade e a sobrevida dos pacientes.",
+      "secoes": ["aula-09.html#sec-9-1"]
+    },
+    {
+      "id": "a09-rr-or",
+      "aulas": [9],
+      "tema": "Risco relativo e razão de chances",
+      "enunciado": "Em uma coorte, 40 de 100 expostos e 20 de 100 não expostos desenvolveram o desfecho. Monte a tabela 2×2, calcule o risco relativo e a razão de chances e explique por que os dois valores diferem. Qual medida seria a natural em um estudo caso-controle?",
+      "pontos": [
+        "Tabela: a = 40, b = 60, c = 20, d = 80; risco de 0,40 nos expostos e de 0,20 nos não expostos.",
+        "RR = 0,40/0,20 = 2,0; OR = (40 × 80)/(60 × 20) ≈ 2,67.",
+        "Os valores diferem porque o desfecho é comum: chances se afastam dos riscos, e a OR só se aproxima do RR quando o desfecho é raro.",
+        "A OR não significa “vezes mais risco”.",
+        "No caso-controle, os grupos são formados pelo desfecho e a incidência não é estimável: a medida natural é a OR."
+      ],
+      "modelo": "Na tabela, os expostos têm 40 casos e 60 não casos (a = 40, b = 60), e os não expostos, 20 casos e 80 não casos (c = 20, d = 80). O risco é 40/100 = 0,40 nos expostos e 20/100 = 0,20 nos não expostos, logo RR = 2,0: o risco dos expostos é o dobro. A razão de chances compara casos e não casos em cada grupo: (40/60)/(20/80) = (40 × 80)/(60 × 20) ≈ 2,67. Os valores diferem porque o desfecho é comum; com riscos de 20% e 40%, as chances se afastam dos riscos, e a OR exagera a impressão de efeito se for lida como risco. Com um desfecho raro, as duas medidas seriam parecidas. Em um caso-controle, os grupos são formados pelo desfecho e a incidência não pode ser estimada; a medida natural é a razão de chances.",
+      "secoes": ["aula-09.html#sec-9-2", "aula-09.html#sec-9-3", "aula-09.html#sec-9-4"]
+    },
+    {
+      "id": "a10-barras",
+      "aulas": [10],
+      "tema": "O que uma barra de médias esconde",
+      "enunciado": "Duas unidades de saúde têm a mesma média de pressão sistólica, e um relatório as compara com duas barras de médias idênticas. Explique o que esse gráfico pode esconder e que visualização você usaria no lugar, citando o quarteto de Anscombe.",
+      "pontos": [
+        "Barras de médias mostram só o centro; escondem dispersão, assimetria, grupos separados (bimodalidade), valores extremos e o n.",
+        "Pontos individuais com a mediana, violino ou histograma por unidade revelam a distribuição; o boxplot ajuda, mas pode esconder dois picos.",
+        "No quarteto de Anscombe, quatro conjuntos com médias, variâncias, correlação e reta quase iguais têm formas completamente diferentes.",
+        "A escolha da figura parte da pergunta e do tipo das variáveis: aqui, comparar a distribuição de uma variável quantitativa entre grupos."
+      ],
+      "modelo": "Duas barras de médias iguais mostram apenas o centro. Elas escondem a dispersão, a forma da distribuição, possíveis valores extremos e o número de pacientes. Uma unidade pode ter quase todos os pacientes perto da média e a outra, dois grupos separados, um com pressão baixa e outro muito alta, e as barras continuariam idênticas. Para comparar uma variável quantitativa entre grupos, eu mostraria os pontos individuais com a mediana, ou um violino ou histograma por unidade; o boxplot ajuda, mas também pode esconder dois picos. O quarteto de Anscombe mostra o mesmo problema: quatro conjuntos com médias, variâncias, correlação e reta de regressão quase iguais têm formas completamente diferentes quando desenhados. Resumos numéricos não substituem a inspeção dos dados.",
+      "secoes": ["aula-10.html#sec-10-1", "aula-10.html#sec-10-4"]
+    },
+    {
+      "id": "a10-eixo",
+      "aulas": [10],
+      "tema": "Eixo truncado e apresentação honesta",
+      "enunciado": "Uma reportagem afirma que a adesão a um tratamento “quase dobrou”, com um gráfico de barras que vai de 35% para 42% e eixo y começando em 30%. Analise o gráfico e proponha uma forma honesta de apresentar o resultado.",
+      "pontos": [
+        "Em barras, o comprimento só é proporcional ao valor quando o eixo começa em zero; com início em 30%, as barras visíveis medem 5 e 12 pontos.",
+        "A diferença real é de 7 pontos percentuais, um aumento relativo de 20% (42/35 = 1,2), não “quase o dobro”.",
+        "Forma honesta: barras com eixo em zero, valores escritos e unidade no eixo; com só dois números, uma frase também basta.",
+        "Pizza e 3D devem ser evitados: área, ângulo e perspectiva são mais difíceis de comparar do que posição e comprimento."
+      ],
+      "modelo": "Em um gráfico de barras, o leitor compara comprimentos, e o comprimento só é proporcional ao valor quando o eixo começa em zero. Com o eixo em 30%, a barra de 35% tem 5 pontos de altura visível e a de 42%, 12 pontos, mais que o dobro, o que sustenta a manchete. A diferença real é de 7 pontos percentuais, um aumento relativo de 20% (42/35 = 1,2). Uma apresentação honesta usaria barras com eixo em zero, os valores escritos sobre cada barra e a unidade no eixo. Como são só dois números, uma frase também bastaria: a adesão passou de 35% para 42%. Pizza e 3D deveriam ser evitados, porque área, ângulo e perspectiva são mais difíceis de comparar do que posição e comprimento.",
+      "secoes": ["aula-10.html#sec-10-2", "aula-10.html#sec-10-3"]
+    },
+    {
+      "id": "a11-vpp",
+      "aulas": [11],
+      "tema": "Valor preditivo positivo e prevalência",
+      "enunciado": "Um teste de rastreamento tem sensibilidade de 90% e especificidade de 95% e é aplicado a uma população com prevalência de 1%. Usando frequências naturais em 1.000 pessoas, calcule o valor preditivo positivo e explique por que ele é baixo, embora o teste pareça bom.",
+      "pontos": [
+        "Em 1.000 pessoas: 10 doentes e 990 não doentes; 9 verdadeiros positivos e cerca de 49 falsos positivos.",
+        "VPP = 9/58 ≈ 15,5%.",
+        "Sensibilidade e especificidade descrevem o teste; o VPP depende também da prevalência, e com doença rara os falsos positivos dominam.",
+        "Um positivo no rastreamento não é diagnóstico: precisa de confirmação, e o mesmo teste teria VPP maior em um grupo de prevalência mais alta."
+      ],
+      "modelo": "Em 1.000 pessoas com prevalência de 1%, 10 têm a doença e 990 não têm. Com sensibilidade de 90%, 9 dos 10 doentes testam positivo. Com especificidade de 95%, 5% dos 990 saudáveis, cerca de 49, também testam positivo. São 58 positivos, dos quais só 9 são verdadeiros: VPP = 9/58 ≈ 15,5%. O valor é baixo porque a sensibilidade e a especificidade descrevem o teste, mas o VPP depende também da prevalência. Quando a doença é rara, uma pequena taxa de erro aplicada a muitos saudáveis produz mais falsos positivos do que verdadeiros. Por isso, um positivo no rastreamento não é diagnóstico e precisa de confirmação com um teste mais específico. Aplicado a um grupo com prevalência maior, o mesmo teste teria VPP bem mais alto.",
+      "secoes": ["aula-11.html#sec-11-5"]
+    },
+    {
+      "id": "a11-tcl",
+      "aulas": [11],
+      "tema": "Teorema central do limite",
+      "enunciado": "Explique o teorema central do limite e por que ele permite usar a distribuição normal para a média de uma amostra de tempos de internação, que são assimétricos. O que o teorema não diz?",
+      "pontos": [
+        "A média amostral é uma variável aleatória: cada amostra produz uma média diferente.",
+        "Sob condições razoáveis, a distribuição das médias se aproxima da normal quando n cresce, mesmo com população assimétrica.",
+        "Essa distribuição tem centro em μ e largura igual ao erro padrão, σ/√n; quadruplicar n reduz o erro padrão pela metade.",
+        "O teorema não torna normais os dados individuais, que continuam assimétricos; com n pequeno, a assimetria ainda aparece nas médias."
+      ],
+      "modelo": "A média de uma amostra é ela mesma uma variável aleatória: se o sorteio fosse repetido, cada amostra daria uma média diferente. O teorema central do limite diz que, sob condições razoáveis, a distribuição dessas médias se aproxima de uma normal à medida que o tamanho da amostra cresce, mesmo quando a população original é assimétrica, como os tempos de internação. Essa distribuição tem centro na média populacional μ e largura igual ao erro padrão, σ/√n; quadruplicar n reduz o erro padrão pela metade. É isso que permite usar a normal para descrever a incerteza da média. O teorema não transforma os dados individuais em normais: os tempos continuam assimétricos e devem ser descritos com mediana e quartis. Com n pequeno, a distribuição das médias ainda guarda parte da assimetria.",
+      "secoes": ["aula-11.html#sec-11-4"]
+    },
+    {
+      "id": "a12-tmi",
+      "aulas": [12],
+      "tema": "Taxa de mortalidade infantil",
+      "enunciado": "Explique como se calcula a taxa de mortalidade infantil de um município, de quais sistemas do SUS vêm o numerador e o denominador e por que não se usa a população geral no denominador. Calcule a taxa para 18 óbitos de menores de 1 ano e 1.500 nascidos vivos no mesmo ano.",
+      "pontos": [
+        "TMI = óbitos de menores de 1 ano / nascidos vivos × 1.000, no mesmo município e período.",
+        "O numerador vem do SIM (Declaração de Óbito) e o denominador, do SINASC (Declaração de Nascido Vivo).",
+        "O denominador são os nascidos vivos, expostos ao risco de morrer antes de 1 ano; a população geral produziria outro indicador.",
+        "18/1.500 × 1.000 = 12 óbitos por 1.000 nascidos vivos, que não é uma porcentagem; a leitura depende da cobertura dos dois sistemas."
+      ],
+      "modelo": "A taxa de mortalidade infantil divide os óbitos de menores de 1 ano pelos nascidos vivos do mesmo município e do mesmo período e multiplica o resultado por 1.000. O numerador vem do SIM, alimentado pela Declaração de Óbito, e o denominador vem do SINASC, alimentado pela Declaração de Nascido Vivo. O denominador são os nascidos vivos porque são eles que estão expostos ao risco de morrer antes de completar um ano; usar a população geral mudaria o significado do indicador. Com 18 óbitos e 1.500 nascidos vivos, a taxa é 18/1.500 × 1.000 = 12 óbitos por 1.000 nascidos vivos, e não 12%. A interpretação depende ainda da cobertura dos dois sistemas no município.",
+      "secoes": ["aula-12.html#sec-12-3", "aula-12.html#sec-12-1"]
+    },
+    {
+      "id": "a12-anonimizacao",
+      "aulas": [12],
+      "tema": "Prontuário, sigilo e anonimização",
+      "enunciado": "Uma pesquisadora recebe uma planilha extraída de prontuários com os nomes removidos, mas com data de nascimento, bairro, data de atendimento e diagnóstico. Discuta se esses dados podem ser considerados anônimos e que medidas de proteção você recomendaria.",
+      "pontos": [
+        "Remover identificadores diretos não basta: data de nascimento, bairro e data de atendimento são quase-identificadores e, combinados, podem reidentificar alguém.",
+        "O diagnóstico é dado de saúde, sensível pela LGPD, e exige proteção mesmo sem a identidade revelada.",
+        "Medidas: manter só as variáveis necessárias, generalizar as que ficarem (faixa etária, mês e ano, região) e pseudonimizar com a chave guardada à parte.",
+        "Dados pseudonimizados continuam pessoais; o uso de prontuários em pesquisa exige análise ética e base legal, e a divulgação não pode identificar ninguém."
+      ],
+      "modelo": "Os dados não podem ser considerados anônimos só porque o nome foi retirado. Data de nascimento, bairro e data de atendimento são quase-identificadores: isoladamente parecem inofensivos, mas combinados podem apontar uma única pessoa, sobretudo em uma comunidade pequena. Além disso, o diagnóstico é um dado de saúde, classificado como sensível pela LGPD. Eu recomendaria manter apenas as variáveis necessárias à pergunta, generalizar as que permanecerem (idade em faixas, mês e ano do atendimento, região em vez de bairro) e, se for preciso ligar registros, usar um código cuja chave fique guardada separadamente, com acesso restrito. Dados pseudonimizados continuam sendo pessoais para a LGPD. O uso de prontuários em pesquisa exige análise ética e base legal, e os resultados devem ser divulgados de forma que ninguém possa ser identificado.",
+      "secoes": ["aula-12.html#sec-12-5", "aula-12.html#sec-12-4"]
+    },
+    {
+      "id": "a13-erros-r",
+      "aulas": [13],
+      "tema": "Mensagens de erro no R",
+      "enunciado": "Ao rodar `Mean(tempos)` no R, um estudante recebeu a mensagem `could not find function \"Mean\"`. Em seguida, digitou `mean` e viu um bloco de código em vez de um número. Explique os dois problemas e descreva uma rotina para lidar com mensagens de erro.",
+      "pontos": [
+        "O R diferencia maiúsculas de minúsculas: a função se chama `mean`, e `Mean` não existe.",
+        "`mean` sem parênteses mostra a função; `mean(tempos)` a chama sobre o objeto e devolve a média.",
+        "Rotina: ler a mensagem, conferir nomes, parênteses, aspas e vírgulas, rodar uma linha por vez, verificar se o objeto existe com `ls()` e comparar com um cálculo à mão.",
+        "O erro é parte do método: a mensagem indica onde a execução parou, não um veredito sobre quem programa."
+      ],
+      "modelo": "A primeira mensagem aparece porque o R diferencia maiúsculas de minúsculas: a função se chama `mean`, e `Mean` não existe. No segundo caso, `mean` sem parênteses é apenas o nome da função, e o R mostra o código dela; para calcular a média, é preciso chamá-la com o objeto: `mean(tempos)`. Diante de um erro, uma rotina útil é ler a mensagem com atenção, porque ela costuma indicar o símbolo ou o objeto que falhou; conferir nomes, parênteses, aspas e vírgulas; rodar uma linha de cada vez; verificar se o objeto existe com `ls()`; e comparar o resultado com um cálculo feito à mão. Errar faz parte de programar: a mensagem é uma pista sobre onde o computador parou de entender, e não um veredito sobre quem programa.",
+      "secoes": ["aula-13.html#sec-13-2", "aula-13.html#sec-13-5"]
+    },
+    {
+      "id": "a13-resumos-r",
+      "aulas": [13],
+      "tema": "Resumos descritivos no R",
+      "enunciado": "O vetor `tempos <- c(2, 3, 4, 5, 5, 6, 7, 8, 9, 10, 12, 30)` guarda tempos de internação. Explique o que fazem `mean(tempos)`, `median(tempos)`, `summary(tempos)` e `table(tempos > 7)` e interprete a diferença entre a média (8,42) e a mediana (6,5).",
+      "pontos": [
+        "`c()` cria o vetor; `mean()` devolve a média, 8,42 dias, e `median()`, a mediana, 6,5 dias.",
+        "`summary()` reúne mínimo, primeiro quartil, mediana, média, terceiro quartil e máximo (2; 4,75; 6,5; 8,42; 9,25; 30).",
+        "`tempos > 7` gera um vetor lógico, e `table()` conta 7 FALSE e 5 TRUE.",
+        "A média é maior que a mediana porque o paciente de 30 dias a puxa: a distribuição é assimétrica à direita, e a mediana descreve melhor o paciente típico."
+      ],
+      "modelo": "A função `c()` combina os doze valores em um vetor chamado `tempos`. `mean(tempos)` devolve a média, 8,42 dias, e `median(tempos)`, a mediana, 6,5 dias. `summary(tempos)` reúne mínimo (2), primeiro quartil (4,75), mediana (6,5), média (8,42), terceiro quartil (9,25) e máximo (30). A expressão `tempos > 7` compara cada elemento com 7 e devolve um vetor de TRUE e FALSE; `table()` conta os resultados: 7 FALSE e 5 TRUE, ou seja, cinco pacientes ficaram mais de 7 dias. A média é maior do que a mediana porque o paciente de 30 dias puxa a média para cima; a distribuição é assimétrica à direita, e a mediana descreve melhor o paciente típico.",
+      "secoes": ["aula-13.html#sec-13-3", "aula-13.html#sec-13-4"]
+    },
+    {
+      "id": "int-caso-controle",
+      "aulas": [3, 6, 9],
+      "tema": "Desenho, medida e vieses de um caso-controle",
+      "enunciado": "Um estudo comparou 200 pacientes com câncer de pulmão e 200 pessoas sem a doença quanto ao contato com um produto químico no trabalho, perguntando a cada uma sobre a exposição nos últimos 20 anos. Identifique o desenho, a medida de associação adequada e dois vieses possíveis, com uma forma de reduzir cada um.",
+      "pontos": [
+        "Desenho caso-controle: parte do desfecho (casos e controles) e investiga a exposição passada; é observacional.",
+        "Medida: razão de chances, porque a incidência não é estimável; com doença rara, ela se aproxima do risco relativo.",
+        "Viés de memória: casos tendem a lembrar e relatar mais exposições; reduz-se com registros ocupacionais, questionário padronizado e entrevistador que não saiba quem é caso.",
+        "Viés de seleção: os controles devem vir da mesma população de origem dos casos, com critérios explícitos.",
+        "O tabagismo pode confundir a associação e deve ser medido e considerado na análise."
+      ],
+      "modelo": "O estudo é um caso-controle: parte do desfecho, reunindo pessoas com câncer de pulmão (casos) e sem a doença (controles), e investiga a exposição passada ao produto químico. Como os grupos são formados pelo desfecho, a incidência não pode ser estimada, e a medida adequada é a razão de chances; com uma doença rara, ela se aproxima do risco relativo. Um viés provável é o de memória: quem tem câncer tende a vasculhar o passado e relatar mais exposições. Ele pode ser reduzido com registros ocupacionais, questionário padronizado e entrevistadores que não saibam quem é caso. Outro é o viés de seleção dos controles, que devem vir da mesma população de origem dos casos. Além disso, o tabagismo pode confundir a associação e precisa ser medido e considerado na análise.",
+      "secoes": ["aula-03.html#sec-3-2", "aula-06.html#sec-6-4", "aula-09.html#sec-9-4"]
+    },
+    {
+      "id": "int-erro-padrao",
+      "aulas": [4, 8, 11],
+      "tema": "Precisão de uma média amostral",
+      "enunciado": "Uma pesquisa estimou a pressão sistólica média dos adultos de um bairro com uma amostra aleatória de 64 pessoas: média de 128 mmHg e desvio-padrão de 16 mmHg. Calcule o erro padrão, explique o que ele representa e diga o que aconteceria com ele e com o desvio-padrão se a amostra tivesse 256 pessoas.",
+      "pontos": [
+        "EP = DP/√n = 16/√64 = 2 mmHg.",
+        "O erro padrão descreve quanto a média variaria entre amostras de 64 pessoas; o desvio-padrão descreve quanto as pessoas diferem entre si.",
+        "Com 256 pessoas, o EP cai para 16/16 = 1 mmHg (quadruplicar n reduz o EP à metade); o DP continua perto de 16 mmHg.",
+        "Pelo teorema central do limite, a média tem distribuição aproximadamente normal, base do intervalo de confiança; mais precisão não corrige viés de seleção."
+      ],
+      "modelo": "O erro padrão da média é o desvio-padrão dividido pela raiz de n: 16/√64 = 16/8 = 2 mmHg. Ele não descreve os moradores; descreve quanto a média de uma amostra de 64 pessoas variaria se o sorteio fosse repetido. O desvio-padrão de 16 mmHg é que descreve quanto as pessoas diferem entre si. Com 256 pessoas, o erro padrão cairia para 16/√256 = 1 mmHg: quadruplicar o tamanho da amostra reduz o erro padrão pela metade. O desvio-padrão, porém, continuaria perto de 16 mmHg, porque é uma característica da população, não do tamanho da amostra. Pelo teorema central do limite, a média amostral tem distribuição aproximadamente normal, o que permite construir um intervalo de confiança. Uma amostra maior aumenta a precisão, mas não corrige um eventual viés de seleção.",
+      "secoes": ["aula-04.html#sec-4-2", "aula-08.html#sec-8-4", "aula-11.html#sec-11-4"]
+    },
+    {
+      "id": "int-bases-sus",
+      "aulas": [2, 5, 12],
+      "tema": "Pesquisa com bases do SUS",
+      "enunciado": "Um grupo quer ligar dados do SIH e do SIM pelo número do cartão SUS para estudar a mortalidade após internações por insuficiência cardíaca. Discuta as vantagens dessas fontes, as limitações de qualidade e os cuidados éticos e legais.",
+      "pontos": [
+        "SIH e SIM são fontes secundárias com cobertura nacional e séries longas; ligadas, mostram quem morreu depois da alta.",
+        "Limitações: o SIH nasceu para pagamento, então o diagnóstico pode estar codificado de forma imprecisa, faltam dados clínicos do prontuário e internações fora do SUS ficam de fora.",
+        "Pode haver campos incompletos e atraso nos registros (completude e oportunidade).",
+        "A ligação por identificador pessoal aumenta o risco de reidentificação; dados de saúde são sensíveis pela LGPD: finalidade, mínimo necessário, pseudonimização e acesso restrito.",
+        "O projeto precisa de análise ética e base legal, e os resultados não podem identificar ninguém."
+      ],
+      "modelo": "SIH e SIM são fontes secundárias com cobertura nacional e séries longas, o que permite estudar muitas internações a baixo custo. O SIH registra as internações financiadas pelo SUS, a partir da AIH, e o SIM registra os óbitos, a partir da Declaração de Óbito; ligadas, as bases mostram quem morreu depois da alta. As limitações vêm da finalidade original: o SIH foi feito para pagamento, então o diagnóstico pode estar codificado de forma imprecisa, faltam dados clínicos que só o prontuário tem e internações fora do SUS ficam de fora. Pode haver campos incompletos e atraso nos registros. Como a ligação usa um identificador pessoal e envolve dados de saúde, sensíveis pela LGPD, o projeto precisa de análise ética, base legal, uso apenas das variáveis necessárias, pseudonimização com a chave guardada à parte e acesso restrito. Os resultados devem ser divulgados sem permitir a identificação de ninguém.",
+      "secoes": ["aula-12.html#sec-12-2", "aula-05.html#sec-5-1", "aula-02.html#sec-2-3"]
+    },
+    {
+      "id": "int-causalidade",
+      "aulas": [1, 3, 6],
+      "tema": "Da associação à evidência causal",
+      "enunciado": "Um estudo observacional mostrou que pessoas que tomam vitamina D por conta própria têm menos infecções respiratórias. Proponha uma hipótese falseável, explique por que a associação não prova causalidade e descreva o desenho que daria a evidência mais forte.",
+      "pontos": [
+        "Hipótese específica e falseável, com população, intervenção, comparação e desfecho, e um resultado que a contrariaria.",
+        "Quem toma vitamina D por conta própria pode diferir de quem não toma (renda, hábitos, acompanhamento médico): são possíveis confundidores.",
+        "O ensaio clínico randomizado, de preferência cego e com placebo, dá a evidência mais forte, porque a randomização distribui confundidores conhecidos e desconhecidos.",
+        "Desfecho e análise registrados antes do início; um resultado favorável corrobora a hipótese, sem prová-la para sempre."
+      ],
+      "modelo": "Uma hipótese falseável seria: em adultos saudáveis, a suplementação diária de vitamina D por seis meses reduz a incidência de infecções respiratórias em comparação com um placebo. Ela especifica a população, a intervenção, a comparação e o desfecho, e seria contrariada se as incidências fossem iguais nos dois grupos. A associação observada não prova causalidade porque quem toma vitamina D por conta própria pode diferir de quem não toma: pode ter renda maior, hábitos mais saudáveis ou mais acompanhamento médico, e esses fatores também reduzem infecções. Esses confundidores explicariam a associação sem efeito da vitamina. A evidência mais forte viria de um ensaio clínico randomizado, cego e com placebo, porque a randomização distribui entre os grupos os confundidores conhecidos e desconhecidos. O desfecho e a análise deveriam ser registrados antes do início, e um resultado favorável corroboraria a hipótese, sem prová-la para sempre.",
+      "secoes": ["aula-01.html#sec-1-3", "aula-06.html#sec-6-3", "aula-03.html#sec-3-2"]
+    }
+  ]
+}

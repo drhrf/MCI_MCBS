@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aula 8 · Medidas de dispersão · Metodologia Científica I</title>
+  <meta name="description" content="Variabilidade: amplitude, variância, desvio-padrão, quartis, boxplot, coeficiente de variação e a diferença entre desvio-padrão e erro-padrão.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/widgets.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+  <script>
+    (function () {
+      try {
+        var tema = localStorage.getItem('mci.tema');
+        if (tema !== 'claro' && tema !== 'escuro') {
+          tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+        }
+        document.documentElement.dataset.tema = tema;
+      } catch (e) { /* tema claro por padrão */ }
+    })();
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js" integrity="sha384-LxfWGZyh6PaLjBRPf7NWiEYs9Mn0UQ6ZmqbLLZhxlOBBNWF2a2K0Pfc5efkrNnhQ" crossorigin="anonymous"></script>
+</head>
+<body data-aula="aula-08">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="masthead"></header>
+
+  <main id="conteudo" class="pagina pagina--aula" tabindex="-1">
+
+    <header class="cabecalho-aula">
+      <p class="rotulo">Aula 8</p>
+      <h1>Análise exploratória e medidas de dispersão</h1>
+      <p class="meta-aula">
+        <span data-data-aula>6 de maio de 2026</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-estudo-aula>60–90 min de estudo</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-responsavel-aula>Prof. Hércules Rezende Freitas</span>
+      </p>
+    </header>
+
+    <section class="objetivos" aria-labelledby="titulo-objetivos">
+      <h2 id="titulo-objetivos">Objetivos de aprendizagem</h2>
+      <ol>
+        <li>Interpretar amplitude, variância, desvio-padrão, quartis e intervalo interquartil.</li>
+        <li>Explicar por que a variância usa os desvios ao quadrado e por que a amostra divide por n − 1.</li>
+        <li>Construir e ler um boxplot, identificando outliers pela regra de 1,5 × IQR.</li>
+        <li>Comparar variabilidade em escalas diferentes com o coeficiente de variação.</li>
+        <li>Distinguir desvio-padrão de erro-padrão e prever como o erro-padrão muda com n.</li>
+      </ol>
+    </section>
+
+    <div class="gancho">
+      <p>
+        Dois serviços têm a mesma média de permanência: 6,5 dias. No primeiro, quase todos os
+        pacientes ficam entre 5 e 8 dias. No segundo, metade sai em dois dias e a outra metade fica
+        dez dias ou mais. Para o gestor, os dois números são iguais; para a equipe e para o
+        paciente, não. A média não mostra a diferença porque dispersão não é centro.
+      </p>
+    </div>
+
+    <section class="secao" aria-labelledby="sec-8-1">
+      <h2 id="sec-8-1"><span class="num-sec">8.1</span> A média não descreve a dispersão</h2>
+
+      <p>
+        Duas amostras podem ter a mesma média e distribuições completamente diferentes. O gráfico da
+        figura 8.1 mostra duas unidades com média de pressão de 135 mmHg; a unidade A tem quase
+        todos os pacientes próximos de 135, enquanto a B espalha os valores por uma faixa ampla. A
+        média é a mesma, mas a segunda unidade tem mais pacientes com pressão muito alta e muito
+        baixa.
+      </p>
+
+      <p>
+        Medidas de dispersão respondem a outra pergunta: quão longe do centro os valores costumam
+        ficar? Elas são necessárias para comparar grupos, avaliar estabilidade, planejar serviços e
+        descrever a variabilidade biológica. Também importam para a inferência: quanto mais dados
+        variam, mais difícil é estimar um parâmetro com precisão.
+      </p>
+
+      <figure class="figura" id="fig-8-1">
+        <div data-widget="mesma-media-dispersao" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 8.1</span>
+          Duas unidades com a mesma média de pressão sistólica (135 mmHg), mas dispersões
+          diferentes. Cada ponto é um paciente; o desvio-padrão da unidade B pode ser ajustado no
+          controle. A linha vertical marca a média comum.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Aumente o desvio-padrão da unidade B: os pontos se afastam da linha da média, enquanto a
+        média continua em 135. A unidade A tem DP fixo de 4 mmHg. Duas médias iguais não significam
+        duas populações iguais; antes de comparar centros, veja a largura.
+      </p>
+
+      <p>
+        Há várias medidas de dispersão. A amplitude olha apenas os extremos e é muito sensível a um
+        único valor. A variância e o desvio-padrão usam todos os valores e as distâncias ao centro.
+        Os quantis e o intervalo interquartil descrevem a parte central sem depender dos extremos.
+        O coeficiente de variação compara a dispersão com a própria média. O erro-padrão, como
+        veremos no fim, não descreve os indivíduos: descreve a precisão de uma estimativa.
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-8-2">
+      <h2 id="sec-8-2"><span class="num-sec">8.2</span> Variância, desvios ao quadrado e o divisor n − 1</h2>
+
+      <p>
+        A soma dos desvios em relação à média é zero, como a aula 7 mostrou. Para medir dispersão,
+        é preciso eliminar esse cancelamento. Uma solução é elevar cada desvio ao quadrado e tirar a
+        média desses quadrados. Nasce a variância. A raiz quadrada da variância é o desvio-padrão,
+        que volta à unidade original dos dados.
+      </p>
+
+      <div class="formula">
+        $$ \mathrm{Var}_p = \frac{1}{n}\sum_{i=1}^{n}\left(x_i-\bar{x}\right)^2, \qquad
+           s^2 = \frac{1}{n-1}\sum_{i=1}^{n}\left(x_i-\bar{x}\right)^2, \qquad
+           s = \sqrt{s^2} $$
+      </div>
+
+      <p>
+        A figura 8.2 dá forma à conta: cada ponto ganha um quadrado cujo lado é o módulo do desvio.
+        A área do quadrado é o desvio ao quadrado. A média dessas áreas é a variância com divisor n;
+        o maior desvio domina a soma, mesmo quando é apenas um ponto.
+      </p>
+
+      <figure class="figura" id="fig-8-2">
+        <div data-widget="quadrados-desvios" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 8.2</span>
+          Os desvios ao quadrado como áreas. Cada quadrado tem lado igual ao módulo do desvio em
+          relação à média; a área é o desvio ao quadrado. O slider move o último paciente e mostra
+          o crescimento quadrático da área. A média das áreas é a variância com divisor n.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Aumente o valor do último paciente e compare o tamanho dos quadrados: um desvio duas vezes
+        maior produz um quadrado de área quatro vezes maior. A média também se desloca, então os
+        quadrados dos outros pontos mudam. A variância cresce rápido com valores extremos; por isso
+        o desvio-padrão é sensível a eles.
+      </p>
+
+      <p>
+        Quando os dados são uma amostra, o divisor muda para n − 1. A razão é sutil: a média
+        amostral foi calculada a partir dos próprios dados e “gasta” um grau de liberdade. Dividir a
+        soma dos quadrados por n subestima, em média, a variância da população; dividir por n − 1
+        corrige esse viés. A figura 8.3 simula o argumento: amostras de uma população normal com
+        variância real 100 são repetidas, e a média das variâncias é comparada com o parâmetro.
+      </p>
+
+      <aside class="nota" id="nota-8-1">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 1.</span> A variância está em unidades ao quadrado:
+            mmHg², dias², kg². Por isso ela não é diretamente interpretável na escala clínica. O
+            desvio-padrão volta à unidade original e é a medida preferida para descrever a
+            dispersão de um grupo.
+          </p>
+        </div>
+      </aside>
+
+      <figure class="figura" id="fig-8-3">
+        <div data-widget="por-que-n-menos-1" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 8.3</span>
+          Simulação de amostras de uma população normal com média 100 e variância 100. As curvas
+          mostram a média acumulada das variâncias calculadas com divisor n e com divisor n − 1.
+          A linha tracejada é a variância real; o divisor n tende a (n−1)/n × 100, enquanto n − 1
+          tende a 100.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Adicione amostras e acompanhe as duas curvas. Com divisor n, a média das variâncias fica
+        abaixo de 100; com n − 1, se aproxima de 100. Mude o n e veja que a diferença encolhe quando
+        n cresce, mas não desaparece. O divisor n − 1 não é um detalhe de software: é a correção de
+        um estimador.
+      </p>
+
+      <aside class="nota" id="nota-8-2">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 2.</span> Quando você tem a população inteira, use o
+            divisor n: aquela é a variância populacional, não uma estimativa. O n − 1 aparece quando
+            os dados são uma amostra e a média também foi estimada.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-8-3">
+      <h2 id="sec-8-3"><span class="num-sec">8.3</span> Quartis, boxplot e coeficiente de variação</h2>
+
+      <p>
+        A variância e o desvio-padrão usam as distâncias e, por isso, são sensíveis a valores
+        extremos. Outra forma de descrever a dispersão é olhar para posições. Os quartis dividem os
+        dados ordenados em quatro partes: Q1 deixa 25% abaixo, a mediana deixa 50% e Q3 deixa 75%. O
+        intervalo interquartil, IQR = Q3 − Q1, mede a largura da metade central.
+      </p>
+
+      <p>
+        O boxplot desenha esses números. A caixa vai de Q1 a Q3, com uma linha na mediana; os
+        bigodes vão até os valores mais distantes que ainda ficam dentro das cercas Q1 − 1,5 × IQR e
+        Q3 + 1,5 × IQR. Valores além das cercas são marcados separadamente. A figura 8.4 constrói o
+        boxplot por etapas, com um conjunto de tempos de internação.
+      </p>
+
+      <div class="formula">
+        $$ IQR = Q_3-Q_1, \qquad \text{cercas}=Q_1-1{,}5\,IQR \ \text{e}\ Q_3+1{,}5\,IQR $$
+      </div>
+
+      <figure class="figura" id="fig-8-4">
+        <div data-widget="montar-boxplot" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 8.4</span>
+          Construção passo a passo de um boxplot a partir dos tempos de internação. O primeiro
+          passo mostra os pontos; depois aparecem a mediana, os quartis e a caixa; por fim, as
+          cercas, os bigodes e o outlier de 30 dias. Quartis com interpolação linear tipo 7.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Avance os passos. A caixa contém a metade central dos dados; a mediana não precisa ficar no
+        meio da caixa. O 30 dias fica além da cerca superior e recebe uma marca própria. A regra de
+        1,5 × IQR é uma convenção: valores além dela não são automaticamente erros.
+      </p>
+
+      <aside class="nota" id="nota-8-3">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 3.</span> O boxplot resume posições, não a forma
+            completa. Dois conjuntos com caixas parecidas podem ter distribuições muito diferentes,
+            inclusive bimodais. Sempre que a forma importa, mostre os pontos ou o histograma.
+          </p>
+        </div>
+      </aside>
+
+      <p>
+        O coeficiente de variação resolve outro problema: comparar a dispersão de grandezas com
+        escalas diferentes. Um desvio-padrão de 0,5 kg pode ser grande para um recém-nascido e
+        pequeno para um adulto. O CV divide o desvio-padrão pela média e elimina a unidade.
+      </p>
+
+      <div class="formula">
+        $$ CV = \frac{s}{\bar{x}} \times 100\% $$
+      </div>
+
+      <p>
+        Na figura 8.5, os pesos de recém-nascidos (média 3,2 kg) e de adultos (média 70 kg) são
+        comparados em uma escala relativa. Com os valores iniciais, o DP de 0,5 kg do recém-nascido
+        corresponde a 15,6% da média; o DP de 10 kg do adulto, a 14,3%. Em termos absolutos, 10 kg é
+        muito maior; em termos relativos, as variabilidades são parecidas.
+      </p>
+
+      <figure class="figura" id="fig-8-5">
+        <div data-widget="coeficiente-variacao" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 8.5</span>
+          Variabilidade relativa de dois pesos. As curvas são normais com média 1 e desvio-padrão
+          igual ao coeficiente de variação de cada grupo, o que coloca recém-nascidos e adultos na
+          mesma escala. Ajuste os desvios-padrão para comparar os CV.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Aumente o DP dos adultos até que o CV se aproxime do CV dos recém-nascidos. O desvio-padrão
+        absoluto continua muito maior no adulto, mas a largura relativa das curvas se iguala. O CV
+        não substitui o DP quando a pergunta é sobre a magnitude absoluta, e não deve ser usado em
+        escalas sem zero verdadeiro.
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-8-4">
+      <h2 id="sec-8-4"><span class="num-sec">8.4</span> Desvio-padrão não é erro-padrão</h2>
+
+      <p>
+        O desvio-padrão descreve a variabilidade entre indivíduos. O erro-padrão descreve a
+        variabilidade da média de uma amostra entre sorteios. A confusão entre os dois é comum em
+        artigos e apresentações; o resultado é uma incerteza relatada errada. A média de uma amostra
+        tem sua própria distribuição, e a largura dela é o erro-padrão.
+      </p>
+
+      <div class="formula">
+        $$ EP(\bar{x}) = \frac{\sigma}{\sqrt{n}} $$
+      </div>
+
+      <p>
+        A figura 8.6 mostra as duas curvas para uma pressão sistólica com média 100 e desvio-padrão
+        15. A curva dos indivíduos não muda com n. A curva das médias de amostras de tamanho n
+        estreita conforme n cresce, porque o erro-padrão cai com a raiz do tamanho da amostra.
+        Quadruplicar n reduz o EP à metade; não reduz o DP.
+      </p>
+
+      <figure class="figura" id="fig-8-6">
+        <div data-widget="dp-versus-ep" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 8.6</span>
+          Distribuição dos indivíduos (DP = 15 mmHg) e distribuição das médias de amostras de
+          tamanho n (EP = 15/√n). O slider muda n; a curva dos indivíduos fica fixa e a das médias
+          estreita. As duas têm a mesma média.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Mude n de 2 para 100. A curva das médias encolhe em torno de 100; a curva dos indivíduos
+        permanece larga. Em um artigo, “média ± DP” descreve a amostra; “média ± EP” descreve a
+        precisão da média. As duas frases respondem a perguntas diferentes.
+      </p>
+
+      <p>
+        A ligação com a aula 4 é direta: a distribuição amostral da média tem desvio-padrão σ/√n.
+        Aquela largura é a base do intervalo de confiança. O DP continua sendo uma propriedade dos
+        dados individuais; o EP é uma propriedade do estimador.
+      </p>
+    </section>
+
+    <section class="erros-comuns" aria-labelledby="titulo-erros">
+      <h2 id="titulo-erros">Erros comuns</h2>
+      <ol>
+        <li>
+          <strong>“Média e desvio-padrão contam a história toda.”</strong> A forma da distribuição
+          pode ser assimétrica ou bimodal; a média e o DP são apenas dois resumos.
+        </li>
+        <li>
+          <strong>“Variância e desvio-padrão são a mesma coisa.”</strong> A variância está em
+          unidades ao quadrado; o DP é a raiz e volta à unidade dos dados. Os dois descrevem a
+          mesma dispersão em escalas diferentes.
+        </li>
+        <li>
+          <strong>“O divisor n − 1 é só uma convenção.”</strong> Ele corrige o viés de uma
+          estimativa feita a partir de uma amostra. Com a população inteira, o divisor é n.
+        </li>
+        <li>
+          <strong>“Um ponto além da cerca é um erro.”</strong> A regra de 1,5 × IQR sinaliza um
+          valor incomum. Investigar é diferente de apagar.
+        </li>
+        <li>
+          <strong>“Desvio-padrão e erro-padrão podem ser usados como sinônimos.”</strong> Um mede a
+          variação entre pessoas; o outro, a precisão de uma média. Em um artigo, a diferença muda
+          a interpretação.
+        </li>
+      </ol>
+    </section>
+
+    <section class="quiz" data-quiz="aula-08" aria-label="Verifique seu entendimento">
+      <noscript><p class="widget-erro">O quiz precisa de JavaScript.</p></noscript>
+    </section>
+
+    <section class="livro" data-livro="aula-08" aria-label="Aprofunde no livro">
+      <noscript><p class="widget-erro">As remissões ao livro precisam de JavaScript.</p></noscript>
+    </section>
+
+    <section class="bibliografia" data-bibliografia-aula aria-label="Bibliografia básica">
+      <noscript><p class="widget-erro">A bibliografia desta aula é montada a partir do cronograma.</p></noscript>
+    </section>
+
+    <div data-nav-aula></div>
+    <div class="conclusao" data-conclusao></div>
+
+  </main>
+
+  <footer class="rodape"></footer>
+
+  <script type="module" src="../assets/js/core/nav.js"></script>
+</body>
+</html>

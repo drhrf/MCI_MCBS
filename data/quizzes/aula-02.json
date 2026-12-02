@@ -1,0 +1,157 @@
+{
+  "aula": 2,
+  "titulo": "Verifique seu entendimento",
+  "introducao": "Seis situações sobre comitês, consentimento, proteção de dados e integridade da análise.",
+  "questoes": [
+    {
+      "enunciado": "Um projeto vai testar um novo analgésico em camundongos. Qual instância avalia o protocolo antes do início do experimento?",
+      "alternativas": [
+        {
+          "texto": "O CEP da instituição, porque todo experimento precisa de análise ética.",
+          "correta": false,
+          "explicacao": "O CEP avalia pesquisas com seres humanos. Para animais vertebrados, a instância é a CEUA, no âmbito da Lei 11.794/2008 e do CONCEA."
+        },
+        {
+          "texto": "A CEUA da instituição, vinculada ao CONCEA.",
+          "correta": true,
+          "explicacao": "A Comissão de Ética no Uso de Animais avalia protocolos com animais vertebrados. A instituição também precisa de credenciamento no CONCEA."
+        },
+        {
+          "texto": "A Conep, porque toda pesquisa no Brasil passa por ela.",
+          "correta": false,
+          "explicacao": "A Conep não analisa todo protocolo. A análise ética é descentralizada nos CEPs, e a instância nacional coordena o sistema."
+        },
+        {
+          "texto": "A Anvisa, porque o analgésico é um produto para saúde.",
+          "correta": false,
+          "explicacao": "A Anvisa atua na autorização sanitária de produtos para saúde em ensaios clínicos, não na aprovação ética de pesquisa com animais."
+        }
+      ]
+    },
+    {
+      "enunciado": "Uma pesquisa com seres humanos será realizada em três hospitais brasileiros, sob a Lei 14.874/2024. Como fica a análise ética?",
+      "alternativas": [
+        {
+          "texto": "Cada hospital precisa de um parecer próprio do seu CEP, mesmo que o protocolo seja idêntico.",
+          "correta": false,
+          "explicacao": "A lei busca evitar avaliações repetidas. O estudo multicêntrico no país passa por um único CEP, preferencialmente o do centro coordenador."
+        },
+        {
+          "texto": "A Conep analisa o protocolo e os CEPs apenas registram a decisão.",
+          "correta": false,
+          "explicacao": "A análise ética é feita pelos CEPs. A instância nacional coordena e normatiza o sistema, não substitui a análise de cada protocolo."
+        },
+        {
+          "texto": "Um único CEP, preferencialmente o do centro coordenador, sem prejuízo das autorizações locais necessárias.",
+          "correta": true,
+          "explicacao": "A Lei 14.874/2024 prevê um único CEP para pesquisas multicêntricas no país. Isso reduz a duplicação, mantendo a análise ética prévia."
+        },
+        {
+          "texto": "Nenhum CEP, se todos os centros assinarem um termo de concordância entre si.",
+          "correta": false,
+          "explicacao": "Um acordo entre centros não substitui a análise ética. A pesquisa com seres humanos exige avaliação por CEP antes do início."
+        }
+      ]
+    },
+    {
+      "enunciado": "Qual descrição corresponde melhor ao consentimento livre e esclarecido?",
+      "alternativas": [
+        {
+          "texto": "Um processo de informação e decisão voluntária, documentado, que pode ser revisto ao longo do estudo.",
+          "correta": true,
+          "explicacao": "O consentimento é um processo contínuo. O participante recebe informação compreensível, decide sem coerção e pode retirar o consentimento."
+        },
+        {
+          "texto": "A assinatura de um formulário no começo da coleta, sem necessidade de explicação posterior.",
+          "correta": false,
+          "explicacao": "A assinatura é um registro, não o processo inteiro. Dúvidas novas podem surgir, e o participante tem direito de sair a qualquer momento."
+        },
+        {
+          "texto": "Um documento obrigatório apenas em pesquisas com procedimentos invasivos.",
+          "correta": false,
+          "explicacao": "Pesquisas com questionários, entrevistas ou dados identificáveis também exigem consentimento ou base ética equivalente, conforme o desenho."
+        },
+        {
+          "texto": "Uma autorização que pode ser dispensada sempre que o pesquisador considerar o risco baixo.",
+          "correta": false,
+          "explicacao": "A dispensa do consentimento não é decidida apenas pelo pesquisador. Ela precisa de justificativa e de avaliação ética, conforme a norma aplicável."
+        }
+      ]
+    },
+    {
+      "enunciado": "Um pesquisador testa seis desfechos e cinco subgrupos. Só o resultado do subgrupo de mulheres com um dos desfechos alcança p = 0,04, e é esse o resultado que ele relata como principal. Por que o p relatado é enganoso?",
+      "alternativas": [
+        {
+          "texto": "Porque p = 0,04 é sempre um resultado falso.",
+          "correta": false,
+          "explicacao": "p = 0,04 não é sempre falso. O problema é que esse valor foi obtido depois de muitas escolhas, sem que o relato informe quantas análises foram feitas."
+        },
+        {
+          "texto": "Porque o teste t não pode ser usado em subgrupos.",
+          "correta": false,
+          "explicacao": "O teste pode ser usado em subgrupos, desde que a análise seja planejada e interpretada com cuidado. O problema aqui é a seleção do resultado."
+        },
+        {
+          "texto": "Porque a amostra do subgrupo é sempre pequena demais para qualquer conclusão.",
+          "correta": false,
+          "explicacao": "A amostra pode ser pequena, mas o problema principal é a multiplicidade: várias análises foram feitas, e só a significativa foi relatada."
+        },
+        {
+          "texto": "Porque a seleção entre muitas análises aumenta a chance de um falso positivo, e o p não corrige essa escolha.",
+          "correta": true,
+          "explicacao": "É o jardim dos caminhos. O p de 0,04 descreve aquela análise isolada, mas não o processo de escolher entre muitas. O relato precisa informar as análises feitas ou o plano original."
+        }
+      ]
+    },
+    {
+      "enunciado": "Um chefe de serviço é incluído como autor de um artigo mesmo sem ter participado da concepção, da coleta, da análise ou da redação. Como se classifica essa conduta?",
+      "alternativas": [
+        {
+          "texto": "Plágio, porque o nome do chefe pertence a outra instituição.",
+          "correta": false,
+          "explicacao": "Plágio é apropriação de texto ou ideia. O problema aqui é a atribuição de autoria a quem não contribuiu."
+        },
+        {
+          "texto": "Autoria indevida (honorária), uma forma de autoria fantasma.",
+          "correta": true,
+          "explicacao": "Incluir quem não contribuiu é autoria honorária. A autoria fantasma também inclui o caso oposto: omitir quem contribuiu de forma substancial."
+        },
+        {
+          "texto": "Fabricação, porque o nome do chefe não existe.",
+          "correta": false,
+          "explicacao": "Fabricação se refere a dados ou resultados inventados. A pessoa existe; o que não existe é a contribuição que justificaria a autoria."
+        },
+        {
+          "texto": "Falsificação, porque a lista de autores foi alterada.",
+          "correta": false,
+          "explicacao": "A lista de autores é inadequada, mas a categoria própria é autoria indevida. Falsificação envolve alterar ou omitir dados e resultados."
+        }
+      ]
+    },
+    {
+      "enunciado": "Uma equipe quer usar dados de prontuários para uma pesquisa. O que a LGPD exige em relação a esses dados?",
+      "alternativas": [
+        {
+          "texto": "Nada, porque dados de prontuário não são dados pessoais.",
+          "correta": false,
+          "explicacao": "Prontuário contém dados pessoais e dados de saúde, que a LGPD classifica como sensíveis."
+        },
+        {
+          "texto": "Basta apagar o nome do paciente para que qualquer uso seja permitido.",
+          "correta": false,
+          "explicacao": "Apagar o nome não resolve tudo: idade, data, bairro e diagnóstico podem reidentificar a pessoa. Além disso, a pesquisa com seres humanos também passa pela avaliação ética."
+        },
+        {
+          "texto": "Uma base legal específica, finalidade definida, minimização e medidas de segurança, além da avaliação ética aplicável.",
+          "correta": true,
+          "explicacao": "Dados de saúde são sensíveis. O tratamento precisa de base legal, finalidade, necessidade, segurança e transparência, sem dispensar a análise ética da pesquisa."
+        },
+        {
+          "texto": "A LGPD não se aplica à pesquisa científica, apenas ao atendimento clínico.",
+          "correta": false,
+          "explicacao": "A LGPD alcança o tratamento de dados pessoais em pesquisa, com bases legais e salvaguardas específicas. Ela convive com as normas de ética em pesquisa."
+        }
+      ]
+    }
+  ]
+}

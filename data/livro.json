@@ -1,0 +1,785 @@
+{
+  "_base": "https://drhrf.github.io/MCBS/",
+  "_capitulos": {
+    "1": {
+      "titulo": "Sobre o projeto",
+      "arquivo": "sobre-o-projeto.html"
+    },
+    "2": {
+      "titulo": "Introdução à metodologia científica",
+      "arquivo": "introdução-à-metodologia-científica.html"
+    },
+    "3": {
+      "titulo": "Formulação de problemas e hipóteses",
+      "arquivo": "formulação-de-problemas-e-hipóteses.html"
+    },
+    "4": {
+      "titulo": "Desenhos de pesquisa",
+      "arquivo": "desenhos-de-pesquisa.html"
+    },
+    "5": {
+      "titulo": "Bioestatística descritiva",
+      "arquivo": "bioestatística-descritiva.html"
+    },
+    "6": {
+      "titulo": "Bioestatística inferencial",
+      "arquivo": "bioestatística-inferencial.html"
+    },
+    "7": {
+      "titulo": "Relações entre variáveis",
+      "arquivo": "análise-de-dados.html"
+    },
+    "8": {
+      "titulo": "Uso de softwares estatísticos",
+      "arquivo": "uso-de-softwares-estatísticos.html"
+    },
+    "9": {
+      "titulo": "Comunicação científica",
+      "arquivo": "comunicação-científica.html"
+    },
+    "10": {
+      "titulo": "Ética e boas práticas em pesquisa",
+      "arquivo": "ética-e-boas-práticas-em-pesquisa.html"
+    },
+    "11": {
+      "titulo": "Aplicações práticas e estudos de caso",
+      "arquivo": "aplicações-práticas-e-estudos-de-caso.html"
+    },
+    "12": {
+      "titulo": "Tópicos avançados em bioestatística",
+      "arquivo": "tópicos-avançados-em-bioestatística.html"
+    },
+    "13": {
+      "titulo": "Recursos adicionais",
+      "arquivo": "recursos-adicionais.html"
+    }
+  },
+  "aula-01": [
+    {
+      "capitulo": 2,
+      "arquivo": "introdução-à-metodologia-científica.html",
+      "ancora": "formas-de-conhecimento",
+      "titulo": "2.1.1 Formas de conhecimento",
+      "porque": "Distingue senso comum, religião, arte e ciência antes de discutir o que torna um conhecimento científico."
+    },
+    {
+      "capitulo": 2,
+      "arquivo": "introdução-à-metodologia-científica.html",
+      "ancora": "o-método-científico",
+      "titulo": "2.2 O método científico",
+      "porque": "Apresenta o método como procedimento organizado, não como uma receita rígida de etapas."
+    },
+    {
+      "capitulo": 2,
+      "arquivo": "introdução-à-metodologia-científica.html",
+      "ancora": "indução",
+      "titulo": "2.2.1 Indução",
+      "porque": "Detalha o raciocínio que parte de casos particulares para uma regra geral, o mesmo do jogo 2-4-6."
+    },
+    {
+      "capitulo": 2,
+      "arquivo": "introdução-à-metodologia-científica.html",
+      "ancora": "dedução",
+      "titulo": "2.2.2 Dedução",
+      "porque": "Mostra como conclusões decorrem de premissas, com o exemplo clássico do silogismo."
+    },
+    {
+      "capitulo": 2,
+      "arquivo": "introdução-à-metodologia-científica.html",
+      "ancora": "o-método-hipotético-dedutivo",
+      "titulo": "2.2.3 O método hipotético-dedutivo",
+      "porque": "Percorre o ciclo hipótese, predição e teste que a figura animada resume."
+    },
+    {
+      "capitulo": 2,
+      "arquivo": "introdução-à-metodologia-científica.html",
+      "ancora": "falseabilidade",
+      "titulo": "2.2.4 Falseabilidade",
+      "porque": "Explica o critério de Popper: uma hipótese científica precisa poder ser contrariada por um teste."
+    },
+    {
+      "capitulo": 2,
+      "arquivo": "introdução-à-metodologia-científica.html",
+      "ancora": "abdução-e-a-geração-de-hipóteses",
+      "titulo": "2.2.5 Abdução e a geração de hipóteses",
+      "porque": "Descreve o raciocínio que inventa hipóteses plausíveis a partir de um achado inesperado."
+    },
+    {
+      "capitulo": 2,
+      "arquivo": "introdução-à-metodologia-científica.html",
+      "ancora": "paradigmas-científicos",
+      "titulo": "2.3 Paradigmas científicos",
+      "porque": "Define paradigma e mostra como ele orienta o que a comunidade considera problema legítimo."
+    },
+    {
+      "capitulo": 2,
+      "arquivo": "introdução-à-metodologia-científica.html",
+      "ancora": "kuhn-e-as-revoluções-científicas",
+      "titulo": "2.3.1 Kuhn e as revoluções científicas",
+      "porque": "Conta como crises acumuladas levam à troca de paradigma, contra a ideia de ciência sempre cumulativa."
+    },
+    {
+      "capitulo": 2,
+      "arquivo": "introdução-à-metodologia-científica.html",
+      "ancora": "ciência-e-pseudociência",
+      "titulo": "2.1.4 Ciência e pseudociência",
+      "porque": "Dá critérios concretos para separar afirmações testáveis daquelas que se protegem de qualquer teste."
+    },
+    {
+      "capitulo": 1,
+      "arquivo": "sobre-o-projeto.html",
+      "ancora": null,
+      "titulo": "Sobre o projeto",
+      "porque": "Apresenta o livro e a lógica de leitura seguida pelas remissões deste site."
+    }
+  ],
+  "aula-02": [
+    {
+      "capitulo": 10,
+      "arquivo": "ética-e-boas-práticas-em-pesquisa.html",
+      "ancora": "uma-breve-história",
+      "titulo": "10.1.1 Uma breve história",
+      "porque": "Reconstrói os casos que criaram as regras atuais, de Nuremberg a Tuskegee."
+    },
+    {
+      "capitulo": 10,
+      "arquivo": "ética-e-boas-práticas-em-pesquisa.html",
+      "ancora": "o-sistema-brasileiro",
+      "titulo": "10.1.2 O sistema brasileiro",
+      "porque": "Explica como CEP, CONEP e CEUA se organizam e quais projetos cada instância avalia."
+    },
+    {
+      "capitulo": 10,
+      "arquivo": "ética-e-boas-práticas-em-pesquisa.html",
+      "ancora": "o-que-precisa-passar-pelo-comitê-de-ética",
+      "titulo": "10.1.3 O que precisa passar pelo comitê de ética",
+      "porque": "Lista os tipos de pesquisa que exigem apreciação ética, base para a árvore de decisão."
+    },
+    {
+      "capitulo": 10,
+      "arquivo": "ética-e-boas-práticas-em-pesquisa.html",
+      "ancora": "o-consentimento-livre-e-esclarecido",
+      "titulo": "10.1.4 O consentimento livre e esclarecido",
+      "porque": "Detalha o que o TCLE precisa informar e por que ele não é um simples formulário de assinatura."
+    },
+    {
+      "capitulo": 10,
+      "arquivo": "ética-e-boas-práticas-em-pesquisa.html",
+      "ancora": "pesquisa-com-animais",
+      "titulo": "10.1.6 Pesquisa com animais",
+      "porque": "Trata da Lei 11.794/2008 e dos princípios de substituição, redução e refinamento."
+    },
+    {
+      "capitulo": 10,
+      "arquivo": "ética-e-boas-práticas-em-pesquisa.html",
+      "ancora": "plágio-e-integridade-acadêmica",
+      "titulo": "10.2 Plágio e integridade acadêmica",
+      "porque": "Define plágio, autoplágio e más práticas de citação com exemplos de textos acadêmicos."
+    },
+    {
+      "capitulo": 10,
+      "arquivo": "ética-e-boas-práticas-em-pesquisa.html",
+      "ancora": "práticas-questionáveis-de-pesquisa",
+      "titulo": "10.2.3 Práticas questionáveis de pesquisa",
+      "porque": "Amplia a lista de más condutas além da fabricação e da falsificação."
+    },
+    {
+      "capitulo": 10,
+      "arquivo": "ética-e-boas-práticas-em-pesquisa.html",
+      "ancora": "autoria-conflitos-de-interesse-e-uso-de-ferramentas",
+      "titulo": "10.2.4 Autoria, conflitos de interesse e uso de ferramentas",
+      "porque": "Discute critérios de autoria, conflitos de interesse e o uso de ferramentas de IA na escrita."
+    },
+    {
+      "capitulo": 3,
+      "arquivo": "formulação-de-problemas-e-hipóteses.html",
+      "ancora": "harking-e-registro-prévio",
+      "titulo": "3.4.4 HARKing e registro prévio",
+      "porque": "Liga o problema do p-hacking à solução prática: registrar a análise antes de ver os dados."
+    },
+    {
+      "capitulo": 13,
+      "arquivo": "recursos-adicionais.html",
+      "ancora": "diretrizes-registros-e-integridade",
+      "titulo": "13.4.3 Diretrizes, registros e integridade",
+      "porque": "Reúne diretrizes e registros oficiais para conferir exigências atuais."
+    }
+  ],
+  "aula-03": [
+    {
+      "capitulo": 4,
+      "arquivo": "desenhos-de-pesquisa.html",
+      "ancora": "da-pergunta-ao-desenho",
+      "titulo": "4.1 Da pergunta ao desenho",
+      "porque": "Mostra como a pergunta de pesquisa determina o desenho viável; é o roteiro do fluxograma."
+    },
+    {
+      "capitulo": 4,
+      "arquivo": "desenhos-de-pesquisa.html",
+      "ancora": "uma-classificação-dos-desenhos",
+      "titulo": "4.1.2 Uma classificação dos desenhos",
+      "porque": "Organiza os desenhos por intervenção e temporalidade, a mesma lógica das perguntas do widget."
+    },
+    {
+      "capitulo": 4,
+      "arquivo": "desenhos-de-pesquisa.html",
+      "ancora": "estudos-observacionais",
+      "titulo": "4.4 Estudos observacionais",
+      "porque": "Descreve o pesquisador que observa sem intervir, com exemplos de coorte e caso-controle."
+    },
+    {
+      "capitulo": 4,
+      "arquivo": "desenhos-de-pesquisa.html",
+      "ancora": "estudos-experimentais",
+      "titulo": "4.6 Estudos experimentais",
+      "porque": "Trata do ensaio clínico e da alocação, contraste necessário para entender a observação."
+    },
+    {
+      "capitulo": 9,
+      "arquivo": "comunicação-científica.html",
+      "ancora": "a-estrutura-imrad",
+      "titulo": "9.1.1 A estrutura IMRaD",
+      "porque": "Explica por que introdução, métodos, resultados e discussão ocupam posições fixas no artigo."
+    },
+    {
+      "capitulo": 9,
+      "arquivo": "comunicação-científica.html",
+      "ancora": "estrutura-de-relatórios-de-pesquisa",
+      "titulo": "9.2 Estrutura de relatórios de pesquisa",
+      "porque": "Apresenta a estrutura de relatórios usada em disciplinas e projetos de iniciação científica."
+    },
+    {
+      "capitulo": 9,
+      "arquivo": "comunicação-científica.html",
+      "ancora": "dissertações-e-teses",
+      "titulo": "9.2.1 Dissertações e teses",
+      "porque": "Diferencia monografia, dissertação e tese e mostra o que se espera de cada uma."
+    },
+    {
+      "capitulo": 3,
+      "arquivo": "formulação-de-problemas-e-hipóteses.html",
+      "ancora": "estruturando-a-pergunta",
+      "titulo": "3.1.4 Estruturando a pergunta",
+      "porque": "Ensina a transformar um tema vago em pergunta respondível, começando pelo PICO."
+    },
+    {
+      "capitulo": 3,
+      "arquivo": "formulação-de-problemas-e-hipóteses.html",
+      "ancora": "revisão-da-literatura",
+      "titulo": "3.2 Revisão da literatura",
+      "porque": "Mostra a revisão como processo de busca, seleção e leitura crítica, não como resumo de tudo."
+    },
+    {
+      "capitulo": 3,
+      "arquivo": "formulação-de-problemas-e-hipóteses.html",
+      "ancora": "onde-buscar",
+      "titulo": "3.2.2 Onde buscar",
+      "porque": "Compara PubMed, Scopus, Web of Science, Google Scholar e registros de ensaios."
+    },
+    {
+      "capitulo": 3,
+      "arquivo": "formulação-de-problemas-e-hipóteses.html",
+      "ancora": "como-buscar",
+      "titulo": "3.2.3 Como buscar",
+      "porque": "Explica operadores booleanos e a lógica que o construtor de busca do site ilustra."
+    },
+    {
+      "capitulo": 3,
+      "arquivo": "formulação-de-problemas-e-hipóteses.html",
+      "ancora": "organizar-e-avaliar",
+      "titulo": "3.2.4 Organizar e avaliar",
+      "porque": "Trata de gerenciadores de referência e de critérios para decidir o que entra na revisão."
+    },
+    {
+      "capitulo": 13,
+      "arquivo": "recursos-adicionais.html",
+      "ancora": "bases-bibliográficas-e-de-evidências",
+      "titulo": "13.4.2 Bases bibliográficas e de evidências",
+      "porque": "Reúne links e orientações práticas de busca para consulta durante o trabalho."
+    }
+  ],
+  "aula-04": [
+    {
+      "capitulo": 6,
+      "arquivo": "bioestatística-inferencial.html",
+      "ancora": "população-amostra-e-variabilidade-amostral",
+      "titulo": "6.1 População, amostra e variabilidade amostral",
+      "porque": "Formaliza o que os sorteios mostram: cada amostra produz uma estimativa diferente."
+    },
+    {
+      "capitulo": 6,
+      "arquivo": "bioestatística-inferencial.html",
+      "ancora": "erros-nível-de-significância-e-poder",
+      "titulo": "6.5.2 Erros, nível de significância e poder",
+      "porque": "Liga o tamanho da amostra ao poder de detectar uma diferença real e aos erros de decisão."
+    },
+    {
+      "capitulo": 4,
+      "arquivo": "desenhos-de-pesquisa.html",
+      "ancora": "erro-aleatório",
+      "titulo": "4.3.1 Erro aleatório",
+      "porque": "Mostra por que estimativas variam mesmo quando o sorteio é imparcial."
+    },
+    {
+      "capitulo": 4,
+      "arquivo": "desenhos-de-pesquisa.html",
+      "ancora": "viés",
+      "titulo": "4.3.2 Viés",
+      "porque": "Explica o erro que não encolhe quando a amostra cresce e dá exemplos de seleção."
+    },
+    {
+      "capitulo": 11,
+      "arquivo": "aplicações-práticas-e-estudos-de-caso.html",
+      "ancora": "tamanho-amostral-em-ensaios-clínicos",
+      "titulo": "11.4.4 Tamanho amostral em ensaios clínicos",
+      "porque": "Aplica os mesmos ingredientes da calculadora a um ensaio clínico: alfa, poder e diferença mínima."
+    }
+  ],
+  "aula-05": [
+    {
+      "capitulo": 11,
+      "arquivo": "aplicações-práticas-e-estudos-de-caso.html",
+      "ancora": "dados-secundários-em-saúde-pública",
+      "titulo": "11.1.4 Dados secundários em saúde pública",
+      "porque": "Discute o uso de dados administrativos e de vigilância, com vantagens e limitações."
+    },
+    {
+      "capitulo": 10,
+      "arquivo": "ética-e-boas-práticas-em-pesquisa.html",
+      "ancora": "proteção-de-dados-pessoais",
+      "titulo": "10.1.5 Proteção de dados pessoais",
+      "porque": "Explica o que a LGPD muda na coleta e no tratamento de dados de pacientes."
+    },
+    {
+      "capitulo": 12,
+      "arquivo": "tópicos-avançados-em-bioestatística.html",
+      "ancora": "grandes-bases-de-dados",
+      "titulo": "12.5.4 Grandes bases de dados",
+      "porque": "Traz o contexto de linkage e análise de bases grandes, com os cuidados de qualidade."
+    }
+  ],
+  "aula-06": [
+    {
+      "capitulo": 5,
+      "arquivo": "bioestatística-descritiva.html",
+      "ancora": "desc-tipos",
+      "titulo": "5.1 Tipos de variáveis e escalas de medida",
+      "porque": "Classifica variáveis em nominal, ordinal, discreta e contínua com exemplos de prontuário."
+    },
+    {
+      "capitulo": 4,
+      "arquivo": "desenhos-de-pesquisa.html",
+      "ancora": "validade-erro-aleatório-viés-e-confusão",
+      "titulo": "4.3 Validade: erro aleatório, viés e confusão",
+      "porque": "Organiza os quatro conceitos que o classificador e o simulador de confusão ilustram."
+    },
+    {
+      "capitulo": 4,
+      "arquivo": "desenhos-de-pesquisa.html",
+      "ancora": "viés",
+      "titulo": "4.3.2 Viés",
+      "porque": "Amplia a galeria de vieses com definições e exemplos além do viés de seleção."
+    },
+    {
+      "capitulo": 4,
+      "arquivo": "desenhos-de-pesquisa.html",
+      "ancora": "confusão",
+      "titulo": "4.3.3 Confusão",
+      "porque": "Explica o papel de terceiras variáveis, com o exemplo do café e do infarto."
+    },
+    {
+      "capitulo": 4,
+      "arquivo": "desenhos-de-pesquisa.html",
+      "ancora": "da-associação-à-causalidade",
+      "titulo": "4.3.4 Da associação à causalidade",
+      "porque": "Dá critérios para decidir quando uma associação observada pode ser lida como causal."
+    }
+  ],
+  "aula-07": [
+    {
+      "capitulo": 5,
+      "arquivo": "bioestatística-descritiva.html",
+      "ancora": "medidas-de-tendência-central",
+      "titulo": "5.2 Medidas de tendência central",
+      "porque": "Apresenta as três medidas e quando cada uma representa melhor o centro."
+    },
+    {
+      "capitulo": 5,
+      "arquivo": "bioestatística-descritiva.html",
+      "ancora": "média",
+      "titulo": "5.2.1 Média",
+      "porque": "Deriva a média como ponto de equilíbrio, a mesma intuição da gangorra do site."
+    },
+    {
+      "capitulo": 5,
+      "arquivo": "bioestatística-descritiva.html",
+      "ancora": "mediana",
+      "titulo": "5.2.2 Mediana",
+      "porque": "Explica a mediana por posição e sua robustez a valores extremos."
+    },
+    {
+      "capitulo": 5,
+      "arquivo": "bioestatística-descritiva.html",
+      "ancora": "moda",
+      "titulo": "5.2.3 Moda",
+      "porque": "Discute a moda em variáveis discretas e nominais e seus usos limitados."
+    },
+    {
+      "capitulo": 5,
+      "arquivo": "bioestatística-descritiva.html",
+      "ancora": "comparando-média-mediana-e-moda",
+      "titulo": "5.2.4 Comparando média, mediana e moda",
+      "porque": "Compara as três medidas em distribuições simétricas e assimétricas."
+    },
+    {
+      "capitulo": 5,
+      "arquivo": "bioestatística-descritiva.html",
+      "ancora": "como-relatar-estatísticas-descritivas",
+      "titulo": "5.6 Como relatar estatísticas descritivas",
+      "porque": "Ensina o que reportar em tabelas de resultados e como nomear as medidas."
+    }
+  ],
+  "aula-08": [
+    {
+      "capitulo": 5,
+      "arquivo": "bioestatística-descritiva.html",
+      "ancora": "medidas-de-dispersão",
+      "titulo": "5.3 Medidas de dispersão",
+      "porque": "Mostra por que a média sozinha não descreve um conjunto de dados."
+    },
+    {
+      "capitulo": 5,
+      "arquivo": "bioestatística-descritiva.html",
+      "ancora": "amplitude",
+      "titulo": "5.3.1 Amplitude",
+      "porque": "Define amplitude e explica por que ela é sensível a um único valor extremo."
+    },
+    {
+      "capitulo": 5,
+      "arquivo": "bioestatística-descritiva.html",
+      "ancora": "desc-quantis",
+      "titulo": "5.3.1.1 Quantis e amplitude interquartil",
+      "porque": "Apresenta quantis, quartis e amplitude interquartil, base do boxplot."
+    },
+    {
+      "capitulo": 5,
+      "arquivo": "bioestatística-descritiva.html",
+      "ancora": "variância",
+      "titulo": "5.3.2 Variância",
+      "porque": "Formaliza a média dos desvios ao quadrado, com a intuição geométrica dos quadrados."
+    },
+    {
+      "capitulo": 5,
+      "arquivo": "bioestatística-descritiva.html",
+      "ancora": "por-que-dividir-por-n---1",
+      "titulo": "5.3.2.1 Por que dividir por n − 1?",
+      "porque": "Justifica o divisor n − 1 pela estimativa não viesada da variância populacional."
+    },
+    {
+      "capitulo": 5,
+      "arquivo": "bioestatística-descritiva.html",
+      "ancora": "desvio-padrão",
+      "titulo": "5.3.3 Desvio padrão",
+      "porque": "Volta à escala original dos dados e interpreta a dispersão em unidades clínicas."
+    },
+    {
+      "capitulo": 5,
+      "arquivo": "bioestatística-descritiva.html",
+      "ancora": "coeficiente-de-variação",
+      "titulo": "5.3.3.4 Coeficiente de variação",
+      "porque": "Compara variabilidade entre grandezas de escalas diferentes."
+    },
+    {
+      "capitulo": 5,
+      "arquivo": "bioestatística-descritiva.html",
+      "ancora": "desvio-padrão-não-é-erro-padrão",
+      "titulo": "5.3.3.3 Desvio padrão não é erro padrão",
+      "porque": "Separa a dispersão dos dados da incerteza da média, confusão frequente em resultados."
+    },
+    {
+      "capitulo": 5,
+      "arquivo": "bioestatística-descritiva.html",
+      "ancora": "forma-da-distribuição-assimetria-e-curtose",
+      "titulo": "5.4.1 Forma da distribuição: assimetria e curtose",
+      "porque": "Descreve assimetria e curtose e o que elas mudam na escolha das medidas."
+    }
+  ],
+  "aula-09": [
+    {
+      "capitulo": 4,
+      "arquivo": "desenhos-de-pesquisa.html",
+      "ancora": "medidas-de-frequência-e-de-associação",
+      "titulo": "4.2 Medidas de frequência e de associação",
+      "porque": "Apresenta o conjunto de medidas que a tabela 2 × 2 permite calcular."
+    },
+    {
+      "capitulo": 4,
+      "arquivo": "desenhos-de-pesquisa.html",
+      "ancora": "prevalência-e-incidência",
+      "titulo": "4.2.1 Prevalência e incidência",
+      "porque": "Diferencia proporção existente e casos novos, base da banheira do site."
+    },
+    {
+      "capitulo": 4,
+      "arquivo": "desenhos-de-pesquisa.html",
+      "ancora": "medidas-de-associação-em-tabelas-2-2",
+      "titulo": "4.2.2 Medidas de associação em tabelas 2 × 2",
+      "porque": "Define RR, RC e RP e mostra como construí-los a partir de a, b, c e d."
+    },
+    {
+      "capitulo": 4,
+      "arquivo": "desenhos-de-pesquisa.html",
+      "ancora": "estudos-transversais",
+      "titulo": "4.4.1 Estudos transversais",
+      "porque": "Liga o desenho transversal à prevalência e à razão de prevalência."
+    },
+    {
+      "capitulo": 4,
+      "arquivo": "desenhos-de-pesquisa.html",
+      "ancora": "estudos-de-coorte",
+      "titulo": "4.4.2 Estudos de coorte",
+      "porque": "Mostra por que a coorte permite incidência e risco relativo."
+    },
+    {
+      "capitulo": 4,
+      "arquivo": "desenhos-de-pesquisa.html",
+      "ancora": "estudos-de-caso-controle",
+      "titulo": "4.4.3 Estudos de caso-controle",
+      "porque": "Explica por que o caso-controle usa razão de chances."
+    },
+    {
+      "capitulo": 11,
+      "arquivo": "aplicações-práticas-e-estudos-de-caso.html",
+      "ancora": "intervalos-de-confiança-para-medidas-de-associação",
+      "titulo": "11.1.1 Intervalos de confiança para medidas de associação",
+      "porque": "Ensina a interpretar a incerteza em torno de RR, RC e RP."
+    }
+  ],
+  "aula-10": [
+    {
+      "capitulo": 5,
+      "arquivo": "bioestatística-descritiva.html",
+      "ancora": "representações-gráficas",
+      "titulo": "5.5 Representações gráficas",
+      "porque": "Compara histogramas, boxplots, dispersão e barras para os mesmos dados."
+    },
+    {
+      "capitulo": 5,
+      "arquivo": "bioestatística-descritiva.html",
+      "ancora": "histogramas",
+      "titulo": "5.5.1 Histogramas",
+      "porque": "Detalha os intervalos de classe e a escolha do número de barras."
+    },
+    {
+      "capitulo": 5,
+      "arquivo": "bioestatística-descritiva.html",
+      "ancora": "boxplots",
+      "titulo": "5.5.2 Boxplots",
+      "porque": "Mostra como quartis, mediana e valores extremos constroem a caixa."
+    },
+    {
+      "capitulo": 5,
+      "arquivo": "bioestatística-descritiva.html",
+      "ancora": "gráficos-de-dispersão",
+      "titulo": "5.5.3 Gráficos de dispersão",
+      "porque": "Apresenta o gráfico de dispersão e o que ele revela sobre associação."
+    },
+    {
+      "capitulo": 8,
+      "arquivo": "uso-de-softwares-estatísticos.html",
+      "ancora": "visualização-de-dados-e-figuras-científicas",
+      "titulo": "8.4 Visualização de dados e figuras científicas",
+      "porque": "Discute figuras como argumento científico, não como decoração."
+    },
+    {
+      "capitulo": 8,
+      "arquivo": "uso-de-softwares-estatísticos.html",
+      "ancora": "começar-pela-pergunta",
+      "titulo": "8.4.1 Começar pela pergunta",
+      "porque": "Liga cada escolha gráfica à pergunta que a figura precisa responder."
+    },
+    {
+      "capitulo": 8,
+      "arquivo": "uso-de-softwares-estatísticos.html",
+      "ancora": "como-percebemos-os-gráficos",
+      "titulo": "8.4.2 Como percebemos os gráficos",
+      "porque": "Explica como comprimento, área e ângulo são percebidos de formas diferentes."
+    },
+    {
+      "capitulo": 8,
+      "arquivo": "uso-de-softwares-estatísticos.html",
+      "ancora": "mostrar-os-dados",
+      "titulo": "8.4.3 Mostrar os dados",
+      "porque": "Defende mostrar a distribuição completa em vez de só médias."
+    },
+    {
+      "capitulo": 8,
+      "arquivo": "uso-de-softwares-estatísticos.html",
+      "ancora": "cor",
+      "titulo": "8.4.4 Cor",
+      "porque": "Traz critérios de cor para séries e para leitores com daltonismo, como a paleta Okabe–Ito."
+    }
+  ],
+  "aula-11": [
+    {
+      "capitulo": 6,
+      "arquivo": "bioestatística-inferencial.html",
+      "ancora": "conceitos-de-probabilidade",
+      "titulo": "6.2 Conceitos de probabilidade",
+      "porque": "Define experimento, evento e probabilidade antes das distribuições."
+    },
+    {
+      "capitulo": 6,
+      "arquivo": "bioestatística-inferencial.html",
+      "ancora": "regras-básicas",
+      "titulo": "6.2.2 Regras básicas",
+      "porque": "Reúne adição, multiplicação e complemento, com exemplos de testes diagnósticos."
+    },
+    {
+      "capitulo": 6,
+      "arquivo": "bioestatística-inferencial.html",
+      "ancora": "variáveis-aleatórias-esperança-e-variância",
+      "titulo": "6.2.4 Variáveis aleatórias, esperança e variância",
+      "porque": "Formaliza o que é uma variável aleatória e como se calculam esperança e variância."
+    },
+    {
+      "capitulo": 6,
+      "arquivo": "bioestatística-inferencial.html",
+      "ancora": "distribuições-de-probabilidade",
+      "titulo": "6.3 Distribuições de probabilidade",
+      "porque": "Apresenta a ideia de modelo probabilístico para dados discretos e contínuos."
+    },
+    {
+      "capitulo": 6,
+      "arquivo": "bioestatística-inferencial.html",
+      "ancora": "distribuição-binomial",
+      "titulo": "6.3.1 Distribuição binomial",
+      "porque": "Deriva a binomial de ensaios independentes, a mesma do tabuleiro de Galton."
+    },
+    {
+      "capitulo": 6,
+      "arquivo": "bioestatística-inferencial.html",
+      "ancora": "distribuição-normal",
+      "titulo": "6.3.2 Distribuição normal",
+      "porque": "Explica a normal, a padronização e as áreas sob a curva."
+    },
+    {
+      "capitulo": 6,
+      "arquivo": "bioestatística-inferencial.html",
+      "ancora": "o-teorema-central-do-limite",
+      "titulo": "6.3.3 O teorema central do limite",
+      "porque": "Mostra por que médias amostrais tendem à normal, com o mesmo experimento do widget."
+    },
+    {
+      "capitulo": 6,
+      "arquivo": "bioestatística-inferencial.html",
+      "ancora": "teorema-de-bayes-e-testes-diagnósticos",
+      "titulo": "6.2.3 Teorema de Bayes e testes diagnósticos",
+      "porque": "Liga sensibilidade, especificidade e prevalência ao valor preditivo positivo."
+    },
+    {
+      "capitulo": 11,
+      "arquivo": "aplicações-práticas-e-estudos-de-caso.html",
+      "ancora": "acurácia-de-testes-diagnósticos",
+      "titulo": "11.1.3 Acurácia de testes diagnósticos",
+      "porque": "Complementa com sensibilidade, especificidade e razões de verossimilhança em contexto clínico."
+    }
+  ],
+  "aula-12": [
+    {
+      "capitulo": 11,
+      "arquivo": "aplicações-práticas-e-estudos-de-caso.html",
+      "ancora": "dados-secundários-em-saúde-pública",
+      "titulo": "11.1.4 Dados secundários em saúde pública",
+      "porque": "Explica o que os sistemas de informação do SUS registram e o que não registram."
+    },
+    {
+      "capitulo": 12,
+      "arquivo": "tópicos-avançados-em-bioestatística.html",
+      "ancora": "grandes-bases-de-dados",
+      "titulo": "12.5.4 Grandes bases de dados",
+      "porque": "Discute o uso de bases nacionais para vigilância e pesquisa."
+    },
+    {
+      "capitulo": 13,
+      "arquivo": "recursos-adicionais.html",
+      "ancora": "dados-de-saúde",
+      "titulo": "13.4.4 Dados de saúde",
+      "porque": "Reúne fontes e cuidados para obter dados de saúde para análise."
+    },
+    {
+      "capitulo": 10,
+      "arquivo": "ética-e-boas-práticas-em-pesquisa.html",
+      "ancora": "proteção-de-dados-pessoais",
+      "titulo": "10.1.5 Proteção de dados pessoais",
+      "porque": "Detalha as regras de sigilo e proteção aplicáveis a prontuários e bases."
+    }
+  ],
+  "aula-13": [
+    {
+      "capitulo": 8,
+      "arquivo": "uso-de-softwares-estatísticos.html",
+      "ancora": "r-para-análise-estatística",
+      "titulo": "8.2 R para análise estatística",
+      "porque": "Apresenta o R e sua lógica de objetos e funções."
+    },
+    {
+      "capitulo": 8,
+      "arquivo": "uso-de-softwares-estatísticos.html",
+      "ancora": "aprendendo-a-programar",
+      "titulo": "8.2.1 Aprendendo a programar",
+      "porque": "Propõe uma progressão para aprender programação por pequenos comandos."
+    },
+    {
+      "capitulo": 8,
+      "arquivo": "uso-de-softwares-estatísticos.html",
+      "ancora": "a-importância-de-lidar-com-a-frustração",
+      "titulo": "8.2.1.1 A importância de lidar com a frustração",
+      "porque": "Trata do erro como parte do aprendizado, mensagem para quem começa a programar."
+    },
+    {
+      "capitulo": 8,
+      "arquivo": "uso-de-softwares-estatísticos.html",
+      "ancora": "instalando-o-r-e-o-rstudio",
+      "titulo": "8.2.3 Instalando o R e o RStudio",
+      "porque": "Traz o passo a passo de instalação do R e do RStudio."
+    },
+    {
+      "capitulo": 8,
+      "arquivo": "uso-de-softwares-estatísticos.html",
+      "ancora": "sintaxe-básica-e-operações-no-r",
+      "titulo": "8.2.4 Sintaxe básica e operações no R",
+      "porque": "Cobre atribuição, vetores e operações básicas usadas nos exercícios."
+    },
+    {
+      "capitulo": 8,
+      "arquivo": "uso-de-softwares-estatísticos.html",
+      "ancora": "importando-dados",
+      "titulo": "8.2.4.5 Importando dados",
+      "porque": "Explica como trazer uma planilha para o R sem digitar os dados à mão."
+    },
+    {
+      "capitulo": 8,
+      "arquivo": "uso-de-softwares-estatísticos.html",
+      "ancora": "usando-r-para-estatísticas-descritivas",
+      "titulo": "8.2.9 Usando R para estatísticas descritivas",
+      "porque": "Mostra mean(), median(), sd() e summary() no conjunto de dados da aula."
+    },
+    {
+      "capitulo": 8,
+      "arquivo": "uso-de-softwares-estatísticos.html",
+      "ancora": "fundamentos-da-visualização-de-dados-em-r",
+      "titulo": "8.2.11 Fundamentos da visualização de dados em R",
+      "porque": "Introduz hist() e boxplot() para explorar a distribuição antes de qualquer teste."
+    }
+  ],
+  "aula-14": [
+    {
+      "capitulo": 13,
+      "arquivo": "recursos-adicionais.html",
+      "ancora": "glossário-de-termos",
+      "titulo": "13.2 Glossário de termos",
+      "porque": "Reúne as definições curtas de todos os termos usados no semestre."
+    }
+  ]
+}

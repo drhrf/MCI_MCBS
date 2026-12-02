@@ -1,0 +1,157 @@
+{
+  "aula": 8,
+  "titulo": "Verifique seu entendimento",
+  "introducao": "Seis situações para distinguir dispersão, variância, boxplot, coeficiente de variação e erro-padrão. Cada alternativa traz uma explicação; o resultado não vale nota.",
+  "questoes": [
+    {
+      "enunciado": "Duas amostras têm média de pressão arterial igual a 135 mmHg. Na primeira, quase todos os valores ficam entre 130 e 140; na segunda, metade fica perto de 110 e metade perto de 160. O que se pode afirmar?",
+      "alternativas": [
+        {
+          "texto": "As duas amostras são equivalentes porque a média é a mesma.",
+          "correta": false,
+          "explicacao": "A média resume o centro. As distribuições diferem muito na dispersão e na forma; a segunda tem maior desvio-padrão e uma faixa de valores mais ampla."
+        },
+        {
+          "texto": "A média é a mesma, mas a segunda tem maior dispersão; o desvio-padrão deve ser maior.",
+          "correta": true,
+          "explicacao": "Os valores da segunda estão mais longe do centro, então os desvios ao quadrado são maiores em média. A média não informa essa diferença; é preciso uma medida de dispersão."
+        },
+        {
+          "texto": "A segunda amostra tem média maior porque tem valores mais altos.",
+          "correta": false,
+          "explicacao": "Os valores altos da segunda são equilibrados pelos baixos; a média informada é 135 nas duas. O que muda é a distância dos valores ao centro."
+        },
+        {
+          "texto": "O desvio-padrão não pode ser comparado porque as médias são iguais.",
+          "correta": false,
+          "explicacao": "O desvio-padrão é uma medida de dispersão em torno da média. Comparar dispersões entre grupos com a mesma média é justamente o uso adequado."
+        }
+      ]
+    },
+    {
+      "enunciado": "Um colega relata a variância da pressão arterial como 225 mmHg². Qual é a leitura correta?",
+      "alternativas": [
+        {
+          "texto": "A variância está em mmHg² e não tem interpretação clínica direta; o desvio-padrão, 15 mmHg, volta à unidade dos dados.",
+          "correta": true,
+          "explicacao": "A variância é a média dos desvios ao quadrado, por isso a unidade é o quadrado da original. A raiz quadrada, 15 mmHg, é o desvio-padrão e é interpretável na escala da pressão."
+        },
+        {
+          "texto": "A variância de 225 mmHg² significa que os pacientes variam 225 mmHg entre si.",
+          "correta": false,
+          "explicacao": "O valor 225 é uma variância, não uma distância. Em mmHg, a dispersão correspondente é o desvio-padrão de 15 mmHg."
+        },
+        {
+          "texto": "A unidade da variância é mmHg, igual à do desvio-padrão.",
+          "correta": false,
+          "explicacao": "Ao elevar os desvios ao quadrado, a unidade também é elevada ao quadrado. A variância é 225 mmHg²; o desvio-padrão é 15 mmHg."
+        },
+        {
+          "texto": "A variância e o desvio-padrão não têm relação matemática.",
+          "correta": false,
+          "explicacao": "O desvio-padrão é a raiz quadrada da variância. São duas formas de descrever a mesma dispersão, em escalas diferentes."
+        }
+      ]
+    },
+    {
+      "enunciado": "Em uma amostra de 10 pacientes, a soma dos desvios ao quadrado em relação à média é 900. Para estimar a variância da população de onde a amostra veio, qual divisor é mais adequado?",
+      "alternativas": [
+        {
+          "texto": "Dividir por 10, porque há 10 pacientes.",
+          "correta": false,
+          "explicacao": "Esse é o divisor da variância populacional quando você tem a população inteira. Em uma amostra, a média também foi estimada e o divisor 10 subestima, em média, a variância populacional."
+        },
+        {
+          "texto": "Dividir por 9, o que dá 100; o divisor n − 1 corrige o viés da estimativa.",
+          "correta": true,
+          "explicacao": "Com n = 10, o divisor n − 1 é 9 e a variância amostral é 900/9 = 100. Em média, o estimador com n − 1 é igual à variância populacional."
+        },
+        {
+          "texto": "Dividir por 11, porque se perde uma observação.",
+          "correta": false,
+          "explicacao": "O divisor é n − 1, não n + 1. Com 10 observações, divide-se por 9."
+        },
+        {
+          "texto": "Não se pode estimar a variância de uma população a partir de uma amostra.",
+          "correta": false,
+          "explicacao": "É possível estimar; a variância amostral com divisor n − 1 é justamente o estimador não viesado da variância populacional."
+        }
+      ]
+    },
+    {
+      "enunciado": "Em um conjunto de dados, o primeiro quartil é 4,75, o terceiro é 9,25 e o intervalo interquartil é 4,5. Um valor de 30 dias está presente. Pela regra de 1,5 × IQR, o que se pode afirmar?",
+      "alternativas": [
+        {
+          "texto": "O 30 é um outlier, porque está acima da cerca superior de 16,0.",
+          "correta": true,
+          "explicacao": "A cerca superior é Q3 + 1,5 × IQR = 9,25 + 6,75 = 16,0. O valor 30 está acima dela e é sinalizado como outlier pela regra convencional."
+        },
+        {
+          "texto": "O 30 não é outlier, porque nenhum valor inteiro pode ser outlier.",
+          "correta": false,
+          "explicacao": "A regra de 1,5 × IQR não depende de o valor ser inteiro; depende da posição em relação às cercas. O 30 está além de 16,0."
+        },
+        {
+          "texto": "O 30 é um outlier porque está acima da mediana.",
+          "correta": false,
+          "explicacao": "Estar acima da mediana é esperado em metade dos dados. O outlier é definido pela cerca calculada a partir dos quartis, não pela mediana."
+        },
+        {
+          "texto": "O 30 sempre deve ser excluído da análise.",
+          "correta": false,
+          "explicacao": "Ser sinalizado como outlier não significa ser erro. O valor deve ser investigado; excluir exige justificativa e pode mudar a conclusão."
+        }
+      ]
+    },
+    {
+      "enunciado": "Recém-nascidos pesam em média 3,2 kg, com desvio-padrão de 0,5 kg. Adultos pesam em média 70 kg, com desvio-padrão de 10 kg. Qual grupo tem maior variabilidade relativa?",
+      "alternativas": [
+        {
+          "texto": "Os adultos, porque o desvio-padrão de 10 kg é muito maior que 0,5 kg.",
+          "correta": false,
+          "explicacao": "10 kg é maior em termos absolutos, mas a escala também é maior. O coeficiente de variação compara o DP com a própria média: 10/70 = 14,3% nos adultos."
+        },
+        {
+          "texto": "Os recém-nascidos, porque 0,5/3,2 = 15,6%, um pouco maior que 10/70 = 14,3%.",
+          "correta": true,
+          "explicacao": "O CV elimina a unidade e permite comparar as escalas: 15,6% contra 14,3%. A diferença é pequena, mas o grupo dos recém-nascidos tem maior variabilidade relativa."
+        },
+        {
+          "texto": "Os dois grupos têm a mesma variabilidade, porque o desvio-padrão é diferente.",
+          "correta": false,
+          "explicacao": "Os desvios-padrão são diferentes e as médias também. Para comparar variabilidade relativa, é preciso dividir pelo valor médio de cada grupo."
+        },
+        {
+          "texto": "Não é possível comparar grupos com unidades diferentes.",
+          "correta": false,
+          "explicacao": "O coeficiente de variação é adimensional justamente para permitir essa comparação, dentro de suas suposições. As duas grandezas são pesos positivos em escala de razão."
+        }
+      ]
+    },
+    {
+      "enunciado": "Um estudo estima a média de pressão a partir de amostras aleatórias. Com n = 100, encontra certo erro-padrão. Se o estudo usar n = 400, mantendo o mesmo desvio-padrão populacional, o que acontece com o desvio-padrão dos indivíduos e com o erro-padrão da média?",
+      "alternativas": [
+        {
+          "texto": "O desvio-padrão dos indivíduos não muda; o erro-padrão da média cai pela metade.",
+          "correta": true,
+          "explicacao": "O DP descreve a variação entre pessoas e não depende do tamanho da amostra. O EP é σ/√n; quadruplicar n multiplica √n por 2, então o EP cai pela metade."
+        },
+        {
+          "texto": "Os dois caem pela metade.",
+          "correta": false,
+          "explicacao": "O desvio-padrão dos indivíduos é uma característica da população; não encolhe quando se mede mais gente. Só o erro-padrão da média muda com n."
+        },
+        {
+          "texto": "O desvio-padrão dos indivíduos cai pela metade; o erro-padrão não muda.",
+          "correta": false,
+          "explicacao": "A relação está invertida. O DP fica estável; o EP cai com a raiz de n."
+        },
+        {
+          "texto": "Nada muda, porque a média é a mesma.",
+          "correta": false,
+          "explicacao": "A média populacional é a mesma, mas a precisão da estimativa melhora com n. O erro-padrão diminui, embora a média esperada não mude."
+        }
+      ]
+    }
+  ]
+}

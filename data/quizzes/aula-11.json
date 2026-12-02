@@ -1,0 +1,157 @@
+{
+  "aula": 11,
+  "titulo": "Verifique seu entendimento",
+  "introducao": "Seis situações para ler probabilidades, distribuições e testes diagnósticos sem confundir o modelo com o caso individual.",
+  "questoes": [
+    {
+      "enunciado": "Em 10 tentativas independentes, cada uma com 50% de chance de sucesso, qual é a probabilidade de exatamente 5 sucessos?",
+      "alternativas": [
+        {
+          "texto": "50%, porque 5 é metade de 10.",
+          "correta": false,
+          "explicacao": "50% é a chance de sucesso em cada tentativa, não a chance de exatamente 5 sucessos em 10. As diferentes ordens em que os sucessos aparecem também entram na conta."
+        },
+        {
+          "texto": "2,5%, porque 0,5 × 5 = 2,5.",
+          "correta": false,
+          "explicacao": "Multiplicar a probabilidade pelo número de tentativas não é o cálculo binomial e ignora as ordens possíveis dos sucessos."
+        },
+        {
+          "texto": "Aproximadamente 24,6%.",
+          "correta": true,
+          "explicacao": "P(X = 5) = C(10,5) × 0,5^5 × 0,5^5 = 252/1.024 ≈ 0,246. O coeficiente binomial conta as ordens possíveis."
+        },
+        {
+          "texto": "100%, porque a média é 5.",
+          "correta": false,
+          "explicacao": "A média ser 5 não garante 5 sucessos. Há dispersão em torno da média; outros resultados também são possíveis."
+        }
+      ]
+    },
+    {
+      "enunciado": "Em uma distribuição normal, aproximadamente que fração dos valores fica entre μ − 2σ e μ + 2σ?",
+      "alternativas": [
+        {
+          "texto": "Cerca de 68%.",
+          "correta": false,
+          "explicacao": "68% corresponde ao intervalo de um desvio-padrão, μ − σ a μ + σ."
+        },
+        {
+          "texto": "Cerca de 95%.",
+          "correta": true,
+          "explicacao": "Pela regra 68–95–99,7, o intervalo μ ± 2σ contém aproximadamente 95,4% dos valores de uma normal."
+        },
+        {
+          "texto": "Cerca de 99,7%.",
+          "correta": false,
+          "explicacao": "99,7% aproximadamente corresponde ao intervalo μ ± 3σ, mais largo que o da pergunta."
+        },
+        {
+          "texto": "Cerca de 50%.",
+          "correta": false,
+          "explicacao": "Metade dos valores fica em torno de μ ± 0,67σ, não em μ ± 2σ. O intervalo da pergunta é muito mais amplo."
+        }
+      ]
+    },
+    {
+      "enunciado": "O teorema central do limite afirma que, quando o tamanho da amostra cresce,",
+      "alternativas": [
+        {
+          "texto": "os valores individuais passam a seguir uma distribuição normal.",
+          "correta": false,
+          "explicacao": "O teorema descreve a distribuição das médias amostrais, não os valores individuais da população."
+        },
+        {
+          "texto": "a média populacional se aproxima da média da amostra.",
+          "correta": false,
+          "explicacao": "É a média da amostra que flutua em torno da média populacional. O teorema não diz que μ se move para encontrar a amostra."
+        },
+        {
+          "texto": "a distribuição das médias amostrais tende à normal, com centro em μ e erro padrão σ/√n.",
+          "correta": true,
+          "explicacao": "Essa é a formulação do teorema: as médias se concentram em torno de μ e a largura da distribuição é o erro padrão σ/√n."
+        },
+        {
+          "texto": "o erro padrão permanece constante, mas a média aumenta.",
+          "correta": false,
+          "explicacao": "O erro padrão diminui com o aumento de n; a média esperada das médias continua μ."
+        }
+      ]
+    },
+    {
+      "enunciado": "Um teste com sensibilidade de 90% e especificidade de 95% é aplicado a uma população em que 1% tem a doença. Qual é o valor preditivo positivo aproximado?",
+      "alternativas": [
+        {
+          "texto": "90%.",
+          "correta": false,
+          "explicacao": "90% é a sensibilidade: a chance de positivo entre os doentes. O valor preditivo positivo é a chance de doença entre os positivos."
+        },
+        {
+          "texto": "95%.",
+          "correta": false,
+          "explicacao": "95% é a especificidade: a chance de negativo entre os saudáveis. Ela não informa a chance de doença após um positivo."
+        },
+        {
+          "texto": "15,5%.",
+          "correta": true,
+          "explicacao": "Em 1.000 pessoas, 9 dos 58 resultados positivos são verdadeiros. O VPP é 9/58 ≈ 15,5%, porque os falsos positivos são numerosos quando a doença é rara."
+        },
+        {
+          "texto": "1%.",
+          "correta": false,
+          "explicacao": "1% é a prevalência antes do teste. Um resultado positivo atualiza essa probabilidade; ele não a deixa igual."
+        }
+      ]
+    },
+    {
+      "enunciado": "Um exame tem 30% de chance de causar um efeito adverso, independentemente entre pacientes. Em 20 exames, qual é o número esperado de efeitos adversos?",
+      "alternativas": [
+        {
+          "texto": "6.",
+          "correta": true,
+          "explicacao": "Para uma binomial, E[X] = n·p = 20 × 0,30 = 6."
+        },
+        {
+          "texto": "0,3.",
+          "correta": false,
+          "explicacao": "0,3 é a probabilidade por exame. Em 20 exames, a expectativa multiplica essa probabilidade pelo número de exames."
+        },
+        {
+          "texto": "20.",
+          "correta": false,
+          "explicacao": "20 é o número de exames, não o número esperado de efeitos. A expectativa precisa considerar a probabilidade de 30%."
+        },
+        {
+          "texto": "3.",
+          "correta": false,
+          "explicacao": "3 seria o esperado se a probabilidade fosse 15%. Com 30% em 20 exames, o valor esperado é 6."
+        }
+      ]
+    },
+    {
+      "enunciado": "Dois eventos A e B são mutuamente exclusivos, com P(A) = 0,2 e P(B) = 0,3. Qual é P(A ou B)?",
+      "alternativas": [
+        {
+          "texto": "0,06.",
+          "correta": false,
+          "explicacao": "0,06 seria P(A e B) se os eventos fossem independentes. Eventos mutuamente exclusivos não podem ocorrer juntos."
+        },
+        {
+          "texto": "0,44.",
+          "correta": false,
+          "explicacao": "0,44 viria de P(A) + P(B) − P(A)P(B), que supõe independência. Aqui a interseção tem probabilidade zero."
+        },
+        {
+          "texto": "0,50.",
+          "correta": true,
+          "explicacao": "Para eventos mutuamente exclusivos, a probabilidade da união é a soma: 0,2 + 0,3 = 0,5."
+        },
+        {
+          "texto": "Não é possível calcular sem saber se são independentes.",
+          "correta": false,
+          "explicacao": "A exclusividade mútua já informa que a interseção é vazia; não é preciso saber se são independentes."
+        }
+      ]
+    }
+  ]
+}
