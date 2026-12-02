@@ -1,6 +1,6 @@
 /* ==========================================================================
    base.css — Metodologia Científica (FCM/UERJ, Cabo Frio)
-   Tokens, tipografia, página, navegação, capa, cronograma.
+   Tokens, tipografia, página, navegação, capa e aulas.
    A direção visual está documentada em DESIGN.md.
    ========================================================================== */
 
@@ -1630,11 +1630,6 @@ figcaption {
   color: var(--cor-tinta-2);
 }
 
-.capa-subtitulo-secao {
-  margin: 1.8rem 0 0.4rem;
-  font-size: 1.02rem;
-}
-
 .sumario-lista {
   list-style: none;
   margin: 0;
@@ -1669,20 +1664,6 @@ figcaption {
   line-height: 1.38;
 }
 
-.sumario-data {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.08rem;
-  font-family: var(--fonte-ui);
-  font-size: 0.72rem;
-  color: var(--cor-tinta-3);
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-  white-space: nowrap;
-  letter-spacing: 0.02em;
-}
-
 .sumario-desc {
   grid-column: 2 / 4;
   font-size: 0.88rem;
@@ -1697,7 +1678,7 @@ figcaption {
   text-transform: uppercase;
   color: var(--cor-tinta-3);
   font-weight: 500;
-  margin-left: 0;
+  text-align: right;
   white-space: nowrap;
 }
 
@@ -1712,42 +1693,6 @@ figcaption {
 .sumario-estatico .sumario-titulo {
   color: var(--cor-tinta-2);
   font-weight: 500;
-}
-
-.resumo-avaliacoes {
-  list-style: none;
-  margin: 0.6rem 0 1.4rem;
-  padding: 0;
-  border-top: 1px solid var(--cor-fio-forte);
-}
-
-.resumo-avaliacoes li {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.2rem 1rem;
-  justify-content: space-between;
-  padding: 0.55rem 0;
-  border-bottom: 1px solid var(--cor-fio);
-  font-size: 0.91rem;
-}
-
-.resumo-avaliacoes .data {
-  font-family: var(--fonte-ui);
-  font-size: 0.75rem;
-  color: var(--cor-tinta-3);
-  font-variant-numeric: tabular-nums;
-}
-
-.resumo-titulo {
-  display: flex;
-  flex-direction: column;
-  gap: 0.05rem;
-}
-
-.resumo-peso {
-  font-family: var(--fonte-ui);
-  font-size: 0.72rem;
-  color: var(--cor-tinta-3);
 }
 
 .capa-como-usar {
@@ -1777,161 +1722,12 @@ figcaption {
   margin: 0 0 0.5em;
 }
 
-/* ---------- Cronograma ---------- */
-
-.cronograma {
-  max-width: 46rem;
-}
-
-.cronograma-intro {
-  max-width: 36rem;
-}
-
-.aviso-calendario {
-  max-width: 36rem;
-  font-family: var(--fonte-ui);
-  font-size: 0.78rem;
-  line-height: 1.55;
-  color: var(--cor-tinta-2);
-  padding: 0.6rem 0 0.6rem 0.9rem;
-  border-left: 2px solid var(--cor-fio-forte);
-  margin: 1.2rem 0 2rem;
-}
-
-.linha-tempo {
-  list-style: none;
-  margin: 1.4rem 0 0;
-  padding: 0;
-  border-top: 2px solid var(--cor-tinta);
-}
-
-.entrada {
-  display: grid;
-  grid-template-columns: 5.4rem minmax(0, 1fr);
-  gap: 0.2rem 1.25rem;
-  padding: 0.85rem 0;
-  border-bottom: 1px solid var(--cor-fio);
-}
-
-.entrada-data {
-  font-family: var(--fonte-ui);
-  font-size: 0.74rem;
-  line-height: 1.5;
-  color: var(--cor-tinta-3);
-  display: flex;
-  flex-direction: column;
-  gap: 0.05rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.entrada-dia {
-  font-size: 0.96rem;
-  color: var(--cor-tinta);
-  letter-spacing: 0.01em;
-}
-
-.entrada-conteudo {
-  min-width: 0;
-}
-
-.entrada-tipo {
-  margin: 0 0 0.12rem;
-  font-family: var(--fonte-ui);
-  font-size: 0.7rem;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--cor-tinta-3);
-}
-
-.status-pagina {
-  margin: 0.3rem 0 0;
-  font-family: var(--fonte-ui);
-  font-size: 0.7rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--cor-tinta-3);
-}
+/* ---------- Bibliografia das aulas ---------- */
 
 .bib-aulas {
   font-family: var(--fonte-ui);
   font-size: 0.72rem;
   color: var(--cor-tinta-3);
-}
-
-.entrada-titulo {
-  font-size: 0.99rem;
-  font-weight: 600;
-  line-height: 1.4;
-  margin: 0;
-}
-
-.entrada-titulo a {
-  color: var(--cor-tinta);
-  text-decoration: none;
-}
-
-.entrada-titulo a:hover {
-  color: var(--cor-acento);
-}
-
-.entrada-desc {
-  margin: 0.12rem 0 0;
-  font-size: 0.87rem;
-  color: var(--cor-tinta-2);
-  line-height: 1.52;
-}
-
-.entrada--avaliacao {
-  border-bottom-color: var(--cor-fio-forte);
-  border-left: 2px solid var(--cor-acento);
-  padding-left: 0.95rem;
-}
-
-.entrada--avaliacao .entrada-tipo {
-  color: var(--cor-acento);
-}
-
-.entrada--feriado .entrada-titulo {
-  font-weight: 500;
-  color: var(--cor-tinta-2);
-  font-style: italic;
-}
-
-.entrada--feriado .entrada-desc {
-  color: var(--cor-tinta-3);
-}
-
-.regras-avaliacao {
-  max-width: 40rem;
-  margin: 3rem 0;
-}
-
-.regras-avaliacao h2 {
-  border-top: 2px solid var(--cor-tinta);
-}
-
-.regras-avaliacao p {
-  font-size: 0.97rem;
-}
-
-.simulador-notas {
-  max-width: 40rem;
-  margin: 3rem 0;
-  padding-top: 1.15rem;
-  border-top: 2px solid var(--cor-tinta);
-}
-
-.simulador-notas h2 {
-  border: 0;
-  padding: 0;
-  margin: 0 0 0.7rem;
-  font-size: 1.35rem;
-}
-
-.simulador-intro {
-  font-size: 0.93rem;
-  color: var(--cor-tinta-2);
-  margin-bottom: 1.3rem;
 }
 
 /* ---------- Índice da aula ("Nesta aula") ---------- */
@@ -2061,10 +1857,6 @@ figcaption {
   .marca-titulo {
     font-size: 0.7rem;
     letter-spacing: 0.1em;
-  }
-
-  .nav-site .nav-link-cronograma {
-    display: none;
   }
 
   .marca-local {

@@ -92,20 +92,7 @@ depois de repor as perdas. Perdas de 10% significam dividir o n calculado por
 Nota: o site exibe o n final **com** perdas (157 por grupo, 314 no total). O
 valor sem perdas (142) serve de conferência intermediária.
 
-## 4. Simulador de notas (cronograma)
-
-Regras: NT = AV 1 + AV 2 + AV 3; aprovação direta com NT ≥ 7,0. Se NT < 7,0,
-a AV F mínima é `15,0 − 2 × NT`; NF = (AV F + 2 × NT)/3, mínimo 5,0.
-Cálculos feitos em décimos de ponto.
-
-| NT | Mínimo na AV F | NF com AV F = 10,0 |
-|---|---|---|
-| 6,6 | 1,8 | 7,7 |
-| 5,0 | 5,0 | 6,7 |
-| 2,0 | 11,0 (acima do máximo; impossível) | 4,7 |
-| ≥ 7,0 | não se aplica | — (nota final = NT) |
-
-## 5. Quiz da Aula 4
+## 4. Quiz da Aula 4
 
 | Questão | Correta | Ideia testada |
 |---|---|---|
@@ -116,7 +103,7 @@ Cálculos feitos em décimos de ponto.
 | 5 | B | cálculo de n para proporção (601) |
 | 6 | B | n é inversamente proporcional a E² |
 
-## 6. Tendência central e dispersão (Aulas 7 e 8)
+## 5. Tendência central e dispersão (Aulas 7 e 8)
 
 Valores usados nas figuras e nos quizzes, calculados por
 `assets/js/core/estatistica.js`. Quantis pela interpolação linear tipo 7 (R e
@@ -147,7 +134,7 @@ Coeficiente de variação (desvio-padrão amostral ÷ média): recém-nascidos
 Desvio-padrão × erro-padrão, com DP dos indivíduos fixo em 15 mmHg:
 n = 9 → EP = 5,0; n = 36 → 2,5; n = 100 → 1,5.
 
-## 7. Confusão e associação (Aulas 6 e 9)
+## 6. Confusão e associação (Aulas 6 e 9)
 
 Simulador de confusão (Aula 6), modelo com 1.000 não fumantes, 500 fumantes e
 400 cafeicultores; risco de infarto de 5% nos não fumantes e 30% nos fumantes
@@ -171,7 +158,7 @@ OR não é definida.
 Relação entre OR e RR com RR fixo em 2,00: risco basal de 1% → OR = 2,02041;
 10% → OR = 2,25; 40% → OR = 6,00. É o que a Figura 9.3 mostra.
 
-## 8. Quarteto de Anscombe e gráficos (Aula 10)
+## 7. Quarteto de Anscombe e gráficos (Aula 10)
 
 Médias, correlação de Pearson e reta de mínimos quadrados dos quatro conjuntos:
 
@@ -210,7 +197,7 @@ revisar. O ponto de partida (vacinação, barras, só “eixo a partir de zero�
 mostra quatro itens que podem melhorar; com os cinco ajustes, tudo fica
 adequado.
 
-## 9. Quiz das Aulas 6 a 10
+## 8. Quiz das Aulas 6 a 10
 
 Respostas corretas, na ordem das questões. As explicações de cada alternativa
 estão em `data/quizzes/`.
@@ -223,7 +210,7 @@ estão em `data/quizzes/`.
 | 9 | B, B, A, A, A, A |
 | 10 | B, A, A, A, A |
 
-## 10. Probabilidade e distribuições (Aula 11)
+## 9. Probabilidade e distribuições (Aula 11)
 
 Distribuição binomial, com `assets/js/core/probabilidade.js`:
 
@@ -250,7 +237,7 @@ sensibilidade 80%, especificidade 90% e prevalência 2%: 16/114 = 14,0351%.
 
 Quiz da Aula 11: C, B, C, C, A, C.
 
-## 11. Exercícios de R (Aula 13)
+## 10. Exercícios de R (Aula 13)
 
 O vetor `tempos` é `[2, 3, 4, 5, 5, 6, 7, 8, 9, 10, 12, 30]`. As respostas
 esperadas no console webR são calculadas com as mesmas funções de
@@ -266,7 +253,7 @@ esperadas no console webR são calculadas com as mesmas funções de
 
 Quiz da Aula 13: A, B, C, B, A, D.
 
-## 12. P-hacking (Aula 2)
+## 11. P-hacking (Aula 2)
 
 Dados fictícios de `assets/js/core/phacking.js`, semente `2026`: 80 pacientes,
 40 em cada grupo, sem efeito verdadeiro programado. São 60 análises possíveis
@@ -284,7 +271,7 @@ p-valores usam a distribuição t exata.
 | t(2; 10) bilateral | p 0,07338803477070655 |
 | 1 − 0,95³ | 0,142625 |
 
-## 13. Indicadores de saúde (Aula 12)
+## 12. Indicadores de saúde (Aula 12)
 
 Fórmula `assets/js/core/indicadores.js`.
 
@@ -297,7 +284,7 @@ Fórmula `assets/js/core/indicadores.js`.
 
 Denominador zero ou negativo devolve `null`.
 
-## 14. Quiz das Aulas 1, 2, 3, 5 e 12
+## 13. Quiz das Aulas 1, 2, 3, 5 e 12
 
 | Aula | Respostas |
 |---|---|
@@ -307,7 +294,7 @@ Denominador zero ou negativo devolve `null`.
 | 5 | B, D, A, C, B |
 | 12 | A, B, C, D, A, B |
 
-## 15. Banco, glossário e mapa (Aula 14)
+## 14. Banco, glossário e mapa (Aula 14)
 
 | Grandeza | Valor |
 |---|---|
@@ -315,7 +302,7 @@ Denominador zero ou negativo devolve `null`.
 | Questões no banco | 75, com 75 identificadores únicos (`aNN-` + FNV-1a do enunciado) |
 | Termos no glossário | 88 |
 | Ligações do mapa conceitual | 38 |
-| Aulas publicadas no cronograma | 14 |
+| Aulas na lista de aulas (`data/aulas.json`) | 14, a última de revisão |
 | Questões dissertativas | 30 (duas por aula e quatro integradoras) |
 | Pontos esperados por questão dissertativa | 3 a 5 |
 | Sessões guardadas no histórico do banco | as 20 mais recentes |
@@ -348,7 +335,7 @@ módulos do site:
 | a13-resumos-r | média 8,42; mediana 6,5; Q1 4,75; Q3 9,25; 7 FALSE e 5 TRUE | `media`, `quartis` |
 | int-erro-padrao | 16/√64 = 2; 16/√256 = 1 | conta direta |
 
-## 16. Metodologia Científica II
+## 15. Metodologia Científica II
 
 Conferido por `node tools/conferir_valores_mc2.mjs`. As referências da linha
 “R” vêm do R 4.x local (`qt`, `pt`, `pchisq`, `t.test`, `prop.test`,
@@ -393,6 +380,39 @@ caminhada = 128, 135, 122, 140, 131, 126, 138, 129, 133, 124, 136, 130 (média
 | 8 | diferença −10,3 mmHg (IC −15,5 a −5,2), t = −4,16, gl = 21,5 | `testeTAmostras` |
 | 8 | 55,0% × 39,8%: diferença 15,2 pontos (2,6 a 27,7), RR 1,38 (1,05 a 1,82), NNT ≈ 6,6 | `duasProporcoes` |
 
+### Revisão (Aula 10)
+
+A revisão usa os mesmos widgets da Aula 14 de MC I, com a configuração da
+disciplina em `assets/js/core/revisao.js`.
+
+| Grandeza | Valor |
+|---|---|
+| Aulas na lista de aulas (`data/mc2/aulas.json`) | 10, a última de revisão |
+| Quizzes carregados pelo banco | 9 (Aulas 1 a 9) |
+| Questões no banco | 54, com 54 identificadores únicos |
+| Ramos e ligações do mapa conceitual | 7 ramos, 45 ligações |
+| Termos no glossário (`data/mc2/glossario.json`) | 90 |
+| Questões dissertativas (`data/mc2/dissertativas.json`) | 22 (duas por aula e quatro integradoras) |
+| Pontos esperados por questão dissertativa | 3 a 5 |
+| Histórico do banco e rascunhos | `mci.banco.mc2.v1` e `mci.dissertativas.mc2.v1`, separados dos de MC I |
+
+Números citados nas respostas-modelo, recalculados pelo validador com os
+módulos do site:
+
+| Questão | Valor | Origem do cálculo |
+|---|---|---|
+| m01-tabela1 | 4,2 − 2 × 5,1 = −6 dias | conta direta |
+| m01-dp-ep | EP = 12,5/√120 ≈ 1,1 mmHg; IC 95% 145,9 a 150,5 mmHg; média ± 2 DP, 123 a 173 mmHg | `icMedia` |
+| m02-nnt | RR 0,6; NNT 25 (10% → 6%) e 500 (0,5% → 0,3%) | conta direta |
+| m04-recrutamento | 120/(1 − 0,20) = 150 | conta direta |
+| m05-kappa | κ = 0,80 com 50% de positivos; esperada 82% e κ ≈ 0,44 com 10% | `kappa`, `montarTabela` |
+| m06-itt | RR 0,75 (intenção de tratar), 0,54 (por protocolo), 0,60 (verdadeiro) | `modeloAdesao` |
+| m07-valor-p | p = 0,29 (20 por grupo) e 0,018 (100 por grupo); poder ≈ 18% com 20 por grupo | `valor-p.js`, `poderDuasMedias` |
+| m08-teste-t | 131,0 × 141,3 mmHg; diferença −10,3 (−15,5 a −5,2); t = −4,16; gl = 21,5 | `testeTAmostras` |
+| m08-proporcoes | 55,0% × 39,8%; 15,2 pontos (2,6 a 27,7); RR 1,38 (1,05 a 1,82); χ² = 5,49, p = 0,019; Yates 4,90, p = 0,027; NNT ≈ 6,6 | `duasProporcoes` |
+| int-projeto | 142 por grupo; cerca de 178 com 20% de perdas | `nPorGrupo` |
+| m09-sistemas, int-dados-secundarios | I10, 38341003, 8480-6 e 1558-6 | códigos da aula 9 (abaixo) |
+
 ### Figuras 2.2 e 7.1
 
 Figura 2.2 (`risco-absoluto.js`), 1.000 pessoas tratadas, risco relativo 0,6.
@@ -427,10 +447,9 @@ Com diferença zero, p = 1 no teste bilateral e 0,5 no unilateral.
 | SNOMED CT | 38341003 Hypertensive disorder (pai: 49601007); 44054006; 271062006; 271649006 | International, via tx.fhir.org; dígito de Verhoeff conferido |
 | LOINC | 1558-6 Fasting glucose; 4548-4 Hemoglobin A1c; 8480-6 Systolic blood pressure | NLM Clinical Tables |
 
-## 17. Pendências e decisões
+## 16. Pendências e decisões
 
 - Aulas 2 e 12: normas conferidas em fontes oficiais em 01/12/2026; o registro
   detalhado está em `.claude/VERIFICACAO-AULAS-2-12.md`.
-- Aulas já publicadas; falta apenas a revisão final do professor e a publicação
-  do repositório remoto (GitHub Pages).
+- Aulas publicadas no GitHub Pages; falta apenas a revisão final do professor.
 - Aula 5: página editável, com nota da Profa. Dra. Raphaela Pires.

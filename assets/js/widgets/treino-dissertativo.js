@@ -1,33 +1,17 @@
-/* treino-dissertativo.js — Figura 14.4.
+/* treino-dissertativo.js — Figura 14.4 (MC I) e Figura 10.4 (MC II).
  *
- * Questões dissertativas de treino para a AV 3, lidas de
- * data/dissertativas.json. O estudante escreve a resposta, compara com os
- * pontos esperados, marca o que contemplou e, se quiser, lê uma
- * resposta-modelo. Rascunhos e marcações ficam no localStorage do navegador,
- * protegidos por try/catch, sem envio para servidor.
+ * Questões dissertativas de treino, lidas do arquivo da disciplina
+ * (data/dissertativas.json ou data/mc2/dissertativas.json, conforme
+ * core/revisao.js). O estudante escreve a resposta, compara com os pontos
+ * esperados, marca o que contemplou e, se quiser, lê uma resposta-modelo.
+ * Rascunhos e marcações ficam no localStorage do navegador, numa chave por
+ * disciplina, protegidos por try/catch, sem envio para servidor.
  */
 
 import { criar, criarBotao, fmtInt } from './_comum.js';
 import { anunciar, focar } from '../core/a11y.js';
 import { armazenamentoDisponivel } from '../core/progress.js';
-
-const CHAVE = 'mci.dissertativas.v1';
-
-const NOMES = {
-  1: 'Conhecimento e método',
-  2: 'Ética em pesquisa',
-  3: 'Pesquisa e busca',
-  4: 'População e amostra',
-  5: 'Fontes de dados',
-  6: 'Variáveis e viés',
-  7: 'Tendência central',
-  8: 'Dispersão',
-  9: 'Frequência e associação',
-  10: 'Visualização de dados',
-  11: 'Probabilidade e distribuições',
-  12: 'Sistemas de saúde e prontuário',
-  13: 'Introdução ao R',
-};
+import { revisaoAtual } from '../core/revisao.js';
 
 /* ---------- Armazenamento ---------- */
 
@@ -35,9 +19,9 @@ function vazio() {
   return { versao: 1, respostas: {}, pontos: {}, comparadas: {}, ultima: null };
 }
 
-function ler() {
+function ler(chave) {
   try {
-    const dados = JSON.parse(localStorage.getItem(CHAVE) || 'null');
+    const dados = JSON.parse(localStorage.getItem(chave) || 'null');
     if (!dados || typeof dados !== 'object') return vazio();
     const objeto = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
     return {
@@ -52,9 +36,9 @@ function ler() {
   }
 }
 
-function gravar(dados) {
+function gravar(dados, chave) {
   try {
-    localStorage.setItem(CHAVE, JSON.stringify(dados));
+    localStorage.setItem(chave, JSON.stringify(dados));
     return true;
   } catch (e) {
     return false;
@@ -108,11 +92,14 @@ function validar(questao) {
 export async function init(raiz) {
   raiz.innerHTML = '';
   const podeSalvar = armazenamentoDisponivel();
-  let estado = ler();
+  const revisao = revisaoAtual();
+  const NOMES = revisao.nomes;
+  const CHAVE = revisao.chaveDissertativas;
+  let estado = ler(CHAVE);
   let questoes = [];
 
   try {
-    const resposta = await fetch(new URL('../../../data/dissertativas.json', import.meta.url));
+    const resposta = await fetch(new URL(`../../../${revisao.dissertativas}`, import.meta.url));
     if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
     const dados = await resposta.json();
     questoes = (dados.questoes || []).filter(validar);
@@ -281,7 +268,7 @@ export async function init(raiz) {
     const texto = campo.value;
     if (texto.trim()) estado.respostas[atual.id] = texto;
     else delete estado.respostas[atual.id];
-    gravar(estado);
+    gravar(estado, CHAVE);
     atualizarOpcoes();
   }
 
@@ -294,7 +281,7 @@ export async function init(raiz) {
     atual = lista.find((q) => q.id === id) || lista[0];
     const indice = lista.indexOf(atual);
     estado.ultima = atual.id;
-    if (podeSalvar) gravar(estado);
+    if (podeSalvar) gravar(estado, CHAVE);
 
     cabecalho.textContent = textoCabecalho();
     enunciado.innerHTML = '';
@@ -352,7 +339,7 @@ export async function init(raiz) {
     };
     grupo.addEventListener('change', () => {
       estado.pontos[atual.id] = caixas.filter((c) => c.checked).map((c) => Number(c.value));
-      if (podeSalvar) gravar(estado);
+      if (podeSalvar) gravar(estado, CHAVE);
       refletirPlacar();
       atualizarOpcoes();
       cabecalho.textContent = textoCabecalho();
@@ -388,7 +375,7 @@ export async function init(raiz) {
 
     estado.comparadas[atual.id] = new Date().toISOString().slice(0, 10);
     if (!Array.isArray(estado.pontos[atual.id])) estado.pontos[atual.id] = [];
-    if (podeSalvar) gravar(estado);
+    if (podeSalvar) gravar(estado, CHAVE);
     comparar.textContent = 'Comparar de novo';
     atualizarOpcoes();
     cabecalho.textContent = textoCabecalho();

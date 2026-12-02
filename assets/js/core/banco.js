@@ -1,15 +1,17 @@
-/* banco.js — regras do banco de questões da Aula 14.
+/* banco.js — regras do banco de questões das revisões (Aula 14 de MC I e
+ * Aula 10 de MC II).
  *
  * Identificadores estáveis das questões, seleção com semente e filtros,
  * correção do modo prova e histórico salvo no navegador. Nada aqui toca no
  * DOM: as funções puras são conferidas pelo Node em
  * tools/conferir_valores_fase5.mjs. O histórico fica em localStorage, sempre
- * protegido por try/catch, e nunca sai do navegador do estudante.
+ * protegido por try/catch, e nunca sai do navegador do estudante. Cada
+ * disciplina tem a sua chave (core/revisao.js); sem chave, vale a de MC I.
  */
 
 import { novoGerador } from './rng.js';
 
-const CHAVE = 'mci.banco.v1';
+const CHAVE_PADRAO = 'mci.banco.v1';
 const MAX_SESSOES = 20;
 
 export const CRITERIOS = ['todas', 'erradas', 'novas'];
@@ -167,9 +169,9 @@ export function resumirHistorico(historico, questoes) {
 
 /* ---------- Histórico (armazenamento) ---------- */
 
-export function lerHistorico() {
+export function lerHistorico(chave = CHAVE_PADRAO) {
   try {
-    const bruto = localStorage.getItem(CHAVE);
+    const bruto = localStorage.getItem(chave);
     if (!bruto) return historicoVazio();
     return normalizarHistorico(JSON.parse(bruto));
   } catch (e) {
@@ -177,9 +179,9 @@ export function lerHistorico() {
   }
 }
 
-function gravar(dados) {
+function gravar(dados, chave) {
   try {
-    localStorage.setItem(CHAVE, JSON.stringify(dados));
+    localStorage.setItem(chave, JSON.stringify(dados));
     return true;
   } catch (e) {
     return false;
@@ -191,21 +193,21 @@ function hoje() {
 }
 
 /** Salva respostas; devolve o histórico atualizado ou null se não salvou. */
-export function salvarRespostas(respostas) {
-  const novo = aplicarRespostas(lerHistorico(), respostas, hoje());
-  return gravar(novo) ? novo : null;
+export function salvarRespostas(respostas, chave = CHAVE_PADRAO) {
+  const novo = aplicarRespostas(lerHistorico(chave), respostas, hoje());
+  return gravar(novo, chave) ? novo : null;
 }
 
 /** Salva o resumo de uma sessão; devolve o histórico ou null. */
-export function salvarSessao(resumo) {
-  const novo = aplicarSessao(lerHistorico(), { ...resumo, data: hoje() });
-  return gravar(novo) ? novo : null;
+export function salvarSessao(resumo, chave = CHAVE_PADRAO) {
+  const novo = aplicarSessao(lerHistorico(chave), { ...resumo, data: hoje() });
+  return gravar(novo, chave) ? novo : null;
 }
 
 /** Apaga o histórico do banco neste navegador. */
-export function apagarHistorico() {
+export function apagarHistorico(chave = CHAVE_PADRAO) {
   try {
-    localStorage.removeItem(CHAVE);
+    localStorage.removeItem(chave);
     return true;
   } catch (e) {
     return false;

@@ -161,9 +161,9 @@ export const CRITERIOS_FINER = [
 
 export const PERGUNTAS_FINER = [
   {
-    texto: 'Um estudante do 2º período, sem financiamento e com um semestre de prazo, propõe: a dieta mediterrânea por dez anos, comparada à dieta usual, reduz a mortalidade de adultos de Cabo Frio?',
+    texto: 'Um estudante de Medicina, sem financiamento e com seis meses de prazo, propõe: a dieta mediterrânea por dez anos, comparada à dieta usual, reduz a mortalidade de adultos de Cabo Frio?',
     esperado: 'F',
-    explicacao: 'A pergunta é importante, mas exige milhares de pessoas acompanhadas por uma década. Com um semestre e sem verba, não é factível; um desfecho intermediário ou um estudo-piloto caberiam no prazo.',
+    explicacao: 'A pergunta é importante, mas exige milhares de pessoas acompanhadas por uma década. Com seis meses e sem verba, não é factível; um desfecho intermediário ou um estudo-piloto caberiam no prazo.',
   },
   {
     texto: 'A metformina reduz a glicemia de jejum em adultos com diabetes tipo 2?',

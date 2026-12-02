@@ -1,11 +1,13 @@
-/* glossario.js — Figura 14.3.
+/* glossario.js — Figura 14.3 (MC I) e Figura 10.3 (MC II).
  *
- * Glossário com busca e filtro alfabético. Lê data/glossario.json, remete às
- * seções das aulas e ao glossário do livro MCBS.
+ * Glossário com busca e filtro alfabético. Lê o glossário da disciplina
+ * (data/glossario.json ou data/mc2/glossario.json, conforme
+ * core/revisao.js), remete às seções das aulas e ao glossário do livro MCBS.
  */
 
 import { criar, criarBotao, fmtInt } from './_comum.js';
 import { anunciar } from '../core/a11y.js';
+import { revisaoAtual } from '../core/revisao.js';
 
 function normalizar(texto) {
   return String(texto || '')
@@ -16,6 +18,7 @@ function normalizar(texto) {
 
 export function init(raiz) {
   raiz.innerHTML = '';
+  const revisao = revisaoAtual();
 
   let termos = [];
   let fonte = null;
@@ -37,7 +40,7 @@ export function init(raiz) {
   input.type = 'search';
   input.id = 'glossario-busca';
   input.className = 'glossario-campo';
-  input.placeholder = 'Ex.: viés, amostra, p-valor';
+  input.placeholder = revisao.exemploBusca;
   input.autocomplete = 'off';
   input.addEventListener('input', () => {
     consulta = input.value;
@@ -70,7 +73,7 @@ export function init(raiz) {
   async function carregar() {
     status.textContent = 'Carregando o glossário…';
     try {
-      const url = new URL('../../../data/glossario.json', import.meta.url);
+      const url = new URL(`../../../${revisao.glossario}`, import.meta.url);
       const resposta = await fetch(url);
       if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
       const dados = await resposta.json();
@@ -81,7 +84,7 @@ export function init(raiz) {
       construirLetras();
       render();
     } catch (erro) {
-      console.error('Falha ao carregar data/glossario.json:', erro);
+      console.error(`Falha ao carregar ${revisao.glossario}:`, erro);
       status.textContent = '';
       listaHost.innerHTML = '<p class="widget-erro">Não foi possível carregar o glossário. Recarregue a página.</p>';
     }

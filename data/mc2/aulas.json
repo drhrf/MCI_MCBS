@@ -1,132 +1,150 @@
 {
-  "semestre": "a definir",
-  "observacao": "As datas das aulas e das avaliações serão publicadas aqui quando o calendário da turma for fechado. Até lá, as aulas aparecem na ordem da ementa.",
-  "entradas": [
+  "aulas": [
     {
-      "tipo": "aula",
       "id": "mc2-aula-01",
       "numero": 1,
       "titulo": "Estatística descritiva: interpretação de gráficos e tabelas",
       "titulo_curto": "Gráficos e tabelas",
       "descricao": "Como ler a Tabela 1 de um artigo, escolher o resumo certo para cada variável e desconfiar de gráficos que enganam.",
       "topicos": "Tabela 1 e resumo de variáveis, média × mediana em dados assimétricos, gráficos para uma variável e para comparar grupos, gráficos enganosos.",
-      "local": "FCM/UERJ — Cabo Frio",
       "estudo": "60–90 min",
       "responsavel": "Prof. Hércules Rezende Freitas",
-      "bibliografia": ["dawson", "dalgaard"],
+      "bibliografia": [
+        "dawson",
+        "dalgaard"
+      ],
       "pagina": "mc2/aulas/aula-01.html"
     },
     {
-      "tipo": "aula",
       "id": "mc2-aula-02",
       "numero": 2,
       "titulo": "Análise crítica de artigo científico",
       "titulo_curto": "Leitura crítica",
       "descricao": "Um roteiro para ler um artigo: pergunta, desenho, vieses, resultados, aplicabilidade e conflitos de interesse.",
       "topicos": "Antes de ler, validade interna (acaso, viés, confusão), tamanho do efeito e incerteza, validade externa, diretrizes de relato.",
-      "local": "FCM/UERJ — Cabo Frio",
       "estudo": "60–90 min",
       "responsavel": "Prof. Hércules Rezende Freitas",
-      "bibliografia": ["dawson", "hulley"],
+      "bibliografia": [
+        "dawson",
+        "hulley"
+      ],
       "pagina": "mc2/aulas/aula-02.html"
     },
     {
-      "tipo": "aula",
       "id": "mc2-aula-03",
       "numero": 3,
       "titulo": "Elaboração da pergunta de pesquisa",
       "titulo_curto": "Pergunta de pesquisa",
       "descricao": "Do tema à pergunta: critérios FINER, estrutura PICO, hipóteses e escolha do desenho.",
       "topicos": "Tema, problema e pergunta; critérios FINER; PICO e PECO; pergunta principal e secundárias; hipóteses; da pergunta ao desenho.",
-      "local": "FCM/UERJ — Cabo Frio",
       "estudo": "60–90 min",
       "responsavel": "Prof. Hércules Rezende Freitas",
-      "bibliografia": ["hulley"],
+      "bibliografia": [
+        "hulley"
+      ],
       "pagina": "mc2/aulas/aula-03.html"
     },
     {
-      "tipo": "aula",
       "id": "mc2-aula-04",
       "numero": 4,
       "titulo": "Escolha dos sujeitos de pesquisa: especificação, amostragem e recrutamento",
       "titulo_curto": "Sujeitos da pesquisa",
       "descricao": "Critérios de inclusão e exclusão, amostragem e recrutamento, e o que cada escolha faz com a generalização.",
       "topicos": "População-alvo, acessível e amostra; critérios de seleção; amostras probabilísticas e de conveniência; recrutamento, não resposta e generalização.",
-      "local": "FCM/UERJ — Cabo Frio",
       "estudo": "60–90 min",
       "responsavel": "Prof. Hércules Rezende Freitas",
-      "bibliografia": ["hulley"],
+      "bibliografia": [
+        "hulley"
+      ],
       "pagina": "mc2/aulas/aula-04.html"
     },
     {
-      "tipo": "aula",
       "id": "mc2-aula-05",
       "numero": 5,
       "titulo": "Planejamento das aferições: precisão, acurácia e validade",
       "titulo_curto": "Aferições",
       "descricao": "Erro aleatório e erro sistemático na medida, reprodutibilidade, kappa e validade.",
       "topicos": "Escalas de medida; precisão e acurácia; fontes de erro; reprodutibilidade e kappa; validade; estratégias de padronização.",
-      "local": "FCM/UERJ — Cabo Frio",
       "estudo": "60–90 min",
       "responsavel": "Prof. Hércules Rezende Freitas",
-      "bibliografia": ["hulley"],
+      "bibliografia": [
+        "hulley"
+      ],
       "pagina": "mc2/aulas/aula-05.html"
     },
     {
-      "tipo": "aula",
       "id": "mc2-aula-06",
       "numero": 6,
       "titulo": "Ensaio clínico controlado randomizado",
       "titulo_curto": "Ensaio randomizado",
       "descricao": "Randomização, ocultação da alocação, cegamento, adesão e análise por intenção de tratar.",
       "topicos": "Por que randomizar; randomização simples, em blocos e estratificada; ocultação e cegamento; desfechos; adesão, perdas e intenção de tratar; CONSORT.",
-      "local": "FCM/UERJ — Cabo Frio",
       "estudo": "60–90 min",
       "responsavel": "Prof. Hércules Rezende Freitas",
-      "bibliografia": ["hulley", "dawson"],
+      "bibliografia": [
+        "hulley",
+        "dawson"
+      ],
       "pagina": "mc2/aulas/aula-06.html"
     },
     {
-      "tipo": "aula",
       "id": "mc2-aula-07",
       "numero": 7,
       "titulo": "Testes de hipóteses, poder estatístico e intervalo de confiança",
       "titulo_curto": "Testes, poder e IC",
       "descricao": "Hipótese nula, valor p, erros tipo I e II, poder, tamanho de amostra e intervalo de confiança.",
       "topicos": "Lógica do teste; valor p e o que ele não é; erros tipo I e II; poder e tamanho de amostra; intervalo de confiança; significância estatística × relevância clínica.",
-      "local": "FCM/UERJ — Cabo Frio",
       "estudo": "60–90 min",
       "responsavel": "Prof. Hércules Rezende Freitas",
-      "bibliografia": ["hulley", "dawson", "dalgaard"],
+      "bibliografia": [
+        "hulley",
+        "dawson",
+        "dalgaard"
+      ],
       "pagina": "mc2/aulas/aula-07.html"
     },
     {
-      "tipo": "aula",
       "id": "mc2-aula-08",
       "numero": 8,
       "titulo": "Comparação de médias e proporções entre dois grupos",
       "titulo_curto": "Dois grupos",
       "descricao": "Teste t, diferença de proporções, qui-quadrado e risco relativo, com exercícios no R.",
       "topicos": "Teste t para grupos independentes e pareados; Welch; alternativas não paramétricas; diferença de proporções, qui-quadrado e Fisher; risco relativo; t.test, prop.test e chisq.test no R.",
-      "local": "FCM/UERJ — Cabo Frio",
       "estudo": "90–120 min",
       "responsavel": "Prof. Hércules Rezende Freitas",
-      "bibliografia": ["dawson", "dalgaard"],
+      "bibliografia": [
+        "dawson",
+        "dalgaard"
+      ],
       "pagina": "mc2/aulas/aula-08.html"
     },
     {
-      "tipo": "aula",
       "id": "mc2-aula-09",
       "numero": 9,
       "titulo": "Sistemas terminológicos: MeSH, CID, SNOMED CT e LOINC",
       "titulo_curto": "Terminologias",
       "descricao": "Para que serve cada sistema: indexar a literatura, classificar doenças, registrar a clínica e codificar exames.",
       "topicos": "Classificação × terminologia; MeSH e DeCS na busca; CID-10 e CID-11 nos sistemas do SUS; SNOMED CT no prontuário; LOINC nos exames; interoperabilidade e RNDS.",
-      "local": "FCM/UERJ — Cabo Frio",
       "estudo": "60–90 min",
       "responsavel": "Prof. Hércules Rezende Freitas",
       "bibliografia": [],
       "pagina": "mc2/aulas/aula-09.html"
+    },
+    {
+      "id": "mc2-aula-10",
+      "numero": 10,
+      "titulo": "Revisão",
+      "titulo_curto": "Revisão",
+      "descricao": "Mapa conceitual, banco de questões, glossário e treino de respostas dissertativas.",
+      "topicos": "O caminho de um estudo, da pergunta ao relato; questões dos quizzes; vocabulário; respostas dissertativas com definição, exemplo e limite.",
+      "estudo": "60–90 min",
+      "responsavel": "Prof. Hércules Rezende Freitas",
+      "bibliografia": [
+        "hulley",
+        "dawson",
+        "dalgaard"
+      ],
+      "pagina": "mc2/aulas/aula-10.html"
     }
   ],
   "bibliografia": [
