@@ -29,8 +29,10 @@ sem copiar seus trechos.
 | 5 | Aula 14, mapa conceitual, banco de questões, glossário | concluída |
 
 As 14 aulas estão publicadas no sumário e no cronograma. A Aula 14 reúne o mapa
-conceitual, o banco de 75 questões (Aulas 1 a 13) e o glossário de 88 termos.
-O cronograma completo, as regras de aprovação e o simulador de notas funcionam.
+conceitual, o banco de 75 questões (Aulas 1 a 13, com simulado, prova e
+flashcards e histórico salvo no navegador), o glossário de 88 termos e o treino
+de 30 questões dissertativas para a AV 3. O cronograma completo, as regras de
+aprovação e o simulador de notas funcionam.
 
 ## Como abrir localmente
 
@@ -84,6 +86,7 @@ só baixa o webR quando o estudante pede; até lá, a página é leve.
 │   ├── js/core/amostra-calc.js # fórmulas puras de tamanho de amostra
 │   ├── js/core/phacking.js     # dados e teste t do simulador de p-hacking
 │   ├── js/core/indicadores.js  # taxas de saúde (mortalidade infantil)
+│   ├── js/core/banco.js        # banco da Aula 14: ids, sorteio, prova, histórico
 │   ├── js/widgets/             # um arquivo por widget + helpers internos
 │   ├── fonts/                  # Source Serif 4 (woff2) + OFL
 │   └── img/favicon.svg
@@ -91,14 +94,18 @@ só baixa o webR quando o estudante pede; até lá, a página é leve.
 │   ├── cronograma.json         # datas, aulas, avaliações, bibliografia
 │   ├── livro.json              # aula → seções do MCBS
 │   ├── glossario.json          # 88 termos da revisão
+│   ├── dissertativas.json      # 30 questões dissertativas de treino (Aula 14)
 │   └── quizzes/                # 13 quizzes (Aulas 1 a 13)
 ├── tools/
 │   ├── check_links.py          # confere as âncoras do livro ao vivo
+│   ├── check_links_externos.py # confere normas, sistemas do SUS, bases e CDNs
+│   ├── auditoria_navegador.mjs # auditoria em Chrome real, sem dependências
+│   ├── _navegador.mjs          # servidor estático e cliente CDP da auditoria
 │   ├── conferir_valores.mjs    # confere os números da Aula 4
 │   ├── conferir_valores_fase2.mjs # conferência das Aulas 6 a 10
 │   ├── conferir_valores_fase3.mjs # conferência das Aulas 11 e 13
 │   ├── conferir_valores_fase4.mjs # p-hacking e taxa de mortalidade infantil
-│   └── conferir_valores_fase5.mjs # banco, glossário, mapa e cronograma
+│   └── conferir_valores_fase5.mjs # banco, dissertativas, glossário, mapa e cronograma
 ├── tests/valores_esperados.md
 ├── DESIGN.md
 ├── LICENSE
@@ -186,6 +193,34 @@ para a seção). Para acrescentar um verbete, insira o objeto e rode
 links e âncoras. O banco da Aula 14 é montado automaticamente a partir de
 `data/quizzes/aula-XX.json`; não há lista de questões para manter à mão.
 
+O banco guarda no `localStorage` do estudante (chave `mci.banco.v1`) o
+resultado da última tentativa em cada questão e as últimas 20 sessões. Cada
+questão é identificada pela aula e por um resumo do enunciado: reordenar um
+quiz não apaga o histórico, mas reescrever um enunciado cria uma questão nova.
+
+### Questões dissertativas da revisão
+
+`data/dissertativas.json` alimenta o treino da Figura 14.4. Cada questão tem:
+
+```json
+{
+  "id": "a04-vies-selecao",
+  "aulas": [4],
+  "tema": "Viés de seleção e erro aleatório",
+  "enunciado": "…",
+  "pontos": ["…", "…", "…"],
+  "modelo": "Uma resposta possível, em um parágrafo.",
+  "secoes": ["aula-04.html#sec-4-3", "aula-04.html#sec-4-1"]
+}
+```
+
+O `id` não deve ser reaproveitado, porque o rascunho do estudante fica salvo
+por ele (chave `mci.dissertativas.v1`). Questões com mais de uma aula aparecem
+no filtro “Integração entre aulas” e no filtro de cada aula citada. Trechos de
+código vão entre crases (`` `mean(tempos)` ``). O validador da Fase 5 confere
+ids, 3 a 5 pontos, tamanho da resposta-modelo, links das seções e os números
+citados nas respostas-modelo, recalculados com os módulos do site.
+
 ### Remissões ao livro
 
 `data/livro.json` tem uma chave por aula (`aula-04`), com `capitulo`,
@@ -246,7 +281,7 @@ Widgets por aula:
 | 3 | `da-pergunta-ao-desenho.js` (3.1), `montador-imrad.js` (3.2), `busca-booleana.js` (3.3), `construtor-pico.js` (3.4) |
 | 5 | `classificador-fontes.js` (5.1), `dimensoes-qualidade.js` (5.2), `caca-erros.js` (5.3) |
 | 12 | `jornada-paciente.js` (12.1), `registro-indicador.js` (12.2), `anonimizacao.js` (12.3) |
-| 14 | `mapa-conceitual.js` (14.1), `banco-questoes.js` (14.2), `glossario.js` (14.3) |
+| 14 | `mapa-conceitual.js` (14.1), `banco-questoes.js` (14.2), `glossario.js` (14.3), `treino-dissertativo.js` (14.4) |
 | cronograma | `simulador-notas.js` |
 
 Os arquivos `_comum.js`, `_populacao.js` e `_dados-fase2.js` são helpers
@@ -280,7 +315,9 @@ depende dele.
   semente gera outra amostra e zera o conjunto de análises exploradas. Os
   valores de referência estão em `tests/valores_esperados.md`.
 - O banco de questões (Aula 14) usa uma semente visível. A mesma semente, o
-  mesmo filtro e a mesma quantidade produzem a mesma seleção de questões.
+  mesmo filtro e a mesma quantidade produzem a mesma seleção de questões. Os
+  filtros “só as que errei por último” e “só as que nunca respondi” dependem do histórico
+  de cada navegador; para reproduzir em sala, use “todas as questões”.
 
 ## Verificação
 
@@ -288,23 +325,46 @@ depende dele.
 # Âncoras do livro (precisa de internet)
 python3 tools/check_links.py
 
+# Links externos: normas, sistemas do SUS, bases e CDNs (precisa de internet)
+python3 tools/check_links_externos.py
+
 # Números das simulações e fórmulas (Node 18+)
 node tools/conferir_valores.mjs
 node tools/conferir_valores_fase2.mjs
 node tools/conferir_valores_fase3.mjs
 node tools/conferir_valores_fase4.mjs
 node tools/conferir_valores_fase5.mjs
+
+# Auditoria em navegador real (Node 22+ e Google Chrome; precisa de internet)
+node tools/auditoria_navegador.mjs
 ```
 
-Antes de publicar, faça também a checagem manual:
+O `check_links_externos.py` classifica cada endereço como ok, desviado (o link
+agora abre outra página, como um PDF que passou a cair na página inicial do
+portal), bloqueado (o servidor recusa robôs; confira no navegador), instável ou
+falha. Termina com erro só em “desviado” e “falha”.
 
-- abrir capa, cronograma e todas as Aulas 1–14 em 360 px e no desktop;
-- console sem erros;
-- navegação completa por teclado em pelo menos uma página;
-- modo escuro e claro;
-- `prefers-reduced-motion` ligado;
-- na Aula 13, iniciar o webR, rodar os cinco exercícios e conferir as respostas;
-- na Aula 14, testar o simulado e os flashcards do banco, a busca do glossário e as ligações do mapa;
+A `auditoria_navegador.mjs` não instala nada: sobe um servidor estático próprio,
+abre o Chrome sem janela e fala com ele pelo protocolo de depuração. Ela abre
+capa, cronograma e as 14 aulas em 1440 px e 360 px, nos modos claro e escuro
+(uma das configurações com movimento reduzido), carrega todas as figuras e
+confere console, rede, rolagem horizontal, um h1, IDs únicos, nomes acessíveis,
+referências ARIA, figuras com erro, animações com movimento reduzido e ausência
+de bibliotecas externas na capa e no cronograma. Depois roda cenários de teclado
+(link “pular”, Sumário e Escape), do banco (simulado, refazer erradas,
+histórico após recarregar, prova com questões em branco, flashcards e apagar
+histórico) e do treino dissertativo. Opções úteis: `--rapido` (duas
+configurações), `--paginas aula-14,capa`, `--so-cenarios`, `--capturas pasta`
+e `--webr`, que inclui os cinco exercícios do console R da Aula 13 (baixa
+dezenas de MB). O Chrome é procurado nos locais comuns; para outro caminho, use
+`CHROME=/caminho node tools/auditoria_navegador.mjs`.
+
+O que continua manual antes de publicar:
+
+- passar por pelo menos uma aula com leitor de tela (VoiceOver ou NVDA);
+- abrir o site em Safari/iOS e Firefox, e em um celular real;
+- rodar `node tools/auditoria_navegador.mjs --webr` ou testar os cinco
+  exercícios da Aula 13 à mão;
 - revisar a lista de proibições do §4.1 do prompt em `DESIGN.md`.
 
 Os valores de referência estão em `tests/valores_esperados.md`.
@@ -337,9 +397,15 @@ com acentos e as pastas como estão.
   regulamentação está em transição, reconfira antes de cada semestre.
 - **Aula 5** é editável pela Profa. Dra. Raphaela Pires; a página traz uma nota
   visível com essa orientação e o texto foi mantido mais enxuto.
-- **Aula 14**: o banco carrega 13 quizzes (75 questões) e mostra o resultado da
-  sessão sem gravar em `localStorage`; o glossário tem 88 termos em
-  `data/glossario.json`.
+- **Aula 14**: o banco carrega 13 quizzes (75 questões), tem os modos simulado,
+  prova e flashcards e guarda o histórico no `localStorage` do estudante; o
+  glossário tem 88 termos em `data/glossario.json`; o treino dissertativo tem
+  30 questões em `data/dissertativas.json`, escritas para o site e ainda à
+  espera da revisão do professor (as da Aula 5, também da Profa. Raphaela).
+- **Links oficiais**: em 01/12/2026, os PDFs das Resoluções CNS 466/2012 e
+  510/2016 passaram para `www.gov.br/conselho-nacional-de-saude/…`; os
+  endereços antigos caíam na página inicial do CNS. O
+  `check_links_externos.py` agora detecta esse tipo de desvio.
 - **webR**: versão 0.6.1 fixada na URL e carregada sob demanda apenas na Aula
   13. O R roda em Web Worker; nada é enviado a servidor. Não há SRI possível
   para os assets auxiliares (worker e binários) que o próprio módulo baixa.
