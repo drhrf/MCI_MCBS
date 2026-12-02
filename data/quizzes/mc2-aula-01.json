@@ -1,0 +1,62 @@
+{
+  "aula": 1,
+  "disciplina": "mc2",
+  "titulo": "Verifique seu entendimento",
+  "introducao": "Seis situações de leitura de tabelas e gráficos. Cada alternativa traz uma explicação; o resultado não vale nota.",
+  "questoes": [
+    {
+      "enunciado": "Um artigo relata o tempo de internação como 6,3 dias (DP 8,9) em 210 pacientes. O que essa informação sugere?",
+      "alternativas": [
+        { "texto": "A distribuição é assimétrica à direita; mediana e intervalo interquartil descreveriam melhor os dados.", "correta": true, "explicacao": "A média menos dois desvios-padrão dá 6,3 − 17,8 = −11,5 dias, um valor impossível. Isso só acontece com uma cauda longa à direita: poucos pacientes com internações muito longas." },
+        { "texto": "A distribuição é simétrica, porque o n é grande.", "correta": false, "explicacao": "O tamanho da amostra não muda a forma da distribuição dos pacientes. Com 210 ou 2.000 pessoas, o tempo de internação continua assimétrico." },
+        { "texto": "Houve erro de digitação, porque o DP não pode ser maior que a média.", "correta": false, "explicacao": "O DP pode ser maior que a média; isso é comum em variáveis assimétricas e positivas, como tempo de internação." },
+        { "texto": "Cerca de 95% dos pacientes ficaram internados entre −11,5 e 24,1 dias.", "correta": false, "explicacao": "A regra de média ± 2 DP supõe distribuição aproximadamente normal. Aqui ela produz um limite negativo, o que já mostra que não se aplica." }
+      ]
+    },
+    {
+      "enunciado": "Na Tabela 1 de um ensaio randomizado, a proporção de fumantes é 18% num grupo e 25% no outro (p = 0,04). Qual a leitura mais adequada?",
+      "alternativas": [
+        { "texto": "A diferença é acaso do sorteio; a questão é se ela é grande o bastante para influenciar o desfecho e se a análise deveria ajustar por fumo.", "correta": true, "explicacao": "Depois da randomização, a hipótese nula de que os grupos vêm da mesma população é verdadeira por construção. O valor p não acrescenta informação; o tamanho do desequilíbrio e o papel prognóstico do fumo, sim." },
+        { "texto": "O p < 0,05 prova que a randomização falhou e o estudo deve ser descartado.", "correta": false, "explicacao": "Com muitas linhas na tabela, algum p < 0,05 é esperado só pelo acaso, mesmo com randomização perfeita." },
+        { "texto": "Os fumantes devem ser excluídos da análise para igualar os grupos.", "correta": false, "explicacao": "Excluir participantes depois do sorteio quebra a comparabilidade que a randomização criou." },
+        { "texto": "A diferença indica que fumar causa o desfecho.", "correta": false, "explicacao": "A Tabela 1 descreve os grupos no início; ela não testa nenhuma relação causal." }
+      ]
+    },
+    {
+      "enunciado": "Um gráfico mostra a pressão sistólica média de dois grupos com barras de erro, sem legenda sobre o que as barras representam. O que se pode concluir?",
+      "alternativas": [
+        { "texto": "Nada sobre a variação ou a incerteza: as barras podem ser desvio-padrão, erro-padrão ou intervalo de confiança.", "correta": true, "explicacao": "As três medidas têm tamanhos muito diferentes. O erro-padrão é √n vezes menor que o desvio-padrão; sem a legenda, a barra não tem interpretação." },
+        { "texto": "Se as barras não se sobrepõem, a diferença é estatisticamente significativa.", "correta": false, "explicacao": "Mesmo sabendo o tipo de barra, a sobreposição é um critério enganoso. Sem saber o tipo, nem isso dá para avaliar." },
+        { "texto": "As barras mostram a variação entre os pacientes.", "correta": false, "explicacao": "Só se forem desvio-padrão. Muitos artigos usam erro-padrão, que é bem mais curto." },
+        { "texto": "As barras mostram o intervalo de confiança de 95%.", "correta": false, "explicacao": "É uma das possibilidades, não uma regra. A legenda precisa dizer." }
+      ]
+    },
+    {
+      "enunciado": "Num grupo de 64 pacientes, o colesterol LDL tem média 130 mg/dL e DP 32 mg/dL. Qual é o erro-padrão da média?",
+      "alternativas": [
+        { "texto": "4 mg/dL", "correta": true, "explicacao": "EP = DP/√n = 32/√64 = 32/8 = 4 mg/dL. Ele mede a incerteza da média, não a variação entre os pacientes." },
+        { "texto": "32 mg/dL", "correta": false, "explicacao": "32 mg/dL é o desvio-padrão, que descreve a variação entre os pacientes." },
+        { "texto": "0,5 mg/dL", "correta": false, "explicacao": "Seria DP/n (32/64). O erro-padrão divide pela raiz de n." },
+        { "texto": "2,03 mg/dL", "correta": false, "explicacao": "Esse valor não corresponde a nenhuma fórmula usual aqui. Confira: 32 dividido pela raiz de 64." }
+      ]
+    },
+    {
+      "enunciado": "Um relatório compara a cobertura vacinal de dois municípios, 88% e 91%, num gráfico de barras cujo eixo vertical começa em 85%. Qual é o efeito dessa escolha?",
+      "alternativas": [
+        { "texto": "A barra de 91% parece duas vezes maior que a de 88%, embora a diferença seja de 3 pontos percentuais.", "correta": true, "explicacao": "Com o eixo em 85%, as barras têm 3 e 6 pontos de altura visível. Em gráficos de barras, o comprimento é a mensagem; o eixo deve começar em zero." },
+        { "texto": "Nenhum, porque os valores estão escritos no eixo.", "correta": false, "explicacao": "O leitor compara comprimentos antes de ler números. O eixo truncado amplia a diferença percebida." },
+        { "texto": "Torna o gráfico mais honesto, porque destaca a diferença real.", "correta": false, "explicacao": "A diferença real é de 3 pontos em cerca de 90; o gráfico a apresenta como o dobro." },
+        { "texto": "Só seria um problema num gráfico de linhas.", "correta": false, "explicacao": "É o contrário: em gráficos de linhas ou de pontos, que mostram posição, o eixo pode não começar em zero; em barras, não." }
+      ]
+    },
+    {
+      "enunciado": "Você quer mostrar como a pressão sistólica varia entre três ambulatórios, com cerca de 40 pacientes em cada um. Qual gráfico preserva mais informação?",
+      "alternativas": [
+        { "texto": "Pontos individuais ou boxplots lado a lado, um para cada ambulatório.", "correta": true, "explicacao": "Com 40 pacientes por grupo, os pontos mostram a distribuição inteira; o boxplot resume mediana, quartis e valores extremos. Os dois permitem comparar forma e dispersão." },
+        { "texto": "Barras com a média de cada ambulatório.", "correta": false, "explicacao": "Barras de médias escondem a dispersão, a forma e o número de pacientes." },
+        { "texto": "Um gráfico de pizza com a média de cada ambulatório.", "correta": false, "explicacao": "Pizzas mostram partes de um todo; médias de grupos não somam um todo." },
+        { "texto": "Um gráfico de dispersão da pressão contra o número do prontuário.", "correta": false, "explicacao": "O número do prontuário não é uma variável de interesse; o gráfico não compara os ambulatórios." }
+      ]
+    }
+  ]
+}

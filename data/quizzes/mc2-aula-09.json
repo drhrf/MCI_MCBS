@@ -1,0 +1,62 @@
+{
+  "aula": 9,
+  "disciplina": "mc2",
+  "titulo": "Verifique seu entendimento",
+  "introducao": "Seis situações com termos e códigos. Cada alternativa traz uma explicação; o resultado não vale nota.",
+  "questoes": [
+    {
+      "enunciado": "Qual frase descreve melhor a diferença entre a CID e o SNOMED CT?",
+      "alternativas": [
+        { "texto": "A CID é uma classificação, que agrupa doenças em categorias para contar e comparar; o SNOMED CT é uma terminologia clínica, que detalha conceitos ligados entre si para registrar o cuidado.", "correta": true, "explicacao": "Os dois convivem: o prontuário registra com detalhe e as estatísticas agrupam. Um sistema pode mapear os conceitos do SNOMED CT para a CID." },
+        { "texto": "São a mesma coisa com nomes diferentes.", "correta": false, "explicacao": "Têm propósitos e estruturas diferentes: agrupar para contar e detalhar para registrar." },
+        { "texto": "A CID serve para buscar artigos; o SNOMED CT, para codificar exames.", "correta": false, "explicacao": "Busca bibliográfica usa MeSH e DeCS; exames usam LOINC." },
+        { "texto": "O SNOMED CT substituiu a CID no SUS.", "correta": false, "explicacao": "A CID continua sendo a base das estatísticas de mortalidade e internação." }
+      ]
+    },
+    {
+      "enunciado": "Uma busca por \"Diabetes Mellitus, Type 2\"[Mesh] no PubMed recupera um artigo que só escreve “NIDDM” no texto. Por quê?",
+      "alternativas": [
+        { "texto": "O artigo foi indexado com o descritor, que reúne os sinônimos como termos de entrada.", "correta": true, "explicacao": "Indexadores atribuem descritores MeSH ao artigo; a busca pelo descritor independe das palavras usadas pelos autores." },
+        { "texto": "O PubMed traduz automaticamente qualquer palavra.", "correta": false, "explicacao": "A recuperação vem da indexação com o descritor, não de tradução." },
+        { "texto": "Foi um erro do PubMed.", "correta": false, "explicacao": "É exatamente o que se espera de um vocabulário controlado." },
+        { "texto": "NIDDM é um código da CID.", "correta": false, "explicacao": "NIDDM é uma sigla em inglês para diabetes não insulinodependente, um dos sinônimos do descritor." }
+      ]
+    },
+    {
+      "enunciado": "Um laboratório precisa enviar à Rede Nacional de Dados em Saúde o resultado de uma glicemia de jejum. Qual padrão identifica o exame?",
+      "alternativas": [
+        { "texto": "LOINC (ou o código do GAL), como prevê o modelo de resultado de exame da RNDS.", "correta": true, "explicacao": "O LOINC diz exatamente o que foi medido, em qual material e de que forma; a glicose de jejum em soro ou plasma é 1558-6." },
+        { "texto": "CID-10.", "correta": false, "explicacao": "A CID classifica diagnósticos, não exames." },
+        { "texto": "MeSH.", "correta": false, "explicacao": "O MeSH indexa a literatura científica." },
+        { "texto": "Nenhum; basta escrever “glicemia” no campo de texto.", "correta": false, "explicacao": "Texto livre varia de um laboratório para outro e não pode ser processado com segurança." }
+      ]
+    },
+    {
+      "enunciado": "Sobre a CID-11 no Brasil, qual afirmação é adequada?",
+      "alternativas": [
+        { "texto": "Está em vigor na OMS desde 2022, mas a adoção nos sistemas do SUS é gradual; a CID-10 continua nas séries históricas e durante a transição.", "correta": true, "explicacao": "O Ministério da Saúde prevê o uso na vigilância a partir de janeiro de 2027. Comparações entre períodos exigem atenção à versão usada." },
+        { "texto": "Substituiu completamente a CID-10 em 2022 em todos os sistemas brasileiros.", "correta": false, "explicacao": "A data de 2022 é a entrada em vigor na OMS; a transição no Brasil tem calendário próprio." },
+        { "texto": "Não existe versão em português.", "correta": false, "explicacao": "A versão em português foi produzida com a OPAS e está no navegador oficial da OMS." },
+        { "texto": "Usa os mesmos códigos da CID-10.", "correta": false, "explicacao": "Os códigos mudaram: a hipertensão essencial é I10 na CID-10 e BA00 na CID-11." }
+      ]
+    },
+    {
+      "enunciado": "O que distingue o DeCS do MeSH?",
+      "alternativas": [
+        { "texto": "O DeCS parte do MeSH, tem os descritores em português, espanhol e inglês e acrescenta categorias próprias, como Saúde Pública e Homeopatia.", "correta": true, "explicacao": "Criado pela BIREME/OPAS/OMS em 1986, é o vocabulário da BVS e da LILACS." },
+        { "texto": "O DeCS é uma classificação de doenças para o SUS.", "correta": false, "explicacao": "A classificação de doenças é a CID; o DeCS indexa a literatura." },
+        { "texto": "O DeCS só existe em português.", "correta": false, "explicacao": "Os descritores têm versões em português, espanhol e inglês." },
+        { "texto": "O DeCS não tem relação com o MeSH.", "correta": false, "explicacao": "Ele foi construído a partir do MeSH e mantém a correspondência entre os descritores." }
+      ]
+    },
+    {
+      "enunciado": "Um médico preenche a declaração de óbito de um paciente que morreu de infarto agudo do miocárdio. Como a causa básica entra nas estatísticas?",
+      "alternativas": [
+        { "texto": "É codificada pela CID e registrada no Sistema de Informações sobre Mortalidade.", "correta": true, "explicacao": "A codificação pela CID permite comparar a mortalidade por causa entre municípios, estados e anos." },
+        { "texto": "É codificada pelo LOINC e enviada ao laboratório.", "correta": false, "explicacao": "O LOINC identifica exames, não causas de morte." },
+        { "texto": "É indexada pelo MeSH no PubMed.", "correta": false, "explicacao": "O MeSH indexa artigos científicos." },
+        { "texto": "Fica só em texto livre, sem codificação.", "correta": false, "explicacao": "As causas declaradas são codificadas para formar as estatísticas de mortalidade." }
+      ]
+    }
+  ]
+}

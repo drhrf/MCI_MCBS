@@ -1,0 +1,62 @@
+{
+  "aula": 2,
+  "disciplina": "mc2",
+  "titulo": "Verifique seu entendimento",
+  "introducao": "Seis decisões de leitura crítica. Cada alternativa traz uma explicação; o resultado não vale nota.",
+  "questoes": [
+    {
+      "enunciado": "Num ensaio, a alocação seguiu o número do prontuário: pares para o tratamento, ímpares para o controle. Qual o principal problema?",
+      "alternativas": [
+        { "texto": "A alocação é previsível; quem recruta pode, mesmo sem querer, escolher quem entra em cada grupo.", "correta": true, "explicacao": "Alternar por prontuário, data ou ordem de chegada não é randomização. Sem imprevisibilidade e ocultação da alocação, o viés de seleção volta." },
+        { "texto": "Nenhum, porque pares e ímpares têm a mesma chance de ocorrer.", "correta": false, "explicacao": "Ter a mesma frequência não basta. O que protege do viés é ninguém saber o grupo do próximo participante antes de incluí-lo." },
+        { "texto": "O estudo perde poder estatístico.", "correta": false, "explicacao": "O tamanho dos grupos pode ficar até equilibrado. O problema é de validade, não de poder." },
+        { "texto": "A análise por intenção de tratar fica impossível.", "correta": false, "explicacao": "A análise por intenção de tratar continua possível; ela só não corrige um viés que entrou na alocação." }
+      ]
+    },
+    {
+      "enunciado": "O risco de AVC em cinco anos foi 8% no grupo controle e 6% no grupo tratado. Quais são a redução relativa, a redução absoluta e o NNT?",
+      "alternativas": [
+        { "texto": "25%, 2 pontos percentuais e 50", "correta": true, "explicacao": "RR = 6/8 = 0,75, redução relativa de 25%; RAR = 8% − 6% = 2 pontos; NNT = 1/0,02 = 50 pessoas tratadas por cinco anos para evitar um AVC." },
+        { "texto": "2%, 25 pontos percentuais e 4", "correta": false, "explicacao": "Os papéis estão trocados: 2 pontos é a redução absoluta; 25% é a relativa." },
+        { "texto": "33%, 2 pontos percentuais e 33", "correta": false, "explicacao": "33% seria (8 − 6)/6, usando o tratado como referência. A redução relativa usa o risco do controle no denominador." },
+        { "texto": "25%, 25 pontos percentuais e 4", "correta": false, "explicacao": "A diferença absoluta entre 8% e 6% é de 2 pontos, não 25." }
+      ]
+    },
+    {
+      "enunciado": "Um ensaio perdeu 30% dos participantes do grupo tratado e 10% do controle, e analisou só quem completou o seguimento. Qual a maior preocupação?",
+      "alternativas": [
+        { "texto": "As perdas desiguais, analisadas por protocolo, podem ter desfeito o equilíbrio criado pela randomização.", "correta": true, "explicacao": "Quem abandona costuma ter prognóstico diferente de quem fica. Analisar só os que completaram compara grupos que já não são comparáveis; a intenção de tratar protegeria contra isso." },
+        { "texto": "Só a perda de poder estatístico.", "correta": false, "explicacao": "Há perda de poder, mas o problema maior é o viés: os que ficaram em cada grupo podem diferir sistematicamente." },
+        { "texto": "Nenhuma, se os grupos eram parecidos na Tabela 1.", "correta": false, "explicacao": "A Tabela 1 descreve os grupos no início. Perdas desiguais mudam a composição depois." },
+        { "texto": "O estudo deixa de ser um ensaio clínico.", "correta": false, "explicacao": "Continua sendo um ensaio, mas com risco alto de viés por perdas." }
+      ]
+    },
+    {
+      "enunciado": "Um ensaio sem efeito no desfecho principal relata que, em homens com menos de 50 anos, o tratamento reduziu eventos (p = 0,01). O subgrupo não constava do registro. Como interpretar?",
+      "alternativas": [
+        { "texto": "Como hipótese para um novo estudo, não como evidência de efeito nesse subgrupo.", "correta": true, "explicacao": "Subgrupos não planejados são muitos; algum dará p baixo por acaso. Sem pré-especificação e sem teste de interação, o achado só sugere uma pergunta." },
+        { "texto": "Como prova de que o tratamento funciona em homens jovens.", "correta": false, "explicacao": "Um p isolado num subgrupo escolhido depois de ver os dados não sustenta essa conclusão." },
+        { "texto": "Como prova de que o desfecho principal foi mal escolhido.", "correta": false, "explicacao": "O desfecho principal continua sendo a resposta do estudo. Trocar de desfecho depois do resultado é outro problema de relato." },
+        { "texto": "Como resultado confiável, porque p = 0,01 é menor que 0,05.", "correta": false, "explicacao": "O limiar de 0,05 supõe uma única comparação planejada; não vale para a melhor entre muitas." }
+      ]
+    },
+    {
+      "enunciado": "Um novo antidiabético reduziu a hemoglobina glicada em 0,8 ponto em seis meses. O artigo não mediu infarto, AVC nem morte. O que falta para recomendá-lo?",
+      "alternativas": [
+        { "texto": "Evidência de benefício em desfechos clínicos e de segurança no longo prazo; a glicada é um desfecho substituto.", "correta": true, "explicacao": "Já houve medicamentos que baixaram a glicada sem reduzir, ou até aumentando, eventos cardiovasculares. O desfecho substituto orienta, mas não substitui o clínico." },
+        { "texto": "Nada; reduzir a glicada é o objetivo do tratamento.", "correta": false, "explicacao": "O objetivo final é evitar complicações e mortes. A glicada é um meio de acompanhar o risco." },
+        { "texto": "Apenas um valor p menor.", "correta": false, "explicacao": "Um p menor não muda o tipo de desfecho medido." },
+        { "texto": "Uma amostra maior com o mesmo desfecho.", "correta": false, "explicacao": "Mais pacientes dariam mais precisão sobre a glicada, mas a pergunta sobre desfechos clínicos continuaria sem resposta." }
+      ]
+    },
+    {
+      "enunciado": "Você vai avaliar o relato de uma coorte que acompanhou trabalhadores expostos a pesticidas. Qual diretriz de relato se aplica?",
+      "alternativas": [
+        { "texto": "STROBE", "correta": true, "explicacao": "O STROBE é a diretriz para estudos observacionais: coorte, caso-controle e transversal." },
+        { "texto": "CONSORT", "correta": false, "explicacao": "O CONSORT é para ensaios randomizados." },
+        { "texto": "PRISMA", "correta": false, "explicacao": "O PRISMA é para revisões sistemáticas e metanálises." },
+        { "texto": "STARD", "correta": false, "explicacao": "O STARD é para estudos de acurácia de testes diagnósticos." }
+      ]
+    }
+  ]
+}

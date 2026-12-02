@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aula 4 · Sujeitos da pesquisa · Metodologia Científica II</title>
+  <meta name="description" content="Escolha dos participantes de uma pesquisa clínica: população-alvo e acessível, critérios de inclusão e exclusão, amostragem, recrutamento e generalização.">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/widgets.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+  <script>
+    (function () {
+      try {
+        var tema = localStorage.getItem('mci.tema');
+        if (tema !== 'claro' && tema !== 'escuro') {
+          tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+        }
+        document.documentElement.dataset.tema = tema;
+      } catch (e) { /* tema claro por padrão */ }
+    })();
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+</head>
+<body data-aula="mc2-aula-04" data-disciplina="mc2">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="masthead"></header>
+
+  <main id="conteudo" class="pagina pagina--aula" tabindex="-1">
+
+    <header class="cabecalho-aula">
+      <p class="rotulo">Aula 4</p>
+      <h1>Escolha dos sujeitos de pesquisa: especificação, amostragem e recrutamento</h1>
+      <p class="meta-aula">
+        <span data-data-aula>data a definir</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-estudo-aula>60–90 min de estudo</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-responsavel-aula>Prof. Hércules Rezende Freitas</span>
+      </p>
+    </header>
+
+    <section class="objetivos" aria-labelledby="titulo-objetivos">
+      <h2 id="titulo-objetivos">Objetivos de aprendizagem</h2>
+      <ol>
+        <li>Distinguir população-alvo, população acessível, amostra planejada e amostra efetiva.</li>
+        <li>Escrever critérios de inclusão e de exclusão e prever o efeito de cada um na generalização.</li>
+        <li>Comparar amostras probabilísticas com amostras consecutivas e de conveniência.</li>
+        <li>Planejar o recrutamento considerando a aceitação do convite e as perdas previstas.</li>
+        <li>Reconhecer o viés de não resposta e o efeito do voluntário saudável.</li>
+      </ol>
+    </section>
+
+    <div class="gancho">
+      <p>
+        Um ensaio sobre hipertensão incluiu 300 pacientes de um hospital universitário, com média
+        de idade de 51 anos e quase nenhum diabético. O resultado vale para a senhora de 78 anos,
+        diabética, atendida na unidade básica? A resposta depende de escolhas feitas antes de o
+        primeiro participante assinar o termo de consentimento.
+      </p>
+    </div>
+
+    <section class="secao" aria-labelledby="sec-4-1">
+      <h2 id="sec-4-1"><span class="num-sec">4.1</span> Da população-alvo à amostra efetiva</h2>
+
+      <p>
+        A <strong>população-alvo</strong> é o conjunto de pessoas, definido por características
+        clínicas e demográficas, a quem o resultado deve se aplicar: adultos de 40 a 69 anos com
+        hipertensão. A <strong>população acessível</strong> é a parte dela que o pesquisador
+        consegue alcançar, delimitada por lugar e tempo: os hipertensos cadastrados nas unidades
+        de saúde de Cabo Frio neste ano. A <strong>amostra planejada</strong> é quem se pretende
+        incluir; a <strong>amostra efetiva</strong>, quem de fato entrou e ficou até o fim.
+      </p>
+
+      <p>
+        Cada passagem é uma inferência. Do que se observou na amostra efetiva para a planejada,
+        da planejada para a população acessível e desta para a população-alvo. Hulley e
+        colaboradores tratam essa cadeia no capítulo 3 de <em>Delineando a pesquisa clínica</em>:
+        especificar bem cada etapa é o que permite dizer até onde o resultado se
+        estende.<sup><a class="nota-ref" href="#nota-4-1" aria-label="Nota 1">1</a></sup>
+      </p>
+
+      <aside class="nota" id="nota-4-1">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 1.</span> Os erros nas duas primeiras passagens
+            ameaçam a validade interna; os da última, a validade externa. Um estudo pode estar
+            certo para os seus participantes e ainda assim não valer para a população que
+            interessa.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-4-2">
+      <h2 id="sec-4-2"><span class="num-sec">4.2</span> Especificação: critérios de inclusão e de exclusão</h2>
+
+      <p>
+        Os <strong>critérios de inclusão</strong> definem as características principais da
+        população estudada: faixa etária, diagnóstico, gravidade, local e período. Os
+        <strong>critérios de exclusão</strong> retiram, entre os que cumprem a inclusão, quem não
+        deve ou não pode participar: quem correria risco alto com a intervenção, quem
+        dificilmente completaria o seguimento, quem não pode ser medido de forma confiável ou quem
+        já usa um tratamento que confundiria o resultado.
+      </p>
+
+      <p>
+        Critérios restritivos deixam a amostra mais homogênea, o que facilita detectar um efeito e
+        protege os participantes. O preço é a generalização: um ensaio que exclui idosos,
+        diabéticos e pessoas com outras doenças responde se o tratamento funciona em condições
+        ideais, mas não diz muito sobre o paciente comum. Ensaios mais pragmáticos usam critérios
+        amplos justamente para responder se o tratamento funciona na prática.
+      </p>
+
+      <figure class="figura" id="fig-4-1">
+        <div data-widget="funil-recrutamento" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 4.1</span>
+          Funil de recrutamento de um ensaio fictício sobre hipertensão, a partir de uma população
+          de 1.024 adultos gerada por simulação. A população-alvo reúne 221 pessoas de 40 a 69 anos
+          com pressão sistólica de 140 mmHg ou mais. As barras mostram quantas pessoas passam por
+          cada etapa; a tabela compara os incluídos com a população-alvo.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Com sorteio no cadastro e boa aceitação, os incluídos se parecem com a população-alvo
+        (pressão média de 149,1 mmHg e 23,5% com 60 anos ou mais). Ligue a exclusão por
+        atendimento hospitalar: a amostra fica mais jovem e com pressão menor. Troque para o
+        ambulatório: ela envelhece e a pressão sobe. Por fim, baixe a aceitação e ligue o
+        voluntário saudável: quem aceita tem pressão menor. Troque a semente para ver quanto do
+        que mudou é acaso e quanto se repete.
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-4-3">
+      <h2 id="sec-4-3"><span class="num-sec">4.3</span> Amostragem: quem é convidado</h2>
+
+      <p>
+        Numa <strong>amostra probabilística</strong>, cada pessoa da população acessível tem uma
+        chance conhecida de ser sorteada: aleatória simples, sistemática, estratificada ou por
+        conglomerados. Ela é a base dos inquéritos que estimam prevalências, como as pesquisas
+        nacionais de saúde. Exige um quadro de amostragem, a lista de onde se sorteia.
+      </p>
+
+      <p>
+        Na pesquisa clínica, o mais comum é a <strong>amostra consecutiva</strong>: todos os
+        pacientes que cumprem os critérios e chegam ao serviço num período são convidados. Bem
+        feita, com período longo o bastante para cobrir variações sazonais, ela se aproxima de uma
+        amostra probabilística dos pacientes do serviço. A <strong>amostra de conveniência</strong>,
+        com quem estiver mais à mão, é a mais sujeita a vieses.
+      </p>
+
+      <figure class="figura" id="fig-4-2">
+        <div data-widget="populacao-virtual" data-n="60" data-semente="2026" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 4.2</span>
+          A mesma população fictícia de 1.024 adultos, desenhada como 32 quarteirões de 32 pessoas.
+          A amostra sorteada aparece em destaque; o painel compara a média da amostra (x̄) com a
+          média da população (μ = 130,8 mmHg) para quatro técnicas de amostragem probabilística.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Todas as técnicas são probabilísticas, e todas erram um pouco a cada sorteio. A
+        estratificada por idade oscila menos; nos conglomerados, quarteirões inteiros entram
+        juntos e o n sorteado raramente bate com o pedido. Esse é o erro aleatório que o tamanho
+        da amostra controla. O que a figura 4.1 mostrou é diferente: um desvio
+        sistemático que nenhum aumento de <em>n</em> desfaz.
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-4-4">
+      <h2 id="sec-4-4"><span class="num-sec">4.4</span> Recrutamento: quem aceita e quem fica</h2>
+
+      <p>
+        O recrutamento tem dois objetivos: incluir participantes que representem a população-alvo
+        e incluir participantes suficientes para responder à pergunta. Os dois costumam ser
+        subestimados. A taxa de aceitação raramente é alta, e quem aceita difere de quem recusa:
+        voluntários tendem a ser mais saudáveis, mais escolarizados e mais preocupados com a
+        própria saúde, o chamado efeito do voluntário saudável.
+      </p>
+
+      <p>
+        Estratégias que ajudam: convidar pessoalmente, explicar o estudo com linguagem clara,
+        reduzir o número de visitas e o tempo de cada uma, ressarcir despesas de transporte e
+        alimentação e envolver a equipe do serviço. O registro de quantos foram convidados, quantos
+        recusaram e por quê entra no fluxograma do artigo e permite ao leitor avaliar a
+        representatividade.<sup><a class="nota-ref" href="#nota-4-2" aria-label="Nota 2">2</a></sup>
+      </p>
+
+      <aside class="nota" id="nota-4-2">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 2.</span> Na regulamentação brasileira de pesquisa com
+            seres humanos, o ressarcimento de despesas não é pagamento pela participação. A Aula
+            2 de Metodologia Científica I trata das normas éticas e do papel do CEP.
+          </p>
+        </div>
+      </aside>
+
+      <p>
+        Perdas de seguimento também precisam entrar no planejamento. Se o cálculo indica 120
+        participantes e se esperam 20% de perdas, é preciso incluir
+      </p>
+
+      <div class="formula">$$n = \frac{120}{1 - 0{,}20} = 150$$</div>
+
+      <p>
+        e, ainda assim, perdas não são só um problema de número: se quem sai é diferente de quem
+        fica, a amostra efetiva deixa de representar a planejada. O tamanho da amostra em si é
+        assunto da aula 7.
+      </p>
+    </section>
+
+    <section class="erros-comuns" aria-labelledby="titulo-erros">
+      <h2 id="titulo-erros">Erros comuns</h2>
+      <ol>
+        <li>
+          <strong>“Exclusão é o contrário da inclusão.”</strong> Não ter hipertensão não é
+          critério de exclusão de um estudo sobre hipertensão; é simplesmente não cumprir a
+          inclusão. Exclusão retira, entre os elegíveis, quem não deve participar.
+        </li>
+        <li>
+          <strong>“Quanto mais critérios, melhor o estudo.”</strong> Cada exclusão afasta a
+          amostra do paciente real. Exclua só por segurança, factibilidade ou qualidade da medida.
+        </li>
+        <li>
+          <strong>“Uma amostra grande compensa a conveniência.”</strong> Tamanho reduz o erro
+          aleatório, não o desvio sistemático de quem foi escolhido.
+        </li>
+        <li>
+          <strong>“Se o n foi atingido, a taxa de aceitação não importa.”</strong> Com 20% de
+          aceitação, os incluídos podem ser muito diferentes dos convidados. Relate quantos foram
+          convidados e quantos recusaram.
+        </li>
+        <li>
+          <strong>“Amostra consecutiva é aleatória.”</strong> Ela inclui todos os elegíveis que
+          chegam ao serviço, mas só representa quem chega ao serviço.
+        </li>
+      </ol>
+    </section>
+
+    <section class="quiz" data-quiz="mc2-aula-04" aria-label="Verifique seu entendimento">
+      <noscript><p class="widget-erro">O quiz precisa de JavaScript.</p></noscript>
+    </section>
+
+    <section class="livro" data-livro="mc2-aula-04" aria-label="Aprofunde no livro">
+      <noscript><p class="widget-erro">As remissões ao livro precisam de JavaScript.</p></noscript>
+    </section>
+
+    <section class="bibliografia" data-bibliografia-aula aria-label="Bibliografia básica">
+      <noscript><p class="widget-erro">A bibliografia desta aula é montada a partir do cronograma.</p></noscript>
+    </section>
+
+    <div data-nav-aula></div>
+    <div class="conclusao" data-conclusao></div>
+
+  </main>
+
+  <footer class="rodape"></footer>
+
+  <script type="module" src="../../assets/js/core/nav.js"></script>
+</body>
+</html>

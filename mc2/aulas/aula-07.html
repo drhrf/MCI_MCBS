@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aula 7 · Testes, poder e IC · Metodologia Científica II</title>
+  <meta name="description" content="Testes de hipóteses, valor p, erros tipo I e II, poder estatístico, tamanho de amostra e intervalo de confiança, com figuras interativas.">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/widgets.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+  <script>
+    (function () {
+      try {
+        var tema = localStorage.getItem('mci.tema');
+        if (tema !== 'claro' && tema !== 'escuro') {
+          tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+        }
+        document.documentElement.dataset.tema = tema;
+      } catch (e) { /* tema claro por padrão */ }
+    })();
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js" integrity="sha384-LxfWGZyh6PaLjBRPf7NWiEYs9Mn0UQ6ZmqbLLZhxlOBBNWF2a2K0Pfc5efkrNnhQ" crossorigin="anonymous"></script>
+</head>
+<body data-aula="mc2-aula-07" data-disciplina="mc2">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="masthead"></header>
+
+  <main id="conteudo" class="pagina pagina--aula" tabindex="-1">
+
+    <header class="cabecalho-aula">
+      <p class="rotulo">Aula 7</p>
+      <h1>Testes de hipóteses, poder estatístico e intervalo de confiança</h1>
+      <p class="meta-aula">
+        <span data-data-aula>data a definir</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-estudo-aula>60–90 min de estudo</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-responsavel-aula>Prof. Hércules Rezende Freitas</span>
+      </p>
+    </header>
+
+    <section class="objetivos" aria-labelledby="titulo-objetivos">
+      <h2 id="titulo-objetivos">Objetivos de aprendizagem</h2>
+      <ol>
+        <li>Formular as hipóteses nula e alternativa de uma pergunta clínica.</li>
+        <li>Interpretar o valor p e reconhecer as suas leituras equivocadas mais comuns.</li>
+        <li>Definir erros tipo I e II, nível de significância e poder, e relacioná-los ao tamanho da amostra.</li>
+        <li>Calcular o tamanho de amostra para comparar duas médias.</li>
+        <li>Interpretar um intervalo de confiança e distinguir significância estatística de relevância clínica.</li>
+      </ol>
+    </section>
+
+    <div class="gancho">
+      <p>
+        Um ensaio com 40 pacientes não encontrou diferença “estatisticamente significativa” entre
+        dois anti-hipertensivos, e os autores concluíram que os remédios se equivalem. Com 20
+        pacientes por grupo e a variação habitual da pressão, uma diferença real de 5 mmHg
+        passaria despercebida em cerca de 4 de cada 5 estudos como aquele. Ausência de evidência
+        não é evidência de ausência.
+      </p>
+    </div>
+
+    <section class="secao" aria-labelledby="sec-7-1">
+      <h2 id="sec-7-1"><span class="num-sec">7.1</span> A lógica do teste</h2>
+
+      <p>
+        Um teste de hipóteses começa por uma <strong>hipótese nula</strong> (H₀), em geral a de que
+        não há diferença: os dois remédios baixam a pressão igualmente. A <strong>hipótese
+        alternativa</strong> (H₁) é a de que há diferença. Os dados geram uma estatística de teste,
+        e a pergunta é: se H₀ fosse verdadeira, quão incomum seria um resultado como este?
+      </p>
+
+      <p>
+        A resposta é o <strong>valor p</strong>: a probabilidade, supondo H₀ verdadeira, de obter um
+        resultado tão ou mais extremo que o observado. Se ele for menor que um limiar escolhido
+        antes do estudo, o <strong>nível de significância</strong> α (por convenção, 0,05), a
+        hipótese nula é rejeitada. Testes bilaterais procuram diferença nos dois sentidos e são o
+        padrão; testes unilaterais só se justificam quando uma diferença no outro sentido seria
+        impossível ou irrelevante, e isso precisa estar no protocolo.
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-7-2">
+      <h2 id="sec-7-2"><span class="num-sec">7.2</span> O que o valor p não é</h2>
+
+      <p>
+        O valor p não é a probabilidade de a hipótese nula ser verdadeira, nem a probabilidade de o
+        resultado ser acaso. Ele não mede o tamanho do efeito: com amostras enormes, diferenças
+        irrelevantes dão p minúsculo; com amostras pequenas, efeitos importantes dão p grande. E
+        p &gt; 0,05 não prova que não há efeito; diz apenas que os dados não foram suficientes para
+        rejeitar H₀.<sup><a class="nota-ref" href="#nota-7-1" aria-label="Nota 1">1</a></sup>
+      </p>
+
+      <aside class="nota" id="nota-7-1">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 1.</span> Em 2016, a Associação Americana de
+            Estatística publicou uma declaração sobre valores p com seis princípios, entre eles o
+            de que decisões não devem se basear apenas em o p passar de um limiar. O valor p
+            continua útil; o problema é usá-lo sozinho.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-7-3">
+      <h2 id="sec-7-3"><span class="num-sec">7.3</span> Erros tipo I e II e poder</h2>
+
+      <p>
+        Toda decisão de teste pode errar de dois jeitos. O <strong>erro tipo I</strong> é rejeitar
+        H₀ quando ela é verdadeira, um falso positivo; sua probabilidade é α. O <strong>erro tipo
+        II</strong> é não rejeitar H₀ quando existe uma diferença real, um falso negativo; sua
+        probabilidade é β. O <strong>poder</strong>, 1 − β, é a probabilidade de detectar a
+        diferença quando ela existe.
+      </p>
+
+      <p>
+        O poder cresce com o tamanho do efeito, com o tamanho da amostra e com α, e diminui com a
+        variabilidade do desfecho. A figura 7.1 mostra a distribuição da diferença observada entre
+        as médias de dois grupos sob H₀ e sob H₁; as linhas de corte separam os resultados que
+        levariam a rejeitar H₀.
+      </p>
+
+      <figure class="figura" id="fig-7-1">
+        <div data-widget="poder-estatistico" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 7.1</span>
+          Distribuição da diferença observada entre duas médias sob a hipótese nula (curva escura)
+          e sob a alternativa (curva azul). As áreas sombreadas mostram α, nas caudas da curva
+          nula, e o poder e β sob a curva alternativa. Os controles mudam a diferença verdadeira,
+          o desvio-padrão, o tamanho dos grupos e α.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Com δ = 5 mmHg, σ = 15 mmHg e 50 pessoas por grupo, o poder é de cerca de 38%. Aumente n e
+        veja as curvas se estreitarem e se separarem: com 142 por grupo, o poder chega a 80%.
+        Reduza α para 0,01 e o poder cai, porque as linhas de corte se afastam. Dobrar δ tem o
+        mesmo efeito que multiplicar n por quatro.
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-7-4">
+      <h2 id="sec-7-4"><span class="num-sec">7.4</span> Quantos participantes?</h2>
+
+      <p>
+        O tamanho de amostra se calcula antes do estudo, a partir de quatro escolhas: α, o poder
+        desejado (em geral 80% ou 90%), a variabilidade do desfecho (de estudos anteriores ou de um
+        piloto) e a menor diferença que teria importância clínica. Para comparar duas médias com
+        grupos iguais, pela aproximação normal:
+      </p>
+
+      <div class="formula">$$n \text{ por grupo} = \frac{2\,\sigma^2\,(z_{1-\alpha/2} + z_{1-\beta})^2}{\delta^2}$$</div>
+
+      <p>
+        Com σ = 15 mmHg, δ = 5 mmHg, α = 0,05 (z = 1,96) e poder de 80% (z = 0,84), resultam 142
+        participantes por grupo; para 90% de poder, 190. Como δ está ao quadrado no denominador,
+        reduzir pela metade a diferença procurada quadruplica o tamanho: 566 por grupo para
+        detectar 2,5 mmHg. Depois, o n ainda se ajusta para as perdas previstas, como na aula 4.
+      </p>
+
+      <p>
+        Hulley e colaboradores dedicam os capítulos 5 e 6 a essas escolhas, com tabelas prontas.
+        No R, Dalgaard mostra a função <code>power.t.test()</code> no capítulo 9; ela usa a
+        distribuição t e por isso devolve um n ligeiramente maior que o da fórmula
+        normal.<sup><a class="nota-ref" href="#nota-7-2" aria-label="Nota 2">2</a></sup>
+      </p>
+
+      <aside class="nota" id="nota-7-2">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 2.</span> A calculadora de tamanho de amostra da aula
+            4 de Metodologia Científica I usa a mesma fórmula, com campos para α, poder, desvio,
+            diferença e perdas.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-7-5">
+      <h2 id="sec-7-5"><span class="num-sec">7.5</span> Intervalo de confiança</h2>
+
+      <p>
+        O <strong>intervalo de confiança</strong> responde a uma pergunta mais útil que o teste:
+        quais valores do parâmetro são compatíveis com os dados? Para uma média, com a
+        distribuição t de <em>n</em> − 1 graus de liberdade:
+      </p>
+
+      <div class="formula">$$\bar{x} \pm t_{n-1;\,1-\alpha/2}\cdot\frac{s}{\sqrt{n}}$$</div>
+
+      <p>
+        Numa amostra de 36 pacientes com média de 128 mmHg e desvio-padrão de 15 mmHg, o erro-padrão
+        é 2,5 mmHg e o intervalo de 95% vai de 122,9 a 133,1 mmHg; o de 99%, de 121,2 a 134,8 mmHg.
+        A interpretação correta fala do procedimento: se o estudo fosse repetido muitas vezes, 95%
+        dos intervalos assim calculados conteriam a média verdadeira. Um intervalo específico
+        contém ou não contém; não sabemos qual dos dois aconteceu.
+      </p>
+
+      <figure class="figura" id="fig-7-2">
+        <div data-widget="cobertura-ic" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 7.2</span>
+          Cem amostras de uma população simulada com média verdadeira de 120 mmHg (linha
+          tracejada). Cada linha horizontal é o intervalo de confiança da média de uma amostra; os
+          que não contêm 120 aparecem em destaque. O contador acumula os lotes sorteados.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Em cada lote, cerca de 5 dos 100 intervalos de 95% erram a média verdadeira, às vezes 2,
+        às vezes 8. Sorteie vários lotes e veja o acumulado se aproximar de 95%. Aumente <em>n</em>:
+        os intervalos encolhem, mas a proporção que erra continua a mesma. Troque para 99%: menos
+        intervalos erram, ao custo de intervalos mais largos.
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-7-6">
+      <h2 id="sec-7-6"><span class="num-sec">7.6</span> Significância estatística e relevância clínica</h2>
+
+      <p>
+        Teste e intervalo contam a mesma história por ângulos diferentes: se o intervalo de 95%
+        para a diferença entre dois grupos não inclui zero, o teste bilateral correspondente dá
+        p &lt; 0,05. O intervalo, porém, mostra também o tamanho e a precisão do efeito, e permite
+        compará-lo com a <strong>menor diferença clinicamente importante</strong>.
+      </p>
+
+      <p>
+        Quatro situações aparecem na prática. Um intervalo que exclui zero e fica todo acima da
+        diferença importante indica efeito real e relevante. Um que exclui zero, mas fica todo
+        abaixo dela, indica efeito real e pequeno demais para importar. Um intervalo largo que
+        inclui zero e também valores importantes é inconclusivo: o estudo foi pequeno. E um
+        intervalo estreito em torno de zero, sem alcançar a diferença importante, sugere que um
+        efeito relevante é improvável.
+      </p>
+    </section>
+
+    <section class="erros-comuns" aria-labelledby="titulo-erros">
+      <h2 id="titulo-erros">Erros comuns</h2>
+      <ol>
+        <li>
+          <strong>“p = 0,03 significa 3% de chance de a hipótese nula ser verdadeira.”</strong> O
+          p é calculado supondo H₀ verdadeira; ele não dá a probabilidade de H₀.
+        </li>
+        <li>
+          <strong>“p &gt; 0,05 prova que não há diferença.”</strong> Com pouco poder, diferenças
+          reais passam despercebidas. Olhe o intervalo de confiança.
+        </li>
+        <li>
+          <strong>“Quanto menor o p, maior o efeito.”</strong> O p depende do efeito e do tamanho
+          da amostra. Um efeito pequeno com muitos participantes pode ter p minúsculo.
+        </li>
+        <li>
+          <strong>“Há 95% de chance de a média verdadeira estar neste intervalo.”</strong> Os 95%
+          se referem ao método, repetido muitas vezes, não a um intervalo específico.
+        </li>
+        <li>
+          <strong>“O tamanho da amostra se decide pelo que der para recrutar.”</strong> Sem o
+          cálculo, o estudo pode não ter poder para responder à pergunta, o que também é um
+          problema ético.
+        </li>
+      </ol>
+    </section>
+
+    <section class="quiz" data-quiz="mc2-aula-07" aria-label="Verifique seu entendimento">
+      <noscript><p class="widget-erro">O quiz precisa de JavaScript.</p></noscript>
+    </section>
+
+    <section class="livro" data-livro="mc2-aula-07" aria-label="Aprofunde no livro">
+      <noscript><p class="widget-erro">As remissões ao livro precisam de JavaScript.</p></noscript>
+    </section>
+
+    <section class="bibliografia" data-bibliografia-aula aria-label="Bibliografia básica">
+      <noscript><p class="widget-erro">A bibliografia desta aula é montada a partir do cronograma.</p></noscript>
+    </section>
+
+    <div data-nav-aula></div>
+    <div class="conclusao" data-conclusao></div>
+
+  </main>
+
+  <footer class="rodape"></footer>
+
+  <script type="module" src="../../assets/js/core/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aula 8 · Dois grupos · Metodologia Científica II</title>
+  <meta name="description" content="Comparação de médias e proporções entre dois grupos: teste t, Welch, dados pareados, alternativas não paramétricas, qui-quadrado, Fisher e risco relativo, com exercícios no R.">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/widgets.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+  <script>
+    (function () {
+      try {
+        var tema = localStorage.getItem('mci.tema');
+        if (tema !== 'claro' && tema !== 'escuro') {
+          tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+        }
+        document.documentElement.dataset.tema = tema;
+      } catch (e) { /* tema claro por padrão */ }
+    })();
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js" integrity="sha384-LxfWGZyh6PaLjBRPf7NWiEYs9Mn0UQ6ZmqbLLZhxlOBBNWF2a2K0Pfc5efkrNnhQ" crossorigin="anonymous"></script>
+</head>
+<body data-aula="mc2-aula-08" data-disciplina="mc2">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="masthead"></header>
+
+  <main id="conteudo" class="pagina pagina--aula" tabindex="-1">
+
+    <header class="cabecalho-aula">
+      <p class="rotulo">Aula 8</p>
+      <h1>Comparação de médias e proporções entre dois grupos</h1>
+      <p class="meta-aula">
+        <span data-data-aula>data a definir</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-estudo-aula>90–120 min de estudo</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-responsavel-aula>Prof. Hércules Rezende Freitas</span>
+      </p>
+    </header>
+
+    <section class="objetivos" aria-labelledby="titulo-objetivos">
+      <h2 id="titulo-objetivos">Objetivos de aprendizagem</h2>
+      <ol>
+        <li>Escolher o teste conforme o tipo de desfecho e a relação entre os grupos (independentes ou pareados).</li>
+        <li>Aplicar e interpretar o teste t para duas médias, nas versões de Student e de Welch, e o teste t pareado.</li>
+        <li>Reconhecer as suposições do teste t e quando usar alternativas não paramétricas.</li>
+        <li>Comparar duas proporções com diferença, risco relativo, qui-quadrado e teste exato de Fisher.</li>
+        <li>Executar esses testes no R com <code>t.test()</code>, <code>prop.test()</code>, <code>chisq.test()</code> e <code>fisher.test()</code>.</li>
+      </ol>
+    </section>
+
+    <div class="gancho">
+      <p>
+        No ensaio fictício da aula 1, depois de 12 semanas, a pressão média caiu mais no grupo
+        caminhada. Quanto mais, e com que incerteza? E a proporção de pacientes com a pressão
+        controlada, mudou? São duas perguntas sobre os mesmos pacientes, com dois tipos de
+        desfecho e dois caminhos de análise.
+      </p>
+    </div>
+
+    <section class="secao" aria-labelledby="sec-8-1">
+      <h2 id="sec-8-1"><span class="num-sec">8.1</span> Que teste usar</h2>
+
+      <p>
+        A escolha depende de duas perguntas. O desfecho é numérico (pressão, colesterol) ou
+        categórico (controlada ou não, óbito ou não)? Os grupos são independentes (pessoas
+        diferentes em cada grupo) ou pareados (a mesma pessoa medida duas vezes, ou pares
+        formados de propósito)?
+      </p>
+
+      <div class="tabela-wrap">
+        <table class="tabela">
+          <caption>Testes para comparar dois grupos. Os não paramétricos servem a dados ordinais ou a dados numéricos muito assimétricos com amostras pequenas.</caption>
+          <thead>
+            <tr><th>Desfecho</th><th>Grupos independentes</th><th>Grupos pareados</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Numérico, distribuição aproximadamente normal</th><td>teste t (Student ou Welch)</td><td>teste t pareado</td></tr>
+            <tr><th scope="row">Numérico assimétrico ou ordinal</th><td>Mann-Whitney (Wilcoxon de postos)</td><td>Wilcoxon pareado</td></tr>
+            <tr><th scope="row">Categórico, duas categorias</th><td>qui-quadrado ou Fisher</td><td>McNemar</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-8-2">
+      <h2 id="sec-8-2"><span class="num-sec">8.2</span> Duas médias independentes: o teste t</h2>
+
+      <p>
+        O teste t compara a diferença entre as médias com o seu erro-padrão:
+      </p>
+
+      <div class="formula">$$t = \frac{\bar{x}_1 - \bar{x}_2}{\mathrm{EP}(\bar{x}_1 - \bar{x}_2)}$$</div>
+
+      <p>
+        Na versão de Student, o erro-padrão usa uma variância combinada dos dois grupos e supõe que
+        eles tenham a mesma variância; os graus de liberdade são <em>n</em><sub>1</sub> +
+        <em>n</em><sub>2</sub> − 2. A versão de Welch não faz essa suposição e ajusta os graus de
+        liberdade; por isso é o padrão do R e uma boa escolha geral. O teste supõe observações
+        independentes e médias com distribuição aproximadamente normal, o que vale para dados
+        simétricos ou, pelo teorema central do limite, para amostras não muito pequenas.
+      </p>
+
+      <figure class="figura" id="fig-8-1">
+        <div data-widget="comparar-medias" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 8.1</span>
+          Duas amostras simuladas da pressão sistólica após 12 semanas, com orientação usual e com
+          caminhada. Em cima, os pontos e a média de cada grupo; embaixo, a diferença entre as
+          médias com o intervalo de confiança de 95% e a diferença verdadeira escolhida no
+          controle.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Com diferença verdadeira de 6 mmHg, desvio de 14 mmHg e 30 por grupo, sorteie várias
+        amostras: às vezes o intervalo exclui o zero, às vezes não. É o poder da aula 7 em ação.
+        Aumente o número por grupo e veja o intervalo encolher em torno da diferença verdadeira.
+        Leve a diferença a zero: em cerca de 5% das amostras o intervalo ainda exclui o zero, por
+        puro acaso.
+      </p>
+
+      <p>
+        Nos dados dos exercícios de R desta aula (12 pacientes por grupo), a média foi de 131,0
+        mmHg com caminhada e 141,3 mmHg com orientação usual. A diferença de −10,3 mmHg tem
+        intervalo de confiança de 95% de −15,5 a −5,2 mmHg (t de Welch = −4,16 com 21,5 graus de
+        liberdade, p &lt; 0,001).
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-8-3">
+      <h2 id="sec-8-3"><span class="num-sec">8.3</span> Dados pareados e alternativas não paramétricas</h2>
+
+      <p>
+        Quando cada participante é medido antes e depois, ou quando os grupos são formados por
+        pares (gêmeos, olhos direito e esquerdo), as medidas não são independentes. O
+        <strong>teste t pareado</strong> calcula a diferença dentro de cada par e testa se a média
+        dessas diferenças é zero. Ele costuma ser bem mais poderoso, porque a variação entre
+        pessoas sai da conta.<sup><a class="nota-ref" href="#nota-8-1" aria-label="Nota 1">1</a></sup>
+      </p>
+
+      <aside class="nota" id="nota-8-1">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 1.</span> No R, o pareado é
+            <code>t.test(depois, antes, paired = TRUE)</code>, com os dois vetores na mesma ordem
+            de pacientes. O capítulo 5 de Dalgaard compara as versões pareada e independente com
+            os mesmos dados.
+          </p>
+        </div>
+      </aside>
+
+      <p>
+        Com dados ordinais, como escalas de dor, ou com dados numéricos muito assimétricos em
+        amostras pequenas, os testes baseados em postos são uma alternativa: o de
+        <strong>Mann-Whitney</strong> (ou Wilcoxon de soma de postos) para grupos independentes e o
+        de <strong>Wilcoxon</strong> para dados pareados. Eles comparam as distribuições pela
+        ordem dos valores e não exigem normalidade.
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-8-4">
+      <h2 id="sec-8-4"><span class="num-sec">8.4</span> Duas proporções</h2>
+
+      <p>
+        Para um desfecho dicotômico, a tabela 2 × 2 resume tudo. O efeito pode ser expresso pela
+        <strong>diferença entre as proporções</strong>, com intervalo de confiança, e pelo
+        <strong>risco relativo</strong>. O teste mais usado é o <strong>qui-quadrado</strong>, que
+        compara as contagens observadas (O) com as esperadas (E) se não houvesse diferença:
+      </p>
+
+      <div class="formula">$$\chi^2 = \sum \frac{(O - E)^2}{E}$$</div>
+
+      <p>
+        Quando algum valor esperado é menor que 5, a aproximação do qui-quadrado falha e se usa o
+        <strong>teste exato de Fisher</strong>. A <strong>correção de Yates</strong>, aplicada por
+        padrão pelo R em tabelas 2 × 2, torna o teste mais conservador; por isso o
+        <code>prop.test()</code> dá um p um pouco maior que o qui-quadrado sem correção.
+      </p>
+
+      <figure class="figura" id="fig-8-2">
+        <div data-widget="comparar-proporcoes" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 8.2</span>
+          Tabela 2 × 2 editável: número de pacientes com pressão controlada e total de cada grupo.
+          As barras mostram as duas proporções; embaixo, a diferença com o intervalo de 95%. O
+          painel traz o risco relativo, o qui-quadrado com e sem correção e o menor valor
+          esperado.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Com 66 de 120 (55,0%) contra 47 de 118 (39,8%), a diferença é de 15,2 pontos percentuais
+        (IC 95%: 2,6 a 27,7), o risco relativo é 1,38 (1,05 a 1,82) e o qui-quadrado sem correção
+        é 5,49 (p = 0,019); com a correção de Yates, 4,90 (p = 0,027). Agora experimente 6 de 12
+        contra 2 de 12: com grupos tão pequenos, o intervalo fica muito largo e aparece o aviso de
+        valores esperados menores que 5.
+      </p>
+
+      <p>
+        A diferença de 15,2 pontos também se lê como número necessário para tratar: cerca de 7
+        pacientes precisariam caminhar 12 semanas para que um a mais chegasse à pressão
+        controlada (1/0,152 ≈ 6,6).
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-8-5">
+      <h2 id="sec-8-5"><span class="num-sec">8.5</span> No R</h2>
+
+      <p>
+        Os capítulos 5 e 8 de Dalgaard tratam dos testes de uma e duas amostras e dos dados
+        tabulares. O console abaixo carrega o R no próprio navegador e traz seis exercícios com os
+        dados desta aula: médias e desvios, teste t de Welch e de Student, duas proporções, tabela
+        2 × 2 com qui-quadrado e Fisher, e o cálculo de poder da aula 7.
+      </p>
+
+      <figure class="figura" id="fig-8-3">
+        <div data-widget="console-r" data-exercicios="mc2-dois-grupos" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 8.3</span>
+          Console de R no navegador (webR), carregado só quando você pede. Cada exercício traz o
+          código pronto para executar e editar; “executar e conferir” verifica o resultado.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+    </section>
+
+    <section class="erros-comuns" aria-labelledby="titulo-erros">
+      <h2 id="titulo-erros">Erros comuns</h2>
+      <ol>
+        <li>
+          <strong>“Antes e depois no mesmo paciente são dois grupos.”</strong> Medidas pareadas
+          pedem o teste pareado; tratá-las como independentes desperdiça poder.
+        </li>
+        <li>
+          <strong>“Para três grupos, basta fazer três testes t.”</strong> Cada teste adicional
+          aumenta a chance de um falso positivo. Comparações de três ou mais grupos usam análise de
+          variância ou correções para múltiplas comparações.
+        </li>
+        <li>
+          <strong>“Qui-quadrado serve para qualquer tabela.”</strong> Com valores esperados
+          menores que 5, use o teste exato de Fisher.
+        </li>
+        <li>
+          <strong>“O R deu um p diferente do da calculadora, então errou.”</strong> Confira a
+          correção de Yates e a versão do teste t: Welch e Student dão valores próximos, mas não
+          iguais.
+        </li>
+        <li>
+          <strong>“p &lt; 0,05 encerra a análise.”</strong> Relate a diferença ou o risco relativo
+          com o intervalo de confiança; é isso que diz se o efeito importa.
+        </li>
+      </ol>
+    </section>
+
+    <section class="quiz" data-quiz="mc2-aula-08" aria-label="Verifique seu entendimento">
+      <noscript><p class="widget-erro">O quiz precisa de JavaScript.</p></noscript>
+    </section>
+
+    <section class="livro" data-livro="mc2-aula-08" aria-label="Aprofunde no livro">
+      <noscript><p class="widget-erro">As remissões ao livro precisam de JavaScript.</p></noscript>
+    </section>
+
+    <section class="bibliografia" data-bibliografia-aula aria-label="Bibliografia básica">
+      <noscript><p class="widget-erro">A bibliografia desta aula é montada a partir do cronograma.</p></noscript>
+    </section>
+
+    <div data-nav-aula></div>
+    <div class="conclusao" data-conclusao></div>
+
+  </main>
+
+  <footer class="rodape"></footer>
+
+  <script type="module" src="../../assets/js/core/nav.js"></script>
+</body>
+</html>

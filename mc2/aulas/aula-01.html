@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aula 1 · Gráficos e tabelas · Metodologia Científica II</title>
+  <meta name="description" content="Como ler a Tabela 1 de um artigo, escolher entre média e mediana, diferenciar desvio-padrão de erro-padrão e reconhecer gráficos que enganam.">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/widgets.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+  <script>
+    (function () {
+      try {
+        var tema = localStorage.getItem('mci.tema');
+        if (tema !== 'claro' && tema !== 'escuro') {
+          tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+        }
+        document.documentElement.dataset.tema = tema;
+      } catch (e) { /* tema claro por padrão */ }
+    })();
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js" integrity="sha384-LxfWGZyh6PaLjBRPf7NWiEYs9Mn0UQ6ZmqbLLZhxlOBBNWF2a2K0Pfc5efkrNnhQ" crossorigin="anonymous"></script>
+</head>
+<body data-aula="mc2-aula-01" data-disciplina="mc2">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="masthead"></header>
+
+  <main id="conteudo" class="pagina pagina--aula" tabindex="-1">
+
+    <header class="cabecalho-aula">
+      <p class="rotulo">Aula 1</p>
+      <h1>Estatística descritiva: interpretação de gráficos e tabelas</h1>
+      <p class="meta-aula">
+        <span data-data-aula>data a definir</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-estudo-aula>60–90 min de estudo</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-responsavel-aula>Prof. Hércules Rezende Freitas</span>
+      </p>
+    </header>
+
+    <section class="objetivos" aria-labelledby="titulo-objetivos">
+      <h2 id="titulo-objetivos">Objetivos de aprendizagem</h2>
+      <ol>
+        <li>Ler a Tabela 1 de um artigo: o resumo de cada variável, os grupos e o denominador dos percentuais.</li>
+        <li>Escolher entre média com desvio-padrão e mediana com intervalo interquartil conforme a forma da distribuição.</li>
+        <li>Diferenciar desvio-padrão, erro-padrão e intervalo de confiança numa tabela ou barra de erro.</li>
+        <li>Escolher o gráfico adequado para uma variável, para comparar grupos e para relacionar duas variáveis.</li>
+        <li>Reconhecer escolhas gráficas que distorcem a leitura de uma diferença.</li>
+      </ol>
+    </section>
+
+    <div class="gancho">
+      <p>
+        Antes do resultado principal, quase todo artigo clínico traz uma tabela com a idade, o
+        sexo e as doenças dos participantes. É nela que o leitor decide se aqueles pacientes se
+        parecem com os seus. Mais adiante, um gráfico com o eixo cortado pode fazer uma
+        diferença de três pontos percentuais parecer o dobro. Ler bem tabelas e gráficos é a
+        primeira defesa contra conclusões apressadas.
+      </p>
+    </div>
+
+    <section class="secao" aria-labelledby="sec-1-1">
+      <h2 id="sec-1-1"><span class="num-sec">1.1</span> A Tabela 1: quem foi estudado</h2>
+
+      <p>
+        A primeira tabela de um artigo descreve os participantes no início do estudo. Cada
+        coluna é um grupo; cada linha, uma característica. O tipo de variável decide o resumo:
+        variáveis categóricas, como sexo ou diabetes, aparecem como <strong>n (%)</strong>;
+        variáveis numéricas de distribuição simétrica, como a idade, como <strong>média
+        (desvio-padrão)</strong>; e variáveis numéricas assimétricas, como o tempo de doença,
+        como <strong>mediana [intervalo interquartil]</strong>.
+      </p>
+
+      <p>
+        Dois cuidados evitam erros de leitura. O percentual sempre se refere a um denominador,
+        normalmente o n do grupo indicado no cabeçalho; se faltam dados, o denominador muda e a
+        tabela deveria dizer. E, num ensaio randomizado, as diferenças iniciais entre os grupos
+        são obra do acaso. Por isso não faz sentido testá-las com valores p; o que importa é se
+        são grandes o bastante para pesar no desfecho.<sup><a class="nota-ref" href="#nota-1-1" aria-label="Nota 1">1</a></sup>
+      </p>
+
+      <aside class="nota" id="nota-1-1">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 1.</span> As diretrizes CONSORT, de relato de ensaios
+            randomizados, desaconselham testes de significância para diferenças iniciais. Em
+            estudos observacionais a lógica é outra: lá, diferenças entre expostos e não
+            expostos não são acaso e precisam ser levadas em conta na análise.
+          </p>
+        </div>
+      </aside>
+
+      <figure class="figura" id="fig-1-1">
+        <div data-widget="tabela-um" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 1.1</span>
+          Tabela 1 de um ensaio fictício que compara caminhada supervisionada com orientação usual
+          em adultos com hipertensão. Cada linha da tabela é um botão que explica o resumo usado;
+          abaixo, três perguntas de leitura com correção.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Percorra as linhas e repare que o formato muda com o tipo de variável. Confira os
+        denominadores: 66 mulheres são 55,0% de 120, mas 63 são 53,4% de 118. Compare os dois
+        grupos linha a linha. As diferenças existem e são pequenas, como se espera de um sorteio.
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-1-2">
+      <h2 id="sec-1-2"><span class="num-sec">1.2</span> Média ou mediana? A forma da distribuição decide</h2>
+
+      <p>
+        A média usa todos os valores e por isso é sensível a valores extremos. Numa distribuição
+        simétrica, média e mediana quase coincidem, e média com desvio-padrão resume bem os
+        dados. Numa distribuição com cauda longa à direita, como tempo de internação, custo ou
+        contagem de parasitas, a média é puxada para a cauda e o desvio-padrão incha. A mediana,
+        com o primeiro e o terceiro quartis, descreve melhor o paciente típico e a dispersão.
+      </p>
+
+      <p>
+        Há um teste rápido para quando a tabela só traz média e desvio-padrão. Se a média menos
+        duas vezes o desvio-padrão der um valor impossível, como um tempo negativo, a
+        distribuição é assimétrica. Um tempo de internação relatado como 4,2 dias (DP 5,1) não
+        pode ser simétrico: 4,2 − 2 × 5,1 dá −6 dias.<sup><a class="nota-ref" href="#nota-1-2" aria-label="Nota 2">2</a></sup>
+      </p>
+
+      <aside class="nota" id="nota-1-2">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 2.</span> A regra vale para variáveis que só assumem
+            valores positivos. Ela não prova simetria quando o resultado é positivo; só denuncia
+            a assimetria quando não é. Para ver a forma, nada substitui o histograma ou o boxplot.
+          </p>
+        </div>
+      </aside>
+
+      <figure class="figura" id="fig-1-2">
+        <div data-widget="assimetria" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 1.2</span>
+          Histograma de 240 tempos de internação simulados. O controle aumenta a assimetria à
+          direita, alongando a cauda; a média (linha contínua) se afasta da mediana (linha
+          tracejada). A semente mantém o mesmo conjunto de números enquanto só a assimetria muda.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Com a cauda curta, média e mediana ficam juntas. Alongue a cauda e veja a média andar
+        para a direita, levada por poucos pacientes de internação longa. Num artigo, essa
+        diferença entre média e mediana já é um sinal de assimetria.
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-1-3">
+      <h2 id="sec-1-3"><span class="num-sec">1.3</span> Desvio-padrão, erro-padrão e intervalo de confiança</h2>
+
+      <p>
+        Os três aparecem depois do sinal ± e nas barras de erro, e respondem a perguntas
+        diferentes. O <strong>desvio-padrão</strong> mede quanto as pessoas variam em torno da
+        média. O <strong>erro-padrão</strong> mede quanto a própria média variaria de uma amostra
+        para outra; ele encolhe quando <em>n</em> cresce:
+      </p>
+
+      <div class="formula">$$\mathrm{EP} = \frac{\mathrm{DP}}{\sqrt{n}}$$</div>
+
+      <p>
+        No grupo caminhada da figura 1.1, a pressão sistólica tem média 148,2 mmHg e DP de 12,5
+        mmHg com 120 pessoas. O erro-padrão é 12,5/√120 ≈ 1,1 mmHg, e o intervalo de confiança
+        de 95% para a média vai de 145,9 a 150,5 mmHg. Os pacientes variam de cerca de 123 a 173
+        mmHg; a média do grupo é conhecida com bem menos incerteza.
+      </p>
+
+      <p>
+        Um gráfico de barras com ± erro-padrão parece mostrar pouca variação entre pessoas, o
+        que é falso, e faz grupos parecerem mais diferentes do que são. Por isso uma barra de
+        erro sem legenda não pode ser interpretada. O intervalo de confiança é a escolha mais
+        útil quando o objetivo é comparar médias, assunto da aula 7.
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-1-4">
+      <h2 id="sec-1-4"><span class="num-sec">1.4</span> Um gráfico para cada pergunta</h2>
+
+      <p>
+        A escolha do gráfico segue a pergunta e o tipo das variáveis. Para a distribuição de uma
+        variável numérica, histograma ou boxplot. Para comparar uma variável numérica entre
+        grupos, pontos individuais, boxplots ou violinos lado a lado, que mostram a forma e não só
+        a média. Para proporções entre grupos, barras com o eixo começando em zero. Para relacionar
+        duas variáveis numéricas, um gráfico de dispersão.
+      </p>
+
+      <figure class="figura" id="fig-1-3">
+        <div data-widget="escolha-do-grafico" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 1.3</span>
+          Guia de escolha por tipo de variável. Selecione o cenário e leia as formas adequadas;
+          a decisão final continua dependendo da pergunta e do que se quer mostrar.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p>
+        O gráfico de barras de médias com uma haste de erro, comum em artigos, esconde quase tudo:
+        quantos pacientes há, como se distribuem, se há valores extremos. Dois grupos com a mesma
+        média podem ter formas completamente diferentes.
+      </p>
+
+      <figure class="figura" id="fig-1-4">
+        <div data-widget="mesmos-dados-graficos" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 1.4</span>
+          Os mesmos dois grupos de pressão sistólica em cinco formas: barras de médias, pontos
+          individuais, boxplot, violino e histograma. As médias são iguais (135 mmHg); a forma e
+          a dispersão não. Troque a forma no controle.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Nas barras de médias, as duas unidades parecem iguais. Troque para pontos ou violino: a
+        unidade A se divide em dois blocos, e a B fica concentrada em torno da média. Diante de
+        um gráfico de barras de médias, pergunte o que ele está escondendo.
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-1-5">
+      <h2 id="sec-1-5"><span class="num-sec">1.5</span> Gráficos que enganam</h2>
+
+      <p>
+        Alguns recursos distorcem a leitura mesmo com números corretos. O eixo vertical
+        truncado amplia diferenças em gráficos de barras, porque o olho compara o comprimento
+        das barras. Pizzas e efeitos tridimensionais obrigam a comparar áreas e ângulos, o que
+        lemos mal. Escalas diferentes em painéis lado a lado e eixos duplos sugerem relações que
+        os dados não sustentam.
+      </p>
+
+      <figure class="figura" id="fig-1-5">
+        <div data-widget="graficos-enganosos" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 1.5</span>
+          A mesma diferença de 7 pontos percentuais em quatro formas. As barras com eixo em zero
+          são a leitura honesta; o eixo truncado, a pizza e o 3D distorcem a percepção. Os valores
+          reais ficam escritos abaixo da figura.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p>
+        No R, o capítulo 4 de Dalgaard mostra as funções básicas para esta aula:
+        <code>summary()</code> para o resumo de uma variável, <code>tapply()</code> para
+        resumos por grupo, <code>hist()</code> e <code>boxplot()</code> para a forma. Elas foram
+        praticadas no console da aula 13 de Metodologia Científica I.
+      </p>
+    </section>
+
+    <section class="erros-comuns" aria-labelledby="titulo-erros">
+      <h2 id="titulo-erros">Erros comuns</h2>
+      <ol>
+        <li>
+          <strong>“Média ± desvio-padrão serve para qualquer variável.”</strong> Em dados
+          assimétricos, o par descreve um paciente que não existe. Use mediana e intervalo
+          interquartil, ou mostre a distribuição.
+        </li>
+        <li>
+          <strong>“A barra de erro mostra a variação dos pacientes.”</strong> Só se for
+          desvio-padrão. Com erro-padrão, a barra fica √<em>n</em> vezes mais curta e mede a
+          incerteza da média.
+        </li>
+        <li>
+          <strong>“Na Tabela 1 de um ensaio, p &lt; 0,05 indica falha da randomização.”</strong>
+          Num sorteio, as diferenças iniciais são acaso por definição. Avalie o tamanho da
+          diferença, não o valor p.
+        </li>
+        <li>
+          <strong>“Percentual dispensa denominador.”</strong> 50% de 4 pacientes e 50% de 400
+          pacientes contam histórias diferentes. Procure sempre o n.
+        </li>
+        <li>
+          <strong>“Eixo começando em zero é desperdício de espaço.”</strong> Em gráficos de
+          barras, o comprimento é a mensagem. Truncar o eixo multiplica a diferença percebida.
+        </li>
+      </ol>
+    </section>
+
+    <section class="quiz" data-quiz="mc2-aula-01" aria-label="Verifique seu entendimento">
+      <noscript><p class="widget-erro">O quiz precisa de JavaScript.</p></noscript>
+    </section>
+
+    <section class="livro" data-livro="mc2-aula-01" aria-label="Aprofunde no livro">
+      <noscript><p class="widget-erro">As remissões ao livro precisam de JavaScript.</p></noscript>
+    </section>
+
+    <section class="bibliografia" data-bibliografia-aula aria-label="Bibliografia básica">
+      <noscript><p class="widget-erro">A bibliografia desta aula é montada a partir do cronograma.</p></noscript>
+    </section>
+
+    <div data-nav-aula></div>
+    <div class="conclusao" data-conclusao></div>
+
+  </main>
+
+  <footer class="rodape"></footer>
+
+  <script type="module" src="../../assets/js/core/nav.js"></script>
+</body>
+</html>

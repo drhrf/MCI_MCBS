@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aula 2 · Leitura crítica · Metodologia Científica II</title>
+  <meta name="description" content="Um roteiro para ler um artigo científico: pergunta, desenho, validade interna, tamanho do efeito, validade externa e diretrizes de relato.">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/widgets.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+  <script>
+    (function () {
+      try {
+        var tema = localStorage.getItem('mci.tema');
+        if (tema !== 'claro' && tema !== 'escuro') {
+          tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+        }
+        document.documentElement.dataset.tema = tema;
+      } catch (e) { /* tema claro por padrão */ }
+    })();
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+</head>
+<body data-aula="mc2-aula-02" data-disciplina="mc2">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="masthead"></header>
+
+  <main id="conteudo" class="pagina pagina--aula" tabindex="-1">
+
+    <header class="cabecalho-aula">
+      <p class="rotulo">Aula 2</p>
+      <h1>Análise crítica de artigo científico</h1>
+      <p class="meta-aula">
+        <span data-data-aula>data a definir</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-estudo-aula>60–90 min de estudo</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-responsavel-aula>Prof. Hércules Rezende Freitas</span>
+      </p>
+    </header>
+
+    <section class="objetivos" aria-labelledby="titulo-objetivos">
+      <h2 id="titulo-objetivos">Objetivos de aprendizagem</h2>
+      <ol>
+        <li>Extrair de um artigo a pergunta em formato PICO, o desenho e o desfecho principal.</li>
+        <li>Avaliar a validade interna de um estudo: o papel do acaso, dos vieses e da confusão.</li>
+        <li>Ler um resultado pelo tamanho do efeito e pela incerteza, e não só pelo valor p.</li>
+        <li>Calcular e interpretar risco relativo, redução absoluta de risco e número necessário para tratar.</li>
+        <li>Julgar a quem os resultados se aplicam e reconhecer as diretrizes de relato de cada tipo de estudo.</li>
+      </ol>
+    </section>
+
+    <div class="gancho">
+      <p>
+        “Reduziu o risco em 40%” impressiona até se descobrir que o risco passou de 0,5% para
+        0,3%, que o desfecho foi relatado pelo próprio paciente e que um terço dos participantes
+        sumiu antes do fim. Um resumo bem escrito pode vender um estudo frágil. Ler criticamente
+        é fazer, sempre na mesma ordem, um punhado de perguntas que o resumo nem sempre responde.
+      </p>
+    </div>
+
+    <section class="secao" aria-labelledby="sec-2-1">
+      <h2 id="sec-2-1"><span class="num-sec">2.1</span> Antes de ler: a pergunta, o desenho e o lugar</h2>
+
+      <p>
+        A primeira tarefa é reescrever a pergunta do estudo em formato PICO: quem foi estudado
+        (<em>population</em>), o que se testou (<em>intervention</em> ou exposição), contra o quê
+        (<em>comparison</em>) e qual desfecho se mediu (<em>outcome</em>). Se o resumo não permite
+        escrever as quatro partes, o problema começa aí.
+      </p>
+
+      <p>
+        Em seguida, identifique o desenho. Um ensaio randomizado responde melhor a perguntas
+        sobre tratamento; uma coorte, a perguntas sobre exposições que não se podem sortear; um
+        estudo de acurácia, a perguntas sobre testes diagnósticos. O desenho não garante
+        qualidade, mas diz quais erros procurar.
+      </p>
+
+      <p>
+        Por fim, veja onde e como o estudo chegou até você: um periódico com revisão por pares,
+        um <em>preprint</em> ainda não revisado, um periódico predatório que publica mediante
+        pagamento sem revisão real. Procure o registro prévio do protocolo, obrigatório para
+        ensaios clínicos, e a declaração de financiamento e conflitos de
+        interesse.<sup><a class="nota-ref" href="#nota-2-1" aria-label="Nota 1">1</a></sup>
+      </p>
+
+      <aside class="nota" id="nota-2-1">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 1.</span> No Brasil, ensaios clínicos são registrados
+            no ReBEC (Registro Brasileiro de Ensaios Clínicos); internacionalmente, o mais usado é
+            o ClinicalTrials.gov. Os periódicos que seguem as recomendações do ICMJE só publicam
+            ensaios registrados até a inclusão do primeiro participante.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-2-2">
+      <h2 id="sec-2-2"><span class="num-sec">2.2</span> Validade interna: o resultado vale para estes participantes?</h2>
+
+      <p>
+        Um resultado pode estar errado por três motivos, e a leitura crítica procura os três. O
+        <strong>acaso</strong>: com poucos participantes, diferenças grandes aparecem e somem
+        de uma amostra para outra; o intervalo de confiança mostra o tamanho dessa incerteza. O
+        <strong>viés</strong>: erros sistemáticos na seleção, na aferição ou nas perdas, que
+        nenhum aumento de <em>n</em> corrige. A <strong>confusão</strong>: um terceiro fator,
+        ligado à exposição e ao desfecho, que cria ou esconde uma associação.
+      </p>
+
+      <p>
+        Num ensaio randomizado, as perguntas são práticas. A alocação foi realmente aleatória e
+        oculta de quem recrutava? Participantes e avaliadores sabiam o grupo? Quantos se
+        perderam em cada braço, e a análise incluiu todos os alocados? Em estudos
+        observacionais, a pergunta central é outra: as diferenças entre expostos e não expostos
+        foram medidas e levadas em conta?
+      </p>
+
+      <figure class="figura" id="fig-2-1">
+        <div data-widget="galeria-vieses" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 2.1</span>
+          Galeria de vieses: seleção, informação/memória, aferição e sobrevivência. Cada aba traz
+          um mini-cenário e uma forma de controle.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Em cada cenário, pergunte em que etapa o erro entrou: na escolha de quem participa, na
+        forma de medir ou em quem ficou até o fim. Essa etapa indica onde procurar o problema
+        nos métodos de um artigo real.
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-2-3">
+      <h2 id="sec-2-3"><span class="num-sec">2.3</span> Resultados: tamanho do efeito e incerteza</h2>
+
+      <p>
+        O valor p diz se o resultado seria raro caso não houvesse efeito; ele não diz o tamanho
+        do efeito. Para decidir, o leitor precisa da medida de efeito com seu intervalo de
+        confiança. Em desfechos dicotômicos, três medidas contam histórias complementares. Se o
+        risco de um evento é <em>R</em><sub>C</sub> no controle e <em>R</em><sub>T</sub> no
+        tratamento:
+      </p>
+
+      <div class="formula">$$\mathrm{RR} = \frac{R_T}{R_C} \qquad \mathrm{RAR} = R_C - R_T \qquad \mathrm{NNT} = \frac{1}{\mathrm{RAR}}$$</div>
+
+      <p>
+        Um tratamento que leva o risco de 10% para 6% tem RR de 0,6 (redução relativa de 40%),
+        redução absoluta de 4 pontos percentuais e NNT de 25: é preciso tratar 25 pessoas para
+        evitar um evento. O mesmo RR de 0,6 aplicado a um risco de 0,5% leva a 0,3%: redução
+        absoluta de 0,2 ponto e NNT de 500. A redução relativa é idêntica; o benefício para cada
+        paciente, não.<sup><a class="nota-ref" href="#nota-2-2" aria-label="Nota 2">2</a></sup>
+      </p>
+
+      <aside class="nota" id="nota-2-2">
+        <div class="nota-corpo">
+          <p>
+            <span class="nota-numero">Nota 2.</span> Resumos e propagandas preferem a redução
+            relativa porque ela é maior. Ao ler “reduz o risco em 40%”, procure os riscos
+            absolutos de cada grupo e o horizonte de tempo.
+          </p>
+        </div>
+      </aside>
+
+      <p>
+        Também importa o tipo de desfecho. Um <strong>desfecho substituto</strong>, como
+        colesterol, pressão ou hemoglobina glicada, é mais rápido e barato de medir, mas nem
+        sempre se traduz em menos infartos, internações ou mortes, os <strong>desfechos
+        clínicos</strong> que interessam ao paciente.
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-2-4">
+      <h2 id="sec-2-4"><span class="num-sec">2.4</span> Muitas análises, um resultado escolhido</h2>
+
+      <p>
+        Um estudo pode medir vários desfechos, em vários momentos, em vários subgrupos, com
+        várias formas de análise. Se só o resultado favorável for relatado, o valor p perde o
+        sentido: entre vinte comparações sem efeito, espera-se que uma dê p &lt; 0,05 por acaso.
+        Subgrupos apresentados sem planejamento prévio e desfechos trocados em relação ao
+        registro são sinais de alerta.
+      </p>
+
+      <figure class="figura" id="fig-2-2">
+        <div data-widget="phacking" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 2.2</span>
+          Simulador do jardim dos caminhos. Os dados não têm efeito verdadeiro; o estudante muda
+          o desfecho, o subgrupo e a exclusão de extremos. O contador mostra quantas análises
+          foram exploradas e o menor p encontrado.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Explore combinações até encontrar um p menor que 0,05 e conte quantas tentativas foram
+        necessárias. O registro prévio do protocolo serve exatamente para fixar desfecho,
+        subgrupos e análise antes de os dados existirem.
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-2-5">
+      <h2 id="sec-2-5"><span class="num-sec">2.5</span> Treino: um resumo para ler</h2>
+
+      <p>
+        O resumo da figura 2.3 é fictício e reúne problemas frequentes. Leia-o como se fosse
+        decidir se recomendaria o suplemento aos seus pacientes. Classifique cada item da lista
+        antes de conferir; a explicação de cada item diz onde está o problema no texto.
+      </p>
+
+      <figure class="figura" id="fig-2-3">
+        <div data-widget="leitura-critica" class="widget"></div>
+        <figcaption>
+          <span class="fig-etiqueta">Figura 2.3</span>
+          Resumo fictício de um ensaio sobre vitamina D e lista de checagem com onze itens. Cada
+          item pode ser marcado como adequado, problema ou não informado; o gabarito comenta os
+          onze.
+        </figcaption>
+        <noscript><p class="widget-erro">Esta figura interativa precisa de JavaScript.</p></noscript>
+      </figure>
+
+      <p class="observar">
+        <span class="rotulo">O que observar</span>
+        Os problemas se encadeiam: a alocação previsível e a falta de cegamento tornam o desfecho
+        autorrelatado vulnerável; as perdas desiguais, somadas à análise só de quem completou,
+        desfazem o equilíbrio entre os grupos. Um único problema já pede cautela; vários
+        apontando para o mesmo lado tornam o resultado pouco confiável.
+      </p>
+    </section>
+
+    <section class="secao" aria-labelledby="sec-2-6">
+      <h2 id="sec-2-6"><span class="num-sec">2.6</span> Validade externa e diretrizes de relato</h2>
+
+      <p>
+        Um estudo internamente válido ainda pode não servir ao seu paciente. Compare os critérios
+        de inclusão com quem você atende: idade, gravidade, doenças associadas, contexto de
+        cuidado. Pergunte se a intervenção é viável no seu serviço e se os benefícios superam os
+        danos e os custos para aquele paciente.
+      </p>
+
+      <p>
+        As diretrizes de relato listam o que um artigo precisa informar para ser avaliado. As
+        mais usadas são o CONSORT para ensaios randomizados, atualizado em 2025 com 30 itens; o
+        STROBE para estudos observacionais; o PRISMA 2020 para revisões sistemáticas; e o STARD
+        para estudos de acurácia diagnóstica. A rede EQUATOR reúne essas e outras diretrizes.
+        Elas não medem a qualidade do estudo, mas uma lista de itens não relatados já diz muito.
+      </p>
+    </section>
+
+    <section class="erros-comuns" aria-labelledby="titulo-erros">
+      <h2 id="titulo-erros">Erros comuns</h2>
+      <ol>
+        <li>
+          <strong>“Saiu numa revista, então é verdade.”</strong> A revisão por pares filtra
+          problemas grosseiros, não garante validade. Periódicos predatórios nem isso fazem.
+        </li>
+        <li>
+          <strong>“p &lt; 0,05 significa efeito importante.”</strong> Com amostras grandes,
+          diferenças irrelevantes ficam significativas. Leia o tamanho do efeito e o intervalo.
+        </li>
+        <li>
+          <strong>“Redução de risco de 40% é sempre muito.”</strong> Sem o risco absoluto, a
+          redução relativa não diz quantos pacientes se beneficiam. Calcule a redução absoluta e o
+          NNT.
+        </li>
+        <li>
+          <strong>“O subgrupo com p = 0,01 mostra para quem o tratamento funciona.”</strong>
+          Subgrupo sem planejamento prévio gera hipótese para outro estudo, não recomendação.
+        </li>
+        <li>
+          <strong>“Melhorou o exame, então melhora o paciente.”</strong> Desfechos substitutos
+          nem sempre acompanham os desfechos clínicos.
+        </li>
+      </ol>
+    </section>
+
+    <section class="quiz" data-quiz="mc2-aula-02" aria-label="Verifique seu entendimento">
+      <noscript><p class="widget-erro">O quiz precisa de JavaScript.</p></noscript>
+    </section>
+
+    <section class="livro" data-livro="mc2-aula-02" aria-label="Aprofunde no livro">
+      <noscript><p class="widget-erro">As remissões ao livro precisam de JavaScript.</p></noscript>
+    </section>
+
+    <section class="bibliografia" data-bibliografia-aula aria-label="Bibliografia básica">
+      <noscript><p class="widget-erro">A bibliografia desta aula é montada a partir do cronograma.</p></noscript>
+    </section>
+
+    <div data-nav-aula></div>
+    <div class="conclusao" data-conclusao></div>
+
+  </main>
+
+  <footer class="rodape"></footer>
+
+  <script type="module" src="../../assets/js/core/nav.js"></script>
+</body>
+</html>
