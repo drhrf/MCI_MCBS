@@ -1128,5 +1128,14 @@
       "titulo": "13.4.4 Dados de saúde",
       "porque": "Links para as fontes de dados de saúde."
     }
+  ],
+  "mc2-aula-10": [
+    {
+      "capitulo": 13,
+      "arquivo": "recursos-adicionais.html",
+      "ancora": "glossário-de-termos",
+      "titulo": "13.2 Glossário de termos",
+      "porque": "Reúne as definições curtas de todos os termos usados na disciplina."
+    }
   ]
 }

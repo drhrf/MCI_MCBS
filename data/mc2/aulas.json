@@ -129,6 +129,22 @@
       "responsavel": "Prof. Hércules Rezende Freitas",
       "bibliografia": [],
       "pagina": "mc2/aulas/aula-09.html"
+    },
+    {
+      "id": "mc2-aula-10",
+      "numero": 10,
+      "titulo": "Revisão",
+      "titulo_curto": "Revisão",
+      "descricao": "Mapa conceitual, banco de questões, glossário e treino de respostas dissertativas.",
+      "topicos": "O caminho de um estudo, da pergunta ao relato; questões dos quizzes; vocabulário; respostas dissertativas com definição, exemplo e limite.",
+      "estudo": "60–90 min",
+      "responsavel": "Prof. Hércules Rezende Freitas",
+      "bibliografia": [
+        "hulley",
+        "dawson",
+        "dalgaard"
+      ],
+      "pagina": "mc2/aulas/aula-10.html"
     }
   ],
   "bibliografia": [

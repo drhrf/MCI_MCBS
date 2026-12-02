@@ -1,0 +1,457 @@
+{
+  "versao": 1,
+  "nota": "Questões de treino escritas para este site. Servem para praticar a resposta dissertativa com definição, exemplo e limite.",
+  "questoes": [
+    {
+      "id": "m01-tabela1",
+      "aulas": [
+        1
+      ],
+      "tema": "Tabela 1 e resumo de variáveis",
+      "enunciado": "A Tabela 1 de um ensaio randomizado apresenta a idade como média (DP), o tempo de internação anterior como 4,2 (5,1) dias, também em média (DP), e traz um valor p em cada linha. Comente as escolhas de resumo e o uso dos valores p nessa tabela.",
+      "pontos": [
+        "A Tabela 1 descreve os participantes no início do estudo; o tipo e a forma de cada variável decidem o resumo.",
+        "Média (DP) serve à idade, aproximadamente simétrica; no tempo de internação, 4,2 − 2 × 5,1 dá um valor negativo, sinal de assimetria, e mediana [intervalo interquartil] descreveria melhor.",
+        "Variáveis categóricas aparecem como n (%), e cada percentual precisa do seu denominador.",
+        "Num ensaio randomizado, as diferenças iniciais são obra do acaso; testá-las com valores p não faz sentido, e o CONSORT desaconselha.",
+        "O que importa é se alguma diferença inicial é grande o bastante para pesar no desfecho."
+      ],
+      "modelo": "A Tabela 1 descreve quem foi estudado, e o resumo de cada linha depende do tipo e da forma da variável. A idade costuma ser simétrica, e média com desvio-padrão a descreve bem. O tempo de internação não: 4,2 − 2 × 5,1 dá cerca de −6 dias, um valor impossível, o que denuncia uma cauda longa à direita. Para ele, mediana com intervalo interquartil descreveria melhor o paciente típico. Variáveis categóricas entram como n (%), e cada percentual precisa do denominador do grupo. Os valores p são o segundo problema. Num ensaio randomizado, as diferenças iniciais entre os grupos são acaso por definição, e um p pequeno não indica falha do sorteio; por isso o CONSORT desaconselha esses testes. O leitor deve olhar o tamanho de cada diferença e perguntar se ela pesaria no desfecho.",
+      "secoes": [
+        "aula-01.html#sec-1-1",
+        "aula-01.html#sec-1-2"
+      ]
+    },
+    {
+      "id": "m01-dp-ep",
+      "aulas": [
+        1
+      ],
+      "tema": "Desvio-padrão, erro-padrão e intervalo de confiança",
+      "enunciado": "No grupo caminhada de um ensaio, 120 pacientes têm pressão sistólica média de 148,2 mmHg, com desvio-padrão de 12,5 mmHg. Explique o que o desvio-padrão, o erro-padrão e o intervalo de confiança de 95% dizem sobre esses dados e por que uma barra de erro sem legenda não pode ser interpretada.",
+      "pontos": [
+        "O desvio-padrão mede a variação entre os pacientes: a pressão vai de cerca de 123 a 173 mmHg no grupo.",
+        "O erro-padrão mede a incerteza da média: 12,5/√120 ≈ 1,1 mmHg, e encolhe quando n cresce.",
+        "O intervalo de confiança de 95% para a média vai de 145,9 a 150,5 mmHg.",
+        "Uma barra de ± erro-padrão é √n vezes mais curta que uma de ± desvio-padrão; sem legenda, não se sabe qual medida foi desenhada."
+      ],
+      "modelo": "O desvio-padrão, 12,5 mmHg, descreve quanto os pacientes variam em torno da média: grosso modo, a pressão vai de cerca de 123 a 173 mmHg no grupo. O erro-padrão responde a outra pergunta, quanto a própria média variaria de uma amostra para outra. Ele vale DP/√n = 12,5/√120 ≈ 1,1 mmHg e diminui quando o número de pacientes aumenta. Com ele se constrói o intervalo de confiança de 95% para a média, de 145,9 a 150,5 mmHg: a média do grupo é conhecida com bem menos incerteza do que a variação entre as pessoas. Numa figura, uma barra de ± erro-padrão fica √120 vezes, quase 11 vezes, mais curta que uma de ± desvio-padrão. Se a legenda não diz qual medida foi usada, o leitor não sabe se está vendo a variação dos pacientes ou a incerteza da média.",
+      "secoes": [
+        "aula-01.html#sec-1-3"
+      ]
+    },
+    {
+      "id": "m02-nnt",
+      "aulas": [
+        2
+      ],
+      "tema": "Risco relativo, redução absoluta e NNT",
+      "enunciado": "Uma propaganda afirma que um medicamento “reduz o risco de infarto em 40%”. Usando risco relativo, redução absoluta de risco e número necessário para tratar, explique o que falta saber para avaliar a afirmação e dê dois exemplos numéricos.",
+      "pontos": [
+        "RR = RT/RC, RAR = RC − RT e NNT = 1/RAR.",
+        "Uma redução relativa de 40% corresponde a um RR de 0,6.",
+        "Com risco de partida de 10%, o risco cai para 6%: redução absoluta de 4 pontos e NNT de 25.",
+        "Com risco de partida de 0,5%, cai para 0,3%: redução absoluta de 0,2 ponto e NNT de 500.",
+        "Sem os riscos absolutos de cada grupo, o tempo de seguimento e o tipo de desfecho, a redução relativa não diz quantos pacientes se beneficiam."
+      ],
+      "modelo": "Uma redução de 40% é uma redução relativa: o risco relativo, RT/RC, vale 0,6. Ela não diz de onde o risco partiu. Se o risco de infarto sem o remédio for de 10% no período, com ele cai para 6%. A redução absoluta é de 4 pontos percentuais, e o número necessário para tratar, 1/0,04, é 25: tratam-se 25 pessoas para evitar um infarto. Se o risco de partida for de 0,5%, o mesmo RR leva a 0,3%. A redução absoluta é de 0,2 ponto, e o NNT sobe para 500. A frase da propaganda vale para os dois casos, mas o benefício para cada paciente é muito diferente. Para avaliá-la, falta saber os riscos absolutos de cada grupo, o tempo de seguimento, se o desfecho é clínico ou substituto e quais efeitos adversos acompanham o tratamento.",
+      "secoes": [
+        "aula-02.html#sec-2-3"
+      ]
+    },
+    {
+      "id": "m02-validade",
+      "aulas": [
+        2
+      ],
+      "tema": "Validade interna e externa",
+      "enunciado": "Um ensaio randomizado mostrou que um anti-hipertensivo reduz eventos cardiovasculares em adultos de 40 a 65 anos sem diabetes, atendidos num hospital universitário. Explique o que você conferiria para julgar a validade interna desse resultado e o que decide se ele vale para uma paciente de 78 anos, diabética, atendida na unidade básica.",
+      "pontos": [
+        "Validade interna: o resultado vale para os participantes do próprio estudo; ameaçam-na o acaso, o viés e a confusão.",
+        "No ensaio, confere-se se a alocação foi aleatória e oculta, quem foi cegado, quantos se perderam em cada grupo e se a análise incluiu todos os alocados.",
+        "O intervalo de confiança mostra quanto o acaso ainda pesa na estimativa.",
+        "Validade externa: compara-se quem foi estudado (idade, gravidade, doenças associadas, contexto de cuidado) com a paciente.",
+        "Idade e diabetes deixaram a paciente fora dos critérios; aplicar o resultado a ela exige pesar benefício, danos e viabilidade no serviço."
+      ],
+      "modelo": "A validade interna pergunta se o resultado é verdadeiro para os participantes do estudo. Três explicações competem com o efeito do remédio: o acaso, os vieses e a confusão. Eu conferiria se a sequência de alocação foi aleatória e oculta de quem recrutava, quem foi cegado, quantos participantes se perderam em cada grupo e se a análise incluiu todos os sorteados. O intervalo de confiança mostraria quanto o acaso ainda pesa. Mesmo um ensaio bem conduzido pode não servir à paciente. A validade externa depende de quanto ela se parece com quem foi estudado: ela tem 78 anos e diabetes, condições que os critérios de inclusão deixaram de fora, e é atendida em outro contexto de cuidado. O resultado não se transfere automaticamente; é preciso pesar o benefício esperado, os danos e a viabilidade do tratamento no serviço.",
+      "secoes": [
+        "aula-02.html#sec-2-2",
+        "aula-02.html#sec-2-6"
+      ]
+    },
+    {
+      "id": "m03-pico",
+      "aulas": [
+        3
+      ],
+      "tema": "Do tema à pergunta PICO",
+      "enunciado": "Uma estudante quer “estudar diabetes”. Mostre como passar do tema ao problema e à pergunta de pesquisa, escreva uma pergunta em formato PICO e explique por que o desfecho principal deve ser um só e medido de forma definida.",
+      "pontos": [
+        "Tema é a área de interesse; problema é a lacuna concreta; pergunta é o recorte que um estudo consegue responder.",
+        "PICO: população, intervenção (ou exposição, e a sigla vira PECO), comparação e desfecho, de preferência com o tempo de seguimento.",
+        "Exemplo coerente, como adultos com diabetes tipo 2 atendidos nas unidades de saúde, lembrete por mensagem, cuidado usual e adesão em seis meses.",
+        "O desfecho principal é um só, definido antes e medido da mesma forma em todos; é sobre ele que se calcula a amostra.",
+        "Um conceito como adesão precisa virar medida: proporção de comprimidos tomados, retirada na farmácia ou questionário validado."
+      ],
+      "modelo": "“Diabetes” é um tema, uma área de interesse. O problema é uma lacuna concreta dentro dele: muitos pacientes das unidades de saúde não tomam o remédio como prescrito. A pergunta recorta o problema de modo que um estudo possa respondê-lo: entre adultos com diabetes tipo 2 atendidos nas unidades de saúde (P), um lembrete diário por mensagem de celular (I), comparado ao cuidado usual (C), aumenta a adesão ao tratamento em seis meses (O)? O desfecho principal deve ser um só, definido antes do estudo e medido da mesma forma em todos os participantes, porque é sobre ele que se calcula o tamanho da amostra e é ele que responde à pergunta. Vários desfechos principais multiplicariam as comparações. Além disso, adesão precisa virar medida: a proporção de comprimidos tomados, a retirada do remédio na farmácia ou um questionário validado.",
+      "secoes": [
+        "aula-03.html#sec-3-1",
+        "aula-03.html#sec-3-3"
+      ]
+    },
+    {
+      "id": "m03-finer-desenho",
+      "aulas": [
+        3
+      ],
+      "tema": "Critérios FINER e escolha do desenho",
+      "enunciado": "Um grupo de estudantes, com um ano de prazo e sem financiamento, propõe sortear gestantes para fumar ou não fumar e comparar o peso dos bebês ao nascer. Avalie a proposta pelos critérios FINER e indique um desenho que responda à mesma pergunta de forma ética e factível.",
+      "pontos": [
+        "FINER: factível, interessante, nova, ética e relevante.",
+        "A pergunta é interessante e relevante, mas sortear a exposição ao fumo é antiético; nenhum comitê aprovaria.",
+        "A pergunta continua válida; o que muda é o desenho, que passa a ser observacional.",
+        "Uma coorte de gestantes fumantes e não fumantes responde à pergunta; renda, idade e acesso ao pré-natal são possíveis confundidores a medir e considerar.",
+        "Com um ano e sem verba, convém reduzir o escopo, por exemplo com uma coorte retrospectiva a partir dos prontuários de uma maternidade."
+      ],
+      "modelo": "A pergunta é interessante e relevante: o efeito do fumo na gestação sobre o peso ao nascer importa para o cuidado pré-natal, e confirmar o achado em outra população ainda acrescenta conhecimento. O critério que derruba a proposta é a ética. Sortear gestantes para fumar expõe mães e bebês a um dano conhecido, e nenhum comitê aprovaria. A pergunta continua válida; o que muda é o desenho. Como a exposição não pode ser sorteada, a resposta vem de um estudo observacional, por exemplo uma coorte que compara o peso ao nascer dos filhos de gestantes fumantes e não fumantes. Fumantes podem diferir em renda, idade e acesso ao pré-natal, e esses fatores precisam ser medidos e considerados na análise. A factibilidade também pesa: com um ano e sem verba, uma coorte retrospectiva com os prontuários de uma maternidade cabe no prazo.",
+      "secoes": [
+        "aula-03.html#sec-3-2",
+        "aula-03.html#sec-3-5"
+      ]
+    },
+    {
+      "id": "m04-criterios",
+      "aulas": [
+        4
+      ],
+      "tema": "Critérios de inclusão e de exclusão",
+      "enunciado": "Num ensaio sobre um novo tratamento para hipertensão, os pesquisadores pretendem excluir pessoas com mais de 70 anos, diabéticos e quem tem outras doenças crônicas. Explique a diferença entre critérios de inclusão e de exclusão e discuta o que esses critérios ganham e o que perdem.",
+      "pontos": [
+        "Os critérios de inclusão definem as características principais da população estudada: faixa etária, diagnóstico, gravidade, local e período.",
+        "Os de exclusão retiram, entre os elegíveis, quem não deve ou não pode participar: risco alto, seguimento improvável, medida pouco confiável ou tratamento que confundiria o resultado.",
+        "Não ter a doença não é critério de exclusão; é não cumprir a inclusão.",
+        "Critérios restritivos deixam a amostra mais homogênea, facilitam detectar o efeito e protegem os participantes.",
+        "O preço é a generalização: o resultado vale para condições ideais e pouco diz sobre o paciente comum; ensaios pragmáticos usam critérios amplos."
+      ],
+      "modelo": "Os critérios de inclusão definem quem o estudo quer representar: adultos com hipertensão, numa faixa de idade, num lugar e num período. Os de exclusão retiram, entre os que cumprem a inclusão, quem não deve ou não pode participar, como quem correria risco alto com o tratamento, quem dificilmente completaria o seguimento ou quem já usa um remédio que confundiria o resultado. Não ter hipertensão não é exclusão; é simplesmente não ser elegível. Excluir idosos, diabéticos e pessoas com outras doenças deixa a amostra mais homogênea, o que facilita detectar o efeito e protege participantes mais frágeis. O preço é a generalização: o ensaio dirá se o tratamento funciona em condições ideais, mas pouco dirá sobre o paciente comum da unidade básica, que costuma ser mais velho e ter outras doenças. Cada exclusão precisa de uma justificativa de segurança, de factibilidade ou de qualidade da medida.",
+      "secoes": [
+        "aula-04.html#sec-4-1",
+        "aula-04.html#sec-4-2"
+      ]
+    },
+    {
+      "id": "m04-recrutamento",
+      "aulas": [
+        4
+      ],
+      "tema": "Amostragem, recrutamento e perdas",
+      "enunciado": "O cálculo de um estudo indica 120 participantes, e a equipe espera 20% de perdas. Os pacientes serão convidados à medida que chegarem ao ambulatório. Diga quantos precisam ser incluídos, que tipo de amostra é essa e por que a aceitação e as perdas importam além do número.",
+      "pontos": [
+        "É preciso incluir n = 120/(1 − 0,20) = 150 participantes.",
+        "Convidar todos os elegíveis que chegam num período forma uma amostra consecutiva; ela representa quem chega ao serviço, não a população inteira.",
+        "Quem aceita difere de quem recusa (efeito do voluntário saudável); uma aceitação baixa afasta a amostra da população-alvo.",
+        "Se quem sai difere de quem fica, a amostra efetiva deixa de representar a planejada; aumentar n não corrige esse desvio sistemático.",
+        "Registrar convidados, recusas, motivos e perdas no fluxograma permite ao leitor avaliar a representatividade."
+      ],
+      "modelo": "Para terminar com 120 participantes, a equipe precisa incluir 120/(1 − 0,20) = 150. Convidar todos os elegíveis à medida que chegam ao ambulatório forma uma amostra consecutiva. Se o período for longo o bastante para cobrir variações sazonais, ela se aproxima de uma amostra probabilística dos pacientes do serviço, mas só representa quem chega a ele. O número, porém, não resolve tudo. Quem aceita participar tende a ser mais saudável, mais escolarizado e mais atento à própria saúde, o efeito do voluntário saudável. E, se quem abandona o estudo é diferente de quem fica, a amostra efetiva deixa de representar a planejada. Esses são desvios sistemáticos, que nenhum aumento de n desfaz. Por isso o artigo deve relatar quantos foram convidados, quantos recusaram e por quê, e quantos se perderam ao longo do seguimento.",
+      "secoes": [
+        "aula-04.html#sec-4-3",
+        "aula-04.html#sec-4-4"
+      ]
+    },
+    {
+      "id": "m05-precisao-acuracia",
+      "aulas": [
+        5
+      ],
+      "tema": "Precisão e acurácia",
+      "enunciado": "Num estudo de prevalência de hipertensão, um esfigmomanômetro marca 8 mmHg a mais em todos os participantes, e alguns avaliadores medem com pressa. Explique que tipo de erro cada problema produz, o efeito de cada um sobre os resultados e como preveni-los.",
+      "pontos": [
+        "Precisão é reprodutibilidade, prejudicada pelo erro aleatório, que vem de quem mede, de quem é medido e do instrumento.",
+        "Acurácia é a proximidade do valor verdadeiro, prejudicada pelo erro sistemático (viés).",
+        "O aparelho descalibrado desloca todas as medidas para cima e cria falsos hipertensos: a prevalência fica superestimada.",
+        "A pressa aumenta a dispersão das medidas; repetir e usar a média melhora a precisão, mas não corrige o viés.",
+        "Prevenção: calibrar o aparelho, padronizar o método, treinar e certificar quem mede e descrever tudo num manual de operações."
+      ],
+      "modelo": "Os dois problemas produzem erros diferentes. O aparelho que marca 8 mmHg a mais comete um erro sistemático: desloca todas as medidas para o mesmo lado e reduz a acurácia. Num estudo de prevalência, isso cria hipertensos que não existem e superestima a proporção de doentes. A medida feita com pressa, com o manguito mal posicionado ou sem repouso, produz erro aleatório: os valores variam de uma leitura para outra, e a precisão cai. Os remédios também diferem. Repetir a medida e usar a média melhora a precisão, mas a média de leituras viesadas continua viesada; para o viés, é preciso calibrar o aparelho contra um padrão. Padronizar o método, treinar e certificar os avaliadores e descrever tudo num manual de operações melhora as duas qualidades.",
+      "secoes": [
+        "aula-05.html#sec-5-2",
+        "aula-05.html#sec-5-5"
+      ]
+    },
+    {
+      "id": "m05-kappa",
+      "aulas": [
+        5
+      ],
+      "tema": "Concordância e kappa",
+      "enunciado": "Dois radiologistas concordam em 90% das radiografias que classificam como pneumonia ou não pneumonia. Explique por que essa concordância pode ser enganosa, como o kappa a corrige e o que acontece com ele quando apenas 10% dos exames são positivos.",
+      "pontos": [
+        "Parte da concordância observada aconteceria por acaso.",
+        "κ = (po − pe)/(1 − pe) desconta a concordância esperada pelo acaso; 1 é concordância perfeita e 0, nada além do acaso.",
+        "Com 90% de concordância e metade de positivos, pe = 0,50 e κ = 0,80.",
+        "Com 10% de positivos para cada observador, pe = 0,82 e κ cai para 0,44.",
+        "Numa condição rara, concordar nos negativos é fácil; o kappa mostra a concordância nas decisões difíceis."
+      ],
+      "modelo": "Concordar em 90% dos exames parece ótimo, mas parte dessa concordância aconteceria mesmo se os dois classificassem ao acaso. O kappa de Cohen desconta essa parte: κ = (po − pe)/(1 − pe), em que po é a concordância observada e pe, a esperada pelo acaso, mantida a proporção de positivos de cada observador. Se cada radiologista marca metade dos exames como pneumonia, pe vale 0,50 e o kappa, (0,90 − 0,50)/0,50 = 0,80. Se só 10% são positivos, os dois concordariam em 82% dos exames apenas por chamarem quase tudo de negativo, e o kappa cai para (0,90 − 0,82)/0,18 ≈ 0,44. Com uma condição rara, concordar nos negativos é fácil. O kappa mostra quanto os observadores concordam quando a decisão é difícil, e por isso a concordância bruta não basta.",
+      "secoes": [
+        "aula-05.html#sec-5-3"
+      ]
+    },
+    {
+      "id": "m06-randomizacao",
+      "aulas": [
+        6
+      ],
+      "tema": "Randomização e ocultação da alocação",
+      "enunciado": "Num ensaio pequeno, o médico que recruta abre envelopes transparentes para saber o grupo do próximo paciente. Explique por que a randomização é a base do ensaio, o que a ocultação da alocação protege e como ela difere do cegamento.",
+      "pontos": [
+        "A randomização tira de todos a decisão sobre o grupo e distribui de forma parecida os fatores de prognóstico, conhecidos e desconhecidos.",
+        "Com grupos comparáveis, uma diferença no desfecho passa a ter duas explicações: o tratamento ou o acaso, que se pode quantificar.",
+        "A ocultação impede que quem recruta saiba o próximo grupo; sem ela, o médico pode adiar a inclusão de um paciente até o envelope desejado.",
+        "Envelopes só funcionam se forem opacos, lacrados e numerados em sequência; sistemas centrais são mais seguros.",
+        "O cegamento vem depois da alocação e protege a condução e a avaliação; a ocultação protege a própria alocação."
+      ],
+      "modelo": "A randomização tira das mãos de todos a decisão sobre quem recebe o tratamento. Com isso, idade, gravidade, hábitos e fatores que ninguém mediu se distribuem de forma parecida entre os grupos, e uma diferença no desfecho passa a ter duas explicações: o tratamento ou o acaso, que os métodos estatísticos quantificam. Envelopes transparentes desfazem essa proteção. Sabendo que o próximo é do grupo tratado, o médico pode adiar a inclusão de um paciente grave até chegar o envelope que prefere, e os grupos deixam de ser comparáveis. A ocultação da alocação impede isso: quem recruta não pode saber o próximo grupo. Envelopes só servem se forem opacos, lacrados e numerados em sequência; um sistema central de randomização é mais seguro. O cegamento é outra coisa: vem depois da alocação e impede que o conhecimento do grupo mude o comportamento de participantes, profissionais e avaliadores.",
+      "secoes": [
+        "aula-06.html#sec-6-1",
+        "aula-06.html#sec-6-3"
+      ]
+    },
+    {
+      "id": "m06-itt",
+      "aulas": [
+        6
+      ],
+      "tema": "Intenção de tratar e análise por protocolo",
+      "enunciado": "Numa simulação em que o risco relativo verdadeiro é 0,60, 30% dos participantes abandonam o tratamento, sobretudo os de pior prognóstico. A análise por intenção de tratar dá risco relativo de 0,75, e a análise por protocolo, 0,54. Explique as duas análises e por que cada uma se afasta do valor verdadeiro.",
+      "pontos": [
+        "A intenção de tratar compara os grupos como foram sorteados, incluindo quem não aderiu, e preserva o equilíbrio da randomização.",
+        "Ela estima o efeito de oferecer o tratamento; com a não adesão, o efeito fica diluído (0,75, mais perto de 1 do que 0,60).",
+        "A análise por protocolo inclui só quem seguiu o tratamento e compara grupos que podem não ser mais comparáveis.",
+        "Como abandonaram mais os de pior prognóstico, o grupo tratado que sobrou é mais saudável, e o efeito parece maior que o verdadeiro (0,54).",
+        "O fluxograma do CONSORT mostra quantos foram avaliados, randomizados, alocados, perdidos e analisados em cada grupo."
+      ],
+      "modelo": "A análise por intenção de tratar compara os grupos como foram sorteados, inclusive quem abandonou o tratamento. Ela preserva o equilíbrio criado pela randomização e estima o efeito de oferecer o tratamento, que é o que acontece na prática. Como inclui quem não tomou o remédio, o efeito sai diluído: o risco relativo de 0,75 fica mais perto de 1 do que o verdadeiro, 0,60. A análise por protocolo inclui só quem seguiu o tratamento. Ela parece medir o efeito real, mas compara grupos que deixaram de ser comparáveis: como abandonaram mais os pacientes de pior prognóstico, o grupo tratado que sobrou é mais saudável que o controle, e o benefício parece maior do que é, 0,54. A intenção de tratar é a análise principal de um ensaio, e o fluxograma do CONSORT mostra quantos foram sorteados, perdidos e analisados em cada grupo.",
+      "secoes": [
+        "aula-06.html#sec-6-5"
+      ]
+    },
+    {
+      "id": "m07-valor-p",
+      "aulas": [
+        7
+      ],
+      "tema": "O que o valor p diz e o que não diz",
+      "enunciado": "Um ensaio com 20 pacientes por grupo encontrou diferença de 5 mmHg entre dois anti-hipertensivos, com p = 0,29, e os autores concluíram que os remédios se equivalem. Defina o valor p, explique por que essa conclusão não se sustenta e o que o poder tem a ver com isso.",
+      "pontos": [
+        "Valor p: probabilidade, supondo H₀ verdadeira, de um resultado tão ou mais extremo que o observado.",
+        "Ele não é a probabilidade de H₀ ser verdadeira e não mede o tamanho do efeito.",
+        "p > 0,05 não prova ausência de efeito: os dados não bastaram para rejeitar H₀. Ausência de evidência não é evidência de ausência.",
+        "Com 20 por grupo e desvio-padrão de 15 mmHg, o poder para detectar 5 mmHg é de cerca de 18%; a diferença passaria despercebida em cerca de 4 de cada 5 estudos assim.",
+        "Com 100 por grupo, a mesma diferença daria p ≈ 0,018; o intervalo de confiança largo mostra que diferenças importantes seguem compatíveis com os dados."
+      ],
+      "modelo": "O valor p é a probabilidade de obter um resultado tão ou mais extremo que o observado, supondo verdadeira a hipótese nula de que os remédios não diferem. Um p de 0,29 diz que uma diferença de 5 mmHg seria comum mesmo sem efeito; ele não diz que os remédios são iguais nem dá a probabilidade de a hipótese nula ser verdadeira. A conclusão de equivalência confunde ausência de evidência com evidência de ausência. Com 20 pacientes por grupo e desvio-padrão de 15 mmHg, o poder para detectar 5 mmHg é de cerca de 18%: uma diferença real desse tamanho passaria despercebida em cerca de 4 de cada 5 estudos iguais a esse. Com 100 por grupo, a mesma diferença daria p ≈ 0,018. O intervalo de confiança da diferença, largo, mostraria que diferenças clinicamente importantes continuam compatíveis com os dados.",
+      "secoes": [
+        "aula-07.html#sec-7-1",
+        "aula-07.html#sec-7-2",
+        "aula-07.html#sec-7-3"
+      ]
+    },
+    {
+      "id": "m07-ic-relevancia",
+      "aulas": [
+        7
+      ],
+      "tema": "Intervalo de confiança e relevância clínica",
+      "enunciado": "Explique como interpretar um intervalo de confiança de 95% e como ele permite distinguir significância estatística de relevância clínica. Use as quatro situações possíveis quando o intervalo da diferença entre dois grupos é comparado com zero e com a menor diferença clinicamente importante.",
+      "pontos": [
+        "O intervalo mostra os valores do parâmetro compatíveis com os dados; os 95% se referem ao método repetido muitas vezes, não a um intervalo específico.",
+        "Se o intervalo de 95% da diferença exclui zero, o teste bilateral correspondente dá p < 0,05.",
+        "Excluir zero e ficar todo acima da diferença importante indica efeito real e relevante; excluir zero e ficar todo abaixo indica efeito real e pequeno demais.",
+        "Um intervalo largo que inclui zero e valores importantes é inconclusivo: o estudo foi pequeno.",
+        "Um intervalo estreito em torno de zero, que não alcança a diferença importante, torna improvável um efeito relevante."
+      ],
+      "modelo": "O intervalo de confiança responde quais valores do efeito são compatíveis com os dados. A confiança de 95% se refere ao procedimento: se o estudo fosse repetido muitas vezes, 95% dos intervalos calculados assim conteriam o valor verdadeiro; um intervalo específico contém ou não, e não sabemos qual dos dois aconteceu. Quando o intervalo de 95% da diferença exclui zero, o teste bilateral dá p < 0,05. Mas o intervalo diz mais, porque pode ser comparado com a menor diferença clinicamente importante. Se exclui zero e fica todo acima dela, o efeito é real e relevante. Se exclui zero, mas fica todo abaixo, o efeito é real e pequeno demais para importar. Se é largo e inclui zero e valores importantes, o estudo é inconclusivo, provavelmente pequeno. Se é estreito em torno de zero e não alcança a diferença importante, um efeito relevante é improvável.",
+      "secoes": [
+        "aula-07.html#sec-7-5",
+        "aula-07.html#sec-7-6"
+      ]
+    },
+    {
+      "id": "m08-teste-t",
+      "aulas": [
+        8
+      ],
+      "tema": "Teste t e dados pareados",
+      "enunciado": "Num ensaio com 12 pacientes por grupo, a pressão média foi de 131,0 mmHg com caminhada e de 141,3 mmHg com orientação usual. Explique como o teste t compara as médias, por que a versão de Welch é uma boa escolha geral e quando o teste t pareado ou um teste não paramétrico seria o adequado.",
+      "pontos": [
+        "O teste t divide a diferença entre as médias pelo erro-padrão dessa diferença.",
+        "A versão de Student supõe variâncias iguais (n1 + n2 − 2 graus de liberdade); a de Welch não supõe e ajusta os graus de liberdade, e é o padrão do R.",
+        "Resultado: diferença de −10,3 mmHg, IC 95% de −15,5 a −5,2 mmHg, t de Welch = −4,16 com 21,5 graus de liberdade, p < 0,001.",
+        "Medidas antes e depois na mesma pessoa pedem o teste t pareado, que analisa a média das diferenças e costuma ter mais poder.",
+        "Dados ordinais ou muito assimétricos em amostras pequenas pedem Mann-Whitney (grupos independentes) ou Wilcoxon (pareados)."
+      ],
+      "modelo": "O teste t divide a diferença entre as médias pelo erro-padrão dessa diferença. Aqui, a diferença é de −10,3 mmHg. A versão de Student supõe que os dois grupos tenham a mesma variância e usa n1 + n2 − 2 graus de liberdade; a de Welch dispensa essa suposição e ajusta os graus de liberdade, por isso é o padrão do R e uma escolha segura. Com Welch, t = −4,16 com 21,5 graus de liberdade, p < 0,001, e o intervalo de 95% vai de −15,5 a −5,2 mmHg: a caminhada reduziu a pressão em algo entre 5 e 15 mmHg. Se cada paciente tivesse sido medido antes e depois, as medidas não seriam independentes; o teste t pareado, que analisa a diferença dentro de cada pessoa, seria o adequado e teria mais poder. Para escalas ordinais ou dados muito assimétricos com amostras pequenas, servem os testes de Mann-Whitney e de Wilcoxon.",
+      "secoes": [
+        "aula-08.html#sec-8-2",
+        "aula-08.html#sec-8-3"
+      ]
+    },
+    {
+      "id": "m08-proporcoes",
+      "aulas": [
+        8
+      ],
+      "tema": "Comparação de duas proporções",
+      "enunciado": "Após 12 semanas, 66 de 120 pacientes do grupo caminhada e 47 de 118 do grupo controle estavam com a pressão controlada. Calcule a diferença entre as proporções e o risco relativo, interprete o teste qui-quadrado e diga quando o teste exato de Fisher seria necessário.",
+      "pontos": [
+        "Proporções de 55,0% e 39,8%; diferença de 15,2 pontos percentuais (IC 95% de 2,6 a 27,7).",
+        "Risco relativo de 1,38 (IC 95% de 1,05 a 1,82).",
+        "Qui-quadrado sem correção de 5,49 (p = 0,019); com a correção de Yates, padrão do `prop.test()`, 4,90 (p = 0,027).",
+        "O teste exato de Fisher é usado quando algum valor esperado é menor que 5.",
+        "NNT de 1/0,152 ≈ 6,6: cerca de 7 pacientes caminhando para um a mais com a pressão controlada."
+      ],
+      "modelo": "A proporção de pressão controlada foi de 66/120 = 55,0% com caminhada e de 47/118 = 39,8% no controle. A diferença é de 15,2 pontos percentuais, com intervalo de 95% de 2,6 a 27,7 pontos, e o risco relativo é 1,38 (1,05 a 1,82): a pressão controlada foi cerca de 38% mais frequente com a caminhada. O qui-quadrado compara as contagens observadas com as esperadas se não houvesse diferença e vale 5,49, com p = 0,019; com a correção de Yates, que o R aplica por padrão em tabelas 2 × 2, 4,90 e p = 0,027. As duas versões levam à mesma conclusão. Quando algum valor esperado fica abaixo de 5, como em grupos de 12 pacientes, a aproximação do qui-quadrado falha e se usa o teste exato de Fisher. A diferença também se lê como NNT: 1/0,152 ≈ 6,6, cerca de 7 pacientes caminhando para um a mais com a pressão controlada.",
+      "secoes": [
+        "aula-08.html#sec-8-4"
+      ]
+    },
+    {
+      "id": "m09-sistemas",
+      "aulas": [
+        9
+      ],
+      "tema": "Classificação, terminologia e códigos de exames",
+      "enunciado": "Um mesmo paciente aparece como I10 na autorização de internação, como 38341003 no prontuário eletrônico e com o código 8480-6 ao lado da pressão sistólica enviada pelo aparelho. Explique o propósito da CID, do SNOMED CT e do LOINC e por que nenhum substitui os outros.",
+      "pontos": [
+        "A CID é uma classificação estatística, com categorias mutuamente exclusivas para contar doenças e causas de morte; I10 é a hipertensão essencial na CID-10, usada no SIH e no SIM.",
+        "O SNOMED CT é uma terminologia clínica, com conceitos detalhados ligados por relações como “é um”; 38341003 é a hipertensão.",
+        "O LOINC identifica exames e medidas pelo componente, propriedade, momento, material, escala e método; 8480-6 é a pressão sistólica.",
+        "A CID agrupa e perde detalhe de propósito para comparar; o SNOMED CT detalha para registrar e pode gerar a CID para as estatísticas.",
+        "O LOINC não codifica diagnósticos: um resultado alterado não vira diagnóstico pelo código do exame."
+      ],
+      "modelo": "Cada código serve a um propósito. A CID é uma classificação estatística: agrupa doenças e causas de morte em categorias mutuamente exclusivas para que possam ser contadas e comparadas entre lugares e anos. I10, a hipertensão essencial na CID-10, é o que o SIH e o SIM registram. O SNOMED CT é uma terminologia clínica, com conceitos detalhados ligados por relações lógicas: 38341003, a hipertensão, é um tipo de distúrbio do sistema cardiovascular, e essa estrutura permite que o prontuário alimente alertas e apoio à decisão. O LOINC identifica exames e medidas, dizendo o que foi medido, em que material e por qual método; 8480-6 é a pressão sistólica. Nenhum substitui os outros: a CID perde detalhe de propósito para contar, o SNOMED CT detalha para registrar e pode gerar a CID para as estatísticas, e o LOINC não codifica diagnósticos.",
+      "secoes": [
+        "aula-09.html#sec-9-1",
+        "aula-09.html#sec-9-3",
+        "aula-09.html#sec-9-4"
+      ]
+    },
+    {
+      "id": "m09-busca-cid11",
+      "aulas": [
+        9
+      ],
+      "tema": "MeSH, DeCS e a transição para a CID-11",
+      "enunciado": "Uma estudante vai buscar artigos sobre diabetes tipo 2 e, depois, comparar as internações por diabetes registradas no SUS ao longo de dez anos. Explique como usar MeSH e DeCS na busca e que cuidado a transição da CID-10 para a CID-11 exige na comparação.",
+      "pontos": [
+        "O MeSH indexa o MEDLINE: o descritor reúne sinônimos e ocupa um lugar numa árvore; `\"Diabetes Mellitus, Type 2\"[Mesh]` recupera artigos mesmo quando o texto diz NIDDM e inclui os descritores mais específicos.",
+        "Artigos recentes ainda não foram indexados; convém combinar o descritor com palavras do título e do resumo (`[tiab]`).",
+        "O DeCS, da BIREME, tem descritores em português, espanhol e inglês e é o vocabulário da BVS e da LILACS; consulta-se o vocabulário em vez de traduzir o termo.",
+        "A CID-11 vale na OMS desde 2022, mas no Brasil a transição é gradual, e os sistemas de informação seguem com a CID-10.",
+        "Comparar períodos exige saber qual versão cada um usou e, se a versão mudou, usar tabelas de correspondência."
+      ],
+      "modelo": "No PubMed, a busca começa pelo descritor `\"Diabetes Mellitus, Type 2\"[Mesh]`. O descritor reúne sinônimos, por isso recupera artigos que escrevem NIDDM ou DM2, e inclui por padrão os descritores mais específicos abaixo dele na árvore. Como artigos muito recentes ainda não foram indexados, convém somar palavras do título e do resumo, com `[tiab]`, ligadas por OR. Na BVS e na LILACS, o vocabulário é o DeCS, com descritores em português, espanhol e inglês; em vez de traduzir o termo, consulta-se o vocabulário para achar o descritor certo. Na comparação das internações, o cuidado é com a versão da classificação. A CID-11 vale na OMS desde 2022, mas no Brasil a transição é gradual e os sistemas de informação seguem com a CID-10. Antes de comparar os anos, confira qual versão cada período usou; se houver mudança, use tabelas de correspondência.",
+      "secoes": [
+        "aula-09.html#sec-9-2",
+        "aula-09.html#sec-9-3"
+      ]
+    },
+    {
+      "id": "int-projeto",
+      "aulas": [
+        3,
+        4,
+        5,
+        7
+      ],
+      "tema": "Do problema ao plano de estudo",
+      "enunciado": "Você quer saber se um programa de caminhada supervisionada reduz a pressão sistólica de adultos hipertensos atendidos nas unidades de saúde. Esboce o plano do estudo: pergunta em PICO, desenho, critérios de seleção, aferição do desfecho e tamanho de amostra.",
+      "pontos": [
+        "Pergunta em PICO com um único desfecho principal, medido de forma definida (por exemplo, a pressão sistólica em 12 semanas).",
+        "Ensaio randomizado, porque a intervenção pode ser atribuída de forma ética, com alocação oculta e avaliador cego para o grupo.",
+        "Critérios de inclusão e de exclusão justificados, com atenção ao que se perde em generalização.",
+        "Aferição padronizada: aparelho calibrado, manguito adequado, repouso, média de leituras e avaliadores treinados.",
+        "Tamanho de amostra a partir de α, poder, desvio-padrão e menor diferença importante: 142 por grupo para 5 mmHg com DP de 15 mmHg, α de 0,05 e poder de 80%; com 20% de perdas, cerca de 178."
+      ],
+      "modelo": "A pergunta: entre adultos com hipertensão atendidos nas unidades de saúde (P), um programa de caminhada supervisionada três vezes por semana (I), comparado à orientação usual (C), reduz a pressão sistólica em 12 semanas (O)? A intervenção pode ser atribuída de forma ética, então o desenho é um ensaio randomizado, com a sequência oculta de quem recruta e o avaliador cego para o grupo. A inclusão define adultos hipertensos cadastrados; a exclusão retira quem não pode se exercitar com segurança, com o cuidado de não restringir demais e perder a generalização. A pressão deve ser medida de forma padronizada, com aparelho calibrado, manguito adequado, repouso e média de leituras, por avaliadores treinados. Para detectar 5 mmHg com desvio-padrão de 15 mmHg, α de 0,05 e poder de 80%, são 142 participantes por grupo; com 20% de perdas previstas, cerca de 178.",
+      "secoes": [
+        "aula-03.html#sec-3-3",
+        "aula-04.html#sec-4-2",
+        "aula-05.html#sec-5-5",
+        "aula-07.html#sec-7-4"
+      ]
+    },
+    {
+      "id": "int-leitura-ensaio",
+      "aulas": [
+        2,
+        6,
+        7
+      ],
+      "tema": "Leitura crítica de um ensaio",
+      "enunciado": "O resumo de um ensaio diz: “o suplemento reduziu a fadiga (p = 0,03)”. A alocação foi feita por ordem de chegada, os participantes sabiam o grupo, a fadiga foi relatada por eles e só quem completou o estudo foi analisado. Analise os problemas e diga o que mais você precisaria saber.",
+      "pontos": [
+        "A alocação por ordem de chegada é previsível: não há randomização oculta, e os grupos podem diferir desde o início.",
+        "Sem cegamento, um desfecho autorrelatado, como a fadiga, fica vulnerável à expectativa dos participantes.",
+        "Analisar só quem completou o estudo desfaz o equilíbrio; a análise principal deveria ser por intenção de tratar.",
+        "O p = 0,03 não informa o tamanho do efeito; faltam a diferença entre os grupos com intervalo de confiança e o julgamento da relevância clínica.",
+        "É preciso conferir o registro prévio do protocolo, com o desfecho principal declarado antes, as perdas em cada grupo e o financiamento."
+      ],
+      "modelo": "Os problemas se encadeiam. A alocação por ordem de chegada é previsível: quem recruta sabe o grupo do próximo e pode escolher quem incluir, e os grupos deixam de ser comparáveis. Sem cegamento, quem sabe que tomou o suplemento tende a relatar menos fadiga, e um desfecho autorrelatado é o mais vulnerável a essa expectativa. Analisar só quem completou o estudo desfaz o pouco de equilíbrio que houvesse; a análise principal deveria incluir todos os alocados, por intenção de tratar. O p = 0,03, por fim, diz apenas que o resultado seria raro se não houvesse efeito; não diz quanto a fadiga diminuiu nem se a diferença importa. Eu precisaria da diferença entre os grupos com intervalo de confiança, do número de perdas em cada grupo, do registro prévio do protocolo, para saber se a fadiga era mesmo o desfecho principal, e da fonte de financiamento.",
+      "secoes": [
+        "aula-02.html#sec-2-5",
+        "aula-06.html#sec-6-3",
+        "aula-06.html#sec-6-5",
+        "aula-07.html#sec-7-2"
+      ]
+    },
+    {
+      "id": "int-graficos-testes",
+      "aulas": [
+        1,
+        7,
+        8
+      ],
+      "tema": "Do gráfico ao teste",
+      "enunciado": "Um artigo compara o tempo de internação entre dois hospitais com um gráfico de barras de médias, eixo começando em 3 dias e hastes sem legenda, e relata p = 0,04 num teste t. Critique a apresentação e a análise e proponha alternativas.",
+      "pontos": [
+        "O tempo de internação é assimétrico: a média fica inflada, e mediana com intervalo interquartil descreve melhor.",
+        "Barras de médias escondem a distribuição; boxplots, violinos ou pontos individuais mostram a forma.",
+        "Num gráfico de barras, o eixo truncado amplia a diferença percebida; as barras devem começar em zero.",
+        "Hastes sem legenda não podem ser lidas: desvio-padrão, erro-padrão e intervalo de confiança respondem a perguntas diferentes.",
+        "Com dados muito assimétricos e grupos pequenos, o teste de Mann-Whitney é alternativa ao teste t; a diferença deve vir com intervalo de confiança, não só com o p."
+      ],
+      "modelo": "Tempo de internação tem cauda longa à direita: poucos pacientes internados por muito tempo puxam a média. Mediana com intervalo interquartil descreveria melhor o paciente típico, e um boxplot, um violino ou os pontos individuais mostrariam a forma das distribuições, que um gráfico de barras de médias esconde. O eixo começando em 3 dias faz o olho comparar barras cortadas e aumenta a diferença percebida; em gráficos de barras, o eixo começa em zero. As hastes sem legenda não podem ser lidas: com desvio-padrão, mostram a variação dos pacientes; com erro-padrão, a incerteza da média, √n vezes menor. Na análise, o teste t supõe médias com distribuição aproximadamente normal; com dados muito assimétricos e grupos pequenos, o teste de Mann-Whitney é uma alternativa. E o p = 0,04 sozinho não diz o tamanho da diferença: o artigo deveria relatá-la com intervalo de confiança.",
+      "secoes": [
+        "aula-01.html#sec-1-2",
+        "aula-01.html#sec-1-5",
+        "aula-07.html#sec-7-5",
+        "aula-08.html#sec-8-3"
+      ]
+    },
+    {
+      "id": "int-dados-secundarios",
+      "aulas": [
+        5,
+        9
+      ],
+      "tema": "Qualidade da medida em dados secundários",
+      "enunciado": "Um grupo quer estudar a evolução da glicemia de jejum de pacientes com diabetes tipo 2 a partir dos prontuários eletrônicos de vários serviços. Discuta o que os sistemas terminológicos e a qualidade das aferições implicam para esse estudo.",
+      "pontos": [
+        "Os dados só podem ser reunidos se forem codificados de forma consistente: o diagnóstico pela CID ou pelo SNOMED CT, o exame pelo LOINC (1558-6, glicose de jejum).",
+        "É preciso conferir qual sistema e qual versão de cada código cada serviço usou no período estudado.",
+        "Registros em texto livre ou com outros códigos ficam de fora ou se misturam a exames diferentes.",
+        "Em dados secundários, a aferição não foi planejada pelo pesquisador: método, calibração e controle de qualidade variam entre laboratórios e afetam precisão e acurácia.",
+        "Diferenças entre serviços podem refletir o laboratório, e não os pacientes; o protocolo deve prever essas verificações e o artigo, relatar as limitações."
+      ],
+      "modelo": "Reunir prontuários de serviços diferentes só funciona se os dados foram codificados da mesma forma. O diagnóstico pode estar na CID ou no SNOMED CT, e a glicemia de jejum deveria vir identificada pelo LOINC, como 1558-6, que especifica glicose em soro ou plasma, medida em massa por volume. Um serviço que registra o exame em texto livre, ou com outro código, fica de fora ou entra misturado a exames diferentes. É preciso conferir qual sistema e qual versão de cada código cada serviço usou no período estudado. A qualidade da medida é a segunda questão. Em dados secundários, o pesquisador não planejou a aferição: os laboratórios usam métodos, calibração e controle de qualidade diferentes, o que afeta a acurácia e a precisão. Diferenças entre serviços podem refletir o laboratório, e não os pacientes. O protocolo deve prever essas verificações, e o artigo, relatar as limitações.",
+      "secoes": [
+        "aula-05.html#sec-5-2",
+        "aula-09.html#sec-9-4",
+        "aula-09.html#sec-9-5"
+      ]
+    }
+  ]
+}

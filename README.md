@@ -44,6 +44,7 @@ Coordenação: Prof. Hércules Rezende Freitas.
 7. [Testes de hipóteses, poder estatístico e intervalo de confiança](https://drhrf.github.io/MCI_MCBS/mc2/aulas/aula-07.html)
 8. [Comparação de médias e proporções entre dois grupos](https://drhrf.github.io/MCI_MCBS/mc2/aulas/aula-08.html)
 9. [Sistemas terminológicos: MeSH, CID, SNOMED CT e LOINC](https://drhrf.github.io/MCI_MCBS/mc2/aulas/aula-09.html)
+10. [Revisão](https://drhrf.github.io/MCI_MCBS/mc2/aulas/aula-10.html)
 
 ---
 

@@ -1,0 +1,548 @@
+{
+  "fonte": {
+    "texto": "Glossário de termos do MCBS",
+    "url": "https://drhrf.github.io/MCBS/recursos-adicionais.html#gloss%C3%A1rio-de-termos"
+  },
+  "termos": [
+    {
+      "termo": "Tabela 1",
+      "definicao": "Primeira tabela de um artigo; descreve as características dos participantes no início do estudo, com uma coluna para cada grupo.",
+      "aula": "Aula 1",
+      "href": "aula-01.html#sec-1-1"
+    },
+    {
+      "termo": "Distribuição assimétrica",
+      "definicao": "Distribuição com cauda mais longa de um lado. Com cauda à direita, a média fica acima da mediana e o desvio-padrão incha.",
+      "aula": "Aula 1",
+      "href": "aula-01.html#sec-1-2"
+    },
+    {
+      "termo": "Mediana",
+      "definicao": "Valor que divide os dados ordenados ao meio. Resiste a valores extremos e descreve melhor o paciente típico em dados assimétricos.",
+      "aula": "Aula 1",
+      "href": "aula-01.html#sec-1-2"
+    },
+    {
+      "termo": "Intervalo interquartil",
+      "definicao": "Distância entre o primeiro e o terceiro quartis; acompanha a mediana para descrever a dispersão de dados assimétricos.",
+      "aula": "Aula 1",
+      "href": "aula-01.html#sec-1-2"
+    },
+    {
+      "termo": "Desvio-padrão",
+      "definicao": "Medida de quanto os indivíduos variam em torno da média.",
+      "aula": "Aula 1",
+      "href": "aula-01.html#sec-1-3"
+    },
+    {
+      "termo": "Erro-padrão",
+      "definicao": "Medida de quanto a média variaria de uma amostra para outra. Vale DP/√n e encolhe quando n cresce.",
+      "aula": "Aula 1",
+      "href": "aula-01.html#sec-1-3"
+    },
+    {
+      "termo": "Barra de erro",
+      "definicao": "Haste desenhada sobre uma média. Pode representar desvio-padrão, erro-padrão ou intervalo de confiança; sem legenda, não pode ser interpretada.",
+      "aula": "Aula 1",
+      "href": "aula-01.html#sec-1-3"
+    },
+    {
+      "termo": "Boxplot",
+      "definicao": "Gráfico que mostra a mediana, os quartis e os valores extremos de uma variável numérica; útil para comparar a forma entre grupos.",
+      "aula": "Aula 1",
+      "href": "aula-01.html#sec-1-4"
+    },
+    {
+      "termo": "Gráfico de dispersão",
+      "definicao": "Gráfico de pontos que relaciona duas variáveis numéricas, uma em cada eixo.",
+      "aula": "Aula 1",
+      "href": "aula-01.html#sec-1-4"
+    },
+    {
+      "termo": "Eixo truncado",
+      "definicao": "Eixo vertical que não começa em zero. Em gráficos de barras, amplia a diferença percebida entre os grupos.",
+      "aula": "Aula 1",
+      "href": "aula-01.html#sec-1-5"
+    },
+    {
+      "termo": "Periódico predatório",
+      "definicao": "Periódico que publica mediante pagamento sem revisão por pares real.",
+      "aula": "Aula 2",
+      "href": "aula-02.html#sec-2-1"
+    },
+    {
+      "termo": "Preprint",
+      "definicao": "Versão de um artigo divulgada antes da revisão por pares.",
+      "aula": "Aula 2",
+      "href": "aula-02.html#sec-2-1"
+    },
+    {
+      "termo": "Registro de ensaio clínico",
+      "definicao": "Inscrição do protocolo numa base pública, como o ReBEC ou o ClinicalTrials.gov, antes da inclusão do primeiro participante; fixa desfecho e análise antes dos dados.",
+      "aula": "Aula 2",
+      "href": "aula-02.html#sec-2-1"
+    },
+    {
+      "termo": "Validade interna",
+      "definicao": "Grau em que o resultado é verdadeiro para os participantes do estudo. É ameaçada pelo acaso, pelos vieses e pela confusão.",
+      "aula": "Aula 2",
+      "href": "aula-02.html#sec-2-2"
+    },
+    {
+      "termo": "Validade externa",
+      "definicao": "Grau em que o resultado se aplica a pessoas e contextos fora do estudo.",
+      "aula": "Aula 2",
+      "href": "aula-02.html#sec-2-6"
+    },
+    {
+      "termo": "Risco relativo",
+      "definicao": "Razão entre o risco do evento no grupo tratado (ou exposto) e o risco no grupo controle.",
+      "aula": "Aula 2",
+      "href": "aula-02.html#sec-2-3"
+    },
+    {
+      "termo": "Redução absoluta de risco",
+      "definicao": "Diferença entre o risco no grupo controle e o risco no grupo tratado; mostra quantos eventos se evitam em cada 100 pessoas.",
+      "aula": "Aula 2",
+      "href": "aula-02.html#sec-2-3"
+    },
+    {
+      "termo": "Redução relativa de risco",
+      "definicao": "Parte do risco do controle evitada pelo tratamento, igual a 1 − RR. Não diz de onde o risco partiu.",
+      "aula": "Aula 2",
+      "href": "aula-02.html#sec-2-3"
+    },
+    {
+      "termo": "Número necessário para tratar (NNT)",
+      "definicao": "Quantas pessoas é preciso tratar para evitar um evento; vale 1 dividido pela redução absoluta de risco.",
+      "aula": "Aula 2",
+      "href": "aula-02.html#sec-2-3"
+    },
+    {
+      "termo": "Desfecho substituto",
+      "definicao": "Medida intermediária, como colesterol, pressão ou hemoglobina glicada, usada no lugar de um desfecho clínico; nem sempre acompanha infartos, internações ou mortes.",
+      "aula": "Aula 2",
+      "href": "aula-02.html#sec-2-3"
+    },
+    {
+      "termo": "Análise de subgrupo",
+      "definicao": "Análise do efeito numa parte dos participantes. Sem planejamento prévio, gera hipóteses para outro estudo, não recomendações.",
+      "aula": "Aula 2",
+      "href": "aula-02.html#sec-2-4"
+    },
+    {
+      "termo": "Diretriz de relato",
+      "definicao": "Lista do que um artigo precisa informar para ser avaliado, como CONSORT, STROBE, PRISMA e STARD, reunidas pela rede EQUATOR.",
+      "aula": "Aula 2",
+      "href": "aula-02.html#sec-2-6"
+    },
+    {
+      "termo": "CONSORT",
+      "definicao": "Diretriz de relato de ensaios randomizados. A versão de 2025 tem 30 itens e pede o fluxograma dos participantes em cada grupo.",
+      "aula": "Aula 2",
+      "href": "aula-02.html#sec-2-6"
+    },
+    {
+      "termo": "Problema de pesquisa",
+      "definicao": "Lacuna concreta, dentro de um tema, que o estudo pretende enfrentar.",
+      "aula": "Aula 3",
+      "href": "aula-03.html#sec-3-1"
+    },
+    {
+      "termo": "Pergunta de pesquisa",
+      "definicao": "Recorte do problema que um estudo consegue responder, dizendo em quem, o quê, comparado a quê e medido como.",
+      "aula": "Aula 3",
+      "href": "aula-03.html#sec-3-1"
+    },
+    {
+      "termo": "FINER",
+      "definicao": "Critérios de uma boa pergunta de pesquisa: factível, interessante, nova, ética e relevante.",
+      "aula": "Aula 3",
+      "href": "aula-03.html#sec-3-2"
+    },
+    {
+      "termo": "PICO",
+      "definicao": "Estrutura da pergunta: população, intervenção, comparação e desfecho (outcome). Com uma exposição no lugar da intervenção, vira PECO.",
+      "aula": "Aula 3",
+      "href": "aula-03.html#sec-3-3"
+    },
+    {
+      "termo": "Desfecho principal",
+      "definicao": "Desfecho único, definido antes do estudo e medido igual em todos, que responde à pergunta e serve de base ao cálculo da amostra.",
+      "aula": "Aula 3",
+      "href": "aula-03.html#sec-3-3"
+    },
+    {
+      "termo": "Hipótese de pesquisa",
+      "definicao": "Resposta esperada à pergunta, escrita de forma específica antes de ver os dados.",
+      "aula": "Aula 3",
+      "href": "aula-03.html#sec-3-4"
+    },
+    {
+      "termo": "HARKing",
+      "definicao": "Escrever a hipótese depois de ver os resultados e apresentá-la como se fosse prévia (hypothesizing after the results are known).",
+      "aula": "Aula 3",
+      "href": "aula-03.html#sec-3-4"
+    },
+    {
+      "termo": "População-alvo",
+      "definicao": "Conjunto de pessoas, definido por características clínicas e demográficas, a quem o resultado deve se aplicar.",
+      "aula": "Aula 4",
+      "href": "aula-04.html#sec-4-1"
+    },
+    {
+      "termo": "População acessível",
+      "definicao": "Parte da população-alvo que o pesquisador consegue alcançar, delimitada por lugar e tempo.",
+      "aula": "Aula 4",
+      "href": "aula-04.html#sec-4-1"
+    },
+    {
+      "termo": "Amostra efetiva",
+      "definicao": "Quem de fato entrou no estudo e ficou até o fim; pode diferir da amostra planejada.",
+      "aula": "Aula 4",
+      "href": "aula-04.html#sec-4-1"
+    },
+    {
+      "termo": "Critérios de inclusão",
+      "definicao": "Características que definem a população estudada: faixa etária, diagnóstico, gravidade, local e período.",
+      "aula": "Aula 4",
+      "href": "aula-04.html#sec-4-2"
+    },
+    {
+      "termo": "Critérios de exclusão",
+      "definicao": "Características que retiram, entre os elegíveis, quem não deve ou não pode participar.",
+      "aula": "Aula 4",
+      "href": "aula-04.html#sec-4-2"
+    },
+    {
+      "termo": "Quadro de amostragem",
+      "definicao": "Lista da população acessível de onde se sorteia uma amostra probabilística.",
+      "aula": "Aula 4",
+      "href": "aula-04.html#sec-4-3"
+    },
+    {
+      "termo": "Amostra consecutiva",
+      "definicao": "Inclusão de todos os elegíveis que chegam ao serviço num período. Representa quem chega ao serviço, não a população inteira.",
+      "aula": "Aula 4",
+      "href": "aula-04.html#sec-4-3"
+    },
+    {
+      "termo": "Amostra de conveniência",
+      "definicao": "Inclusão de quem estiver mais à mão; é a mais sujeita a vieses.",
+      "aula": "Aula 4",
+      "href": "aula-04.html#sec-4-3"
+    },
+    {
+      "termo": "Efeito do voluntário saudável",
+      "definicao": "Tendência de quem aceita participar ser mais saudável, mais escolarizado e mais atento à própria saúde do que quem recusa.",
+      "aula": "Aula 4",
+      "href": "aula-04.html#sec-4-4"
+    },
+    {
+      "termo": "Perdas de seguimento",
+      "definicao": "Participantes que saem do estudo antes do fim. Exigem ajustar o tamanho da amostra e enviesam o resultado se quem sai difere de quem fica.",
+      "aula": "Aula 4",
+      "href": "aula-04.html#sec-4-4"
+    },
+    {
+      "termo": "Escala de medida",
+      "definicao": "Natureza dos valores de uma variável: dicotômica, nominal, ordinal, contínua ou discreta. Decide o resumo, o gráfico e o teste.",
+      "aula": "Aula 5",
+      "href": "aula-05.html#sec-5-1"
+    },
+    {
+      "termo": "Dicotomização",
+      "definicao": "Transformação de uma variável contínua em duas categorias; descarta informação e reduz o poder do estudo.",
+      "aula": "Aula 5",
+      "href": "aula-05.html#sec-5-1"
+    },
+    {
+      "termo": "Precisão",
+      "definicao": "Reprodutibilidade de uma medida: repetida no mesmo objeto, dá valores próximos. É prejudicada pelo erro aleatório.",
+      "aula": "Aula 5",
+      "href": "aula-05.html#sec-5-2"
+    },
+    {
+      "termo": "Acurácia",
+      "definicao": "Proximidade entre a medida e o valor verdadeiro. É prejudicada pelo erro sistemático.",
+      "aula": "Aula 5",
+      "href": "aula-05.html#sec-5-2"
+    },
+    {
+      "termo": "Erro aleatório",
+      "definicao": "Variação imprevisível entre medidas repetidas, que vem de quem mede, de quem é medido e do instrumento; a média de várias leituras o reduz.",
+      "aula": "Aula 5",
+      "href": "aula-05.html#sec-5-2"
+    },
+    {
+      "termo": "Erro sistemático",
+      "definicao": "Desvio que leva as medidas para o mesmo lado, como num aparelho descalibrado; não diminui com repetição nem com amostra maior.",
+      "aula": "Aula 5",
+      "href": "aula-05.html#sec-5-2"
+    },
+    {
+      "termo": "Coeficiente de variação",
+      "definicao": "Desvio-padrão dividido pela média, em porcentagem; permite comparar a precisão de medidas em escalas diferentes.",
+      "aula": "Aula 5",
+      "href": "aula-05.html#sec-5-3"
+    },
+    {
+      "termo": "Kappa de Cohen",
+      "definicao": "Concordância entre observadores descontada a esperada pelo acaso: (po − pe)/(1 − pe). Vale 1 na concordância perfeita e 0 quando não vai além do acaso.",
+      "aula": "Aula 5",
+      "href": "aula-05.html#sec-5-3"
+    },
+    {
+      "termo": "Padrão-ouro",
+      "definicao": "Melhor referência disponível para conhecer o valor ou o diagnóstico verdadeiro.",
+      "aula": "Aula 5",
+      "href": "aula-05.html#sec-5-4"
+    },
+    {
+      "termo": "Validade de conteúdo",
+      "definicao": "Evidência de que o instrumento cobre todos os aspectos do que se quer medir, segundo especialistas e a literatura.",
+      "aula": "Aula 5",
+      "href": "aula-05.html#sec-5-4"
+    },
+    {
+      "termo": "Validade de construto",
+      "definicao": "Evidência de que as medidas se comportam como a teoria prevê, por exemplo correlacionando-se com outras escalas do mesmo conceito.",
+      "aula": "Aula 5",
+      "href": "aula-05.html#sec-5-4"
+    },
+    {
+      "termo": "Validade de critério",
+      "definicao": "Concordância das medidas com um critério externo, no mesmo momento (concorrente) ou no futuro (preditiva).",
+      "aula": "Aula 5",
+      "href": "aula-05.html#sec-5-4"
+    },
+    {
+      "termo": "Adaptação transcultural",
+      "definicao": "Tradução e ajuste de um instrumento a outra língua e cultura, seguidos de nova validação na população em que será usado.",
+      "aula": "Aula 5",
+      "href": "aula-05.html#sec-5-4"
+    },
+    {
+      "termo": "Calibração",
+      "definicao": "Ajuste de um instrumento contra um padrão para corrigir o erro sistemático.",
+      "aula": "Aula 5",
+      "href": "aula-05.html#sec-5-5"
+    },
+    {
+      "termo": "Randomização",
+      "definicao": "Atribuição do grupo de cada participante por um mecanismo aleatório; equilibra, em média, os fatores de prognóstico conhecidos e desconhecidos.",
+      "aula": "Aula 6",
+      "href": "aula-06.html#sec-6-1"
+    },
+    {
+      "termo": "Randomização em blocos",
+      "definicao": "Sorteio da ordem dentro de blocos, que garante grupos de tamanhos quase iguais; blocos de tamanho variável evitam a previsibilidade.",
+      "aula": "Aula 6",
+      "href": "aula-06.html#sec-6-2"
+    },
+    {
+      "termo": "Randomização estratificada",
+      "definicao": "Sequências de randomização separadas para cada estrato de um fator de prognóstico forte, como a faixa etária ou o centro.",
+      "aula": "Aula 6",
+      "href": "aula-06.html#sec-6-2"
+    },
+    {
+      "termo": "Ocultação da alocação",
+      "definicao": "Proteção que impede quem recruta de saber o grupo do próximo participante antes de incluí-lo.",
+      "aula": "Aula 6",
+      "href": "aula-06.html#sec-6-3"
+    },
+    {
+      "termo": "Cegamento",
+      "definicao": "Ocultar o grupo de cada participante de quem participa, trata, avalia o desfecho ou analisa os dados, depois da alocação.",
+      "aula": "Aula 6",
+      "href": "aula-06.html#sec-6-3"
+    },
+    {
+      "termo": "Placebo",
+      "definicao": "Intervenção inerte com a aparência do tratamento; permite cegar e só é aceitável quando não há tratamento eficaz ou adiá-lo não causa dano sério.",
+      "aula": "Aula 6",
+      "href": "aula-06.html#sec-6-4"
+    },
+    {
+      "termo": "Desfecho composto",
+      "definicao": "Desfecho que soma vários eventos, como infarto, AVC ou morte; ganha poder, mas precisa ser lido componente por componente.",
+      "aula": "Aula 6",
+      "href": "aula-06.html#sec-6-4"
+    },
+    {
+      "termo": "Intenção de tratar",
+      "definicao": "Análise dos participantes nos grupos em que foram sorteados, tenham ou não seguido o tratamento; preserva o equilíbrio da randomização.",
+      "aula": "Aula 6",
+      "href": "aula-06.html#sec-6-5"
+    },
+    {
+      "termo": "Análise por protocolo",
+      "definicao": "Análise apenas de quem seguiu o tratamento previsto; pode comparar grupos que deixaram de ser comparáveis.",
+      "aula": "Aula 6",
+      "href": "aula-06.html#sec-6-5"
+    },
+    {
+      "termo": "Hipótese nula",
+      "definicao": "Hipótese de que não há diferença ou efeito, H₀; é a que o teste tenta rejeitar.",
+      "aula": "Aula 7",
+      "href": "aula-07.html#sec-7-1"
+    },
+    {
+      "termo": "Hipótese alternativa",
+      "definicao": "Hipótese de que há diferença, H₁, num sentido ou nos dois.",
+      "aula": "Aula 7",
+      "href": "aula-07.html#sec-7-1"
+    },
+    {
+      "termo": "Valor p",
+      "definicao": "Probabilidade, supondo a hipótese nula verdadeira, de obter um resultado tão ou mais extremo que o observado. Não é a probabilidade de H₀ ser verdadeira.",
+      "aula": "Aula 7",
+      "href": "aula-07.html#sec-7-1"
+    },
+    {
+      "termo": "Nível de significância",
+      "definicao": "Limiar α, fixado antes do estudo, abaixo do qual o valor p leva a rejeitar a hipótese nula; por convenção, 0,05.",
+      "aula": "Aula 7",
+      "href": "aula-07.html#sec-7-1"
+    },
+    {
+      "termo": "Teste bilateral",
+      "definicao": "Teste que procura diferença nos dois sentidos; é o padrão. O unilateral só se justifica quando previsto no protocolo.",
+      "aula": "Aula 7",
+      "href": "aula-07.html#sec-7-1"
+    },
+    {
+      "termo": "Erro tipo I",
+      "definicao": "Rejeitar a hipótese nula quando ela é verdadeira, um falso positivo; sua probabilidade é α.",
+      "aula": "Aula 7",
+      "href": "aula-07.html#sec-7-3"
+    },
+    {
+      "termo": "Erro tipo II",
+      "definicao": "Não rejeitar a hipótese nula quando existe diferença real, um falso negativo; sua probabilidade é β.",
+      "aula": "Aula 7",
+      "href": "aula-07.html#sec-7-3"
+    },
+    {
+      "termo": "Poder estatístico",
+      "definicao": "Probabilidade de detectar uma diferença que existe, 1 − β. Cresce com o tamanho do efeito, com n e com α, e cai com a variabilidade.",
+      "aula": "Aula 7",
+      "href": "aula-07.html#sec-7-3"
+    },
+    {
+      "termo": "Tamanho de amostra",
+      "definicao": "Número de participantes calculado antes do estudo a partir de α, do poder, da variabilidade do desfecho e da menor diferença clinicamente importante.",
+      "aula": "Aula 7",
+      "href": "aula-07.html#sec-7-4"
+    },
+    {
+      "termo": "Intervalo de confiança",
+      "definicao": "Faixa de valores do parâmetro compatíveis com os dados. Se o estudo fosse repetido muitas vezes, 95% dos intervalos de 95% conteriam o valor verdadeiro.",
+      "aula": "Aula 7",
+      "href": "aula-07.html#sec-7-5"
+    },
+    {
+      "termo": "Relevância clínica",
+      "definicao": "Importância prática de um efeito, julgada pela comparação com a menor diferença que mudaria a conduta; não se confunde com significância estatística.",
+      "aula": "Aula 7",
+      "href": "aula-07.html#sec-7-6"
+    },
+    {
+      "termo": "Teste t",
+      "definicao": "Teste que compara duas médias dividindo a diferença entre elas pelo seu erro-padrão.",
+      "aula": "Aula 8",
+      "href": "aula-08.html#sec-8-2"
+    },
+    {
+      "termo": "Teste t de Welch",
+      "definicao": "Versão do teste t que não supõe variâncias iguais e ajusta os graus de liberdade; é o padrão do R.",
+      "aula": "Aula 8",
+      "href": "aula-08.html#sec-8-2"
+    },
+    {
+      "termo": "Teste t pareado",
+      "definicao": "Teste da média das diferenças dentro de cada par, para medidas repetidas na mesma pessoa ou pares formados de propósito.",
+      "aula": "Aula 8",
+      "href": "aula-08.html#sec-8-3"
+    },
+    {
+      "termo": "Teste não paramétrico",
+      "definicao": "Teste baseado na ordem dos valores, sem exigir normalidade, como o de Mann-Whitney para grupos independentes e o de Wilcoxon para dados pareados.",
+      "aula": "Aula 8",
+      "href": "aula-08.html#sec-8-3"
+    },
+    {
+      "termo": "Qui-quadrado",
+      "definicao": "Teste que compara as contagens observadas de uma tabela com as esperadas se não houvesse diferença entre os grupos.",
+      "aula": "Aula 8",
+      "href": "aula-08.html#sec-8-4"
+    },
+    {
+      "termo": "Teste exato de Fisher",
+      "definicao": "Teste para tabelas 2 × 2 usado quando algum valor esperado é menor que 5 e a aproximação do qui-quadrado falha.",
+      "aula": "Aula 8",
+      "href": "aula-08.html#sec-8-4"
+    },
+    {
+      "termo": "Correção de Yates",
+      "definicao": "Ajuste do qui-quadrado em tabelas 2 × 2 que torna o teste mais conservador; o R a aplica por padrão.",
+      "aula": "Aula 8",
+      "href": "aula-08.html#sec-8-4"
+    },
+    {
+      "termo": "Vocabulário controlado",
+      "definicao": "Conjunto de descritores organizados em hierarquia para indexar e recuperar documentos, como o MeSH e o DeCS.",
+      "aula": "Aula 9",
+      "href": "aula-09.html#sec-9-1"
+    },
+    {
+      "termo": "MeSH",
+      "definicao": "Medical Subject Headings, vocabulário da Biblioteca Nacional de Medicina dos Estados Unidos usado para indexar os artigos do MEDLINE.",
+      "aula": "Aula 9",
+      "href": "aula-09.html#sec-9-2"
+    },
+    {
+      "termo": "DeCS",
+      "definicao": "Descritores em Ciências da Saúde, criados pela BIREME a partir do MeSH, em português, espanhol e inglês; vocabulário da BVS e da LILACS.",
+      "aula": "Aula 9",
+      "href": "aula-09.html#sec-9-2"
+    },
+    {
+      "termo": "CID-10",
+      "definicao": "Décima revisão da Classificação Internacional de Doenças. No Brasil, codifica a causa básica de morte no SIM e o diagnóstico principal das internações no SIH.",
+      "aula": "Aula 9",
+      "href": "aula-09.html#sec-9-3"
+    },
+    {
+      "termo": "CID-11",
+      "definicao": "Revisão da CID em vigor na OMS desde 1º de janeiro de 2022, pensada para o uso digital; no Brasil, a transição é gradual.",
+      "aula": "Aula 9",
+      "href": "aula-09.html#sec-9-3"
+    },
+    {
+      "termo": "SNOMED CT",
+      "definicao": "Terminologia clínica com conceitos detalhados, cada um com um identificador numérico e ligado a outros por relações lógicas; usada para registrar a clínica no prontuário.",
+      "aula": "Aula 9",
+      "href": "aula-09.html#sec-9-4"
+    },
+    {
+      "termo": "LOINC",
+      "definicao": "Códigos que identificam exames e medidas pelo componente, propriedade, momento, material, escala e, quando importa, método.",
+      "aula": "Aula 9",
+      "href": "aula-09.html#sec-9-4"
+    },
+    {
+      "termo": "Interoperabilidade",
+      "definicao": "Capacidade de sistemas trocarem dados mantendo a estrutura da mensagem e o significado de cada campo.",
+      "aula": "Aula 9",
+      "href": "aula-09.html#sec-9-5"
+    },
+    {
+      "termo": "HL7 FHIR",
+      "definicao": "Padrão de troca de dados de saúde que define a estrutura das mensagens; é usado pela Rede Nacional de Dados em Saúde.",
+      "aula": "Aula 9",
+      "href": "aula-09.html#sec-9-5"
+    }
+  ]
+}
