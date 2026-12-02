@@ -292,14 +292,41 @@ Denominador zero ou negativo devolve `null`.
 | Grandeza | Valor |
 |---|---|
 | Quizzes carregados pelo banco | 13 (Aulas 1 a 13) |
-| Questões no banco | 75 |
+| Questões no banco | 75, com 75 identificadores únicos (`aNN-` + FNV-1a do enunciado) |
 | Termos no glossário | 88 |
 | Ligações do mapa conceitual | 38 |
 | Aulas publicadas no cronograma | 14 |
+| Questões dissertativas | 30 (duas por aula e quatro integradoras) |
+| Pontos esperados por questão dissertativa | 3 a 5 |
+| Sessões guardadas no histórico do banco | as 20 mais recentes |
 
 O banco valida uma correta por questão e usa a mesma semente para repetir a
-seleção. O glossário e o mapa têm todos os links e âncoras conferidos por
+seleção: `sortearQuestoes` reproduz exatamente o sorteio da versão anterior
+(`novoGerador('banco|<semente>').embaralhar(...)`). O glossário, o mapa e as
+seções citadas no treino dissertativo têm links e âncoras conferidos por
 `tools/conferir_valores_fase5.mjs`.
+
+Correção do modo prova (exemplo do validador): com cinco questões, duas
+corretas, uma errada e duas em branco, o resultado é 2 acertos, 1 erro e 2
+brancos; questões em branco contam como não acertadas e entram no histórico
+como “para revisar”.
+
+Números citados nas respostas-modelo, recalculados pelo validador com os
+módulos do site:
+
+| Questão | Valor | Origem do cálculo |
+|---|---|---|
+| a02-p-hacking | 1 − 0,95¹⁰ ≈ 0,40 | conta direta |
+| a04-tamanho-amostra | n₀ = 384,1 → 385; com 10% de perdas, 427 | `nProporcao` |
+| a07-outlier | média 6,6 → 25,5; mediana 5 → 6,5; moda 5 | `media`, `mediana`, `moda` |
+| a08-dp-ep | 15/√100 = 1,5 mmHg | conta direta |
+| a08-variancia-cv | CV 15,6% (3,2 kg ± 0,5) e 14,3% (70 kg ± 10) | conta direta |
+| a09-rr-or | RR = 2,0; OR ≈ 2,67 (a = 40, b = 60, c = 20, d = 80) | `medidas2x2` |
+| a10-eixo | 42/35 = 1,2 (7 pontos percentuais) | conta direta |
+| a11-vpp | 9 VP, 49 FP, 58 positivos, VPP ≈ 15,5% | `frequenciasTeste` |
+| a12-tmi | 18/1.500 × 1.000 = 12 por 1.000 nascidos vivos | `taxaMortalidadeInfantil` |
+| a13-resumos-r | média 8,42; mediana 6,5; Q1 4,75; Q3 9,25; 7 FALSE e 5 TRUE | `media`, `quartis` |
+| int-erro-padrao | 16/√64 = 2; 16/√256 = 1 | conta direta |
 
 ## 16. Pendências e decisões
 

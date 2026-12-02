@@ -3916,7 +3916,7 @@ input[type="range"]:disabled {
 }
 
 /* ==========================================================================
-   Aula 14 — mapa conceitual, banco de questões e glossário
+   Aula 14 — mapa conceitual, banco de questões, glossário e treino dissertativo
    ========================================================================== */
 
 .mapa {
@@ -4136,7 +4136,275 @@ input[type="range"]:disabled {
 }
 
 .banco-erros li {
+  margin-bottom: 0.55rem;
+}
+
+.banco-erros-resposta {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+  color: var(--cor-tinta-2);
+}
+
+.banco-modo-descricao {
+  margin: -0.3rem 0 0;
+  max-width: 36rem;
+  font-family: var(--fonte-ui);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--cor-tinta-2);
+}
+
+.banco-filtros {
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+}
+
+.banco-historico {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.8rem;
+  margin-top: 0.7rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--cor-fio);
+}
+
+.banco-historico-texto {
+  flex: 1 1 18rem;
+  margin: 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--cor-tinta-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.banco-historico .botao--texto {
+  font-size: 0.75rem;
+}
+
+.banco-autoavaliacao {
+  margin: 0.3rem 0 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.8rem;
+  color: var(--cor-tinta-2);
+}
+
+.feedback--branco {
+  border-left-style: dashed;
+}
+
+.banco-resultado-detalhe {
+  margin: 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--cor-tinta-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.banco-prova-resultado {
+  margin-bottom: 0.4rem;
+}
+
+.banco-prova-lista {
+  display: grid;
+}
+
+.banco-prova-lista .banco-questao {
+  border-top: 1px solid var(--cor-fio);
+  scroll-margin-top: 5rem;
+}
+
+.banco-prova-fonte {
+  margin: -0.3rem 0 0.5rem;
+}
+
+.banco-prova-rodape {
+  display: grid;
+  gap: 0.6rem;
+  padding-top: 0.8rem;
+  border-top: 2px solid var(--cor-fio-forte);
+}
+
+.banco-prova-rodape .banco-status {
+  margin: 0;
+}
+
+.banco-prova-aviso {
+  padding-left: 0.8rem;
+  border-left: 2px solid var(--cor-fio-forte);
+  font-size: 0.9rem;
+}
+
+.banco-prova-aviso p {
+  margin: 0 0 0.3rem;
+}
+
+.banco-prova-atalhos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.6rem;
+}
+
+/* Treino dissertativo (Figura 14.4) */
+
+.dissertativas {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.dissertativas-controles {
+  margin: 0;
+}
+
+.dissertativas-filtros {
+  grid-template-columns: minmax(10rem, 1fr) minmax(14rem, 2fr);
+  align-items: end;
+}
+
+.dissertativas-progresso {
+  margin: 0;
+}
+
+.dissertativas-questao {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.dissertativas-cabecalho {
+  margin: 0;
+}
+
+.dissertativas-enunciado {
+  margin: 0 0 0.3rem;
+  max-width: 65ch;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.dissertativas-rotulo {
+  margin-top: 0.2rem;
+}
+
+.dissertativas-campo {
+  width: 100%;
+  min-height: 10rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--cor-fio-forte);
+  border-radius: var(--raio);
+  background: var(--cor-papel);
+  color: var(--cor-tinta);
+  font-size: 0.96rem;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.dissertativas-campo:focus-visible {
+  outline-offset: 1px;
+}
+
+.dissertativas-contagem {
+  margin: -0.2rem 0 0;
+}
+
+.dissertativas-aviso {
+  margin: 0;
+  padding-left: 0.8rem;
+  border-left: 2px solid var(--cor-fio-forte);
+  font-size: 0.9rem;
+}
+
+.dissertativas-correcao {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+  padding-top: 0.7rem;
+  border-top: 2px solid var(--cor-fio-forte);
+}
+
+.dissertativas-correcao > .rotulo {
+  margin: 0;
+}
+
+.dissertativas-pontos {
+  display: grid;
+}
+
+.dissertativas-ponto {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.45rem 0.6rem 0.2rem;
+  border-top: 1px solid var(--cor-fio);
+  font-size: 0.94rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.dissertativas-ponto:last-child {
+  border-bottom: 1px solid var(--cor-fio);
+}
+
+.dissertativas-ponto:hover {
+  background: var(--cor-lavagem);
+}
+
+.dissertativas-ponto input {
+  flex: 0 0 auto;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0.25em 0 0;
+  accent-color: var(--cor-acento);
+}
+
+.dissertativas-placar {
+  margin: 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.8rem;
+  color: var(--cor-tinta-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.dissertativas-modelo {
+  border-top: 1px solid var(--cor-fio);
+  padding-top: 0.5rem;
+}
+
+.dissertativas-modelo summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-family: var(--fonte-ui);
+  font-size: 0.8rem;
+  color: var(--cor-acento);
+  cursor: pointer;
+}
+
+.dissertativas-modelo[open] summary {
   margin-bottom: 0.3rem;
+}
+
+.dissertativas-modelo > p:first-of-type {
+  margin: 0 0 0.4rem;
+  padding-left: 0.8rem;
+  border-left: 2px solid var(--cor-fio-forte);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.dissertativas-secoes {
+  margin: 0;
+  font-family: var(--fonte-ui);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 40em) {
+  .dissertativas-filtros {
+    grid-template-columns: 1fr;
+  }
 }
 
 .glossario {
